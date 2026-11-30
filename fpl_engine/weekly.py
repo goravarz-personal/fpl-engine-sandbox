@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from fpl_engine.chips import Chip
 from fpl_engine.forecast import before_deadline
 from fpl_engine.scoring import Outcome, Score, settle
 
@@ -15,6 +16,7 @@ def freeze_recommendation(
     path: Path, *, season: str, week: int, deadline: datetime, model_revision: str,
     input_digests: tuple[str, ...], starters: tuple[int, ...], bench: tuple[int, ...],
     captain: int, vice: int, hit_points: int = 0,
+    chip: Chip | None = None, incoming: tuple[int, ...] = (), outgoing: tuple[int, ...] = (),
 ) -> str:
     """Publish a no-overwrite local artifact and return the digest for external retention."""
     if (
@@ -22,6 +24,8 @@ def freeze_recommendation(
         or any(len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)
                for digest in input_digests)
         or len(starters) != 11 or len(bench) != 4 or len(set(starters + bench)) != 15
+        or len(incoming) != len(outgoing) or not set(incoming) <= set(starters + bench)
+        or set(outgoing).intersection(starters + bench)
         or captain == vice or not {captain, vice} <= set(starters) or hit_points < 0
     ):
         raise ValueError("Invalid recommendation or provenance")
@@ -33,7 +37,7 @@ def freeze_recommendation(
         "frozen_at": now.isoformat(), "deadline": deadline.isoformat(),
         "model_revision": model_revision, "input_digests": input_digests,
         "starters": starters, "bench": bench, "captain": captain, "vice": vice,
-        "hit_points": hit_points,
+        "hit_points": hit_points, "chip": chip, "incoming": incoming, "outgoing": outgoing,
     }
     data = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode()
     with NamedTemporaryFile(dir=path.parent, delete=False) as pending:
@@ -66,4 +70,6 @@ def audit_recommendation(path: Path, trusted_digest: str, outcomes: dict[int, Ou
     return settle(
         tuple(record["starters"]), tuple(record["bench"]), record["captain"],
         record["vice"], outcomes, hit_points=record["hit_points"],
+        bench_boost=record.get("chip") == Chip.BENCH_BOOST,
+        triple_captain=record.get("chip") == Chip.TRIPLE_CAPTAIN,
     )

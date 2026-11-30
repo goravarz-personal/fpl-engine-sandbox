@@ -119,3 +119,62 @@ def calibrate_weights(validation: tuple[ValidationPrediction, ...], deadline: da
     if not result.success:
         raise RuntimeError(f"Ensemble calibration failed: {result.message}")
     return dict(zip(names, map(float, result.x)))
+
+
+@dataclass(frozen=True)
+class AblationScore:
+    rows: int
+    mae: float
+
+
+def evaluate_ablations(
+    rows: tuple[EventRow, ...], *, target: str, holdout_start: datetime,
+    audit_at: datetime, groups: dict[str, tuple[int, ...]],
+    model: str = "hist_gradient_boosting",
+) -> dict[str, AblationScore]:
+    """Compare identical chronological holdout rows with named feature blocks removed."""
+    from dataclasses import replace
+
+    if not before_deadline(holdout_start, audit_at):
+        raise ValueError("Audit time must follow holdout start")
+    holdout = [
+        row for row in rows
+        if not before_deadline(row.deadline, holdout_start)
+        and before_deadline(row.outcome_available_at, audit_at) and target in row.targets
+    ]
+    if not holdout:
+        raise ValueError("No settled holdout rows")
+    if any(not before_deadline(row.deadline, row.outcome_available_at) for row in holdout):
+        raise ValueError("Holdout labels must follow the forecast deadlines")
+    width = len(holdout[0].features)
+    if "full" in groups or any(
+        not indices or any(not 0 <= index < width for index in indices)
+        or len(set(indices)) == width for indices in groups.values()
+    ):
+        raise ValueError("Feature blocks must remove a proper nonempty subset")
+    training = tuple(
+        row for row in rows
+        if before_deadline(row.deadline, holdout_start)
+        and before_deadline(row.outcome_available_at, holdout_start)
+    )
+    if any(len(row.features) != width for row in (*training, *holdout)):
+        raise ValueError("Feature rows have inconsistent widths")
+
+    scores = {}
+    for name, excluded in {"full": (), **groups}.items():
+        keep = tuple(i for i in range(width) if i not in excluded)
+        projected = tuple(replace(row, features=tuple(row.features[i] for i in keep))
+                          for row in training)
+        estimates = [
+            position_predictions(
+                projected, position=row.position, features=tuple(row.features[i] for i in keep),
+                feature_available_at=row.feature_available_at, deadline=row.deadline,
+                targets=(target,), models=(model,),
+            )[model][target]
+            for row in holdout
+        ]
+        scores[name] = AblationScore(
+            len(holdout), mean(abs(estimate - row.targets[target])
+                               for estimate, row in zip(estimates, holdout)),
+        )
+    return scores

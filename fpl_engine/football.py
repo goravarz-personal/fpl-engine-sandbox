@@ -116,3 +116,19 @@ def build_features(
         sum(minutes for report, minutes in played if kickoff - report.kickoff <= timedelta(days=7)),
         max(forecasts, key=lambda item: item.issued_at, default=None),
     )
+
+
+FOOTBALL_FEATURE_NAMES = (
+    "manager_matches", "manager_head_to_head", "manager_head_to_head_points",
+    "starts_fraction", "mean_substitute_minutes", "opponent_minutes",
+    "opposing_player_minutes", "hours_since_played", "minutes_last_seven_days",
+    "temperature_c", "wind_kph",
+)
+
+
+def model_features(context: FootballFeatures) -> tuple[float, ...]:
+    """Encode numeric context in a stable order, preserving unknowns as NaN."""
+    values = [getattr(context, name) for name in FOOTBALL_FEATURE_NAMES[:-2]]
+    values.extend((context.weather.temperature_c, context.weather.wind_kph)
+                  if context.weather is not None else (None, None))
+    return tuple(float(value) if value is not None else float("nan") for value in values)

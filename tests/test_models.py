@@ -60,3 +60,21 @@ class ModelTests(unittest.TestCase):
             )
         self.assertEqual(set(result), {"lightgbm", "catboost"})
         self.assertTrue(all(math.isfinite(result[name]["saves"]) for name in result))
+
+    def test_ablation_uses_identical_holdout_and_excludes_late_training_labels(self):
+        from fpl_engine.models import AblationScore, evaluate_ablations
+
+        cutoff = datetime(2026, 11, 20, tzinfo=timezone.utc)
+        early = cutoff - timedelta(days=7)
+        future = cutoff + timedelta(days=7)
+        rows = (
+            EventRow("GK", (1, 2), early - timedelta(days=1), early, early + timedelta(days=1),
+                     {"saves": 4}),
+            EventRow("GK", (1, 2), early - timedelta(days=1), early, cutoff, {"saves": 100}),
+            EventRow("GK", (3, 4), cutoff - timedelta(hours=1), cutoff, cutoff + timedelta(days=1),
+                     {"saves": 6}),
+            EventRow("GK", (3, 4), cutoff, future, future + timedelta(days=1), {"saves": 90}),
+        )
+        result = evaluate_ablations(rows, target="saves", holdout_start=cutoff,
+                                    audit_at=future, groups={"without_context": (1,)}, model="mean")
+        self.assertEqual(result, {"full": AblationScore(1, 2), "without_context": AblationScore(1, 2)})

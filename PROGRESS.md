@@ -355,3 +355,22 @@ admitted. The official live bootstrap endpoint and Open-Meteo historical
 forecast documentation were also denied. Next: connect validated
 football-feature records to controlled chronological feature ablation
 and prepare opt-in ingestion against a configured authenticated source.
+
+## Football modelling and prospective feed
+
+Numeric football context now has a stable model input order, including
+explicit unknowns. Chronological feature ablation uses one settled holdout
+and admits only labels settled before the holdout began to training. The
+controlled fixture has one scored row and MAE 2 for the full and ablated
+mean model. This does not estimate historical feature value. The manager,
+matchup and weather tables remain unpopulated pending verified source
+records.
+
+The prospective path makes three HTTPS GETs with a caller-supplied bearer
+credential against a normalized, configured feed. Redirects are refused.
+It records first receipt, plans from that snapshot and freezes incoming
+and outgoing recommendations plus chip and lineup choices. The 39-test
+suite passed, including a mocked feed-to-freeze test. The official live
+endpoint is blocked and an authenticated normalized feed has not been
+configured. No production feed, scheduler or prospective result is claimed.
+Next: retain raw receipts and add audit monitoring over verified outcomes.

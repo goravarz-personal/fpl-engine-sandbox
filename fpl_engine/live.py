@@ -1,0 +1,111 @@
+"""Read prospective snapshots from an authenticated, normalized HTTPS feed."""
+
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from hashlib import sha256
+from pathlib import Path
+from urllib.parse import quote, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from fpl_engine.captaincy import select_captains
+from fpl_engine.chips import ChipState, SeasonRules
+from fpl_engine.forecast import HORIZONS, before_deadline, forecast
+from fpl_engine.planning import plan_chips, plan_sequence
+from fpl_engine.snapshots import CaptureEvidence, load_deadline
+from fpl_engine.transfers import SquadState
+from fpl_engine.weekly import freeze_recommendation
+
+MAX_PAYLOAD = 16 * 1024 * 1024
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+@dataclass(frozen=True)
+class LiveFeed:
+    base_url: str
+
+    def capture(self, season: str, week: int, deadline: datetime, token: str):
+        """Fetch only the three normalized snapshot resources using TLS and GET."""
+        parsed = urlsplit(self.base_url)
+        if (
+            parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+            or parsed.password is not None or parsed.query or parsed.fragment
+            or not token or "\r" in token or "\n" in token
+            or not season or not all(ch.isascii() and (ch.isalnum() or ch == "-") for ch in season)
+            or week < 1
+        ):
+            raise ValueError("Expected an authenticated HTTPS feed and valid season/week")
+        if not before_deadline(datetime.now(timezone.utc), deadline):
+            raise ValueError("Live capture deadline has passed")
+        client = build_opener(NoRedirect())
+        root = f"{self.base_url.rstrip('/')}/{quote(season, safe='')}/{week}"
+        captures = {}
+        for resource in ("players", "fixtures", "history"):
+            url = f"{root}/{resource}.json"
+            request = Request(url, headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/json",
+            }, method="GET")
+            with client.open(request, timeout=15) as response:
+                if response.status != 200 or response.headers.get_content_type() != "application/json":
+                    raise ValueError(f"Feed returned an invalid {resource} response")
+                data = response.read(MAX_PAYLOAD + 1)
+            received = datetime.now(timezone.utc)
+            if len(data) > MAX_PAYLOAD or not before_deadline(received, deadline):
+                raise ValueError(f"{resource} exceeded its size limit or deadline")
+            digest = sha256(data).hexdigest()
+            captures[resource] = data, CaptureEvidence(
+                url, digest, digest, received, received, "Authenticated HTTPS receipt",
+            )
+        return captures
+
+
+def freeze_live_plan(
+    destination: Path, *, feed: LiveFeed, token: str, season: str, week: int,
+    deadline: datetime, model_revision: str, squad: SquadState, horizon: int,
+    rules: SeasonRules | None = None, inventory: ChipState = ChipState(), final_week: int = 38,
+) -> str:
+    """Read deadline data, derive one prospective recommendation, and freeze it."""
+    if rules is not None:
+        if rules.season != season:
+            raise ValueError("Season does not match the rules profile")
+        final_week = rules.final_week
+    if horizon not in (1, *HORIZONS):
+        raise ValueError("Unsupported planning horizon")
+    captures = feed.capture(season, week, deadline, token)
+    snapshot = load_deadline(season=season, week=week, deadline=deadline,
+                             final_week=final_week, **captures)
+    forecasts = forecast(
+        start_week=week, deadline=deadline, players_captured_at=snapshot.players_captured_at,
+        fixtures_captured_at=snapshot.fixtures_captured_at, players=snapshot.players,
+        fixtures=snapshot.fixtures, history=snapshot.history, covered_weeks=snapshot.covered_weeks,
+        final_week=final_week,
+    )
+    length = min(horizon, final_week - week + 1)
+    chip = None
+    if rules is None:
+        transfer = plan_sequence(forecasts, squad, length).weeks[0]
+    else:
+        planned = plan_chips(
+            forecasts, squad, week, length, rules=rules.chips, inventory=inventory,
+            free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost,
+        ).first
+        chip, transfer = planned.chip, planned.transfer
+    lineup = transfer.weekly_lineups[0]
+    scores = {entry.player.player_id: entry.weekly_points[0] for entry in forecasts}
+
+    def bench_rank(player):
+        score = scores[player]
+        return (score is None, -score if score is not None else 0, player)
+
+    bench = tuple(sorted(set(dict(transfer.state.purchase_prices)) - set(lineup), key=bench_rank))
+    captain, vice = select_captains(lineup, forecasts, snapshot)
+    return freeze_recommendation(
+        destination, season=season, week=week, deadline=deadline, model_revision=model_revision,
+        input_digests=tuple(captures[name][1].digest for name in ("players", "fixtures", "history")),
+        starters=lineup, bench=bench, captain=captain, vice=vice, hit_points=transfer.hit_points,
+        chip=chip, incoming=transfer.incoming, outgoing=transfer.outgoing,
+    )

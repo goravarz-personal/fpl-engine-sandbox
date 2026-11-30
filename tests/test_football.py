@@ -31,3 +31,9 @@ class FootballFeatureTests(unittest.TestCase):
         self.assertEqual(feature.minutes_last_seven_days, 90)
         self.assertEqual(feature.hours_since_played, 74)
         self.assertEqual(feature.weather, forecast)
+
+        from fpl_engine.football import FOOTBALL_FEATURE_NAMES, model_features
+
+        encoded = dict(zip(FOOTBALL_FEATURE_NAMES, model_features(feature)))
+        self.assertEqual(encoded["hours_since_played"], 74)
+        self.assertEqual(encoded["temperature_c"], 7)
