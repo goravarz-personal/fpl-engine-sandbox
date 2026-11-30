@@ -524,3 +524,21 @@ receipt clock must be corroborated by the runner or timestamped storage.
 The official GW13 command returned pending. The 50-test suite passed,
 including pending-to-settled transitions, retry, idempotency and altered
 receipt rejection. No GW13 result was scored.
+
+## Manual manager input, season profile and paired benchmarks
+
+The planning CLI accepts explicit manual manager state, either inline or in
+a local file. It requires purchase prices, bank, available free transfers
+and chip usage and validates the ledger against the supplied season rules.
+Private account data are neither fetched nor inferred.
+
+The verified 2026/27 profile uses the chip windows and transfer cap in
+official bootstrap config and the official Rules route's assets for the
+four-point hit, retention of saved transfers and Free Hit spacing. The
+config records the source URLs and SHA-256 values. Live planning rejects
+a profile whose windows or cap diverge from the current official feed.
+
+A hypothetical draft can now freeze projected-points and cheapest-legal
+hold policies from the same captures. The hold policy never plays chips
+or transfers. Budget and club restrictions apply to both drafts.
+The 54-test suite passed. The original GW13 artifacts are unchanged.

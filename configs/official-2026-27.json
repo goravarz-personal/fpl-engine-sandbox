@@ -1,0 +1,69 @@
+{
+  "season": "2026-27",
+  "source": "https://fantasy.premierleague.com/help/rules",
+  "source_evidence": {
+    "bootstrap_url": "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "bootstrap_sha256": "b9fa301fe44d9e0506262890a2a6a46b1575556445efbbd1a14f12b9a952fa2d",
+    "rules_asset_url": "https://fantasy.premierleague.com/assets/Rules-CSY6I7ZF.js",
+    "rules_asset_sha256": "3317b2d2629df5590a1dcd374f5c0731890f4bd77b5750cff1a61ef42c2b65cf",
+    "index_asset_url": "https://fantasy.premierleague.com/assets/index-ji_yiPlV.js",
+    "index_asset_sha256": "184ad4f3bb4401ddf37aa5ff5b047dbf4e9871568477be491bf4a086a92c6e3d"
+  },
+  "final_week": 38,
+  "free_transfer_cap": 5,
+  "hit_cost": 4,
+  "chips": {
+    "preserve_saved_transfers": true,
+    "free_hit_min_gap": 2,
+    "allowances": [
+      {
+        "chip": "wildcard",
+        "first_week": 2,
+        "last_week": 19,
+        "count": 1
+      },
+      {
+        "chip": "wildcard",
+        "first_week": 20,
+        "last_week": 38,
+        "count": 1
+      },
+      {
+        "chip": "free_hit",
+        "first_week": 2,
+        "last_week": 19,
+        "count": 1
+      },
+      {
+        "chip": "bench_boost",
+        "first_week": 1,
+        "last_week": 19,
+        "count": 1
+      },
+      {
+        "chip": "triple_captain",
+        "first_week": 1,
+        "last_week": 19,
+        "count": 1
+      },
+      {
+        "chip": "free_hit",
+        "first_week": 20,
+        "last_week": 38,
+        "count": 1
+      },
+      {
+        "chip": "bench_boost",
+        "first_week": 20,
+        "last_week": 38,
+        "count": 1
+      },
+      {
+        "chip": "triple_captain",
+        "first_week": 20,
+        "last_week": 38,
+        "count": 1
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@ from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.scoring import Outcome
 from fpl_engine.settlement import settle_artifact, write_outcomes
-from fpl_engine.transfers import SquadState
+from fpl_engine.manager import manual_state
 from fpl_engine.weekly import read_frozen
 
 
@@ -29,7 +29,7 @@ def parse_time(value: str) -> datetime:
     return time
 
 
-def plan(config: Path, output: Path, captures: Path) -> dict:
+def plan(config: Path, output: Path, captures: Path, benchmark: Path | None = None) -> dict:
     settings = read_json(config)
     if settings.get("provider") == "official":
         feed, token = OfficialFeed(settings.get("history_weeks", 5)), None
@@ -38,28 +38,53 @@ def plan(config: Path, output: Path, captures: Path) -> dict:
         if not token:
             raise ValueError("FPL_FEED_TOKEN is required for prospective planning")
         feed = LiveFeed(settings["feed_url"])
-    profile = settings["rules"]
-    chip_settings = profile["chips"]
-    rules = SeasonRules(
-        settings["season"], profile["source"], profile["final_week"],
-        profile["free_transfer_cap"], profile["hit_cost"],
-        ChipRules(
-            tuple(Allowance(Chip(row["chip"]), row["first_week"], row["last_week"],
-                            row.get("count", 1)) for row in chip_settings["allowances"]),
-            chip_settings["preserve_saved_transfers"], chip_settings.get("free_hit_min_gap", 1),
-        ),
-    )
-    squad = settings["squad"]
-    inventory = ChipState(tuple((week, Chip(chip)) for week, chip in settings.get("played_chips", [])))
+    if "rules_file" in settings and "rules" in settings:
+        raise ValueError("Provide either rules or rules_file")
+    profile = (read_json(config.parent / settings["rules_file"])
+               if "rules_file" in settings else settings.get("rules"))
+    rules = None
+    if profile is not None:
+        if profile.get("season", settings["season"]) != settings["season"]:
+            raise ValueError("Rules file belongs to a different season")
+        chip_settings = profile["chips"]
+        rules = SeasonRules(
+            settings["season"], profile["source"], profile["final_week"],
+            profile["free_transfer_cap"], profile["hit_cost"],
+            ChipRules(
+                tuple(Allowance(Chip(row["chip"]), row["first_week"], row["last_week"],
+                                row.get("count", 1)) for row in chip_settings["allowances"]),
+                chip_settings["preserve_saved_transfers"], chip_settings.get("free_hit_min_gap", 1),
+            ),
+        )
+    if "draft_budget_tenths" in settings:
+        if "squad" in settings or "squad_file" in settings or "played_chips" in settings:
+            raise ValueError("A hypothetical draft cannot specify manager state")
+        squad, inventory = None, ChipState()
+    else:
+        if rules is None:
+            raise ValueError("Manager planning requires verified season rules")
+        if ("squad" in settings) == ("squad_file" in settings):
+            raise ValueError("Provide either squad or squad_file")
+        if "squad_file" in settings:
+            state = read_json(config.parent / settings["squad_file"])
+        else:
+            state = dict(settings["squad"])
+            if "played_chips" in settings:
+                state["played_chips"] = settings["played_chips"]
+        squad, inventory = manual_state(state, rules, settings["week"])
     digest = freeze_live_plan(
         output, feed=feed, token=token,
         season=settings["season"], week=settings["week"], deadline=parse_time(settings["deadline"]),
         model_revision=settings["model_revision"], horizon=settings["horizon"],
-        squad=SquadState(tuple(tuple(item) for item in squad["purchase_prices"]),
-                         squad["bank_tenths"], squad["free_transfers"]),
-        rules=rules, inventory=inventory, capture_directory=captures,
+        squad=squad, draft_budget_tenths=settings.get("draft_budget_tenths"),
+        draft_policy=settings.get("draft_policy", "projected"),
+        rules=rules, inventory=inventory, capture_directory=captures, benchmark_destination=benchmark,
     )
-    return {"recommendation": str(output), "sha256": digest}
+    result = {"recommendation": str(output), "sha256": digest}
+    if benchmark is not None:
+        result["benchmark"] = {"recommendation": str(benchmark),
+                               "sha256": sha256(benchmark.read_bytes()).hexdigest()}
+    return result
 
 
 def collect(recommendation: Path, digest: str, players: Path, directory: Path) -> dict:
@@ -101,6 +126,7 @@ def main() -> None:
     prospective.add_argument("config", type=Path)
     prospective.add_argument("output", type=Path)
     prospective.add_argument("captures", type=Path)
+    prospective.add_argument("--benchmark", type=Path)
     official = commands.add_parser("collect-outcomes", help="read finalized public FPL results")
     official.add_argument("recommendation", type=Path)
     official.add_argument("digest")
@@ -116,7 +142,7 @@ def main() -> None:
     args = parser.parse_args()
     try:
         if args.command == "plan":
-            result = plan(args.config, args.output, args.captures)
+            result = plan(args.config, args.output, args.captures, args.benchmark)
         elif args.command == "collect-outcomes":
             result = collect(args.recommendation, args.digest, args.players, args.output)
         elif args.command == "settle-archive":

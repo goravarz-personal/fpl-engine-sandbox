@@ -39,11 +39,14 @@ def sale_price(paid: int, market: int) -> int:
     return min(market, paid + max(0, market - paid) // 2)
 
 
-def draft_squad(forecasts: tuple[Forecast, ...], budget_tenths: int) -> SquadState:
+def draft_squad(forecasts: tuple[Forecast, ...], budget_tenths: int, *,
+                policy: str = "projected") -> SquadState:
     """Select an initial hypothetical squad with no existing ownership."""
+    if policy not in {"projected", "budget_hold"}:
+        raise ValueError("Unknown draft policy")
     decision = optimize(
         forecasts, SquadState((), budget_tenths, 15), 1,
-        free_transfer_cap=15, _draft=True,
+        free_transfer_cap=15, _draft=True, _minimize_draft_cost=policy == "budget_hold",
     )
     return SquadState(decision.state.purchase_prices, decision.state.bank_tenths, 1)
 
@@ -57,6 +60,7 @@ def optimize(
     hit_cost: int = 4,
     max_transfers: int = 15,
     _draft: bool = False,
+    _minimize_draft_cost: bool = False,
 ) -> TransferDecision:
     """Plan the current deadline using a frozen squad and projected XI each week.
 
@@ -142,6 +146,10 @@ def optimize(
                 upper[x] = 0
             else:
                 objective[x] = -row[week]
+
+    if _minimize_draft_cost:
+        objective[:] = 0
+        objective[:n] = market
 
     matrix = coo_matrix(
         (coefficients, (row_indices, col_indices)), shape=(len(lower_limits), hit + 1)

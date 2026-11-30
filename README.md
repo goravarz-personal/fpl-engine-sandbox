@@ -119,3 +119,18 @@ python -m fpl_engine settle-archive experiments/prospective/2026-27-gw13 artifac
 A successful finalized run writes a separate digest-addressed settlement
 with official receipts. Store the completion and its digest independently
 using timestamped storage. Pending runs do not write a settlement.
+
+For a real manager's advisory plan, provide `squad_file` pointing to a
+local JSON file containing `purchase_prices`, `bank_tenths`,
+`free_transfers` and `played_chips`. Supply an empty chip list explicitly
+when no chips have been used. The engine does not infer these fields from
+public picks or ask for account access. Keep private squad files outside
+the repository.
+
+For a hypothetical trial, replace the squad with
+`"draft_budget_tenths": 1000`. With `--benchmark benchmark.json`, the plan
+command freezes both the projected-points draft and a cheapest-legal
+hold squad from one capture. The benchmark makes no transfers or chip
+plays. Supply `"rules_file": "/path/to/configs/official-2026-27.json"`
+to use the source-backed 2026/27 profile. The public adapter checks its
+chip windows and transfer cap against the live bootstrap.

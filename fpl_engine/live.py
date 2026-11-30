@@ -13,7 +13,7 @@ from fpl_engine.chips import Chip, ChipState, SeasonRules
 from fpl_engine.forecast import HORIZONS, before_deadline, forecast
 from fpl_engine.planning import plan_chips, plan_sequence
 from fpl_engine.snapshots import CaptureEvidence, load_deadline
-from fpl_engine.transfers import SquadState, draft_squad
+from fpl_engine.transfers import SquadState, draft_squad, optimize
 from fpl_engine.weekly import freeze_recommendation
 
 MAX_PAYLOAD = 16 * 1024 * 1024
@@ -70,6 +70,8 @@ def freeze_live_plan(
     rules: SeasonRules | None = None, inventory: ChipState = ChipState(), final_week: int = 38,
     capture_directory: Path | None = None,
     draft_budget_tenths: int | None = None,
+    draft_policy: str = "projected",
+    benchmark_destination: Path | None = None,
 ) -> str:
     """Read deadline data, derive one prospective recommendation, and freeze it."""
     if rules is not None:
@@ -80,10 +82,29 @@ def freeze_live_plan(
         raise ValueError("Unsupported planning horizon")
     if (squad is None) == (draft_budget_tenths is None):
         raise ValueError("Provide either an existing squad or a hypothetical draft budget")
+    if benchmark_destination is not None and (
+        squad is not None or destination.resolve() == benchmark_destination.resolve()
+        or benchmark_destination.exists()
+    ):
+        raise ValueError("Benchmark requires a distinct unused path and a hypothetical draft")
     captures = feed.capture(season, week, deadline, token)
     snapshot = load_deadline(season=season, week=week, deadline=deadline,
                              final_week=final_week,
                              **{name: captures[name] for name in ("players", "fixtures", "history")})
+    if rules is not None and "raw_bootstrap" in captures:
+        bootstrap = json.loads(captures["raw_bootstrap"][0])
+        names = {"wildcard": Chip.WILDCARD, "freehit": Chip.FREE_HIT,
+                 "bboost": Chip.BENCH_BOOST, "3xc": Chip.TRIPLE_CAPTAIN}
+        official_windows = sorted(
+            (names[row["name"]], row["start_event"], row["stop_event"], row["number"])
+            for row in bootstrap["chips"]
+        )
+        planned_windows = sorted((row.chip, row.first_week, row.last_week, row.count)
+                                 for row in rules.chips.allowances)
+        if (official_windows != planned_windows
+                or rules.final_week != max(row["id"] for row in bootstrap["events"])
+                or rules.free_transfer_cap != 1 + bootstrap["game_settings"]["max_extra_free_transfers"]):
+            raise ValueError("Rules profile differs from the current official bootstrap")
     if capture_directory is not None:
         capture_directory.mkdir()
         manifest = {}
@@ -104,10 +125,16 @@ def freeze_live_plan(
     )
     drafted = squad is None
     if drafted:
-        squad = draft_squad(forecasts, draft_budget_tenths)
+        if "raw_bootstrap" in captures:
+            budget = json.loads(captures["raw_bootstrap"][0])["game_settings"]["squad_total_spend"]
+            if draft_budget_tenths > budget:
+                raise ValueError("Draft budget exceeds the official budget")
+        squad = draft_squad(forecasts, draft_budget_tenths, policy=draft_policy)
     length = min(horizon, final_week - week + 1)
     chip = None
-    if rules is None:
+    if drafted and draft_policy == "budget_hold":
+        transfer = optimize(forecasts, squad, 1, max_transfers=0)
+    elif rules is None:
         transfer = plan_sequence(forecasts, squad, length).weeks[0]
     else:
         planned = plan_chips(
@@ -115,26 +142,37 @@ def freeze_live_plan(
             free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost,
         ).first
         chip, transfer = planned.chip, planned.transfer
-    lineup = transfer.weekly_lineups[0]
-    scores = {entry.player.player_id: entry.weekly_points[0] for entry in forecasts}
 
-    def bench_rank(player):
-        score = scores[player]
-        return (score is None, -score if score is not None else 0, player)
+    def freeze_choice(path, transfer, chip, policy):
+        lineup = transfer.weekly_lineups[0]
+        scores = {entry.player.player_id: entry.weekly_points[0] for entry in forecasts}
 
-    bench = tuple(sorted(set(dict(transfer.state.purchase_prices)) - set(lineup), key=bench_rank))
-    captain, vice = select_captains(lineup, forecasts, snapshot)
-    # Use only this week's XI forecast. Transfer plans can report a multiweek objective.
-    expected = sum(scores[player] for player in lineup) - transfer.hit_points + scores[captain]
-    if chip == Chip.TRIPLE_CAPTAIN:
-        expected += scores[captain]
-    if chip == Chip.BENCH_BOOST:
-        expected += sum(scores[player] for player in bench)
-    return freeze_recommendation(
-        destination, season=season, week=week, deadline=deadline, model_revision=model_revision,
-        input_digests=tuple(evidence.digest for _, evidence in captures.values()),
-        starters=lineup, bench=bench, captain=captain, vice=vice, hit_points=transfer.hit_points,
-        chip=chip, incoming=transfer.incoming, outgoing=transfer.outgoing,
-        hypothetical_draft=drafted,
-        expected_net_points=expected,
-    )
+        def bench_rank(player):
+            score = scores[player]
+            return (score is None, -score if score is not None else 0, player)
+
+        bench = tuple(sorted(set(dict(transfer.state.purchase_prices)) - set(lineup), key=bench_rank))
+        captain, vice = select_captains(lineup, forecasts, snapshot)
+        # Use only this week's XI forecast. Transfer plans can report a multiweek objective.
+        expected = sum(scores[player] for player in lineup) - transfer.hit_points + scores[captain]
+        if chip == Chip.TRIPLE_CAPTAIN:
+            expected += scores[captain]
+        if chip == Chip.BENCH_BOOST:
+            expected += sum(scores[player] for player in bench)
+        return freeze_recommendation(
+            path, season=season, week=week, deadline=deadline, model_revision=model_revision,
+            input_digests=tuple(evidence.digest for _, evidence in captures.values()),
+            starters=lineup, bench=bench, captain=captain, vice=vice, hit_points=transfer.hit_points,
+            chip=chip, incoming=transfer.incoming, outgoing=transfer.outgoing,
+            hypothetical_draft=drafted, policy=policy,
+            expected_net_points=expected,
+        )
+
+    benchmark = None
+    if benchmark_destination is not None:
+        baseline = draft_squad(forecasts, draft_budget_tenths, policy="budget_hold")
+        benchmark = optimize(forecasts, baseline, 1, max_transfers=0)
+    digest = freeze_choice(destination, transfer, chip, draft_policy if drafted else None)
+    if benchmark is not None:
+        freeze_choice(benchmark_destination, benchmark, None, "budget_hold")
+    return digest

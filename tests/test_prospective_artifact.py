@@ -41,3 +41,17 @@ class ProspectiveArtifactTests(unittest.TestCase):
         total = sum(pool[player]["price_tenths"] for player in ids)
         self.assertEqual(total, evidence["spent_tenths"])
         self.assertLessEqual(total, bootstrap["game_settings"]["squad_total_spend"])
+
+    def test_official_profile_matches_archived_bootstrap_chip_windows(self):
+        root = Path(__file__).resolve().parents[1]
+        profile = json.loads((root / "configs/official-2026-27.json").read_bytes())
+        with ZipFile(root / "experiments/prospective/2026-27-gw13/captures.zip") as archive:
+            bootstrap = json.loads(archive.read("raw_bootstrap.json"))
+        names = {"wildcard": "wildcard", "freehit": "free_hit",
+                 "bboost": "bench_boost", "3xc": "triple_captain"}
+        windows = [{"chip": names[row["name"]], "first_week": row["start_event"],
+                    "last_week": row["stop_event"], "count": row["number"]}
+                   for row in bootstrap["chips"]]
+        self.assertEqual(profile["chips"]["allowances"], windows)
+        self.assertEqual(profile["free_transfer_cap"],
+                         1 + bootstrap["game_settings"]["max_extra_free_transfers"])

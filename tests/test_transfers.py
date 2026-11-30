@@ -71,3 +71,12 @@ class TransferTests(unittest.TestCase):
         self.assertEqual(len(state.purchase_prices), 15)
         self.assertEqual(sum(dict(state.purchase_prices).values()) + state.bank_tenths, 753)
         self.assertEqual(state.free_transfers, 1)
+
+    def test_budget_hold_benchmark_minimizes_legal_draft_cost(self):
+        from fpl_engine.transfers import draft_squad
+
+        forecasts = self.forecasts + (self.incoming,)
+        projected = draft_squad(forecasts, 1000)
+        baseline = draft_squad(forecasts, 1000, policy="budget_hold")
+        self.assertGreater(baseline.bank_tenths, projected.bank_tenths)
+        self.assertNotIn(self.incoming.player.player_id, dict(baseline.purchase_prices))

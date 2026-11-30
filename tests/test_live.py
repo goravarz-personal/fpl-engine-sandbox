@@ -8,7 +8,6 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from fpl_engine.live import LiveFeed, freeze_live_plan
-from fpl_engine.transfers import SquadState
 
 
 class LiveTests(unittest.TestCase):
@@ -37,12 +36,16 @@ class LiveTests(unittest.TestCase):
             digest = freeze_live_plan(
                 path, feed=LiveFeed("https://feed.example/snapshots"), token="test-token",
                 deadline=now + timedelta(hours=1), season="test", week=38,
-                model_revision="test-revision", squad=SquadState(tuple((i, 50) for i in range(15)), 0, 1),
+                model_revision="test-revision", squad=None, draft_budget_tenths=1000,
                 horizon=8, capture_directory=Path(directory) / "captures",
+                benchmark_destination=Path(directory) / "benchmark.json",
             )
             self.assertEqual(digest, sha256(path.read_bytes()).hexdigest())
             record = json.loads(path.read_bytes())
             self.assertEqual(len(record["starters"]), 11)
+            benchmark = json.loads((Path(directory) / "benchmark.json").read_bytes())
+            self.assertEqual(benchmark["policy"], "budget_hold")
+            self.assertEqual(benchmark["input_digests"], record["input_digests"])
             self.assertEqual(record["incoming"], [])
             self.assertEqual(record["expected_net_points"], 0)
             manifest = json.loads((Path(directory) / "captures" / "manifest.json").read_bytes())
