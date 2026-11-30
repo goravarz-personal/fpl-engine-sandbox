@@ -128,3 +128,51 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
         ledger, carried = apply_chip(rules, inventory, week, chip, state, choice)
         options.append(ChipDecision(choice, chip, ledger, carried, value))
     return tuple(options)
+
+
+def allocate_chips(
+    rules: ChipRules, inventory: ChipState, opportunities: dict[tuple[int, Chip], float],
+) -> tuple[tuple[int, Chip], ...]:
+    """Allocate at most one chip per week against origin-forecast uplifts.
+
+    Uplifts are incremental to a common no-chip baseline. The assignment
+    assumes they are independent, so squad changes that affect later chip
+    values require recomputing the opportunities at the next deadline.
+    """
+    from math import isfinite
+    import numpy as np
+    from scipy.optimize import Bounds, LinearConstraint, milp
+
+    last = inventory.played[-1][0] if inventory.played else 0
+    candidates = []
+    for (week, chip), uplift in sorted(opportunities.items()):
+        if not isfinite(uplift):
+            raise ValueError("Chip uplift must be finite")
+        if week <= last or uplift <= 0:
+            continue
+        windows = [index for index, window in enumerate(rules.allowances)
+                   if window.chip == chip and window.first_week <= week <= window.last_week]
+        if len(windows) > 1:
+            raise ValueError("Ambiguous chip allowance windows")
+        if windows:
+            candidates.append((week, chip, uplift, windows[0]))
+    if not candidates:
+        return ()
+
+    rows = [[int(week == entry[0]) for entry in candidates]
+            for week in sorted({entry[0] for entry in candidates})]
+    upper = [1] * len(rows)
+    for index, window in enumerate(rules.allowances):
+        rows.append([int(index == entry[3]) for entry in candidates])
+        used = sum(chip == window.chip and window.first_week <= week <= window.last_week
+                   for week, chip in inventory.played)
+        upper.append(max(0, window.count - used))
+    result = milp(
+        -np.array([entry[2] for entry in candidates]),
+        integrality=np.ones(len(candidates)), bounds=Bounds(0, 1),
+        constraints=LinearConstraint(rows, 0, upper), options={"mip_rel_gap": 0.0},
+    )
+    if not result.success:
+        raise RuntimeError(f"Chip allocation failed: {result.message}")
+    return tuple((week, chip) for (week, chip, _, _), chosen in zip(candidates, result.x)
+                 if chosen > 0.5)

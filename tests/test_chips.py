@@ -48,3 +48,19 @@ class ChipTests(unittest.TestCase):
         self.assertEqual(options[Chip.TRIPLE_CAPTAIN].expected_points, 68)
         self.assertEqual(options[Chip.FREE_HIT].transfer.incoming, (15,))
         self.assertEqual(options[Chip.FREE_HIT].carried, state)
+
+    def test_season_allocator_reserves_chips_for_better_compatible_weeks(self):
+        from fpl_engine.chips import allocate_chips
+
+        rules = ChipRules((Allowance(Chip.BENCH_BOOST, 1, 19),
+                           Allowance(Chip.FREE_HIT, 1, 19),
+                           Allowance(Chip.BENCH_BOOST, 20, 38)), True)
+        selected = allocate_chips(rules, ChipState(), {
+            (10, Chip.BENCH_BOOST): 3,
+            (15, Chip.BENCH_BOOST): 8,
+            (15, Chip.FREE_HIT): 10,
+            (16, Chip.FREE_HIT): 1,
+            (30, Chip.BENCH_BOOST): 12,
+        })
+        self.assertEqual(selected, ((10, Chip.BENCH_BOOST), (15, Chip.FREE_HIT),
+                                    (30, Chip.BENCH_BOOST)))

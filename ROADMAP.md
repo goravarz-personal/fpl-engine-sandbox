@@ -6,7 +6,7 @@
 - [x] Implement autosubs, vice captain and dedicated captaincy.
   - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
-  - Current-deadline chip alternatives and inventory are tested. Verified season rules and full-season timing remain open.
+  - Current-deadline chip alternatives and season-wide allocation of supplied uplifts are tested. Verified rules and joint timing with transfers remain open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.

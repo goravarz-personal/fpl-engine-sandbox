@@ -311,3 +311,19 @@ The pinned environment with optional estimators passed 32 tests and
 5. Submit the new draft PR from the pushed branch through an authenticated
    GitHub session and inspect hosted workflows. GitHub denied the PR and
    hosted CI API calls from this environment. PR #1 was left merged.
+
+## Season chip allocation prototype
+
+An assignment solver now allocates chip inventory across season weeks
+given origin-forecast incremental values. It respects allowance windows,
+prior usage and one chip per gameweek. The 33-test suite passed. In the
+controlled overlapping-window case, the selected schedule had 25 units of
+synthetic uplift versus 21 for the alternative peak-week allocation.
+These are test values, with no historical points claim.
+
+The allocator assumes independent week-and-chip uplift estimates. It does
+not yet generate those estimates from authenticated season forecasts or
+jointly update transfer and squad state across chip weeks. Next, connect
+origin-forecast chip values to the allocator and evaluate the first
+committed action against the no-chip baseline. Implementation:
+`git log -1 --oneline -- fpl_engine/chips.py`.
