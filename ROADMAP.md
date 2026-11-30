@@ -1,0 +1,12 @@
+# Ordered roadmap
+- [ ] Import original ZIP, scripts and CSVs; inventory and reproduce legacy experiments.
+- [ ] Audit deadline timestamps, eligible universe, feature leakage and historical fixture availability.
+- [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
+- [ ] Implement autosubs, vice captain and dedicated captaincy.
+- [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
+- [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
+- [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
+- [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
+- [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
+- [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
+- [ ] Publish reproducible report, limitations and live validation plan.
