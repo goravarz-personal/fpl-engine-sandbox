@@ -125,3 +125,26 @@ was run. Locate the implementation commit with
 The Git push succeeded. GitHub API calls for draft PR creation and Actions
 listing returned Forbidden. Repository PR and Actions pages returned HTTP
 404 in the workspace. Hosted CI and draft PR creation remain unverified.
+
+## Scoring and chip-state checkpoint
+
+Added gameweek-wide scoring with ordered outfield autosubs, goalkeeper
+replacement, formation limits, captain and vice fallback, hits, bench boost,
+and triple captain. Dedicated captain selection maximizes expected captain
+bonus from caller-supplied joint player scenarios. No production scenario
+generator feeds it yet. Added configurable chip availability windows,
+wildcard persistence, and Free Hit squad and bank restoration. Season-specific
+rule sourcing, special transfer allowances, and choosing chips inside the
+planner remain open.
+
+The pinned virtual environment passed 18 tests, including double and blank
+fixture counting, a legal autosub formation, the zero-point appearance rule,
+captain scenario selection and chip persistence. These are controlled cases.
+Production rule acceptance and historical evaluation remain pending. Find the
+implementation commit with `git log -1 --oneline -- fpl_engine/scoring.py`.
+
+Next exact task is to obtain a trustworthy first-availability record for the
+PL Catalogue export commits (or another timestamped source), archive the raw
+player/fixture captures with digests, and admit only verified snapshots to a
+chronological horizon comparison. In parallel, extend chip policy using
+official rules for each scored season and integrate selection into planning.
