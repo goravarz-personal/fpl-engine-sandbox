@@ -8,7 +8,7 @@ from fpl_engine.chips import Chip, ChipRules, ChipState, SeasonRules
 from fpl_engine.forecast import Fixture, HORIZONS, Observation, Player, before_deadline, forecast
 from fpl_engine.planning import plan_chips, plan_sequence
 from fpl_engine.scoring import Outcome, Score, settle
-from fpl_engine.transfers import SquadState
+from fpl_engine.transfers import SquadState, optimize
 
 
 @dataclass(frozen=True)
@@ -61,12 +61,14 @@ def compare_horizons(
     chip_rules: ChipRules | None = None,
     chip_lookahead: int = max(HORIZONS),
     season_rules: SeasonRules | None = None,
-) -> dict[int, tuple[EvaluationScore, ...]]:
+    include_hold_baseline: bool = False,
+) -> dict[int | str, tuple[EvaluationScore, ...]]:
     """Replan each policy at each deadline and settle the first XI.
 
     The caller must verify source provenance before supplying captures.
     With appearance labels, settle ordered autosubs and captaincy. The same
     initial squad, deadlines, scoring labels and rules apply to all horizons.
+    The optional hold baseline reselects the XI without transfers or chips.
     """
     if not rounds:
         raise ValueError("At least one common evaluation round is required")
@@ -93,9 +95,10 @@ def compare_horizons(
         raise ValueError("Chip evaluation requires finalized appearance labels")
 
     horizons = (1, *HORIZONS)
-    states = dict.fromkeys(horizons, initial)
+    policies = (*horizons, "hold") if include_hold_baseline else horizons
+    states = dict.fromkeys(policies, initial)
     ledgers = dict.fromkeys(horizons, ChipState())
-    scores = {horizon: [] for horizon in horizons}
+    scores = {policy: [] for policy in policies}
     for round_ in rounds:
         capture = round_.snapshot
         forecasts = forecast(
@@ -123,6 +126,12 @@ def compare_horizons(
                 decisions[horizon] = chosen.transfer
                 if chosen.chip is not None:
                     chosen_chips[horizon] = chosen
+
+        if include_hold_baseline:
+            decisions["hold"] = optimize(
+                forecasts, states["hold"], 1, free_transfer_cap=free_transfer_cap,
+                hit_cost=hit_cost, max_transfers=0,
+            )
 
         projected = {entry.player.player_id: entry.weekly_points[0] for entry in forecasts}
         positions = {entry.player.player_id: entry.player.position for entry in forecasts}

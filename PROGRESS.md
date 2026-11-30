@@ -470,3 +470,20 @@ Next real run requires outbound HTTPS to `fantasy.premierleague.com`
 or an approved external read-only provider, verified season rules and
 a legal initial squad. After forecasting, independently retain the
 recommendation digest and wait for the official event to finalize.
+
+## Common-window hold baseline
+
+The horizon evaluator can now include a hold-squad baseline with the
+same deadline forecasts, lineup selection, autosubs and captaincy as
+the active policies. It makes zero transfers and plays no chips. In the
+controlled final-round fixture, it scores 24 points versus 32 with
+Bench Boost. This validates the comparison path but supplies no evidence
+about historical or prospective relative performance. All 46 tests and
+`pip check` passed.
+
+The supervisor file was fetched and reread at each checkpoint. The next
+external prerequisite is network access to the public FPL API or a
+verified approved feed. The next executable live check is to freeze one
+genuinely predeadline recommendation with a verified season profile and
+initial squad, retain the source receipts and digest independently,
+collect the finalized outcomes, and compare against the hold baseline.

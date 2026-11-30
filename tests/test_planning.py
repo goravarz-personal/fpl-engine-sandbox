@@ -125,6 +125,11 @@ class PlanningTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "season does not match"):
             compare_horizons(rounds, self.state, season_rules=profile)
         rounds = (replace(rounds[0], snapshot=replace(snapshot, season="test")),)
-        for entries in compare_horizons(rounds, self.state, season_rules=profile).values():
+        results = compare_horizons(rounds, self.state, season_rules=profile, include_hold_baseline=True)
+        baseline = results.pop("hold")[0]
+        self.assertEqual(baseline.net_points, 24)
+        self.assertIsNone(baseline.chip)
+        self.assertEqual(baseline.transfers, 0)
+        for entries in results.values():
             self.assertEqual(entries[0].chip, Chip.BENCH_BOOST)
             self.assertEqual(entries[0].net_points, 32)

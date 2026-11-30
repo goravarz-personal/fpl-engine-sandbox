@@ -13,6 +13,7 @@
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
   - Estimation, calibration, simulation and chronological ablation pass controlled tests. Historical evaluation remains open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
+  - A hold-squad benchmark shares the evaluation window. Independent verified data are outstanding.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
   - Planning supports a fixture-tested public FPL API adapter and independent outcome audit commands. Live endpoint access, external timestamping and scheduling remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.
