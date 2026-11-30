@@ -63,3 +63,11 @@ class TransferTests(unittest.TestCase):
         ineligible = replace(self.incoming, player=replace(self.incoming.player, buyable=False))
         decision = optimize(self.forecasts + (ineligible,), SquadState(self.paid, 2, 1), 3)
         self.assertEqual(decision.incoming, ())
+
+    def test_hypothetical_initial_draft_is_legal_and_within_budget(self):
+        from fpl_engine.transfers import draft_squad
+
+        state = draft_squad(self.forecasts + (self.incoming,), 753)
+        self.assertEqual(len(state.purchase_prices), 15)
+        self.assertEqual(sum(dict(state.purchase_prices).values()) + state.bank_tenths, 753)
+        self.assertEqual(state.free_transfers, 1)

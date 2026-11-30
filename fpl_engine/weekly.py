@@ -19,6 +19,7 @@ def freeze_recommendation(
     captain: int, vice: int, hit_points: int = 0,
     chip: Chip | None = None, incoming: tuple[int, ...] = (), outgoing: tuple[int, ...] = (),
     expected_net_points: float | None = None,
+    hypothetical_draft: bool = False,
 ) -> str:
     """Publish a no-overwrite local artifact and return the digest for external retention."""
     if (
@@ -40,7 +41,7 @@ def freeze_recommendation(
         "frozen_at": now.isoformat(), "deadline": deadline.isoformat(),
         "model_revision": model_revision, "input_digests": input_digests,
         "starters": starters, "bench": bench, "captain": captain, "vice": vice,
-        "expected_net_points": expected_net_points,
+        "expected_net_points": expected_net_points, "hypothetical_draft": hypothetical_draft,
         "hit_points": hit_points, "chip": chip, "incoming": incoming, "outgoing": outgoing,
     }
     data = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode()

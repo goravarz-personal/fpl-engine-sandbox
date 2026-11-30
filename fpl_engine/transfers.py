@@ -39,6 +39,15 @@ def sale_price(paid: int, market: int) -> int:
     return min(market, paid + max(0, market - paid) // 2)
 
 
+def draft_squad(forecasts: tuple[Forecast, ...], budget_tenths: int) -> SquadState:
+    """Select an initial hypothetical squad with no existing ownership."""
+    decision = optimize(
+        forecasts, SquadState((), budget_tenths, 15), 1,
+        free_transfer_cap=15, _draft=True,
+    )
+    return SquadState(decision.state.purchase_prices, decision.state.bank_tenths, 1)
+
+
 def optimize(
     forecasts: tuple[Forecast, ...],
     state: SquadState,
@@ -47,6 +56,7 @@ def optimize(
     free_transfer_cap: int = 5,
     hit_cost: int = 4,
     max_transfers: int = 15,
+    _draft: bool = False,
 ) -> TransferDecision:
     """Plan the current deadline using a frozen squad and projected XI each week.
 
@@ -58,7 +68,8 @@ def optimize(
     players = [entry.player for entry in forecasts]
     ids = [player.player_id for player in players]
     n = len(players)
-    if len(paid) != 15 or len(state.purchase_prices) != 15 or not paid.keys() <= set(ids):
+    owned_count = 0 if _draft else 15
+    if len(paid) != owned_count or len(state.purchase_prices) != owned_count or not paid.keys() <= set(ids):
         raise ValueError("Provide 15 unique owned players and their market prices")
     if not 1 <= horizon <= max(HORIZONS) or len(set(ids)) != n:
         raise ValueError("Unsupported horizon or duplicate player")

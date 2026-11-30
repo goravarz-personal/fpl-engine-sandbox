@@ -13,7 +13,7 @@ from fpl_engine.chips import Chip, ChipState, SeasonRules
 from fpl_engine.forecast import HORIZONS, before_deadline, forecast
 from fpl_engine.planning import plan_chips, plan_sequence
 from fpl_engine.snapshots import CaptureEvidence, load_deadline
-from fpl_engine.transfers import SquadState
+from fpl_engine.transfers import SquadState, draft_squad
 from fpl_engine.weekly import freeze_recommendation
 
 MAX_PAYLOAD = 16 * 1024 * 1024
@@ -66,9 +66,10 @@ class LiveFeed:
 
 def freeze_live_plan(
     destination: Path, *, feed, token: str | None, season: str, week: int,
-    deadline: datetime, model_revision: str, squad: SquadState, horizon: int,
+    deadline: datetime, model_revision: str, squad: SquadState | None, horizon: int,
     rules: SeasonRules | None = None, inventory: ChipState = ChipState(), final_week: int = 38,
     capture_directory: Path | None = None,
+    draft_budget_tenths: int | None = None,
 ) -> str:
     """Read deadline data, derive one prospective recommendation, and freeze it."""
     if rules is not None:
@@ -77,6 +78,8 @@ def freeze_live_plan(
         final_week = rules.final_week
     if horizon not in (1, *HORIZONS):
         raise ValueError("Unsupported planning horizon")
+    if (squad is None) == (draft_budget_tenths is None):
+        raise ValueError("Provide either an existing squad or a hypothetical draft budget")
     captures = feed.capture(season, week, deadline, token)
     snapshot = load_deadline(season=season, week=week, deadline=deadline,
                              final_week=final_week,
@@ -99,6 +102,9 @@ def freeze_live_plan(
         fixtures=snapshot.fixtures, history=snapshot.history, covered_weeks=snapshot.covered_weeks,
         final_week=final_week,
     )
+    drafted = squad is None
+    if drafted:
+        squad = draft_squad(forecasts, draft_budget_tenths)
     length = min(horizon, final_week - week + 1)
     chip = None
     if rules is None:
@@ -129,5 +135,6 @@ def freeze_live_plan(
         input_digests=tuple(evidence.digest for _, evidence in captures.values()),
         starters=lineup, bench=bench, captain=captain, vice=vice, hit_points=transfer.hit_points,
         chip=chip, incoming=transfer.incoming, outgoing=transfer.outgoing,
+        hypothetical_draft=drafted,
         expected_net_points=expected,
     )
