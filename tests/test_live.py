@@ -38,12 +38,15 @@ class LiveTests(unittest.TestCase):
                 path, feed=LiveFeed("https://feed.example/snapshots"), token="test-token",
                 deadline=now + timedelta(hours=1), season="test", week=38,
                 model_revision="test-revision", squad=SquadState(tuple((i, 50) for i in range(15)), 0, 1),
-                horizon=8,
+                horizon=8, capture_directory=Path(directory) / "captures",
             )
             self.assertEqual(digest, sha256(path.read_bytes()).hexdigest())
             record = json.loads(path.read_bytes())
             self.assertEqual(len(record["starters"]), 11)
             self.assertEqual(record["incoming"], [])
+            self.assertEqual(record["expected_net_points"], 0)
+            manifest = json.loads((Path(directory) / "captures" / "manifest.json").read_bytes())
+            self.assertEqual(manifest["players"]["sha256"], record["input_digests"][0])
             self.assertNotIn("test-token", path.read_text())
             requests = [call.args[0] for call in opener.return_value.open.call_args_list]
             self.assertEqual([request.get_method() for request in requests], ["GET"] * 3)

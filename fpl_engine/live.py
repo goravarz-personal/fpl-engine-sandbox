@@ -3,12 +3,13 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from hashlib import sha256
+import json
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from fpl_engine.captaincy import select_captains
-from fpl_engine.chips import ChipState, SeasonRules
+from fpl_engine.chips import Chip, ChipState, SeasonRules
 from fpl_engine.forecast import HORIZONS, before_deadline, forecast
 from fpl_engine.planning import plan_chips, plan_sequence
 from fpl_engine.snapshots import CaptureEvidence, load_deadline
@@ -67,6 +68,7 @@ def freeze_live_plan(
     destination: Path, *, feed: LiveFeed, token: str, season: str, week: int,
     deadline: datetime, model_revision: str, squad: SquadState, horizon: int,
     rules: SeasonRules | None = None, inventory: ChipState = ChipState(), final_week: int = 38,
+    capture_directory: Path | None = None,
 ) -> str:
     """Read deadline data, derive one prospective recommendation, and freeze it."""
     if rules is not None:
@@ -78,6 +80,18 @@ def freeze_live_plan(
     captures = feed.capture(season, week, deadline, token)
     snapshot = load_deadline(season=season, week=week, deadline=deadline,
                              final_week=final_week, **captures)
+    if capture_directory is not None:
+        capture_directory.mkdir()
+        manifest = {}
+        for name, (payload, evidence) in captures.items():
+            (capture_directory / f"{name}.json").write_bytes(payload)
+            manifest[name] = {
+                "source": evidence.source, "sha256": evidence.digest,
+                "received_at": evidence.available_at.isoformat(),
+            }
+        (capture_directory / "manifest.json").write_text(
+            json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8",
+        )
     forecasts = forecast(
         start_week=week, deadline=deadline, players_captured_at=snapshot.players_captured_at,
         fixtures_captured_at=snapshot.fixtures_captured_at, players=snapshot.players,
@@ -103,9 +117,16 @@ def freeze_live_plan(
 
     bench = tuple(sorted(set(dict(transfer.state.purchase_prices)) - set(lineup), key=bench_rank))
     captain, vice = select_captains(lineup, forecasts, snapshot)
+    # Use only this week's XI forecast. Transfer plans can report a multiweek objective.
+    expected = sum(scores[player] for player in lineup) - transfer.hit_points + scores[captain]
+    if chip == Chip.TRIPLE_CAPTAIN:
+        expected += scores[captain]
+    if chip == Chip.BENCH_BOOST:
+        expected += sum(scores[player] for player in bench)
     return freeze_recommendation(
         destination, season=season, week=week, deadline=deadline, model_revision=model_revision,
         input_digests=tuple(captures[name][1].digest for name in ("players", "fixtures", "history")),
         starters=lineup, bench=bench, captain=captain, vice=vice, hit_points=transfer.hit_points,
         chip=chip, incoming=transfer.incoming, outgoing=transfer.outgoing,
+        expected_net_points=expected,
     )

@@ -46,6 +46,11 @@ class ChipRules:
 class ChipState:
     played: tuple[tuple[int, Chip], ...] = ()
 
+    def __post_init__(self):
+        weeks = tuple(week for week, _ in self.played)
+        if weeks != tuple(sorted(set(weeks))) or any(week < 1 for week in weeks):
+            raise ValueError("Chip ledger gameweeks must be positive, unique and chronological")
+
 
 def apply_chip(
     rules: ChipRules,
@@ -145,9 +150,10 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
             choice = optimize(forecasts, unlimited, window, free_transfer_cap=15, hit_cost=hit_cost)
             value = choice.net_expected_points
             if chip == Chip.FREE_HIT and horizon > 1:
+                restored = state if rules.preserve_saved_transfers else replace(state, free_transfers=1)
                 future = tuple(replace(f, weekly_points=f.weekly_points[1:]) for f in forecasts)
                 try:
-                    continuation = optimize(future, state, horizon - 1, **parameters)
+                    continuation = optimize(future, restored, horizon - 1, **parameters)
                 except NoLegalPlan:
                     continue
                 value += continuation.net_expected_points

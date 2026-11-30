@@ -104,3 +104,22 @@ class ChipTests(unittest.TestCase):
         actual = plan_chips(future, projected.first.carried, 13, 1,
                             rules=rules, inventory=projected.first.inventory)
         self.assertEqual(actual.first.chip, Chip.BENCH_BOOST)
+
+    def test_expiry_same_round_and_nonpreserving_transfer_rules(self):
+        from dataclasses import replace
+
+        rules = ChipRules((Allowance(Chip.WILDCARD, 2, 5),
+                           Allowance(Chip.FREE_HIT, 5, 7)), False)
+        with self.assertRaisesRegex(ValueError, "matching allowance"):
+            apply_chip(rules, ChipState(), 1, Chip.WILDCARD, self.original, self.plan)
+        ledger, state = apply_chip(rules, ChipState(), 5, Chip.WILDCARD, self.original, self.plan)
+        self.assertEqual(state, replace(self.updated, free_transfers=1))
+        with self.assertRaisesRegex(ValueError, "unique"):
+            apply_chip(rules, ledger, 5, Chip.FREE_HIT, self.original, self.plan)
+        with self.assertRaisesRegex(ValueError, "matching allowance"):
+            apply_chip(rules, ledger, 6, Chip.WILDCARD, self.original, self.plan)
+        with self.assertRaisesRegex(ValueError, "zero hits"):
+            apply_chip(rules, ledger, 6, Chip.FREE_HIT, self.original,
+                       replace(self.plan, hit_points=4))
+        _, state = apply_chip(rules, ledger, 7, Chip.FREE_HIT, self.original, self.plan)
+        self.assertEqual(state, replace(self.original, free_transfers=1))

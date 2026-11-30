@@ -49,3 +49,19 @@ scope of the forecasting and transfer-planning modules.
   and audit its score. Retain the returned digest independently. These
   functions use the local UTC clock and need authenticated storage and a
   scheduler for operational use.
+
+### Prospective ingestion and monitoring
+
+`fpl_engine.live.freeze_live_plan` expects a trusted HTTPS provider with
+read-only bearer access to `/{season}/{gameweek}/players.json`,
+`fixtures.json` and `history.json` under a configured base URL. The
+normalized payloads follow `fpl_engine.snapshots.load_deadline`. Inject the
+credential through your runtime secret store. Set `capture_directory` to
+keep raw response bytes and first-receipt metadata. Retain the recommendation
+digest independently, since local filesystem timestamps and files can be edited.
+
+After the source confirms outcomes are final, supply their publication times,
+the stored digests and finalized points/appearances to
+`fpl_engine.monitoring.performance_report`. The result includes net points,
+MAE and the number of weeks scored. The prospective estimate uses projected
+XI and chip points; autosubs and vice fallback enter the finalized score.

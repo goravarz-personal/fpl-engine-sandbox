@@ -374,3 +374,44 @@ suite passed, including a mocked feed-to-freeze test. The official live
 endpoint is blocked and an authenticated normalized feed has not been
 configured. No production feed, scheduler or prospective result is claimed.
 Next: retain raw receipts and add audit monitoring over verified outcomes.
+
+## Independent evidence and monitoring checkpoint
+
+The migration ZIP contains 38 gameweek lineup, incident, fixture and player
+match-stat CSVs of each kind for 2025/26. For 2026/27 it contains 38 fixture
+and player match-stat CSVs, and no gameweek lineup or incident CSVs. These
+are file counts, not verified coverage or publication dates. Neither
+season has manager- or weather-named gameweek files. No retrospective
+records were admitted as timed features.
+
+Optional prospective capture storage now retains the three response
+payloads and their first-receipt manifest. The weekly artifact binds
+those digests, a model revision, the transfer and chip decision, and an
+expected net score. Monitoring verifies each independently retained
+recommendation digest, rejects duplicate gameweeks, excludes outcomes
+unsettled at the cutoff, and reports cumulative net points, error and
+coverage. In the controlled monitoring test, 24 actual points versus 21
+projected produced MAE 3. No live result was observed. Forecast net
+points currently approximate captain bonus from the starter estimate,
+while settlement includes autosubs and vice fallback.
+
+The 40-test suite passed with optional models installed. `pip check`
+passed. New tests include chip window opening and expiry, same-week
+exclusion, zero-hit requirements and the configured saved-transfer
+reset. The hosted Actions API still returned Forbidden. The confirmed
+hosted success applies to `fe25736`.
+
+### Next exact tasks
+
+1. Provide a trusted historical publication record for the PL Catalogue
+   revision or another complete source. Independently authenticate
+   coverage, season rules and publication metadata for fixture, price,
+   manager and weather records before populating the model tables.
+2. Configure a read-only HTTPS snapshot provider and a secret binding.
+   Capture a real predeadline round, archive the payload and independently
+   retain its digest, then audit only after results finalize. Deploy
+   scheduled ingestion and monitoring only after this dry run succeeds.
+3. Run full-sample and ablated models on common settled weeks, followed
+   by an untouched holdout. Compare against simple squad policies and
+   independently verified actual-manager history. No historical or
+   prospective ranking is available yet.

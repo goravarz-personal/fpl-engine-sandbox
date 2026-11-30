@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+from math import isfinite
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -17,6 +18,7 @@ def freeze_recommendation(
     input_digests: tuple[str, ...], starters: tuple[int, ...], bench: tuple[int, ...],
     captain: int, vice: int, hit_points: int = 0,
     chip: Chip | None = None, incoming: tuple[int, ...] = (), outgoing: tuple[int, ...] = (),
+    expected_net_points: float | None = None,
 ) -> str:
     """Publish a no-overwrite local artifact and return the digest for external retention."""
     if (
@@ -24,6 +26,7 @@ def freeze_recommendation(
         or any(len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)
                for digest in input_digests)
         or len(starters) != 11 or len(bench) != 4 or len(set(starters + bench)) != 15
+        or expected_net_points is not None and not isfinite(expected_net_points)
         or len(incoming) != len(outgoing) or not set(incoming) <= set(starters + bench)
         or set(outgoing).intersection(starters + bench)
         or captain == vice or not {captain, vice} <= set(starters) or hit_points < 0
@@ -37,6 +40,7 @@ def freeze_recommendation(
         "frozen_at": now.isoformat(), "deadline": deadline.isoformat(),
         "model_revision": model_revision, "input_digests": input_digests,
         "starters": starters, "bench": bench, "captain": captain, "vice": vice,
+        "expected_net_points": expected_net_points,
         "hit_points": hit_points, "chip": chip, "incoming": incoming, "outgoing": outgoing,
     }
     data = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode()
@@ -56,10 +60,7 @@ def freeze_recommendation(
 
 def audit_recommendation(path: Path, trusted_digest: str, outcomes: dict[int, Outcome]) -> Score:
     """Score a frozen XI using finalized labels and a separately kept digest."""
-    data = path.read_bytes()
-    if sha256(data).hexdigest() != trusted_digest:
-        raise ValueError("Frozen recommendation digest mismatch")
-    record = json.loads(data)
+    record = read_frozen(path, trusted_digest)
     deadline = datetime.fromisoformat(record["deadline"])
     frozen = datetime.fromisoformat(record["frozen_at"])
     if (
@@ -73,3 +74,11 @@ def audit_recommendation(path: Path, trusted_digest: str, outcomes: dict[int, Ou
         bench_boost=record.get("chip") == Chip.BENCH_BOOST,
         triple_captain=record.get("chip") == Chip.TRIPLE_CAPTAIN,
     )
+
+
+
+def read_frozen(path: Path, trusted_digest: str) -> dict:
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != trusted_digest:
+        raise ValueError("Frozen recommendation digest mismatch")
+    return json.loads(data)

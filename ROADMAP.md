@@ -8,10 +8,11 @@
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
   - Deadline forecasts now drive chip allocation along a transfer trajectory. Verified season profiles and joint future chip interactions remain open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
+  - Deadline-filtered features are implemented. Source tables still require verified publication evidence.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
-  - Estimation, optional model fits, calibration and seeded simulation pass controlled tests. Historical comparisons and ablations remain open.
+  - Estimation, calibration, simulation and chronological ablation pass controlled tests. Historical evaluation remains open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
-  - Local no-overwrite recommendation and scoring tests pass. Automated ingestion, independent timestamping and scheduling remain open.
+  - Authenticated read-only feed-to-freeze and monitoring pass controlled tests. Live feed configuration, independent timestamping and scheduling remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.
