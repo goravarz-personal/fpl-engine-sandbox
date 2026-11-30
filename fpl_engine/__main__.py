@@ -1,0 +1,106 @@
+"""Run read-only prospective planning and finalized performance audits."""
+
+import argparse
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+from urllib.error import URLError
+
+from fpl_engine.chips import Allowance, Chip, ChipRules, ChipState, SeasonRules
+from fpl_engine.live import LiveFeed, freeze_live_plan
+from fpl_engine.monitoring import FinalizedAudit, performance_report
+from fpl_engine.scoring import Outcome
+from fpl_engine.transfers import SquadState
+from fpl_engine.weekly import read_frozen
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_bytes())
+
+
+def parse_time(value: str) -> datetime:
+    time = datetime.fromisoformat(value)
+    if time.utcoffset() is None:
+        raise ValueError("Timestamp must include a UTC offset")
+    return time
+
+
+def plan(config: Path, output: Path, captures: Path) -> dict:
+    settings = read_json(config)
+    token = os.environ.get("FPL_FEED_TOKEN")
+    if not token:
+        raise ValueError("FPL_FEED_TOKEN is required for prospective planning")
+    profile = settings["rules"]
+    chip_settings = profile["chips"]
+    rules = SeasonRules(
+        settings["season"], profile["source"], profile["final_week"],
+        profile["free_transfer_cap"], profile["hit_cost"],
+        ChipRules(
+            tuple(Allowance(Chip(row["chip"]), row["first_week"], row["last_week"],
+                            row.get("count", 1)) for row in chip_settings["allowances"]),
+            chip_settings["preserve_saved_transfers"], chip_settings.get("free_hit_min_gap", 1),
+        ),
+    )
+    squad = settings["squad"]
+    inventory = ChipState(tuple((week, Chip(chip)) for week, chip in settings.get("played_chips", [])))
+    digest = freeze_live_plan(
+        output, feed=LiveFeed(settings["feed_url"]), token=token,
+        season=settings["season"], week=settings["week"], deadline=parse_time(settings["deadline"]),
+        model_revision=settings["model_revision"], horizon=settings["horizon"],
+        squad=SquadState(tuple(tuple(item) for item in squad["purchase_prices"]),
+                         squad["bank_tenths"], squad["free_transfers"]),
+        rules=rules, inventory=inventory, capture_directory=captures,
+    )
+    return {"recommendation": str(output), "sha256": digest}
+
+
+def report(manifest: Path, as_of: datetime) -> dict:
+    entries = []
+    for row in read_json(manifest)["weeks"]:
+        recommendation = manifest.parent / row["recommendation"]
+        outcome_path = manifest.parent / row["outcomes"]
+        data = outcome_path.read_bytes()
+        if sha256(data).hexdigest() != row["outcomes_sha256"]:
+            raise ValueError("Finalized outcomes digest mismatch")
+        finalized = json.loads(data)
+        record = read_frozen(recommendation, row["recommendation_sha256"])
+        if (record["season"], record["week"]) != (finalized["season"], finalized["week"]):
+            raise ValueError("Outcome season and gameweek must match the recommendation")
+        outcomes = {}
+        for player in finalized["players"]:
+            identifier = player["player_id"]
+            if identifier in outcomes:
+                raise ValueError("Duplicate finalized player outcome")
+            outcomes[identifier] = Outcome(player["position"], player["points"], player["appeared"])
+        entries.append(FinalizedAudit(recommendation, row["recommendation_sha256"],
+                                      parse_time(finalized["finalized_at"]), outcomes))
+    return performance_report(tuple(entries), as_of)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    prospective = commands.add_parser("plan", help="read snapshots and freeze one recommendation")
+    prospective.add_argument("config", type=Path)
+    prospective.add_argument("output", type=Path)
+    prospective.add_argument("captures", type=Path)
+    audit = commands.add_parser("report", help="score recommendations against finalized outcomes")
+    audit.add_argument("manifest", type=Path)
+    audit.add_argument("--as-of", type=parse_time)
+    args = parser.parse_args()
+    try:
+        if args.command == "plan":
+            result = plan(args.config, args.output, args.captures)
+        else:
+            result = report(args.manifest, args.as_of or datetime.now(timezone.utc))
+    except URLError:
+        parser.exit(1, "FPL feed request failed. Check provider availability or credentials.\n")
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        parser.exit(1, f"FPL workflow failed: {error}\n")
+    print(json.dumps(result, sort_keys=True, indent=2))
+
+
+if __name__ == "__main__":
+    main()

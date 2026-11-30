@@ -415,3 +415,21 @@ hosted success applies to `fe25736`.
    by an untouched holdout. Compare against simple squad policies and
    independently verified actual-manager history. No historical or
    prospective ranking is available yet.
+
+## Operational command checkpoint
+
+Added `python -m fpl_engine plan` for authenticated read-only planning
+from a deadline config and `python -m fpl_engine report` for independent
+label auditing. The reporting command verifies the outcome digest and
+season/gameweek association before settling the frozen recommendation.
+The subprocess tests cover a controlled 24-point result, 2-point absolute
+error, altered labels, cross-week labels, and missing credentials. No actual
+historical or prospective score is represented by those numbers.
+
+PR #2's comments are currently inaccessible in the GitHub API (Forbidden)
+and repository web page (404). Requested an authenticated read connection
+or the comment text. A provider and independent settled labels remain
+required for real prospective operation and validation.
+
+Run `python -m unittest discover -s tests -v` in the pinned optional-model
+environment. The 42-test suite passed.

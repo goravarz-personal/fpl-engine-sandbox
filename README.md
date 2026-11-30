@@ -65,3 +65,27 @@ the stored digests and finalized points/appearances to
 `fpl_engine.monitoring.performance_report`. The result includes net points,
 MAE and the number of weeks scored. The prospective estimate uses projected
 XI and chip points; autosubs and vice fallback enter the finalized score.
+
+The operational entry points are:
+
+```sh
+python -m fpl_engine plan deadline.json recommendation.json captures
+python -m fpl_engine report audit.json
+```
+
+Inject `FPL_FEED_TOKEN` through the runtime secret store before running
+`plan`. The deadline config contains `feed_url`, `season`, `week`,
+`deadline` (ISO 8601 with offset), `model_revision`, `horizon`, and
+`squad` with `purchase_prices` (player ID and price in tenths pairs),
+`bank_tenths`, and `free_transfers`. Supply `rules` with a verified
+`source`, `final_week`, `free_transfer_cap`, `hit_cost`, and `chips`
+with `preserve_saved_transfers`, optional `free_hit_min_gap` and
+`allowances` rows (`chip`, `first_week`, `last_week`, optional
+`count`). The optional `played_chips` list contains week and chip pairs.
+
+The audit manifest contains a `weeks` list. Each row gives a
+`recommendation` path, `recommendation_sha256`, `outcomes` path and
+`outcomes_sha256`. Paths are relative to the manifest unless absolute.
+Outcome files contain `season`, `week`, `finalized_at` and `players`
+with player ID, position, points and appearance. Retain both digests in a
+trusted store, and obtain finalized labels from an independent source.

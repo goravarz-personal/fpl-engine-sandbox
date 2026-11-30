@@ -14,5 +14,5 @@
   - Estimation, calibration, simulation and chronological ablation pass controlled tests. Historical evaluation remains open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
-  - Authenticated read-only feed-to-freeze and monitoring pass controlled tests. Live feed configuration, independent timestamping and scheduling remain open.
+  - Planning and independent outcome auditing have tested command-line entry points. Live provider configuration, external timestamping and scheduling remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.
