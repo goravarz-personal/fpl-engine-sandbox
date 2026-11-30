@@ -584,3 +584,39 @@ and preserves missing values. Manager, weather and individual matchup
 source provenance and fitted effects remain open. Fifty-eight tests
 passed, including same-event paired scoring, confirmed rest, and
 uncertainty settlement.
+
+## Context admission and event-training join
+
+The official capture-to-model join now binds an eventual fixture label to
+one eligible player and scheduled fixture in the retained deadline
+snapshot. It uses the position, home/away, verified league rest, scheduled
+fourth-week-independent congestion window and admissible prior results
+from that deadline. Labels must arrive after the deadline and kickoff.
+Optional external manager, lineup and weather captures require digest-bound
+publication evidence before their features can enter rows. Missing values
+remain explicit. The tests confirm late-history exclusion, correct as-of
+position, target binding and rejection of weather issued after its capture.
+
+The Premier League match and club pages returned 200. The official GW12
+lineups route recognized the match code but served a client-rendered
+shell. Its configured structured-data host
+`sdp-prem-prod.premier-league-prod.pulselive.com` and the Open-Meteo API host
+`api.open-meteo.com` were blocked by the proxy. No manager, direct matchup
+or weather records were admitted. Source hosts require approved egress or
+independently verified captures. Historical same-deadline snapshot
+coverage is still unverified and no historical ranking has been run.
+
+The 60-test suite passed. The checkpoint includes an opt-in GW13 and
+paired GW14 settlement schedule example. To repeat the full checks:
+
+```sh
+python -m unittest discover -s tests -v
+python -m fpl_engine settle-archive experiments/prospective/2026-27-gw13 artifacts/settlements
+python -m fpl_engine settle-archive experiments/prospective/2026-27-gw14 artifacts/settlements --paired
+```
+
+Next sequence: admit verified football context captures, extract settled
+per-fixture labels for retained prospective snapshots, train only from
+rows available before each prediction deadline, and compare model and
+holdout results under matched policy evaluation. Enable scheduled
+production settlement only after deployment review.

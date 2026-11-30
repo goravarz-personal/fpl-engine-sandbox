@@ -10,8 +10,9 @@
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
   - Deadline-filtered features are implemented. Source tables still require verified publication evidence.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
+  - Official league rest/congestion and digest-bound context admission are tested. Matchup and weather coverage remain open.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
-  - Estimation, calibration, simulation and chronological ablation pass controlled tests. Historical evaluation remains open.
+  - Estimation, calibration, simulation, chronological ablation and the deadline event-training join pass controlled tests. Independent outcomes remain open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
   - A hold-squad benchmark shares the evaluation window. Independent verified data are outstanding.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.

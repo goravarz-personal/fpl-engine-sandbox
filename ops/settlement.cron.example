@@ -1,3 +1,4 @@
 # Review paths and networking before installing in a persistent runner's crontab.
 # Use a separately timestamped append-only store for the completed output.
 17 */4 * * * cd /srv/fpl-selection-engine && /srv/fpl-selection-engine/.venv/bin/python -m fpl_engine settle-archive experiments/prospective/2026-27-gw13 /srv/fpl-settlements
+37 */4 * * * cd /srv/fpl-selection-engine && /srv/fpl-selection-engine/.venv/bin/python -m fpl_engine settle-archive experiments/prospective/2026-27-gw14 /srv/fpl-settlements --paired
