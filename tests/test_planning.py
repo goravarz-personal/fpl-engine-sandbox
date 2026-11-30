@@ -77,3 +77,29 @@ class PlanningTests(unittest.TestCase):
         self.assertTrue(all(entries[0].net_xi_points == 22 for entries in scores.values()))
         with self.assertRaisesRegex(ValueError, "Missing realized outcomes"):
             compare_horizons((EvaluationRound(snapshot, {}),), self.state)
+
+    def test_last_round_settles_autosubs_and_vice_from_frozen_selections(self):
+        from fpl_engine.evaluation import DeadlineSnapshot, EvaluationRound, compare_horizons
+
+        deadline = datetime(2026, 11, 27, 18, 30, tzinfo=timezone.utc)
+        capture = deadline - timedelta(hours=1)
+        owned = self.players[:-1]
+        snapshot = DeadlineSnapshot(
+            38, deadline, capture, capture, owned, (Fixture(1, 38, 0, 1),),
+            frozenset({38}),
+            (Observation(0, "GK", 2, 37, 10, capture, True),
+             Observation(1, "GK", 2, 37, 2, capture, True),
+             Observation(2, "DEF", 2, 37, 3, capture, True),
+             Observation(3, "DEF", 2, 37, 2, capture, True),
+             Observation(7, "MID", 2, 37, 2, capture, True),
+             Observation(12, "FWD", 2, 37, 2, capture, True)),
+        )
+        labels = {p.player_id: 2 for p in owned}
+        labels[0] = 0
+        rounds = (EvaluationRound(snapshot, labels, frozenset(labels) - {0}),)
+        results = compare_horizons(rounds, self.state)
+        for scores in results.values():
+            score = scores[0]
+            self.assertEqual(score.net_points, 24)
+            self.assertIn((0, 1), score.official_score.substitutions)
+            self.assertEqual(score.official_score.bonus_player, 2)

@@ -205,3 +205,20 @@ The forecast and planner now shorten the horizon at season end. The
 Implementation: `git log -1 --oneline -- fpl_engine/snapshots.py`.
 Next: integrate substitutions and captaincy into evaluation without
 using settled labels to choose the lineup.
+
+## Evaluation scoring milestone
+
+Horizon evaluation freezes the starting XI, bench ordering, captain and vice
+using forecasts before reading realized labels. Finalized appearances enable
+autosubs, vice fallback and net scored points. Points-only diagnostics remain
+available. Captaincy predicts nonappearance from strictly prior observed
+appearance labels and scheduled fixture count. The baseline approximates
+appearance independence and assigns no learned fallback credit when labels
+are unavailable. It requires calibration with verified historical data.
+
+The 24-test suite passed. A controlled final-GW round covered every horizon,
+replaced the absent starting goalkeeper, and awarded vice captaincy using
+the frozen choices. A separate test rejected a deadline-time observation
+from the captaincy estimate. Implementation: `git log -1 --oneline --
+fpl_engine/captaincy.py`. Next: make rule settings explicit, optimize chip
+choices and carry the chip ledger through evaluation.

@@ -31,6 +31,7 @@ class Observation:
     week: int
     points: int
     available_at: datetime
+    appeared: bool | None = None
 
 
 @dataclass(frozen=True)
