@@ -88,3 +88,18 @@ and subsequent roadmap stages remain open.
 Reproduction commands are in the [README](README.md). Forecast and solver
 tests use synthetic cases. No independently validated historical
 performance, untouched holdout, or prospective predictions exist yet.
+
+## Candidate source for resuming
+
+The workbook's PL Catalogue links are reachable as of this checkpoint.
+The current `players.csv`, `fixtures.csv` and `gws/merged_gw.csv`
+had no explicit capture timestamp columns. The read-only checkout at
+`/workspace/scratch/fpl-catalogue-source` contains versioned 2026/27
+exports and manifests. Commit `34243e11a6037bb8d4c84f52fdbc8995a8852d1e`
+has a Git committer timestamp of 25 November 2026 at 09:10:48 UTC,
+and its manifest lists 380 fixtures and completed data through GW11.
+The manifest's export timestamp has no UTC offset and the commit is
+unsigned. The GitHub commits API request was denied by the network
+proxy. Resolve the source clock, upstream collection semantics and
+version availability before adopting it. Treat older refresh coverage
+and full-week eligibility as open checks.
