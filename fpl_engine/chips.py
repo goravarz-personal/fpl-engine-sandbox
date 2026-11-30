@@ -25,6 +25,21 @@ class Allowance:
 class ChipRules:
     allowances: tuple[Allowance, ...]
     preserve_saved_transfers: bool
+    free_hit_min_gap: int = 1
+
+    def __post_init__(self):
+        if self.free_hit_min_gap < 1:
+            raise ValueError("Free Hit gap must be at least one gameweek")
+        for index, window in enumerate(self.allowances):
+            if not 1 <= window.first_week <= window.last_week or window.count < 1:
+                raise ValueError("Invalid chip allowance")
+            if any(
+                other.chip == window.chip
+                and window.first_week <= other.last_week
+                and other.first_week <= window.last_week
+                for other in self.allowances[:index]
+            ):
+                raise ValueError("Overlapping allowances for the same chip")
 
 
 @dataclass(frozen=True)
@@ -48,6 +63,8 @@ def apply_chip(
     """
     if inventory.played and week <= inventory.played[-1][0]:
         raise ValueError("Chip uses must be in chronological order and unique by week")
+    if chip == Chip.FREE_HIT and violates_free_hit_gap(rules, inventory, week):
+        raise ValueError("Free Hit falls within the restricted gap")
     windows = [
         window for window in rules.allowances
         if window.chip == chip and window.first_week <= week <= window.last_week
@@ -72,6 +89,13 @@ def apply_chip(
             free_transfers=free_transfers,
         )
     return ChipState(inventory.played + ((week, chip),)), carried
+
+
+def violates_free_hit_gap(rules: ChipRules, inventory: ChipState, week: int) -> bool:
+    return any(
+        chip == Chip.FREE_HIT and abs(week - previous) < rules.free_hit_min_gap
+        for previous, chip in inventory.played
+    )
 
 
 @dataclass(frozen=True)
@@ -101,6 +125,8 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
         and sum(past == window.chip and window.first_week <= w <= window.last_week
                 for w, past in inventory.played) < window.count
     }
+    if violates_free_hit_gap(rules, inventory, week):
+        available.discard(Chip.FREE_HIT)
     points = {f.player.player_id: f.weekly_points[0] for f in forecasts}
 
     for chip in sorted(available):
@@ -148,7 +174,8 @@ def allocate_chips(
     for (week, chip), uplift in sorted(opportunities.items()):
         if not isfinite(uplift):
             raise ValueError("Chip uplift must be finite")
-        if week <= last or uplift <= 0:
+        if (week <= last or uplift <= 0
+                or chip == Chip.FREE_HIT and violates_free_hit_gap(rules, inventory, week)):
             continue
         windows = [index for index, window in enumerate(rules.allowances)
                    if window.chip == chip and window.first_week <= week <= window.last_week]
@@ -167,6 +194,14 @@ def allocate_chips(
         used = sum(chip == window.chip and window.first_week <= week <= window.last_week
                    for week, chip in inventory.played)
         upper.append(max(0, window.count - used))
+    free_hits = [(i, week) for i, (week, chip, _, _) in enumerate(candidates)
+                 if chip == Chip.FREE_HIT]
+    for left, (i, week) in enumerate(free_hits):
+        for j, later in free_hits[left + 1:]:
+            if later - week >= rules.free_hit_min_gap:
+                break
+            rows.append([int(index in (i, j)) for index in range(len(candidates))])
+            upper.append(1)
     result = milp(
         -np.array([entry[2] for entry in candidates]),
         integrality=np.ones(len(candidates)), bounds=Bounds(0, 1),
@@ -176,3 +211,23 @@ def allocate_chips(
         raise RuntimeError(f"Chip allocation failed: {result.message}")
     return tuple((week, chip) for (week, chip, _, _), chosen in zip(candidates, result.x)
                  if chosen > 0.5)
+
+
+@dataclass(frozen=True)
+class SeasonRules:
+    """A season profile supplied from independently checked rules evidence."""
+
+    season: str
+    source: str
+    final_week: int
+    free_transfer_cap: int
+    hit_cost: int
+    chips: ChipRules
+
+    def __post_init__(self):
+        if not self.season.strip() or not self.source.strip():
+            raise ValueError("Season rules require a season and source")
+        if min(self.final_week, self.free_transfer_cap, self.hit_cost) < 1:
+            raise ValueError("Season weeks and transfer settings must be positive")
+        if any(window.last_week > self.final_week for window in self.chips.allowances):
+            raise ValueError("Chip allowance extends past the final gameweek")

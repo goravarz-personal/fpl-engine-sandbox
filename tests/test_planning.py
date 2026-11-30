@@ -105,7 +105,8 @@ class PlanningTests(unittest.TestCase):
             self.assertEqual(score.official_score.bonus_player, 2)
 
     def test_chip_policy_uses_available_bench_boost_and_scores_full_squad(self):
-        from fpl_engine.chips import Allowance, Chip, ChipRules
+        from dataclasses import replace
+        from fpl_engine.chips import Allowance, Chip, ChipRules, SeasonRules
         from fpl_engine.evaluation import DeadlineSnapshot, EvaluationRound, compare_horizons
 
         deadline = datetime(2026, 11, 27, 18, 30, tzinfo=timezone.utc)
@@ -120,6 +121,10 @@ class PlanningTests(unittest.TestCase):
         labels = {p.player_id: 2 for p in owned}
         rounds = (EvaluationRound(snapshot, labels, frozenset(labels)),)
         rules = ChipRules((Allowance(Chip.BENCH_BOOST, 38, 38),), True)
-        for entries in compare_horizons(rounds, self.state, chip_rules=rules).values():
+        profile = SeasonRules("test", "controlled rule scenario", 38, 5, 4, rules)
+        with self.assertRaisesRegex(ValueError, "season does not match"):
+            compare_horizons(rounds, self.state, season_rules=profile)
+        rounds = (replace(rounds[0], snapshot=replace(snapshot, season="test")),)
+        for entries in compare_horizons(rounds, self.state, season_rules=profile).values():
             self.assertEqual(entries[0].chip, Chip.BENCH_BOOST)
             self.assertEqual(entries[0].net_points, 32)

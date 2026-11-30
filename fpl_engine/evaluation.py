@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from fpl_engine.captaincy import select_captains
-from fpl_engine.chips import Chip, ChipRules, ChipState, chip_options
+from fpl_engine.chips import Chip, ChipRules, ChipState, SeasonRules
 from fpl_engine.forecast import Fixture, HORIZONS, Observation, Player, before_deadline, forecast
-from fpl_engine.planning import plan_sequence
+from fpl_engine.planning import plan_chips, plan_sequence
 from fpl_engine.scoring import Outcome, Score, settle
 from fpl_engine.transfers import SquadState
 
@@ -22,6 +22,7 @@ class DeadlineSnapshot:
     covered_weeks: frozenset[int]
     history: tuple[Observation, ...]
     final_week: int = 38
+    season: str | None = None
 
 
 @dataclass(frozen=True)
@@ -58,6 +59,8 @@ def compare_horizons(
     free_transfer_cap: int = 5,
     hit_cost: int = 4,
     chip_rules: ChipRules | None = None,
+    chip_lookahead: int = max(HORIZONS),
+    season_rules: SeasonRules | None = None,
 ) -> dict[int, tuple[EvaluationScore, ...]]:
     """Replan each policy at each deadline and settle the first XI.
 
@@ -68,6 +71,15 @@ def compare_horizons(
     if not rounds:
         raise ValueError("At least one common evaluation round is required")
     snapshots = [round_.snapshot for round_ in rounds]
+    if season_rules is not None:
+        if chip_rules is not None:
+            raise ValueError("Supply a season profile or standalone chip rules")
+        if any(s.season != season_rules.season or s.final_week != season_rules.final_week
+               for s in snapshots):
+            raise ValueError("Snapshot season does not match the rules profile")
+        chip_rules = season_rules.chips
+        free_transfer_cap = season_rules.free_transfer_cap
+        hit_cost = season_rules.hit_cost
     for first, second in zip(snapshots, snapshots[1:]):
         if second.week != first.week + 1 or not before_deadline(first.deadline, second.deadline):
             raise ValueError("Rounds must be consecutive and in chronological order")
@@ -75,6 +87,8 @@ def compare_horizons(
     if len({round_.appearances is not None for round_ in rounds}) != 1:
         raise ValueError("Use the same scoring mode for all evaluation rounds")
 
+    if chip_rules is not None and chip_lookahead < 1:
+        raise ValueError("Chip lookahead must include the current week")
     if chip_rules is not None and rounds[0].appearances is None:
         raise ValueError("Chip evaluation requires finalized appearance labels")
 
@@ -90,29 +104,24 @@ def compare_horizons(
             fixtures_captured_at=capture.fixtures_captured_at,
             players=capture.players, fixtures=capture.fixtures,
             covered_weeks=capture.covered_weeks, history=capture.history, final_week=capture.final_week,
+            forecast_weeks=max(max(HORIZONS), chip_lookahead) if chip_rules else max(HORIZONS),
         )
-        decisions = {
-            horizon: plan_sequence(
-                forecasts, states[horizon], min(horizon, capture.final_week - capture.week + 1),
-                beam_width=beam_width,
-                free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
-            ).weeks[0]
-            for horizon in horizons
-        }
-        chosen_chips = {}
-        if chip_rules is not None:
-            for horizon in horizons:
-                length = min(horizon, capture.final_week - capture.week + 1)
-                options = chip_options(
-                    forecasts, states[horizon], ledgers[horizon], chip_rules,
-                    capture.week, length, free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
-                )
-                normal, *alternatives = options
-                # Preserve the multi-deadline normal path. Compare estimated chip uplift
-                # against the same frozen-squad proxy used to value all chip options.
-                chosen = max((normal, *alternatives), key=lambda option: option.expected_points)
+        decisions, chosen_chips = {}, {}
+        for horizon in horizons:
+            length = min(horizon, capture.final_week - capture.week + 1)
+            settings = {"beam_width": beam_width, "free_transfer_cap": free_transfer_cap,
+                        "hit_cost": hit_cost}
+            if chip_rules is None:
+                decisions[horizon] = plan_sequence(forecasts, states[horizon], length, **settings).weeks[0]
+            else:
+                chosen = plan_chips(
+                    forecasts, states[horizon], capture.week, length, rules=chip_rules,
+                    inventory=ledgers[horizon],
+                    allocation_weeks=min(chip_lookahead, capture.final_week - capture.week + 1),
+                    **settings,
+                ).first
+                decisions[horizon] = chosen.transfer
                 if chosen.chip is not None:
-                    decisions[horizon] = chosen.transfer
                     chosen_chips[horizon] = chosen
 
         projected = {entry.player.player_id: entry.weekly_points[0] for entry in forecasts}

@@ -67,6 +67,7 @@ def forecast(
     covered_weeks: frozenset[int],
     history: tuple[Observation, ...],
     final_week: int = 38,
+    forecast_weeks: int = max(HORIZONS),
 ) -> tuple[Forecast, ...]:
     """Forecast one season using snapshot eligibility and prior points per fixture.
 
@@ -82,7 +83,9 @@ def forecast(
         raise ValueError("Player and fixture captures must strictly precede the deadline")
     if not 1 <= start_week <= final_week:
         raise ValueError("Start week lies outside the season")
-    weeks = range(start_week, min(start_week + max(HORIZONS), final_week + 1))
+    if forecast_weeks < 1:
+        raise ValueError("Expected at least one forecast week")
+    weeks = range(start_week, min(start_week + forecast_weeks, final_week + 1))
     if not set(weeks) <= covered_weeks:
         raise ValueError("Fixture capture must cover the complete forecast horizon")
     if len({player.player_id for player in players}) != len(players):

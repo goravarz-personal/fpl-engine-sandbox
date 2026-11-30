@@ -327,3 +327,31 @@ jointly update transfer and squad state across chip weeks. Next, connect
 origin-forecast chip values to the allocator and evaluate the first
 committed action against the no-chip baseline. Implementation:
 `git log -1 --oneline -- fpl_engine/chips.py`.
+
+## Deadline chip allocation and eligibility
+
+PR #2 was created as a draft and the user confirmed hosted Actions passed
+for `fe25736`. Work remains on `dev/fpl-engine-phase2`.
+
+Evaluation now values future chip opportunities using the same origin
+forecast and successive no-chip transfer states. The allocator can reserve
+a chip for a later week and only executes the first action. Eight weeks is
+the default lookahead. A full-season allocation requires explicit fixture
+coverage and a longer origin forecast. Future chip gains are independent
+proxies along the baseline trajectory; they do not model interactions
+between future chip plays.
+
+A source-labelled season profile configures transfer deductions, banking,
+chip windows, saved transfers and Free Hit spacing. Evaluation validates
+the season and final gameweek against the profile. Official FPL rule pages
+returned proxy 403, so no unverified season profile is bundled. Added
+coverage for overlapping windows, cross-window Free Hit gaps, season
+mismatch, and deferring a chip without consuming inventory. The 36-test
+suite passed with the optional estimators.
+
+The GitHub Events API and GH Archive endpoint for the PL Catalogue
+candidate were both denied by network policy. No historical snapshot was
+admitted. The official live bootstrap endpoint and Open-Meteo historical
+forecast documentation were also denied. Next: connect validated
+football-feature records to controlled chronological feature ablation
+and prepare opt-in ingestion against a configured authenticated source.

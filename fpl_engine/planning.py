@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, replace
 
+from fpl_engine.chips import Chip, ChipDecision, ChipRules, ChipState, allocate_chips, chip_options
 from fpl_engine.forecast import Forecast, HORIZONS, forecast
 from fpl_engine.transfers import NoLegalPlan, SquadState, TransferDecision, optimize
 
@@ -80,3 +81,50 @@ def plan_deadline(
         beam_width=beam_width,
         free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
     )
+
+
+@dataclass(frozen=True)
+class ChipPlan:
+    first: ChipDecision
+    schedule: tuple[tuple[int, Chip], ...]
+
+
+def plan_chips(
+    forecasts: tuple[Forecast, ...], state: SquadState, start_week: int, horizon: int,
+    *, rules: ChipRules, inventory: ChipState, beam_width: int = 4,
+    free_transfer_cap: int = 5, hit_cost: int = 4, allocation_weeks: int | None = None,
+) -> ChipPlan:
+    """Use one origin's forecasts to allocate chips along a no-chip trajectory.
+
+    Only the first move can be committed. Future chip gains use an independent
+    fixed-squad scoring proxy at each point on the baseline transfer sequence.
+    """
+    weeks = len(forecasts[0].weekly_points) if forecasts else 0
+    if not weeks or any(len(item.weekly_points) != weeks for item in forecasts):
+        raise ValueError("Chip planning requires a common nonempty forecast window")
+    if allocation_weeks is not None and not 1 <= allocation_weeks <= weeks:
+        raise ValueError("Chip allocation window must fit the forecast")
+    settings = {"free_transfer_cap": free_transfer_cap, "hit_cost": hit_cost}
+    opportunities, current_options = {}, {}
+    first = None
+    for offset in range(allocation_weeks or weeks):
+        window = min(horizon, weeks - offset)
+        projected = tuple(replace(entry, weekly_points=entry.weekly_points[offset:])
+                          for entry in forecasts)
+        normal = plan_sequence(projected, state, window, beam_width=beam_width, **settings).weeks[0]
+        week = start_week + offset
+        if first is None:
+            first = ChipDecision(normal, None, inventory, normal.state, normal.net_expected_points)
+        if any(allowance.first_week <= week <= allowance.last_week for allowance in rules.allowances):
+            baseline, *options = chip_options(
+                projected, state, inventory, rules, week, window, **settings,
+            )
+            for option in options:
+                opportunities[week, option.chip] = option.expected_points - baseline.expected_points
+                if offset == 0:
+                    current_options[option.chip] = option
+        state = normal.state
+    schedule = allocate_chips(rules, inventory, opportunities)
+    if schedule and schedule[0][0] == start_week:
+        first = current_options[schedule[0][1]]
+    return ChipPlan(first, schedule)

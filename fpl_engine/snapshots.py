@@ -74,5 +74,5 @@ def load_deadline(
         coverage,
         tuple(Observation(**row, available_at=history[1].available_at)
               for row in results["observations"]),
-        final_week,
+        final_week, season,
     )

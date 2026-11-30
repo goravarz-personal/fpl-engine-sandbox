@@ -64,3 +64,43 @@ class ChipTests(unittest.TestCase):
         })
         self.assertEqual(selected, ((10, Chip.BENCH_BOOST), (15, Chip.FREE_HIT),
                                     (30, Chip.BENCH_BOOST)))
+
+    def test_free_hit_gap_applies_to_confirmed_and_projected_chip_use(self):
+        from fpl_engine.chips import allocate_chips
+
+        rules = ChipRules((Allowance(Chip.FREE_HIT, 19, 19),
+                           Allowance(Chip.FREE_HIT, 20, 38)), True, free_hit_min_gap=2)
+        opportunities = {(19, Chip.FREE_HIT): 10, (20, Chip.FREE_HIT): 12,
+                         (21, Chip.FREE_HIT): 5}
+        self.assertEqual(allocate_chips(rules, ChipState(), opportunities),
+                         ((19, Chip.FREE_HIT), (21, Chip.FREE_HIT)))
+        ledger = ChipState(((19, Chip.FREE_HIT),))
+        with self.assertRaisesRegex(ValueError, "restricted gap"):
+            apply_chip(rules, ledger, 20, Chip.FREE_HIT, self.original, self.plan)
+        self.assertEqual(allocate_chips(rules, ledger, opportunities), ((21, Chip.FREE_HIT),))
+
+    def test_rejects_overlapping_windows_and_rules_past_season_end(self):
+        from fpl_engine.chips import SeasonRules
+
+        with self.assertRaisesRegex(ValueError, "Overlapping"):
+            ChipRules((Allowance(Chip.WILDCARD, 1, 19), Allowance(Chip.WILDCARD, 19, 38)), True)
+        with self.assertRaisesRegex(ValueError, "final gameweek"):
+            SeasonRules("test", "test evidence", 18, 5, 4, self.rules)
+
+    def test_planner_reserves_chip_for_stronger_origin_forecast_without_committing_future(self):
+        from fpl_engine.forecast import Forecast, Player
+        from fpl_engine.planning import plan_chips
+
+        positions = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        forecasts = tuple(Forecast(Player(i, i // 3, pos, 50), (1, 3))
+                          for i, pos in enumerate(positions))
+        state = SquadState(tuple((i, 50) for i in range(15)), 0, 1)
+        rules = ChipRules((Allowance(Chip.BENCH_BOOST, 12, 13),), True)
+        projected = plan_chips(forecasts, state, 12, 1, rules=rules, inventory=ChipState())
+        self.assertEqual(projected.schedule, ((13, Chip.BENCH_BOOST),))
+        self.assertIsNone(projected.first.chip)
+        self.assertEqual(projected.first.inventory.played, ())
+        future = tuple(Forecast(f.player, (f.weekly_points[1],)) for f in forecasts)
+        actual = plan_chips(future, projected.first.carried, 13, 1,
+                            rules=rules, inventory=projected.first.inventory)
+        self.assertEqual(actual.first.chip, Chip.BENCH_BOOST)
