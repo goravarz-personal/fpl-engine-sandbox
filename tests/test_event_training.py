@@ -62,3 +62,55 @@ class EventTrainingTests(unittest.TestCase):
         payload["weather"][0]["issued_at"] = deadline.isoformat()
         with self.assertRaisesRegex(ValueError, "after its capture"):
             load()
+
+    def test_export_joins_only_original_eligible_player_fixture_labels(self):
+        from hashlib import sha256
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from fpl_engine.event_training import export_finalized_events
+        from fpl_engine.official import API
+
+        deadline = datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+        early = deadline - timedelta(hours=1)
+        kickoff = deadline + timedelta(hours=1)
+        late = kickoff + timedelta(hours=3)
+        snapshot = DeadlineSnapshot(
+            13, deadline, early, early, (Player(7, 1, "MID", 50),),
+            (Fixture(2, 13, 1, 2, kickoff, False),), frozenset({13}), (), season="2026-27",
+        )
+        with TemporaryDirectory() as directory, patch("fpl_engine.settlement.archived_snapshot",
+                                                     return_value=({}, "test", snapshot)):
+            root = Path(directory)
+            with self.assertRaisesRegex(ValueError, "Run settle-archive"):
+                export_finalized_events(root, root)
+            dest = root / "test"
+            dest.mkdir()
+            normalized = json.dumps({"season": "2026-27", "week": 13,
+                                     "finalized_at": late.isoformat()}).encode()
+            (dest / "outcomes.json").write_bytes(normalized)
+            (dest / "identity.json").write_text(json.dumps({
+                "recommendation_sha256": "test", "outcomes_sha256": sha256(normalized).hexdigest(),
+            }))
+            details = [{"fixture": 2, "stats": [{"identifier": "minutes", "value": 90, "points": 2}]}]
+            bodies = {
+                "bootstrap": {"events": [{"id": 13, "finished": True, "data_checked": True,
+                                          "deadline_time": deadline.isoformat()}]},
+                "event": {"elements": [{"id": 7, "explain": details}, {"id": 8, "explain": details}]},
+            }
+            receipts = {}
+            for (name, body), endpoint in zip(bodies.items(), ("bootstrap-static/", "event/13/live/")):
+                raw = json.dumps(body).encode()
+                (dest / f"{name}.json").write_bytes(raw)
+                receipts[name] = {"source": API + endpoint, "sha256": sha256(raw).hexdigest(),
+                                  "received_at": late.isoformat()}
+            (dest / "receipts.json").write_text(json.dumps(receipts))
+            result = export_finalized_events(root, root)
+            self.assertEqual(result["excluded"], {"not_in_deadline_player_fixture_universe": 1})
+            row, = result["rows"]
+            self.assertEqual(row["player_id"], 7)
+            self.assertEqual(row["targets"]["minutes"], 90)
+            self.assertEqual(row["targets"]["fpl_points"], 2)
+            self.assertIn(None, row["features"])

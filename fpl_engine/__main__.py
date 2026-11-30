@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.error import URLError
 
 from fpl_engine.chips import Allowance, Chip, ChipRules, ChipState, SeasonRules
+from fpl_engine.event_training import export_finalized_events
 from fpl_engine.live import LiveFeed, freeze_live_plan
 from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
@@ -141,6 +142,9 @@ def main() -> None:
     simulation.add_argument("artifact", type=Path)
     simulation.add_argument("--draws", type=int, default=1000)
     simulation.add_argument("--seed", type=int, default=42)
+    training = commands.add_parser("export-event-rows", help="join settled official events to frozen features")
+    training.add_argument("artifact", type=Path)
+    training.add_argument("settlements", type=Path)
     audit = commands.add_parser("report", help="score recommendations against finalized outcomes")
     audit.add_argument("manifest", type=Path)
     audit.add_argument("--as-of", type=parse_time)
@@ -155,6 +159,8 @@ def main() -> None:
             result = runner(args.artifact, args.output, args.attempts)
         elif args.command == "simulate-archive":
             result = simulate_artifact(args.artifact, args.draws, args.seed)
+        elif args.command == "export-event-rows":
+            result = export_finalized_events(args.artifact, args.settlements)
         else:
             result = report(args.manifest, args.as_of or datetime.now(timezone.utc))
     except URLError:

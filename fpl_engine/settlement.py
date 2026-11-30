@@ -126,40 +126,51 @@ def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
     }
 
 
-def simulate_artifact(artifact: Path, draws: int, seed: int) -> dict:
-    """Evaluate fixed artifact policies without making network requests."""
+def archived_snapshot(artifact: Path, variant: str = "recommendation"):
+    """Load one frozen recommendation and verify its complete receipt chain."""
     from collections import Counter
 
-    from fpl_engine.simulation import score_policy_draws
     from fpl_engine.snapshots import CaptureEvidence, load_deadline
 
+    if variant not in {"recommendation", "benchmark"}:
+        raise ValueError("Unknown artifact variant")
     evidence = json.loads((artifact / "evidence.json").read_bytes())
-    policy_paths = {"recommendation": evidence["recommendation_sha256"]}
-    if "benchmark_sha256" in evidence:
-        policy_paths["benchmark"] = evidence["benchmark_sha256"]
+    digest = evidence[f"{variant}_sha256"]
+    record = read_frozen(artifact / f"{variant}.json", digest)
     archive = artifact / "captures.zip"
     if sha256(archive.read_bytes()).hexdigest() != evidence["capture_archive_sha256"]:
         raise ValueError("Capture archive digest mismatch")
     with ZipFile(archive) as package:
         manifest = json.loads(package.read("manifest.json"))
+        if Counter(record["input_digests"]) != Counter(item["sha256"] for item in manifest.values()):
+            raise ValueError("Forecast does not bind every capture receipt")
         captures = {}
         for name, entry in manifest.items():
             payload = package.read(f"{name}.json")
-            digest = sha256(payload).hexdigest()
-            if digest != entry["sha256"]:
+            if sha256(payload).hexdigest() != entry["sha256"]:
                 raise ValueError("Capture receipt digest mismatch")
             time = datetime.fromisoformat(entry["received_at"])
+            if time > datetime.fromisoformat(record["frozen_at"]):
+                raise ValueError("Capture was received after forecast was frozen")
             captures[name] = payload, CaptureEvidence(
-                entry["source"], digest, digest, time, time, "Retained prospective receipt",
+                entry["source"], entry["sha256"], entry["sha256"], time, time,
+                "Retained prospective receipt",
             )
+    snapshot = load_deadline(
+        season=record["season"], week=record["week"], deadline=datetime.fromisoformat(record["deadline"]),
+        **{key: captures[key] for key in ("players", "fixtures", "history")},
+    )
+    return record, digest, snapshot
+
+
+def simulate_artifact(artifact: Path, draws: int, seed: int) -> dict:
+    """Evaluate fixed artifact policies without making network requests."""
+    from fpl_engine.simulation import score_policy_draws
+
+    evidence = json.loads((artifact / "evidence.json").read_bytes())
+    variants = ["recommendation", "benchmark"] if "benchmark_sha256" in evidence else ["recommendation"]
     scores = {}
-    for name, digest in policy_paths.items():
-        record = read_frozen(artifact / f"{name}.json", digest)
-        if Counter(record["input_digests"]) != Counter(item["sha256"] for item in manifest.values()):
-            raise ValueError("Forecast does not bind every capture receipt")
-        snapshot = load_deadline(
-            season=record["season"], week=record["week"], deadline=datetime.fromisoformat(record["deadline"]),
-            **{key: captures[key] for key in ("players", "fixtures", "history")},
-        )
-        scores[name] = score_policy_draws(snapshot, record, draws=draws, seed=seed)
+    for variant in variants:
+        record, _, snapshot = archived_snapshot(artifact, variant)
+        scores[variant] = score_policy_draws(snapshot, record, draws=draws, seed=seed)
     return scores

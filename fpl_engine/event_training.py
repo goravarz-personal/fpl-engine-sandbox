@@ -62,3 +62,75 @@ def event_row(snapshot, outcome: Observation, *, context: FootballContext | None
         player.position, tuple(float(value) if value is not None else float("nan") for value in values),
         availability, snapshot.deadline, outcome.available_at, targets,
     )
+
+
+def export_finalized_events(artifact, settlement_root) -> dict:
+    """Join raw event explanations to the archived inputs without network calls."""
+    from collections import Counter
+    from dataclasses import asdict
+    from datetime import datetime
+    from hashlib import sha256
+    import json
+
+    from fpl_engine.official import API
+    from fpl_engine.settlement import archived_snapshot
+
+    _, digest, snapshot = archived_snapshot(artifact)
+    settled = settlement_root / digest
+    if not settled.is_dir():
+        raise ValueError("Run settle-archive successfully before exporting event rows")
+    binding = json.loads((settled / "identity.json").read_bytes())
+    normalized = (settled / "outcomes.json").read_bytes()
+    if binding != {"recommendation_sha256": digest,
+                   "outcomes_sha256": sha256(normalized).hexdigest()}:
+        raise ValueError("Stored event label identity mismatch")
+    receipts = json.loads((settled / "receipts.json").read_bytes())
+    payloads = {}
+    sources = {"bootstrap": API + "bootstrap-static/", "event": API + f"event/{snapshot.week}/live/"}
+    for name, source in sources.items():
+        if receipts[name]["source"] != source:
+            raise ValueError("Archived event receipt has an unexpected source")
+        raw = (settled / f"{name}.json").read_bytes()
+        if sha256(raw).hexdigest() != receipts[name]["sha256"]:
+            raise ValueError("Stored official receipt digest mismatch")
+        payloads[name] = json.loads(raw)
+    label_time = datetime.fromisoformat(receipts["event"]["received_at"])
+    normalized = json.loads(normalized)
+    if (normalized["season"], normalized["week"]) != (snapshot.season, snapshot.week):
+        raise ValueError("Stored labels do not match the deadline snapshot")
+    if label_time != datetime.fromisoformat(normalized["finalized_at"]):
+        raise ValueError("Label timestamps disagree")
+    event = next((row for row in payloads["bootstrap"]["events"] if row["id"] == snapshot.week), None)
+    if not (event and event["finished"] and event["data_checked"] and
+            datetime.fromisoformat(event["deadline_time"]) == snapshot.deadline):
+        raise ValueError("Archived bootstrap does not confirm finalization")
+
+    eligible = {player.player_id: player for player in snapshot.players}
+    fixtures = {match.fixture_id: match for match in snapshot.fixtures if match.week == snapshot.week}
+    rows, excluded, seen = [], Counter(), set()
+    for element in payloads["event"]["elements"]:
+        player = eligible.get(element["id"])
+        for explanation in element["explain"]:
+            fixture = fixtures.get(explanation["fixture"])
+            identity = element["id"], explanation["fixture"]
+            if identity in seen:
+                raise ValueError("Duplicate official player fixture label")
+            seen.add(identity)
+            if player is None or fixture is None or player.club not in (fixture.home, fixture.away):
+                excluded["not_in_deadline_player_fixture_universe"] += 1
+                continue
+            stats = explanation["stats"]
+            values = {field["identifier"]: field["value"] for field in stats}
+            appeared = any(values.get(key, 0) > 0 for key in ("minutes", "yellow_cards", "red_cards"))
+            joined = event_row(snapshot, Observation(
+                player.player_id, player.position, fixture.fixture_id, snapshot.week,
+                sum(field["points"] for field in stats), label_time, appeared, values,
+            ))
+            output = asdict(joined)
+            for time_key in ("deadline", "outcome_available_at", "feature_available_at"):
+                output[time_key] = output[time_key].isoformat()
+            output["features"] = [value if value == value else None for value in joined.features]
+            output["player_id"], output["fixture_id"] = identity
+            rows.append(output)
+    return {"season": snapshot.season, "week": snapshot.week, "feature_names": FEATURE_NAMES,
+            "rows": rows, "excluded": dict(excluded)}

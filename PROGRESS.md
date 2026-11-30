@@ -620,3 +620,13 @@ per-fixture labels for retained prospective snapshots, train only from
 rows available before each prediction deadline, and compare model and
 holdout results under matched policy evaluation. Enable scheduled
 production settlement only after deployment review.
+
+## Offline event export
+
+The `export-event-rows` command verifies the forecast's full capture
+chain, the completed settlement binding, official source URLs and
+finalized receipts before exporting position-specific rows. It
+reports exclusions for player–fixture combinations outside the
+original deadline universe and rejects duplicates. A pending GW is
+refused. Sixty-one tests passed, including a controlled event export.
+No GW13 or GW14 labels have been exported as results.
