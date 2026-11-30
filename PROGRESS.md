@@ -170,3 +170,16 @@ records hashes for the exact version of the source files. Its first verified
 availability remains unknown. Next, corroborate publication with an
 independent timestamp, acquire additional deadline coverage and verify the
 input adapter against raw captures before running the historical harness.
+
+GitHub's public page for the candidate PL Catalogue commit returned HTTP
+200 and embedded the same committer date with `pushedDate: null`. The public
+Actions page returned HTTP 200 but exposed no workflow run link to corroborate
+the revision. Official FPL and Premier League rule-page requests returned a
+proxy 403, so no season constants were inferred from those requests.
+
+The current branch's local workflow equivalents passed in the pinned
+environment. The reconstructed archive passed `unzip -t`, the regenerated
+inventory and audit were byte-identical to the committed evidence, and
+`pip check` passed. The hosted Actions API remains inaccessible from this
+workspace. Publish the prepared draft PR through an authenticated GitHub
+session when available, then inspect its hosted check results.
