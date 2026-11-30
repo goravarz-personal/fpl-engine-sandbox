@@ -2,7 +2,7 @@
 - [x] Import original ZIP, scripts and CSVs; inventory and reproduce legacy experiments.
 - [x] Audit deadline timestamps, eligible universe, feature leakage and historical fixture availability.
 - [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
-  - Versioned snapshot admission, bounded transfer sequences and season-end truncation are tested. Verified source coverage and historical comparison remain open.
+  - Added matched predictive benchmarks and fixed-origin season rollout. Verified multi-season source coverage and independent performance remain open.
 - [x] Implement autosubs, vice captain and dedicated captaincy.
   - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.

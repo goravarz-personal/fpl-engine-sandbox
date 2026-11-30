@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, replace
 
-from fpl_engine.chips import Chip, ChipDecision, ChipRules, ChipState, allocate_chips, chip_options
+from fpl_engine.chips import Chip, ChipDecision, ChipRules, ChipState, SeasonRules, allocate_chips, chip_options
 from fpl_engine.forecast import Forecast, HORIZONS, forecast
 from fpl_engine.transfers import NoLegalPlan, SquadState, TransferDecision, optimize
 
@@ -131,3 +131,54 @@ def plan_chips(
     if schedule and schedule[0][0] == start_week:
         first = current_options[schedule[0][1]]
     return ChipPlan(first, schedule)
+
+
+def season_rollout(
+    forecasts: tuple[Forecast, ...], initial: SquadState, start_week: int, horizon: int,
+    rules: SeasonRules, inventory: ChipState, *, max_transfers: int = 15, beam_width: int = 4,
+) -> dict:
+    """Carry actual hypothetical squad and chip state across a fixed-origin season path."""
+    settings = {"free_transfer_cap": rules.free_transfer_cap, "hit_cost": rules.hit_cost,
+                "max_transfers": max_transfers}
+    allocation = plan_chips(
+        forecasts, initial, start_week, horizon, rules=rules.chips, inventory=inventory,
+        beam_width=beam_width, **settings,
+    )
+    schedule = dict(allocation.schedule)
+    state = initial
+    rows = []
+    weeks = len(forecasts[0].weekly_points)
+    for offset in range(weeks):
+        week = start_week + offset
+        length = min(horizon, weeks - offset)
+        projected = tuple(replace(entry, weekly_points=entry.weekly_points[offset:])
+                          for entry in forecasts)
+        planned = schedule.get(week)
+        choice = None
+        if planned is not None:
+            choice = next((option for option in chip_options(
+                projected, state, inventory, rules.chips, week, length, **settings,
+            ) if option.chip == planned), None)
+        if choice is None:
+            transfer = plan_sequence(
+                projected, state, length, beam_width=beam_width, **settings,
+            ).weeks[0]
+            state, chip = transfer.state, None
+        else:
+            transfer, state, inventory, chip = choice.transfer, choice.carried, choice.inventory, choice.chip
+        points = {entry.player.player_id: entry.weekly_points[0] for entry in projected}
+        lineup = transfer.weekly_lineups[0]
+        credited = tuple(dict(transfer.state.purchase_prices)) if chip == Chip.BENCH_BOOST else lineup
+        bonus = max(points[player] for player in lineup) * (2 if chip == Chip.TRIPLE_CAPTAIN else 1)
+        gross = sum(points[player] for player in credited) + bonus
+        rows.append({
+            "week": week, "projected_gross": gross, "hits": transfer.hit_points,
+            "projected_net": gross - transfer.hit_points, "captain_bonus_proxy": bonus,
+            "planned_chip": planned, "chip": chip, "transfers": len(transfer.incoming),
+            "bank_tenths": state.bank_tenths, "free_transfers": state.free_transfers,
+        })
+    return {
+        "weeks": rows, "projected_net": sum(row["projected_net"] for row in rows),
+        "projected_gross": sum(row["projected_gross"] for row in rows),
+        "hits": sum(row["hits"] for row in rows),
+    }

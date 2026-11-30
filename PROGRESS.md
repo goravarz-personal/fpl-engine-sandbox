@@ -696,3 +696,37 @@ calibration is established. No changes were made to frozen forecasts.
 The next test is a predeclared comparison of lagged points, weight-3
 shrinkage and an event/minutes model on common, verified prospective
 origins and an equal-state decision benchmark.
+
+## Matched predictive benchmark and season rollout
+
+The live paired freeze accepts `benchmark_policy: matched_lag`. This
+benchmark uses an unshrunk recent-points forecast while sharing the
+candidate's exact starting resources, capture, transfer horizon, optimizer
+and chip rules. The existing matched-hold option instead tests the effect
+of transferring. Both bind the same starting-state digest and the paired
+audit requires that match. The older GW14 cheap benchmark remains
+unchanged. The next prospective test is to predeclare prior 3 versus
+matched lag on these terms, with a near-deadline capture and separately
+retained digests.
+
+The fixed-origin season preview carried squad, bank, free transfers and
+chip use from GW14 through GW38. With the same initial £81.4m roster,
+£18.6m bank and chip allowances, horizon 1 and weight 3 gave 1,522.39
+projected points for the active policy and 1,501.25 for hold, with no
+projected hits. These are model outputs under frozen prices, calendar
+and rates, not measured performance or a claim of global optimality.
+The reproducible diagnostic is in
+`experiments/diagnostics/gw14-fixed-origin-season-preview.json`.
+
+The 67-test suite passed. Verified per-match weather remains pending a
+venue-coordinate source, and the first structured lineup receipt is
+insufficient to fit or validate M6–M8. Actual advisory planning still
+requires a manually supplied private squad state. Scheduled deployment
+remains opt-in. No operational deployment change was made.
+
+Next executable preview and prospective entry point:
+
+```sh
+python -m fpl_engine.season_preview experiments/prospective/2026-27-gw14 configs/official-2026-27.json --horizon 1 --prior 3
+python -m fpl_engine plan deadline.json recommendation.json captures --benchmark benchmark.json
+```

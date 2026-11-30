@@ -38,15 +38,17 @@ class LiveTests(unittest.TestCase):
                 deadline=now + timedelta(hours=1), season="test", week=38,
                 model_revision="test-revision", squad=None, draft_budget_tenths=1000,
                 horizon=8, capture_directory=Path(directory) / "captures",
-                benchmark_destination=Path(directory) / "benchmark.json",
+                benchmark_destination=Path(directory) / "benchmark.json", benchmark_policy="matched_lag",
             )
             self.assertEqual(digest, sha256(path.read_bytes()).hexdigest())
             record = json.loads(path.read_bytes())
             self.assertEqual(len(record["starters"]), 11)
             benchmark = json.loads((Path(directory) / "benchmark.json").read_bytes())
-            self.assertEqual(benchmark["policy"], "matched_hold")
+            self.assertEqual(benchmark["policy"], "matched_lag")
             self.assertEqual(benchmark["input_digests"], record["input_digests"])
             self.assertEqual(benchmark["initial_state_sha256"], record["initial_state_sha256"])
+            self.assertEqual(benchmark["forecast_prior_fixtures"], 0)
+            self.assertEqual(record["forecast_prior_fixtures"], 6)
             self.assertEqual(record["incoming"], [])
             self.assertEqual(record["expected_net_points"], 0)
             manifest = json.loads((Path(directory) / "captures" / "manifest.json").read_bytes())

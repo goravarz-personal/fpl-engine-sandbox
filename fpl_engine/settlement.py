@@ -112,7 +112,7 @@ def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
     baseline = read_frozen(artifact / "benchmark.json", evidence["benchmark_sha256"])
     if any(forecast[key] != baseline[key] for key in ("season", "week", "deadline", "input_digests")):
         raise ValueError("Forecast and benchmark must share identity and source captures")
-    if baseline.get("policy") == "matched_hold" and (
+    if baseline.get("policy") in {"matched_hold", "matched_lag"} and (
         not forecast.get("initial_state_sha256")
         or forecast["initial_state_sha256"] != baseline.get("initial_state_sha256")
     ):

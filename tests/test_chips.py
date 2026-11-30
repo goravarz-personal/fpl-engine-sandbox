@@ -139,3 +139,19 @@ class ChipTests(unittest.TestCase):
         self.assertEqual(boost.transfer.incoming, (15,))
         self.assertNotIn(15, boost.transfer.weekly_lineups[0])
         self.assertEqual(boost.expected_points, 31.5)
+
+    def test_season_rollout_carries_ledger_and_scores_gross_minus_hits(self):
+        from fpl_engine.chips import SeasonRules
+        from fpl_engine.forecast import Forecast, Player
+        from fpl_engine.planning import season_rollout
+
+        positions = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        forecasts = tuple(Forecast(Player(i, i // 3, pos, 50), (1, 3))
+                          for i, pos in enumerate(positions))
+        squad = SquadState(tuple((i, 50) for i in range(15)), 0, 1)
+        rules = SeasonRules("test", "fixture", 13, 5, 4,
+                            ChipRules((Allowance(Chip.BENCH_BOOST, 12, 13),), True))
+        result = season_rollout(forecasts, squad, 12, 1, rules, ChipState(), max_transfers=0)
+        self.assertEqual([row["chip"] for row in result["weeks"]], [None, Chip.BENCH_BOOST])
+        self.assertEqual(result["projected_gross"], 60)
+        self.assertEqual(result["projected_net"], result["projected_gross"] - result["hits"])

@@ -1,0 +1,692 @@
+{
+  "classification": "Fixed-origin hypothetical projection; no realized gameweeks used",
+  "forecast_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+  "prior_fixtures": 3.0,
+  "horizon": 1,
+  "initial_resources": {
+    "squad": [
+      [
+        52,
+        49
+      ],
+      [
+        60,
+        57
+      ],
+      [
+        79,
+        67
+      ],
+      [
+        82,
+        50
+      ],
+      [
+        87,
+        45
+      ],
+      [
+        95,
+        62
+      ],
+      [
+        249,
+        57
+      ],
+      [
+        295,
+        55
+      ],
+      [
+        366,
+        76
+      ],
+      [
+        368,
+        68
+      ],
+      [
+        112,
+        53
+      ],
+      [
+        161,
+        50
+      ],
+      [
+        422,
+        43
+      ],
+      [
+        395,
+        43
+      ],
+      [
+        497,
+        39
+      ]
+    ],
+    "bank_tenths": 186,
+    "free_transfers": 1,
+    "played_chips": []
+  },
+  "limitations": [
+    "Future market prices, state of fixtures and forecast rates are frozen at origin.",
+    "Captain bonus uses a maximum projected points proxy; no autosubs or vice fallback in projections.",
+    "Chip allocation uses projected fixed-origin uplifts, with eligibility rechecked on the rolled state."
+  ],
+  "active": {
+    "weeks": [
+      {
+        "week": 14,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 2
+      },
+      {
+        "week": 15,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 3
+      },
+      {
+        "week": 16,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 4
+      },
+      {
+        "week": 17,
+        "projected_gross": 65.36506128904628,
+        "hits": 0,
+        "projected_net": 65.36506128904628,
+        "captain_bonus_proxy": 12.374321880650996,
+        "planned_chip": "triple_captain",
+        "chip": "triple_captain",
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 18,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 19,
+        "projected_gross": 74.46336826871266,
+        "hits": 0,
+        "projected_net": 74.46336826871266,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": "bench_boost",
+        "chip": "bench_boost",
+        "transfers": 5,
+        "bank_tenths": 156,
+        "free_transfers": 1
+      },
+      {
+        "week": 20,
+        "projected_gross": 74.46336826871266,
+        "hits": 0,
+        "projected_net": 74.46336826871266,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": "bench_boost",
+        "chip": "bench_boost",
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 2
+      },
+      {
+        "week": 21,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 3
+      },
+      {
+        "week": 22,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 4
+      },
+      {
+        "week": 23,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 24,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 25,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 26,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 27,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 28,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 29,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 30,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 31,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 32,
+        "projected_gross": 65.36506128904628,
+        "hits": 0,
+        "projected_net": 65.36506128904628,
+        "captain_bonus_proxy": 12.374321880650996,
+        "planned_chip": "triple_captain",
+        "chip": "triple_captain",
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 33,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 34,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 35,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 36,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 37,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      },
+      {
+        "week": 38,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 156,
+        "free_transfers": 5
+      }
+    ],
+    "projected_net": 1522.3927664386545,
+    "projected_gross": 1522.3927664386545,
+    "hits": 0
+  },
+  "hold": {
+    "weeks": [
+      {
+        "week": 14,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 2
+      },
+      {
+        "week": 15,
+        "projected_gross": 63.89193969728408,
+        "hits": 0,
+        "projected_net": 63.89193969728408,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": "bench_boost",
+        "chip": "bench_boost",
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 3
+      },
+      {
+        "week": 16,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 4
+      },
+      {
+        "week": 17,
+        "projected_gross": 65.36506128904628,
+        "hits": 0,
+        "projected_net": 65.36506128904628,
+        "captain_bonus_proxy": 12.374321880650996,
+        "planned_chip": "triple_captain",
+        "chip": "triple_captain",
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 18,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 19,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 20,
+        "projected_gross": 63.89193969728408,
+        "hits": 0,
+        "projected_net": 63.89193969728408,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": "bench_boost",
+        "chip": "bench_boost",
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 21,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 22,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 23,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 24,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 25,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 26,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 27,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 28,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 29,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 30,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 31,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 32,
+        "projected_gross": 65.36506128904628,
+        "hits": 0,
+        "projected_net": 65.36506128904628,
+        "captain_bonus_proxy": 12.374321880650996,
+        "planned_chip": "triple_captain",
+        "chip": "triple_captain",
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 33,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 34,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 35,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 36,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 37,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      },
+      {
+        "week": 38,
+        "projected_gross": 59.17790034872079,
+        "hits": 0,
+        "projected_net": 59.17790034872079,
+        "captain_bonus_proxy": 6.187160940325498,
+        "planned_chip": null,
+        "chip": null,
+        "transfers": 0,
+        "bank_tenths": 186,
+        "free_transfers": 5
+      }
+    ],
+    "projected_net": 1501.2499092957974,
+    "projected_gross": 1501.2499092957974,
+    "hits": 0
+  }
+}

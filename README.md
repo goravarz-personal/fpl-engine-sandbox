@@ -156,3 +156,16 @@ pairs. An optional `ablation_groups` map names feature groups to remove.
 Each value is a list of feature names from the export. Use
 `python -m fpl_engine evaluate-events --help` for cutoff and model options.
 Keep holdout dates fixed before inspecting their outcomes.
+
+Set `benchmark_policy` to `matched_lag` in a paired plan to compare an
+unshrunk lagged-points forecast against the candidate with identical
+starting resources, horizon and chip allowances. Set `prior_fixtures`
+explicitly to predeclare the candidate's shrinkage weight. The default
+`matched_hold` benchmark shares the resources and can use the scoring
+chips while holding transfers at zero. Older frozen policy files remain
+scoreable.
+
+For a diagnostic season projection, run
+`python -m fpl_engine.season_preview experiments/prospective/2026-27-gw14 configs/official-2026-27.json --horizon 1 --prior 3`.
+Prices, fixture assignments and forecast rates remain fixed at the
+capture. The output separates projected gross points, hits and net.
