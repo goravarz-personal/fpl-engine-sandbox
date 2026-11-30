@@ -1,0 +1,107 @@
+{
+  "classification": "Exploratory retrospective diagnostic; source publication times unverified",
+  "validation": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "holdout": [
+    9,
+    10,
+    11
+  ],
+  "excluded_unsettled_holdout_rounds": [
+    12
+  ],
+  "model_seed": 42,
+  "eligibility": "prior archived week only",
+  "historical_result_availability_proxy": "last league kickoff plus three hours, settled rounds only",
+  "target_schedule": "retrospective fixture assignment and home/away; no realized target score/xG features",
+  "hold_policy_initial_budget_tenths": 1000,
+  "initial_squad": [
+    [
+      52,
+      49
+    ],
+    [
+      53,
+      61
+    ],
+    [
+      596,
+      44
+    ],
+    [
+      68,
+      65
+    ],
+    [
+      79,
+      63
+    ],
+    [
+      1,
+      62
+    ],
+    [
+      4,
+      80
+    ],
+    [
+      58,
+      40
+    ],
+    [
+      138,
+      58
+    ],
+    [
+      257,
+      45
+    ],
+    [
+      374,
+      48
+    ],
+    [
+      411,
+      158
+    ],
+    [
+      115,
+      53
+    ],
+    [
+      124,
+      62
+    ],
+    [
+      31,
+      47
+    ]
+  ],
+  "starting_bank_tenths": 65,
+  "initial_free_transfers": 1,
+  "horizon": 1,
+  "chips": "disabled for all policies",
+  "weights": {
+    "M1": 0.0,
+    "M2": 0.34348647759694656,
+    "M3": 0.11934195742836212,
+    "M4": 0.31593113041724097,
+    "M5": 0.2212404345574502,
+    "M9": 0.0
+  },
+  "candidate_rows": 6562,
+  "missing_target_labels": 0,
+  "skipped_models": {
+    "M6": "one verified prospective lineup capture does not cover the range",
+    "M7": "formation series has no verified publication coverage",
+    "M8": "shared fixtures are not individual duels",
+    "M9_weather": "no archived forecast history for those deadlines"
+  }
+}

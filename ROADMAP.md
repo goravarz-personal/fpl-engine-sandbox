@@ -12,9 +12,9 @@
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
   - Official league rest, verified fixture-code joins and weather adapter are tested. Verified venue mappings and broad matchup coverage remain open.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
-  - Estimation, calibration, simulation, chronological ablation and the deadline event-training join pass controlled tests. Independent outcomes remain open.
+  - Chronological archive tests cover M1–M5, rest-only M9, M10 and event targets. Simple lagged points led on net FPL points. Verified independent outcomes remain open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
-  - A hold-squad benchmark shares the evaluation window. Independent verified data are outstanding.
+  - Exploratory equal-state squad and hold policies ran on GW9–11. Timestamp-verified independent data are outstanding.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
   - GW13 and paired GW14 forecasts are archived. An opt-in idempotent settlement runner is available. Deployment and actual validation remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.

@@ -677,3 +677,22 @@ transfers, chip inventory, allowance rules and capture. The benchmark
 holds transfers at zero and may use the same scoring chips. Each artifact
 binds the initial-state digest. The earlier budget-only GW14 comparison
 is preserved as originally declared.
+
+## Exploratory predictive and squad replay
+
+The supervisor prioritized predictive research at remote commit
+`1645549`. Reproduced the archived output hash comparison and metrics
+byte for byte. Added a lagged-eligibility reconstruction and an automated
+target-mutation leakage test. GW12 archive summary was not finalized, so
+the planned holdout contains three scorable rounds (GW9–11). See the
+research report and CSVs in `experiments/research/chronological-v1`.
+
+The lagged-points policy had 168 net points and the validation-weighted
+ensemble 156 on equal resources. The hold squad had 154. Ensemble player
+RMSE improved from 2.153 to 2.025, without improving the net points goal.
+The weight-3 shrinkage setting selected on validation reduced holdout
+RMSE to 2.116 with worse MAE. No historical superiority or forecast
+calibration is established. No changes were made to frozen forecasts.
+The next test is a predeclared comparison of lagged points, weight-3
+shrinkage and an event/minutes model on common, verified prospective
+origins and an equal-state decision benchmark.
