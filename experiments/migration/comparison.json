@@ -1,0 +1,32 @@
+{
+  "fresh/FPL_rotation_predictions.csv": {
+    "archive_sha256": "ea2a6f74b03b35d994087d78f02f3db6d5028b7c894ff6807a81aee228bc74be",
+    "regenerated_sha256": "ea2a6f74b03b35d994087d78f02f3db6d5028b7c894ff6807a81aee228bc74be",
+    "exact_match": true
+  },
+  "fresh/FPL_deadline_audit.csv": {
+    "archive_sha256": "9e72ae0dd057bd63bb627876f3fed6ef04ce9732d9cbf0031651fe0581bc8ee1",
+    "regenerated_sha256": "9e72ae0dd057bd63bb627876f3fed6ef04ce9732d9cbf0031651fe0581bc8ee1",
+    "exact_match": true
+  },
+  "fresh/FPL_legal_weekly_results.csv": {
+    "archive_sha256": "b01ceafce17519048151d4e8667fb4a0476fc10846a4d1674cbd936359136a1a",
+    "regenerated_sha256": "b01ceafce17519048151d4e8667fb4a0476fc10846a4d1674cbd936359136a1a",
+    "exact_match": true
+  },
+  "fresh/FPL_continuous_results.csv": {
+    "archive_sha256": "43c8525799ddc1d0584385d241fed4eba7eb10597d1ebafdd42c3f0d97a2617d",
+    "regenerated_sha256": "43c8525799ddc1d0584385d241fed4eba7eb10597d1ebafdd42c3f0d97a2617d",
+    "exact_match": true
+  },
+  "archived-predictions/FPL_legal_weekly_results.csv": {
+    "archive_sha256": "b01ceafce17519048151d4e8667fb4a0476fc10846a4d1674cbd936359136a1a",
+    "regenerated_sha256": "b01ceafce17519048151d4e8667fb4a0476fc10846a4d1674cbd936359136a1a",
+    "exact_match": true
+  },
+  "archived-predictions/FPL_continuous_results.csv": {
+    "archive_sha256": "43c8525799ddc1d0584385d241fed4eba7eb10597d1ebafdd42c3f0d97a2617d",
+    "regenerated_sha256": "43c8525799ddc1d0584385d241fed4eba7eb10597d1ebafdd42c3f0d97a2617d",
+    "exact_match": true
+  }
+}

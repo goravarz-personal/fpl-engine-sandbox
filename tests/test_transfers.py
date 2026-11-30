@@ -1,0 +1,58 @@
+import unittest
+
+from fpl_engine.forecast import Forecast, Player
+from fpl_engine.transfers import SquadState, optimize, sale_price
+
+
+class TransferTests(unittest.TestCase):
+    def setUp(self):
+        positions = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        self.forecasts = tuple(
+            Forecast(Player(i, i // 3, position, 52 if i == 2 else 50),
+                     (0 if i == 2 else 1,) * 8)
+            for i, position in enumerate(positions)
+        )
+        self.incoming = Forecast(Player(15, 6, "DEF", 53), (5,) * 8)
+        self.paid = tuple((i, 50) for i in range(15))
+
+    def test_sells_at_realized_price_and_carries_basis_and_hits(self):
+        decision = optimize(
+            self.forecasts + (self.incoming,), SquadState(self.paid, 2, 0), 3,
+        )
+        self.assertEqual(decision.incoming, (15,))
+        self.assertEqual(decision.outgoing, (2,))
+        self.assertEqual(decision.hit_points, 4)
+        self.assertEqual(decision.state.bank_tenths, 0)
+        self.assertEqual(decision.state.free_transfers, 1)
+        self.assertEqual(dict(decision.state.purchase_prices)[15], 53)
+        self.assertEqual(decision.net_expected_points, 41)
+        for lineup in decision.weekly_lineups:
+            self.assertEqual(len(lineup), 11)
+            self.assertIn(15, lineup)
+
+    def test_totals_include_multiple_paid_transfers(self):
+        second = Forecast(Player(16, 6, "MID", 50), (5,) * 8)
+        decision = optimize(
+            self.forecasts + (self.incoming, second), SquadState(self.paid, 2, 0), 3,
+        )
+        self.assertEqual(decision.incoming, (15, 16))
+        self.assertEqual(decision.hit_points, 8)
+        self.assertEqual(decision.net_expected_points, 49)
+
+    def test_budget_blocks_move_and_respects_transfer_cap(self):
+        decision = optimize(
+            self.forecasts + (self.incoming,), SquadState(self.paid, 1, 5), 3,
+        )
+        self.assertEqual(decision.incoming, ())
+        self.assertEqual(decision.state.bank_tenths, 1)
+        self.assertEqual(decision.state.free_transfers, 5)
+
+    def test_preserves_free_transfers_when_scores_are_equal(self):
+        alternative = Forecast(Player(15, 6, "DEF", 50), (1,) * 8)
+        decision = optimize(self.forecasts + (alternative,), SquadState(self.paid, 0, 1), 3)
+        self.assertEqual(decision.incoming, ())
+        self.assertEqual(decision.state.free_transfers, 2)
+
+    def test_sale_price_rounds_down_gains_and_takes_full_loss(self):
+        self.assertEqual(sale_price(50, 53), 51)
+        self.assertEqual(sale_price(50, 47), 47)

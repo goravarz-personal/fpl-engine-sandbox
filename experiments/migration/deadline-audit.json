@@ -1,0 +1,1006 @@
+{
+  "rounds": [
+    {
+      "season": "2025-2026",
+      "week": 1,
+      "deadline": "2025-08-15T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 759,
+      "target_week_new_candidates": null,
+      "previous_candidates_excluded_by_target_week": null,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 2,
+      "deadline": "2025-08-22T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 7,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 3,
+      "deadline": "2025-08-30T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 4,
+      "deadline": "2025-09-13T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 5,
+      "deadline": "2025-09-20T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 6,
+      "deadline": "2025-09-27T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 7,
+      "deadline": "2025-10-03T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 8,
+      "deadline": "2025-10-18T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 9,
+      "deadline": "2025-10-24T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 10,
+      "deadline": "2025-11-01T13:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 11,
+      "deadline": "2025-11-08T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 752,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 12,
+      "deadline": "2025-11-22T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 755,
+      "target_week_new_candidates": 3,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 13,
+      "deadline": "2025-11-29T13:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 755,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 14,
+      "deadline": "2025-12-02T18:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 758,
+      "target_week_new_candidates": 3,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 15,
+      "deadline": "2025-12-06T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 759,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 16,
+      "deadline": "2025-12-13T13:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 760,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 17,
+      "deadline": "2025-12-20T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 770,
+      "target_week_new_candidates": 10,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 18,
+      "deadline": "2025-12-26T18:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 775,
+      "target_week_new_candidates": 5,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 19,
+      "deadline": "2025-12-30T18:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 780,
+      "target_week_new_candidates": 5,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 20,
+      "deadline": "2026-01-03T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 790,
+      "target_week_new_candidates": 10,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 21,
+      "deadline": "2026-01-06T18:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 796,
+      "target_week_new_candidates": 6,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 22,
+      "deadline": "2026-01-17T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 802,
+      "target_week_new_candidates": 6,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 23,
+      "deadline": "2026-01-24T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 808,
+      "target_week_new_candidates": 6,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 24,
+      "deadline": "2026-01-31T13:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 817,
+      "target_week_new_candidates": 9,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 25,
+      "deadline": "2026-02-06T18:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 817,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 26,
+      "deadline": "2026-02-10T18:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 817,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 11,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 27,
+      "deadline": "2026-02-21T13:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 818,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 28,
+      "deadline": "2026-02-27T18:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 819,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 29,
+      "deadline": "2026-03-03T18:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 820,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 30,
+      "deadline": "2026-03-14T13:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 822,
+      "target_week_new_candidates": 2,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 31,
+      "deadline": "2026-03-20T18:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 825,
+      "target_week_new_candidates": 3,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 8,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 32,
+      "deadline": "2026-04-10T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 826,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 33,
+      "deadline": "2026-04-18T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 829,
+      "target_week_new_candidates": 3,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 13,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 34,
+      "deadline": "2026-04-24T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 830,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 7,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 35,
+      "deadline": "2026-05-01T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 832,
+      "target_week_new_candidates": 2,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 36,
+      "deadline": "2026-05-09T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 838,
+      "target_week_new_candidates": 6,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 11,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 37,
+      "deadline": "2026-05-15T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 840,
+      "target_week_new_candidates": 2,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2025-2026",
+      "week": 38,
+      "deadline": "2026-05-24T13:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2025-08-17T04:46:20.565427+00:00",
+      "candidate_rows": 841,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 1,
+      "deadline": "2026-08-21T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 610,
+      "target_week_new_candidates": null,
+      "previous_candidates_excluded_by_target_week": null,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 2,
+      "deadline": "2026-08-28T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 626,
+      "target_week_new_candidates": 16,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 3,
+      "deadline": "2026-09-04T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 654,
+      "target_week_new_candidates": 28,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 4,
+      "deadline": "2026-09-12T12:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 659,
+      "target_week_new_candidates": 5,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 5,
+      "deadline": "2026-09-18T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 667,
+      "target_week_new_candidates": 8,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 6,
+      "deadline": "2026-10-10T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 667,
+      "target_week_new_candidates": 0,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 7,
+      "deadline": "2026-10-17T10:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 668,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 8,
+      "deadline": "2026-10-23T17:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 669,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 9,
+      "deadline": "2026-10-31T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 670,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 10,
+      "deadline": "2026-11-06T18:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 672,
+      "target_week_new_candidates": 2,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 11,
+      "deadline": "2026-11-21T11:00:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 674,
+      "target_week_new_candidates": 2,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    },
+    {
+      "season": "2026-2027",
+      "week": 12,
+      "deadline": "2026-11-27T18:30:00+00:00",
+      "gameweek_summary_snapshot_time": "2026-07-23T15:00:09.957449+00:00",
+      "candidate_rows": 675,
+      "target_week_new_candidates": 1,
+      "previous_candidates_excluded_by_target_week": 0,
+      "duplicate_stats_ids": 0,
+      "duplicate_player_ids": 0,
+      "league_matches": 10,
+      "duplicate_league_match_ids": 0,
+      "missing_league_kickoffs": 0,
+      "league_kickoffs_before_deadline": 0,
+      "capture_columns": {
+        "player_stats": [],
+        "player_identity": [],
+        "fixture_schedule": []
+      }
+    }
+  ],
+  "historical_forecast_eligible": false,
+  "reason": "The bundle does not establish predeadline versions of player identity, prices, availability or fixture allocations. The event summary snapshot date applies to the summary. Realized kickoff order cannot prove fixture publication time."
+}

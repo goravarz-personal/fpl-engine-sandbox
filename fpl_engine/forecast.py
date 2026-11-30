@@ -1,0 +1,117 @@
+"""A fixture-count baseline driven by explicit, point-in-time inputs."""
+
+from dataclasses import dataclass
+from datetime import datetime
+from statistics import mean
+
+HORIZONS = (3, 5, 6, 8)
+
+
+@dataclass(frozen=True)
+class Player:
+    player_id: int
+    club: int
+    position: str
+    price_tenths: int
+
+
+@dataclass(frozen=True)
+class Fixture:
+    fixture_id: int
+    week: int
+    home: int
+    away: int
+
+
+@dataclass(frozen=True)
+class Observation:
+    player_id: int
+    position: str
+    fixture_id: int
+    week: int
+    points: int
+    available_at: datetime
+
+
+@dataclass(frozen=True)
+class Forecast:
+    player: Player
+    weekly_points: tuple[float | None, ...]
+
+    @property
+    def horizon_points(self) -> dict[int, float | None]:
+        return {
+            horizon: (
+                None if None in self.weekly_points[:horizon]
+                else sum(self.weekly_points[:horizon])
+            )
+            for horizon in HORIZONS
+        }
+
+
+def before_deadline(observed: datetime, deadline: datetime) -> bool:
+    if observed.utcoffset() is None or deadline.utcoffset() is None:
+        raise ValueError("Availability times and deadlines require explicit time zones")
+    return observed < deadline
+
+
+def forecast(
+    *,
+    start_week: int,
+    deadline: datetime,
+    players_captured_at: datetime,
+    fixtures_captured_at: datetime,
+    players: tuple[Player, ...],
+    fixtures: tuple[Fixture, ...],
+    covered_weeks: frozenset[int],
+    history: tuple[Observation, ...],
+) -> tuple[Forecast, ...]:
+    """Forecast one season using snapshot eligibility and prior points per fixture.
+
+    The caller supplies players and the fixture schedule from verified captures.
+    History must include observed zero-point appearances and nonappearances where
+    available. A covered week with no fixture for a club is a blank. Estimates
+    with no player or position evidence are missing except in blanks.
+    """
+    if not (
+        before_deadline(players_captured_at, deadline)
+        and before_deadline(fixtures_captured_at, deadline)
+    ):
+        raise ValueError("Player and fixture captures must strictly precede the deadline")
+    weeks = range(start_week, start_week + max(HORIZONS))
+    if not set(weeks) <= covered_weeks:
+        raise ValueError("Fixture capture must cover the complete forecast horizon")
+    if len({player.player_id for player in players}) != len(players):
+        raise ValueError("Duplicate player in eligibility snapshot")
+    if len({fixture.fixture_id for fixture in fixtures}) != len(fixtures):
+        raise ValueError("Duplicate fixture in schedule")
+
+    player_points: dict[int, list[int]] = {}
+    position_points: dict[str, list[int]] = {}
+    seen = set()
+    for row in history:
+        if row.week >= start_week or not before_deadline(row.available_at, deadline):
+            continue
+        key = (row.player_id, row.fixture_id)
+        if key in seen:
+            raise ValueError("Duplicate available historical player-fixture")
+        seen.add(key)
+        player_points.setdefault(row.player_id, []).append(row.points)
+        position_points.setdefault(row.position, []).append(row.points)
+
+    match_counts: dict[tuple[int, int], int] = {}
+    for fixture in fixtures:
+        for club in (fixture.home, fixture.away):
+            key = (club, fixture.week)
+            match_counts[key] = match_counts.get(key, 0) + 1
+
+    results = []
+    for player in players:
+        observations = player_points.get(player.player_id) or position_points.get(player.position)
+        rate = mean(observations) if observations else None
+        weekly = []
+        for week in weeks:
+            matches = match_counts.get((player.club, week), 0)
+            weekly.append(0.0 if matches == 0 else None if rate is None else rate * matches)
+        results.append(Forecast(player, tuple(weekly)))
+    return tuple(results)

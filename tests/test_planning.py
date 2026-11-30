@@ -1,0 +1,79 @@
+import unittest
+from datetime import datetime, timedelta, timezone
+
+from fpl_engine.forecast import Fixture, Forecast, Observation, Player
+from fpl_engine.planning import plan_deadline, plan_sequence
+from fpl_engine.transfers import SquadState
+
+
+class PlanningTests(unittest.TestCase):
+    def setUp(self):
+        positions = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        self.players = tuple(
+            Player(i, i // 3, position, 49 if 3 <= i < 7 else 50) for i, position in enumerate(positions)
+        ) + (Player(15, 5, "DEF", 50),)
+        self.state = SquadState(tuple((i, 50) for i in range(15)), 0, 1)
+
+    def test_moves_at_different_deadlines_and_compares_supported_horizons(self):
+        forecasts = tuple(
+            Forecast(player, (1,) * 8) for player in self.players
+        )
+        forecasts = forecasts[:-1] + (Forecast(self.players[-1], (1, 8, 1, 1, 1, 1, 1, 1)),)
+        forecasts = forecasts[:2] + (
+            Forecast(self.players[2], (5, 0, 9, 9, 9, 9, 9, 9)),
+        ) + forecasts[3:]
+        for horizon in (1, 3, 5, 6, 8):
+            with self.subTest(horizon=horizon):
+                result = plan_sequence(forecasts, self.state, horizon)
+                self.assertEqual(len(result.weeks), horizon)
+                self.assertEqual(result.weeks[0].incoming, ())
+                self.assertEqual(result.net_expected_points,
+                                 sum(week.net_expected_points for week in result.weeks))
+                if horizon >= 3:
+                    self.assertEqual(result.weeks[1].incoming, (15,))
+                    self.assertEqual(result.weeks[2].incoming, (2,))
+                    self.assertEqual(result.weeks[2].hit_points, 0)
+
+    def test_uses_predeadline_universe_only(self):
+        deadline = datetime(2026, 11, 27, 18, 30, tzinfo=timezone.utc)
+        capture = deadline - timedelta(hours=1)
+        history = tuple(
+            Observation(p.player_id, p.position, 1, 11, 1, capture) for p in self.players
+        ) + (Observation(99, "DEF", 2, 12, 99, deadline),)
+        inputs = {
+            "start_week": 12,
+            "deadline": deadline,
+            "players_captured_at": capture,
+            "fixtures_captured_at": capture,
+            "players": self.players,
+            "fixtures": (Fixture(1, 12, 0, 1),),
+            "covered_weeks": frozenset(range(12, 20)),
+            "history": history,
+        }
+        result = plan_deadline(self.state, 1, **inputs)
+        self.assertEqual(result.weeks[0].incoming, ())
+        self.assertNotIn(99, result.weeks[0].weekly_lineups[0])
+        with self.assertRaisesRegex(ValueError, "strictly precede"):
+            plan_deadline(self.state, 1, **(inputs | {"players_captured_at": deadline}))
+
+    def test_horizon_comparison_settles_labels_after_choosing_the_xi(self):
+        from fpl_engine.evaluation import DeadlineSnapshot, EvaluationRound, compare_horizons
+
+        deadline = datetime(2026, 11, 27, 18, 30, tzinfo=timezone.utc)
+        capture = deadline - timedelta(hours=1)
+        snapshot = DeadlineSnapshot(
+            12, deadline, capture, capture, self.players, (Fixture(1, 12, 0, 1),),
+            frozenset(range(12, 20)),
+            tuple(Observation(p.player_id, p.position, 2, 11, 1, capture)
+                  for p in self.players),
+        )
+        labels = dict.fromkeys((p.player_id for p in self.players), 2)
+        scores = compare_horizons((EvaluationRound(snapshot, labels),), self.state)
+        modified = compare_horizons(
+            (EvaluationRound(snapshot, {**labels, 15: 99}),), self.state,
+        )
+        self.assertEqual(tuple(scores), (1, 3, 5, 6, 8))
+        self.assertEqual(scores, modified)
+        self.assertTrue(all(entries[0].net_xi_points == 22 for entries in scores.values()))
+        with self.assertRaisesRegex(ValueError, "Missing realized outcomes"):
+            compare_horizons((EvaluationRound(snapshot, {}),), self.state)

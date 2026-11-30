@@ -1,0 +1,185 @@
+# Progress
+
+Development branch: `dev/fpl-migration-audit`. GitHub `main` at `1d2a95f`
+contains the three original parts. The prior migration tooling commit
+`5a03c0f` is preserved. The checkpoint commit can be located with
+`git log -1 --oneline -- PROGRESS.md`.
+
+## Completed and verified
+
+- Concatenated parts 00, 01 and 02. The 45,559,159-byte ZIP has SHA-256
+  `47bdf58b35133217ebd8fd57445c023b7013c6cdb296c4fb3ad85bb516999614`.
+  Both archives passed `unzip -t`. The extracted originals are kept under
+  `artifacts/migration/legacy`. The [inventory](experiments/migration/inventory.json)
+  records the original files and hashes.
+- Ran the five legacy scripts in isolated output directories. The runner
+  relocates `/mnt/data/` in staged copies and leaves originals intact.
+  The four regenerated CSVs were byte-identical. Both optimizers also
+  reproduced their archived results when fed the original predictions.
+  See the [hash comparison](experiments/migration/comparison.json),
+  [runtime versions](experiments/migration/runtime.json) and
+  [metrics](experiments/migration/metrics.json).
+- Audited 50 gameweeks and 500 Premier League fixtures across 2025/26 and
+  2026/27. There were no duplicate per-week player IDs or league fixture IDs,
+  missing league kickoffs, or league kickoffs ahead of their gameweek deadline
+  in these exports. These tests check integrity of realized records. The
+  [audit output](experiments/migration/deadline-audit.json) records the
+  per-week evidence.
+
+## Deadline findings
+
+- The legacy model creates the prediction universe by joining target-week
+  rows with previous-week rows. In 2025/26, the target-week identity/stat
+  intersection added 89 candidates and removed 7 relative to the preceding
+  week, summed over transitions. In 2026/27 it added 65 and removed zero.
+  New candidates are excluded by the inner join even when they could have
+  been available at the deadline. A target-week export is insufficient
+  evidence of eligibility.
+- The legacy fixture features use the target round's realized fixture
+  grouping and home/away assignments. They have no versioned publication
+  timestamps. The summary `snapshot_time` repeats across rounds and
+  describes the summary file. It does not timestamp the separate fixture or
+  player files. The archive cannot certify player availability, team, price,
+  FPL projections, or fixture allocation at historical deadlines.
+- Prior-GW outcomes feed rolling player and team features. The exported
+  kickoff order is consistent with the windows in the legacy audit, but
+  results, corrections and features still need availability timestamps
+  before entering a point-in-time backtest.
+- The workbook contains reported manager scores, proposed picks and a
+  transfer ledger. The archive lacks authenticated team history and
+  deadline captures to verify them independently.
+
+## Partial next milestone
+
+The point-in-time fixture-count baseline supports 3, 5, 6 and 8 gameweeks
+with strict timestamp gating for data declared by the caller, a verified
+schedule coverage requirement, and explicit unknown scores. It uses
+historical mean points per fixture with an empirical position fallback.
+It does not reconstruct provenance or ingest the legacy archive as a live
+forecast input.
+
+The rolling MILP selects today's transfers and models legal XIs over a
+fixed post-transfer squad. It tracks integer prices, sale proceeds, bank,
+purchase basis, hits and free transfers. It assumes current prices and a
+fixed squad over each evaluation horizon, reoptimizing at the next deadline
+when called with updated inputs. It needs complete prices for owned players.
+It still needs an input adapter, full-season behavior, future transfer
+planning and meaningful historical validation. Captaincy, autosubs, chips
+and subsequent roadmap stages remain open.
+
+## Resume here
+
+1. Obtain source-verified predeadline snapshots of the eligible player list,
+   clubs, positions, buy prices and availability, plus fixture schedules as
+   published at each deadline. For each raw capture retain its UTC
+   availability, provenance and digest. Obtain point-in-time prior results
+   for training and separately source manager history if used for comparison.
+   Keep the archived replay as a diagnostic.
+2. Map those captures to `fpl_engine.forecast` and add tests that verify
+   publication timestamps and full fixture coverage from the raw artifacts.
+   Verify data availability before emitting historical forecasts.
+3. Evaluate the baseline and rolling optimizer against simple policies on
+   a verified chronological dataset. Extend the solver for future transfers,
+   end-of-season horizons, and owned players missing from the buy pool.
+   Then continue in roadmap order through scoring rules, feature modeling,
+   independent holdouts and a production dry run that freezes forecasts
+   before deadlines. Live validation requires subsequent match results.
+
+Reproduction commands are in the [README](README.md). Forecast and solver
+tests use synthetic cases. No independently validated historical
+performance, untouched holdout, or prospective predictions exist yet.
+
+## Candidate source for resuming
+
+The workbook's PL Catalogue links are reachable as of this checkpoint.
+The current `players.csv`, `fixtures.csv` and `gws/merged_gw.csv`
+had no explicit capture timestamp columns. The read-only checkout at
+`/workspace/scratch/fpl-catalogue-source` contains versioned 2026/27
+exports and manifests. Commit `34243e11a6037bb8d4c84f52fdbc8995a8852d1e`
+has a Git committer timestamp of 25 November 2026 at 09:10:48 UTC,
+and its manifest lists 380 fixtures and completed data through GW11.
+The manifest's export timestamp has no UTC offset and the commit is
+unsigned. The GitHub commits API request was denied by the network
+proxy. Resolve the source clock, upstream collection semantics and
+version availability before adopting it. Treat older refresh coverage
+and full-week eligibility as open checks.
+
+## Multi-deadline planning checkpoint
+
+The planner calls the timestamp-gated forecaster and uses the resulting
+player snapshot as the complete buy universe. A target-week result cannot add
+a player or affect a projected score. For each simulated deadline, the search
+carries the previous squad, bank, paid prices, and free transfers forward.
+It considers hold, free-only and paid alternatives and prunes with a
+configurable beam. Market prices and eligibility are frozen at the planning
+origin. The search does not certify global optimality or model future market
+changes. The first move can be replanned with the next real capture.
+
+`python -m unittest discover -s tests -v` passed 12 tests. On one
+controlled schedule the planner waits, buys a defender in step two, then
+rebuys the original defender in step three. The test exercises planning
+windows of 1, 3, 5, 6 and 8 on identical inputs; no historical comparison
+was run. Locate the implementation commit with
+`git log -1 --oneline -- fpl_engine/planning.py`.
+
+The Git push succeeded. GitHub API calls for draft PR creation and Actions
+listing returned Forbidden. Repository PR and Actions pages returned HTTP
+404 in the workspace. Hosted CI and draft PR creation remain unverified.
+
+## Scoring and chip-state checkpoint
+
+Added gameweek-wide scoring with ordered outfield autosubs, goalkeeper
+replacement, formation limits, captain and vice fallback, hits, bench boost,
+and triple captain. Dedicated captain selection maximizes expected captain
+bonus from caller-supplied joint player scenarios. No production scenario
+generator feeds it yet. Added configurable chip availability windows,
+wildcard persistence, and Free Hit squad and bank restoration. Season-specific
+rule sourcing, special transfer allowances, and choosing chips inside the
+planner remain open.
+
+The pinned virtual environment passed 18 tests, including double and blank
+fixture counting, a legal autosub formation, the zero-point appearance rule,
+captain scenario selection and chip persistence. These are controlled cases.
+Production rule acceptance and historical evaluation remain pending. Find the
+implementation commit with `git log -1 --oneline -- fpl_engine/scoring.py`.
+
+Next exact task is to obtain a trustworthy first-availability record for the
+PL Catalogue export commits (or another timestamped source), archive the raw
+player/fixture captures with digests, and admit only verified snapshots to a
+chronological horizon comparison. In parallel, extend chip policy using
+official rules for each scored season and integrate selection into planning.
+
+## Horizon comparison harness checkpoint
+
+The chronological comparison uses one initial state and common deadlines,
+rules and realized points for 1, 3, 5, 6 and 8 GW policies. It computes every
+week's decisions from the eligible snapshot before accessing that week's
+scoring labels. It commits only the first move in each proposed sequence
+and replans at the next capture. It currently settles starting-XI points
+minus hits only. Captaincy, autosubs and chips have standalone tests and
+are pending integration into this comparison.
+
+The pinned environment passed 19 tests. Controlled horizon inputs produced
+22 net XI points for each horizon. An unselected player's counterfactual
+target score did not change the choices or scores. No historical policies
+were ranked. Find the implementation commit with
+`git log -1 --oneline -- fpl_engine/evaluation.py`.
+
+The [PL Catalogue candidate manifest](experiments/migration/pl-catalogue-candidate.json)
+records hashes for the exact version of the source files. Its first verified
+availability remains unknown. Next, corroborate publication with an
+independent timestamp, acquire additional deadline coverage and verify the
+input adapter against raw captures before running the historical harness.
+
+GitHub's public page for the candidate PL Catalogue commit returned HTTP
+200 and embedded the same committer date with `pushedDate: null`. The public
+Actions page returned HTTP 200 but exposed no workflow run link to corroborate
+the revision. Official FPL and Premier League rule-page requests returned a
+proxy 403, so no season constants were inferred from those requests.
+
+The current branch's local workflow equivalents passed in the pinned
+environment. The reconstructed archive passed `unzip -t`, the regenerated
+inventory and audit were byte-identical to the committed evidence, and
+`pip check` passed. The hosted Actions API remains inaccessible from this
+workspace. Publish the prepared draft PR through an authenticated GitHub
+session when available, then inspect its hosted check results.
