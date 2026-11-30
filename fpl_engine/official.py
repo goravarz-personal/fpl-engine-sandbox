@@ -29,19 +29,10 @@ class OfficialFeed:
         captures = {}
 
         def read(key, endpoint):
-            url = API + endpoint
-            request = Request(url, headers={"Accept": "application/json"}, method="GET")
-            with client.open(request, timeout=15) as response:
-                if response.status != 200 or response.headers.get_content_type() != "application/json":
-                    raise ValueError(f"Invalid official FPL response for {key}")
-                payload = response.read(MAX_PAYLOAD + 1)
-            received = datetime.now(timezone.utc)
-            if len(payload) > MAX_PAYLOAD or not before_deadline(received, deadline):
-                raise ValueError(f"Official {key} response exceeded its size limit or deadline")
-            digest = sha256(payload).hexdigest()
-            captures[key] = payload, CaptureEvidence(
-                url, digest, digest, received, received, "Public FPL HTTPS receipt",
-            )
+            payload, evidence = read_public(client, endpoint)
+            if not before_deadline(evidence.available_at, deadline):
+                raise ValueError(f"Official {key} response arrived after the deadline")
+            captures[key] = payload, evidence
             return json.loads(payload)
 
         def normalize(key, payload, parents):
@@ -107,3 +98,63 @@ class OfficialFeed:
         normalize("fixtures", {"covered_weeks": sorted(events), "fixtures": fixtures}, ["raw_fixtures", "raw_bootstrap"])
         normalize("history", {"through_week": week - 1, "observations": history}, parents)
         return captures
+
+
+def read_public(client, endpoint: str) -> tuple[bytes, CaptureEvidence]:
+    url = API + endpoint
+    request = Request(url, headers={"Accept": "application/json"}, method="GET")
+    with client.open(request, timeout=15) as response:
+        if response.status != 200 or response.headers.get_content_type() != "application/json":
+            raise ValueError(f"Invalid official FPL response for {endpoint}")
+        payload = response.read(MAX_PAYLOAD + 1)
+    received = datetime.now(timezone.utc)
+    if len(payload) > MAX_PAYLOAD:
+        raise ValueError(f"Official response exceeded the size limit for {endpoint}")
+    digest = sha256(payload).hexdigest()
+    return payload, CaptureEvidence(
+        url, digest, digest, received, received, "Public FPL HTTPS receipt",
+    )
+
+
+def official_outcomes(recommendation: dict, players_payload: bytes):
+    """Collect settled scores using roles from the digest-bound deadline capture."""
+    if sha256(players_payload).hexdigest() not in recommendation["input_digests"]:
+        raise ValueError("Player snapshot is not bound to the recommendation")
+    players = json.loads(players_payload)
+    week, season = recommendation["week"], recommendation["season"]
+    if players["week"] != week or players["season"] != season:
+        raise ValueError("Player snapshot season or gameweek mismatch")
+    deadline = datetime.fromisoformat(recommendation["deadline"])
+    if not before_deadline(deadline, datetime.now(timezone.utc)):
+        raise ValueError("Official audit requires an elapsed deadline")
+    client = build_opener(NoRedirect())
+    bootstrap = read_public(client, "bootstrap-static/")
+    events = {row["id"]: row for row in json.loads(bootstrap[0])["events"]}
+    start = datetime.fromisoformat(events[1]["deadline_time"]).year
+    if season != f"{start}-{(start + 1) % 100:02d}" or week not in events:
+        raise ValueError("Official feed no longer serves the recommendation season and week")
+    event = events[week]
+    if datetime.fromisoformat(event["deadline_time"]) != deadline:
+        raise ValueError("Official event and recommendation deadlines differ")
+    if not (event["finished"] and event["data_checked"]):
+        raise ValueError("Official event has not finalized")
+    live = read_public(client, f"event/{week}/live/")
+    positions = {row["player_id"]: row["position"] for row in players["players"]}
+    needed = set(recommendation["starters"] + recommendation["bench"])
+    outcomes = {}
+    for row in json.loads(live[0])["elements"]:
+        player = row["id"]
+        if player not in needed:
+            continue
+        if player in outcomes:
+            raise ValueError("Duplicate official player outcome")
+        stats = row["stats"]
+        outcomes[player] = {
+            "player_id": player, "position": positions[player], "points": stats["total_points"],
+            "appeared": any(stats[name] > 0 for name in ("minutes", "yellow_cards", "red_cards")),
+        }
+    if needed != outcomes.keys():
+        raise ValueError("Official results are missing recommended player outcomes")
+    labels = {"season": season, "week": week, "finalized_at": live[1].available_at.isoformat(),
+              "players": [outcomes[player] for player in sorted(outcomes)]}
+    return labels, {"bootstrap": bootstrap, "event": live}

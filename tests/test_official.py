@@ -65,3 +65,33 @@ class OfficialFeedTests(unittest.TestCase):
             opener.return_value.open.side_effect = list(self.responses())
             with self.assertRaisesRegex(ValueError, "does not match the official"):
                 OfficialFeed().capture(self.season, 2, self.deadline + timedelta(minutes=1))
+
+    def test_collects_settled_result_with_deadline_positions_and_digest(self):
+        from hashlib import sha256
+
+        from fpl_engine.official import official_outcomes
+
+        elapsed = self.deadline - timedelta(hours=2)
+        self.bootstrap["events"][1].update(deadline_time=elapsed.isoformat(),
+                                           finished=True, data_checked=True)
+        self.live["elements"][0]["stats"] = {
+            "total_points": -1, "minutes": 0, "yellow_cards": 0, "red_cards": 1,
+        }
+        players = json.dumps({"season": self.season, "week": 2,
+                              "players": [{"player_id": 10, "position": "FWD"}]}).encode()
+        recommendation = {"season": self.season, "week": 2, "deadline": elapsed.isoformat(),
+                          "starters": [10], "bench": [], "input_digests": [sha256(players).hexdigest()]}
+        with patch("fpl_engine.official.build_opener") as opener:
+            bootstrap, _, live = self.responses()
+            opener.return_value.open.side_effect = [bootstrap, live]
+            labels, receipts = official_outcomes(recommendation, players)
+            self.assertEqual(labels["players"],
+                             [{"player_id": 10, "position": "FWD", "points": -1, "appeared": True}])
+            self.assertIn("event", receipts)
+            with self.assertRaisesRegex(ValueError, "not bound"):
+                official_outcomes(recommendation, players + b" ")
+            self.bootstrap["events"][1]["data_checked"] = False
+            bootstrap, _, _ = self.responses()
+            opener.return_value.open.side_effect = [bootstrap]
+            with self.assertRaisesRegex(ValueError, "not finalized"):
+                official_outcomes(recommendation, players)

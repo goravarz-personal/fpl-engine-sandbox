@@ -97,3 +97,14 @@ alongside normalized captures. Set `history_weeks` to a value from 1
 through 8 to change the recent result window. The execution environment
 must allow `fantasy.premierleague.com`. Unassigned fixture dates fail
 closed, because a projected blank cannot be verified in that case.
+
+After the official event is finished and checked, collect its finalized
+read-only results and preserve the returned digest independently:
+
+```sh
+python -m fpl_engine collect-outcomes recommendation.json RECOMMENDATION_SHA256 captures/players.json finalized
+```
+
+This writes the official source responses and receipt metadata alongside
+`finalized/outcomes.json`. It uses the deadline capture's player positions.
+Add the output paths and digests to the audit manifest and run `report`.

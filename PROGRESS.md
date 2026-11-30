@@ -455,3 +455,18 @@ The live bootstrap probe returned a proxy 403. To run prospectively,
 allow `fantasy.premierleague.com` in the execution environment, retain
 receipts independently and supply the verified deadline, season rule
 profile and squad. No API credential is required for the public adapter.
+
+## Official finalized outcomes
+
+The `collect-outcomes` command reads the public event only after its
+official deadline and after FPL marks the round finished and checked.
+It binds positions to the retained predeadline snapshot, verifies all
+recommended players are present, and records raw postdeadline responses
+alongside normalized outcomes. A controlled test verifies that a red
+card at zero minutes still counts as an appearance and that unfinalized
+and altered inputs are refused. All 46 tests passed.
+
+Next real run requires outbound HTTPS to `fantasy.premierleague.com`
+or an approved external read-only provider, verified season rules and
+a legal initial squad. After forecasting, independently retain the
+recommendation digest and wait for the official event to finalize.

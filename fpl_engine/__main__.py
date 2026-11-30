@@ -10,7 +10,7 @@ from urllib.error import URLError
 
 from fpl_engine.chips import Allowance, Chip, ChipRules, ChipState, SeasonRules
 from fpl_engine.live import LiveFeed, freeze_live_plan
-from fpl_engine.official import OfficialFeed
+from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.scoring import Outcome
 from fpl_engine.transfers import SquadState
@@ -61,6 +61,22 @@ def plan(config: Path, output: Path, captures: Path) -> dict:
     return {"recommendation": str(output), "sha256": digest}
 
 
+def collect(recommendation: Path, digest: str, players: Path, directory: Path) -> dict:
+    record = read_frozen(recommendation, digest)
+    labels, raw = official_outcomes(record, players.read_bytes())
+    directory.mkdir()
+    receipts = {}
+    for name, (data, evidence) in raw.items():
+        (directory / f"{name}.json").write_bytes(data)
+        receipts[name] = {"source": evidence.source, "sha256": evidence.digest,
+                          "received_at": evidence.available_at.isoformat()}
+    (directory / "receipts.json").write_text(json.dumps(receipts, indent=2) + "\n")
+    output = directory / "outcomes.json"
+    payload = (json.dumps(labels, sort_keys=True, indent=2) + "\n").encode()
+    output.write_bytes(payload)
+    return {"outcomes": str(output), "sha256": sha256(payload).hexdigest()}
+
+
 def report(manifest: Path, as_of: datetime) -> dict:
     entries = []
     for row in read_json(manifest)["weeks"]:
@@ -91,6 +107,11 @@ def main() -> None:
     prospective.add_argument("config", type=Path)
     prospective.add_argument("output", type=Path)
     prospective.add_argument("captures", type=Path)
+    official = commands.add_parser("collect-outcomes", help="read finalized public FPL results")
+    official.add_argument("recommendation", type=Path)
+    official.add_argument("digest")
+    official.add_argument("players", type=Path)
+    official.add_argument("output", type=Path)
     audit = commands.add_parser("report", help="score recommendations against finalized outcomes")
     audit.add_argument("manifest", type=Path)
     audit.add_argument("--as-of", type=parse_time)
@@ -98,6 +119,8 @@ def main() -> None:
     try:
         if args.command == "plan":
             result = plan(args.config, args.output, args.captures)
+        elif args.command == "collect-outcomes":
+            result = collect(args.recommendation, args.digest, args.players, args.output)
         else:
             result = report(args.manifest, args.as_of or datetime.now(timezone.utc))
     except URLError:
