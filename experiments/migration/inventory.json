@@ -1,0 +1,71 @@
+{
+  "archive_sha256": "47bdf58b35133217ebd8fd57445c023b7013c6cdb296c4fb3ad85bb516999614",
+  "members": [
+    {
+      "index": 0,
+      "path": "FPL-Core-Insights-main.zip",
+      "bytes": 45077985,
+      "sha256": "b89dc7aed563acac7f9183de8be815e73e0458e961ee77a6cf7a820f1825181c"
+    },
+    {
+      "index": 1,
+      "path": "FPL_continuous.py",
+      "bytes": 2711,
+      "sha256": "56d0025c480408fb5d902c36837fd1bddab7b23f9a84bbb53b3385ed0b579106"
+    },
+    {
+      "index": 2,
+      "path": "FPL_deadline_audit.py",
+      "bytes": 1669,
+      "sha256": "bbbdbb42a8c9d4f5749e39c5a4525f6ea463deb8891ad291b9ed0cded4743a82"
+    },
+    {
+      "index": 3,
+      "path": "FPL_legal_weekly.py",
+      "bytes": 1852,
+      "sha256": "ffa37bb4309cc8b262919ac107a738f056794197caef545f09f7e9b065beb9c4"
+    },
+    {
+      "index": 4,
+      "path": "FPL_model_backtest.py",
+      "bytes": 3410,
+      "sha256": "9282c80d832df0488134a8fe4a0392b01e357b308b49c82fdf650d69da350dff"
+    },
+    {
+      "index": 5,
+      "path": "FPL_rotation_hybrid.py",
+      "bytes": 2114,
+      "sha256": "6ee504e1cfa89957eccbb1e1a9494a7ca14cc5fffad54415d7ecb63a6619d3a1"
+    },
+    {
+      "index": 6,
+      "path": "FPL_continuous_results.csv",
+      "bytes": 9062,
+      "sha256": "43c8525799ddc1d0584385d241fed4eba7eb10597d1ebafdd42c3f0d97a2617d"
+    },
+    {
+      "index": 7,
+      "path": "FPL_deadline_audit.csv",
+      "bytes": 6526,
+      "sha256": "9e72ae0dd057bd63bb627876f3fed6ef04ce9732d9cbf0031651fe0581bc8ee1"
+    },
+    {
+      "index": 8,
+      "path": "FPL_legal_weekly_results.csv",
+      "bytes": 12100,
+      "sha256": "b01ceafce17519048151d4e8667fb4a0476fc10846a4d1674cbd936359136a1a"
+    },
+    {
+      "index": 9,
+      "path": "FPL_rotation_predictions.csv",
+      "bytes": 2321823,
+      "sha256": "ea2a6f74b03b35d994087d78f02f3db6d5028b7c894ff6807a81aee228bc74be"
+    },
+    {
+      "index": 10,
+      "path": "FPL_season_dashboard.xlsx",
+      "bytes": 11663,
+      "sha256": "f962da97b5a305462e8b260c17d1059fab5986d3c96d22926454357138081592"
+    }
+  ]
+}

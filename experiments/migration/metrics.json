@@ -1,0 +1,77 @@
+{
+  "classification": "Legacy diagnostic replay with unverified forecast-time inputs",
+  "scored_rounds": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "prediction_rows": 7236,
+  "prediction_metrics": {
+    "M5": {
+      "mae": 1.1410486181043589,
+      "rmse": 2.085670799138646
+    },
+    "M6R": {
+      "mae": 1.133088205173127,
+      "rmse": 2.0614535214146144
+    },
+    "M7T": {
+      "mae": 1.1486867186047092,
+      "rmse": 2.081891745888584
+    },
+    "blend": {
+      "mae": 1.1322912308667863,
+      "rmse": 2.0593361774332406
+    }
+  },
+  "weekly_reset_totals": {
+    "M5": {
+      "points": 586,
+      "bonus": 50,
+      "total": 636
+    },
+    "M6R": {
+      "points": 580,
+      "bonus": 54,
+      "total": 634
+    },
+    "M7T": {
+      "points": 565,
+      "bonus": 79,
+      "total": 644
+    },
+    "blend": {
+      "points": 617,
+      "bonus": 61,
+      "total": 678
+    }
+  },
+  "continuous_totals": {
+    "banked": {
+      "points": 531,
+      "hit": 0,
+      "net": 531,
+      "transfers": 11
+    },
+    "hits": {
+      "points": 531,
+      "hit": 0,
+      "net": 531,
+      "transfers": 11
+    },
+    "one_free": {
+      "points": 545,
+      "hit": 0,
+      "net": 545,
+      "transfers": 10
+    }
+  }
+}

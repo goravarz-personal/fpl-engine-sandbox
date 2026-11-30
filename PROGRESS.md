@@ -1,41 +1,90 @@
 # Progress
 
-Base commit is `fec29e9` on GitHub `main`. Development branch is
-`dev/fpl-migration-audit`.
+Development branch: `dev/fpl-migration-audit`. GitHub `main` at `1d2a95f`
+contains the three original parts. The prior migration tooling commit
+`5a03c0f` is preserved. The checkpoint commit can be located with
+`git log -1 --oneline -- PROGRESS.md`.
 
-The first roadmap item is blocked on `FPL_migration_bundle.zip`. The archive
-was unavailable in the task and workspace at the time of this checkpoint.
-The roadmap still has all items open. The tooling in this branch produces
-a byte-level inventory of a ZIP and its file members without extracting or
-executing any member. The archive itself has yet to be inspected.
+## Completed and verified
 
-## Verification
+- Concatenated parts 00, 01 and 02. The 45,559,159-byte ZIP has SHA-256
+  `47bdf58b35133217ebd8fd57445c023b7013c6cdb296c4fb3ad85bb516999614`.
+  Both archives passed `unzip -t`. The extracted originals are kept under
+  `artifacts/migration/legacy`. The [inventory](experiments/migration/inventory.json)
+  records the original files and hashes.
+- Ran the five legacy scripts in isolated output directories. The runner
+  relocates `/mnt/data/` in staged copies and leaves originals intact.
+  The four regenerated CSVs were byte-identical. Both optimizers also
+  reproduced their archived results when fed the original predictions.
+  See the [hash comparison](experiments/migration/comparison.json),
+  [runtime versions](experiments/migration/runtime.json) and
+  [metrics](experiments/migration/metrics.json).
+- Audited 50 gameweeks and 500 Premier League fixtures across 2025/26 and
+  2026/27. There were no duplicate per-week player IDs or league fixture IDs,
+  missing league kickoffs, or league kickoffs ahead of their gameweek deadline
+  in these exports. These tests check integrity of realized records. The
+  [audit output](experiments/migration/deadline-audit.json) records the
+  per-week evidence.
 
-Python 3.12.14 installed the standard-library-only requirements file and ran
-`python -m unittest discover -s tests -v`. Two tests passed. Temporary ZIP
-fixtures exercised content hashes, duplicate entries, and rejection of invalid
-archives. GitHub Actions execution remains unverified.
+## Deadline findings
 
-No historical forecasts, legacy results, model comparisons, or live
-predictions have been validated. There are no measured points or model
-rankings to report.
+- The legacy model creates the prediction universe by joining target-week
+  rows with previous-week rows. In 2025/26, the target-week identity/stat
+  intersection added 89 candidates and removed 7 relative to the preceding
+  week, summed over transitions. In 2026/27 it added 65 and removed zero.
+  New candidates are excluded by the inner join even when they could have
+  been available at the deadline. A target-week export is insufficient
+  evidence of eligibility.
+- The legacy fixture features use the target round's realized fixture
+  grouping and home/away assignments. They have no versioned publication
+  timestamps. The summary `snapshot_time` repeats across rounds and
+  describes the summary file. It does not timestamp the separate fixture or
+  player files. The archive cannot certify player availability, team, price,
+  FPL projections, or fixture allocation at historical deadlines.
+- Prior-GW outcomes feed rolling player and team features. The exported
+  kickoff order is consistent with the windows in the legacy audit, but
+  results, corrections and features still need availability timestamps
+  before entering a point-in-time backtest.
+- The workbook contains reported manager scores, proposed picks and a
+  transfer ledger. The archive lacks authenticated team history and
+  deadline captures to verify them independently.
+
+## Partial next milestone
+
+The point-in-time fixture-count baseline supports 3, 5, 6 and 8 gameweeks
+with strict timestamp gating for data declared by the caller, a verified
+schedule coverage requirement, and explicit unknown scores. It uses
+historical mean points per fixture with an empirical position fallback.
+It does not reconstruct provenance or ingest the legacy archive as a live
+forecast input.
+
+The rolling MILP selects today's transfers and models legal XIs over a
+fixed post-transfer squad. It tracks integer prices, sale proceeds, bank,
+purchase basis, hits and free transfers. It assumes current prices and a
+fixed squad over each evaluation horizon, reoptimizing at the next deadline
+when called with updated inputs. It needs complete prices for owned players.
+It still needs an input adapter, full-season behavior, future transfer
+planning and meaningful historical validation. Captaincy, autosubs, chips
+and subsequent roadmap stages remain open.
 
 ## Resume here
 
-1. Obtain the original ZIP and run the inventory command in the README.
-   Retain the original bytes and generated member manifest for provenance.
-2. Review paths and member types before extracting to a staging directory.
-   Inspect scripts, data units and timestamps, dependency declarations, and
-   any supplied results. Preserve the original files. Refactor machine-specific
-   paths using explicit configuration and pin dependencies after inspection.
-3. Reproduce each documented run with recorded inputs, commands, versions,
-   seeds, and outputs. Compare independently generated metrics against the
-   legacy reports and record discrepancies. Treat historical legacy outputs as
-   reproduction evidence only until the leakage audit establishes whether their
-   inputs were available at each deadline.
-4. Run the deadline audit against original snapshots and source metadata.
-   Verify feature and prediction timestamps, eligible players, point-in-time
-   prices and fixture versions, and train/test separation. Record source gaps
-   and exclude unverifiable inputs from historical forecasts.
-5. Continue in ROADMAP.md order and check off items only with executable
-   evidence. Freeze predeadline predictions for prospective validation.
+1. Obtain source-verified predeadline snapshots of the eligible player list,
+   clubs, positions, buy prices and availability, plus fixture schedules as
+   published at each deadline. For each raw capture retain its UTC
+   availability, provenance and digest. Obtain point-in-time prior results
+   for training and separately source manager history if used for comparison.
+   Keep the archived replay as a diagnostic.
+2. Map those captures to `fpl_engine.forecast` and add tests that verify
+   publication timestamps and full fixture coverage from the raw artifacts.
+   Verify data availability before emitting historical forecasts.
+3. Evaluate the baseline and rolling optimizer against simple policies on
+   a verified chronological dataset. Extend the solver for future transfers,
+   end-of-season horizons, and owned players missing from the buy pool.
+   Then continue in roadmap order through scoring rules, feature modeling,
+   independent holdouts and a production dry run that freezes forecasts
+   before deadlines. Live validation requires subsequent match results.
+
+Reproduction commands are in the [README](README.md). Forecast and solver
+tests use synthetic cases. No independently validated historical
+performance, untouched holdout, or prospective predictions exist yet.
