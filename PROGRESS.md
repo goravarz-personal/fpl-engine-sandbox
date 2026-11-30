@@ -258,3 +258,14 @@ Next: verify external appointment/report archives and immutable fixture
 and price availability, then connect the tested feature contracts to
 chronological model comparisons. Chip timing and full-season validation
 remain open pending the earlier checkpoints.
+
+## Empirical simulation checkpoint
+
+Added seeded point and appearance resampling from admissible historical
+fixture rows. It preserves point/appearance dependence within one draw and
+aggregates doubles and blanks; player and fixture draws are independent.
+Position-level sampling is an explicit fallback. This is a simulation
+baseline, with no fitted event models, LightGBM or CatBoost comparisons.
+The 28-test suite passed, including deterministic reruns and exclusion
+of deadline-time result labels. Implementation:
+`git log -1 --oneline -- fpl_engine/simulation.py`.
