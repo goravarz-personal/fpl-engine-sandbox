@@ -42,7 +42,7 @@ class Forecast:
     def horizon_points(self) -> dict[int, float | None]:
         return {
             horizon: (
-                None if None in self.weekly_points[:horizon]
+                None if len(self.weekly_points) < horizon or None in self.weekly_points[:horizon]
                 else sum(self.weekly_points[:horizon])
             )
             for horizon in HORIZONS
@@ -65,6 +65,7 @@ def forecast(
     fixtures: tuple[Fixture, ...],
     covered_weeks: frozenset[int],
     history: tuple[Observation, ...],
+    final_week: int = 38,
 ) -> tuple[Forecast, ...]:
     """Forecast one season using snapshot eligibility and prior points per fixture.
 
@@ -78,7 +79,9 @@ def forecast(
         and before_deadline(fixtures_captured_at, deadline)
     ):
         raise ValueError("Player and fixture captures must strictly precede the deadline")
-    weeks = range(start_week, start_week + max(HORIZONS))
+    if not 1 <= start_week <= final_week:
+        raise ValueError("Start week lies outside the season")
+    weeks = range(start_week, min(start_week + max(HORIZONS), final_week + 1))
     if not set(weeks) <= covered_weeks:
         raise ValueError("Fixture capture must cover the complete forecast horizon")
     if len({player.player_id for player in players}) != len(players):

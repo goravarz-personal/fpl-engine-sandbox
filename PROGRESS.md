@@ -183,3 +183,25 @@ inventory and audit were byte-identical to the committed evidence, and
 `pip check` passed. The hosted Actions API remains inaccessible from this
 workspace. Publish the prepared draft PR through an authenticated GitHub
 session when available, then inspect its hosted check results.
+
+## Phase 2 branch and data admission
+
+PR #1 merged at `d6b7513`. Its tree matched `47100ca` exactly. Work
+continues on `dev/fpl-engine-phase2`.
+
+The snapshot adapter checks normalized payload digests against external
+evidence, requires a source and revision, enforces collection and first
+availability strictly before the deadline, and rejects target-round labels
+and fixtures outside the declared coverage. Caller-supplied attestations
+still require independent trust review. The extant PL Catalogue evidence
+does not establish that trust. The Vaastav archive serves historical
+fixture and GW CSVs, but its README says the scraper runs after each GW.
+The current export does not establish predeadline player eligibility,
+prices or fixture versions. The Internet Archive CDX endpoint was denied
+by the network proxy. No historical snapshots were admitted.
+
+The forecast and planner now shorten the horizon at season end. The
+22-test suite passed, including integrity and leakage rejection tests.
+Implementation: `git log -1 --oneline -- fpl_engine/snapshots.py`.
+Next: integrate substitutions and captaincy into evaluation without
+using settled labels to choose the lineup.

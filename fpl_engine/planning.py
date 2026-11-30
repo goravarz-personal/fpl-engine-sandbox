@@ -27,7 +27,7 @@ def plan_sequence(
     remaining-horizon scores. Future prices and eligibility are held fixed.
     The search compares feasible sequences and can miss the global optimum.
     """
-    if horizon not in (1, *HORIZONS) or beam_width < 1:
+    if not 1 <= horizon <= max(HORIZONS) or beam_width < 1:
         raise ValueError("Unsupported horizon or beam width")
     if any(len(entry.weekly_points) < horizon for entry in forecasts):
         raise ValueError("Forecasts must cover the full planning horizon")
@@ -75,6 +75,8 @@ def plan_deadline(
 ) -> Sequence:
     """Build forecasts from one snapshot and optimize using only those forecasts."""
     return plan_sequence(
-        forecast(**snapshot), state, horizon, beam_width=beam_width,
+        forecast(**snapshot), state,
+        min(horizon, snapshot.get("final_week", 38) - snapshot["start_week"] + 1),
+        beam_width=beam_width,
         free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
     )

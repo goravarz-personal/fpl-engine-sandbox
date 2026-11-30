@@ -18,6 +18,7 @@ class DeadlineSnapshot:
     fixtures: tuple[Fixture, ...]
     covered_weeks: frozenset[int]
     history: tuple[Observation, ...]
+    final_week: int = 38
 
 
 @dataclass(frozen=True)
@@ -70,11 +71,12 @@ def compare_horizons(
             players_captured_at=capture.players_captured_at,
             fixtures_captured_at=capture.fixtures_captured_at,
             players=capture.players, fixtures=capture.fixtures,
-            covered_weeks=capture.covered_weeks, history=capture.history,
+            covered_weeks=capture.covered_weeks, history=capture.history, final_week=capture.final_week,
         )
         decisions = {
             horizon: plan_sequence(
-                forecasts, states[horizon], horizon, beam_width=beam_width,
+                forecasts, states[horizon], min(horizon, capture.final_week - capture.week + 1),
+                beam_width=beam_width,
                 free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
             ).weeks[0]
             for horizon in horizons
