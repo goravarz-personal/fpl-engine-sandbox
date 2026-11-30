@@ -21,6 +21,7 @@ def plan_sequence(
     beam_width: int = 4,
     free_transfer_cap: int = 5,
     hit_cost: int = 4,
+    max_transfers: int = 15,
 ) -> Sequence:
     """Search weekly alternatives at market prices known at the origin.
 
@@ -46,7 +47,7 @@ def plan_sequence(
             for window, limit in sorted(options):
                 try:
                     choice = optimize(
-                        projected, current, window, max_transfers=limit,
+                        projected, current, window, max_transfers=min(limit, max_transfers),
                         free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
                     )
                 except NoLegalPlan:
@@ -93,6 +94,7 @@ def plan_chips(
     forecasts: tuple[Forecast, ...], state: SquadState, start_week: int, horizon: int,
     *, rules: ChipRules, inventory: ChipState, beam_width: int = 4,
     free_transfer_cap: int = 5, hit_cost: int = 4, allocation_weeks: int | None = None,
+    max_transfers: int = 15,
 ) -> ChipPlan:
     """Use one origin's forecasts to allocate chips along a no-chip trajectory.
 
@@ -104,7 +106,8 @@ def plan_chips(
         raise ValueError("Chip planning requires a common nonempty forecast window")
     if allocation_weeks is not None and not 1 <= allocation_weeks <= weeks:
         raise ValueError("Chip allocation window must fit the forecast")
-    settings = {"free_transfer_cap": free_transfer_cap, "hit_cost": hit_cost}
+    settings = {"free_transfer_cap": free_transfer_cap, "hit_cost": hit_cost,
+                "max_transfers": max_transfers}
     opportunities, current_options = {}, {}
     first = None
     for offset in range(allocation_weeks or weeks):

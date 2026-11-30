@@ -14,6 +14,7 @@ from fpl_engine.live import LiveFeed, freeze_live_plan
 from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.scoring import Outcome
+from fpl_engine.providers import structured_match, weather_capture
 from fpl_engine.settlement import settle_artifact, settle_pair, simulate_artifact, write_outcomes
 from fpl_engine.manager import manual_state
 from fpl_engine.weekly import read_frozen
@@ -80,6 +81,8 @@ def plan(config: Path, output: Path, captures: Path, benchmark: Path | None = No
         squad=squad, draft_budget_tenths=settings.get("draft_budget_tenths"),
         draft_policy=settings.get("draft_policy", "projected"),
         rules=rules, inventory=inventory, capture_directory=captures, benchmark_destination=benchmark,
+        prior_fixtures=settings.get("prior_fixtures", 6),
+        benchmark_policy=settings.get("benchmark_policy", "matched_hold"),
     )
     result = {"recommendation": str(output), "sha256": digest}
     if benchmark is not None:
@@ -154,6 +157,12 @@ def main() -> None:
         "--models", nargs="+", choices=("mean", "hist_gradient_boosting", "lightgbm", "catboost"),
         default=("mean", "hist_gradient_boosting"),
     )
+    context = commands.add_parser("capture-context", help="capture one official match or kickoff weather")
+    context.add_argument("artifact", type=Path)
+    context.add_argument("fixture", type=int)
+    context.add_argument("output", type=Path)
+    context.add_argument("--deadline", type=parse_time, required=True)
+    context.add_argument("--venue", nargs=3, metavar=("LAT", "LON", "SOURCE"))
     audit = commands.add_parser("report", help="score recommendations against finalized outcomes")
     audit.add_argument("manifest", type=Path)
     audit.add_argument("--as-of", type=parse_time)
@@ -175,6 +184,13 @@ def main() -> None:
                 args.manifest, target=args.target, holdout_start=args.holdout_start, audit_at=args.as_of,
                 models=tuple(args.models),
             )
+        elif args.command == "capture-context":
+            if args.venue:
+                lat, lon, source = args.venue
+                result = weather_capture(args.artifact, args.fixture, args.deadline,
+                                         float(lat), float(lon), source, args.output)
+            else:
+                result = structured_match(args.artifact, args.fixture, args.deadline, args.output)
         else:
             result = report(args.manifest, args.as_of or datetime.now(timezone.utc))
     except URLError:

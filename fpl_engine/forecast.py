@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from statistics import mean
+from math import isfinite
 
 HORIZONS = (3, 5, 6, 8)
 
@@ -72,6 +73,7 @@ def forecast(
     history: tuple[Observation, ...],
     final_week: int = 38,
     forecast_weeks: int = max(HORIZONS),
+    prior_fixtures: float = 0,
 ) -> tuple[Forecast, ...]:
     """Forecast one season using snapshot eligibility and prior points per fixture.
 
@@ -87,6 +89,8 @@ def forecast(
         raise ValueError("Player and fixture captures must strictly precede the deadline")
     if not 1 <= start_week <= final_week:
         raise ValueError("Start week lies outside the season")
+    if not isfinite(prior_fixtures) or prior_fixtures < 0:
+        raise ValueError("Prior fixture weight must be finite and nonnegative")
     if forecast_weeks < 1:
         raise ValueError("Expected at least one forecast week")
     weeks = range(start_week, min(start_week + forecast_weeks, final_week + 1))
@@ -118,8 +122,13 @@ def forecast(
 
     results = []
     for player in players:
-        observations = player_points.get(player.player_id) or position_points.get(player.position)
-        rate = mean(observations) if observations else None
+        individual = player_points.get(player.player_id)
+        position = position_points.get(player.position)
+        if individual and position and prior_fixtures:
+            rate = (sum(individual) + prior_fixtures * mean(position)) / (len(individual) + prior_fixtures)
+        else:
+            observations = individual or position
+            rate = mean(observations) if observations else None
         weekly = []
         for week in weeks:
             matches = match_counts.get((player.club, week), 0)

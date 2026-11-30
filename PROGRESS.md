@@ -649,3 +649,31 @@ independently retained, run `export-event-rows` for each and prepare a
 manifest before invoking `evaluate-events`. Additional rounds or verified
 historical captures are needed for robust holdouts. Structured Premier
 League lineup and weather egress remain unavailable.
+
+## Structured providers, forecast inflation and matched hold
+
+The allowlist retry reached both providers. Premier League match 2645305
+returned official FullTime match, lineups and events JSON. The intake
+joins provider match, team and player codes to the retained FPL capture,
+checks kickoff and score, and preserves two formations, manager IDs,
+starters, substitutions, minutes and shared-opponent exposure. The first
+real GW12 context capture is in `experiments/context/2026-27-gw12-ars-mci`.
+Observed availability is the 30 November receipt and cannot establish
+historical availability at earlier deadlines or an appointment date. The
+Open-Meteo endpoint returned 200. Its adapter accepts a validated venue
+source, joins the exact UTC kickoff hour, and records receipt time because
+the response does not expose an issue time. No venue mapping was inferred.
+
+The old GW14 forecast used four settled rounds. All four event payloads
+included nonappearances, so the evidence points to selecting extreme
+short-window means rather than dropping zero-minute rows. With the same
+frozen XI, captain and chip, six position-mean pseudo-fixtures reduce the
+GW13 projection from 90.8 to 50.19 and GW14 from 101.0 to 51.11. Replay
+uses no outcomes, and the new live default is an explicit, uncalibrated
+regularizer. No frozen bytes changed.
+
+New matched-hold benchmarks share one exact initial squad, bank, free
+transfers, chip inventory, allowance rules and capture. The benchmark
+holds transfers at zero and may use the same scoring chips. Each artifact
+binds the initial-state digest. The earlier budget-only GW14 comparison
+is preserved as originally declared.

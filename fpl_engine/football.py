@@ -71,11 +71,6 @@ def build_features(
         if before_deadline(row.published_at, deadline) and before_deadline(row.effective_at, deadline)
     ]
 
-    def manager_for(team):
-        changes = [row for row in known if row.club == team]
-        return max(changes, key=lambda row: (row.effective_at, row.published_at)).manager if changes else None
-
-    manager, other = manager_for(club), manager_for(opponent)
     published = [
         report for report in reports
         if report.fixture_id != fixture_id
@@ -86,6 +81,16 @@ def build_features(
     for report in sorted(published, key=lambda row: row.published_at):
         versions[report.fixture_id, report.club] = report
     past = tuple(versions.values())
+    def manager_for(club_id):
+        changes = [row for row in known if row.club == club_id]
+        if changes:
+            return max(changes, key=lambda row: (row.effective_at, row.published_at)).manager
+        # Historical lineup sheets identify the last observed manager, not an appointment.
+        latest = max((row for row in past if row.club == club_id),
+                     key=lambda row: row.kickoff, default=None)
+        return latest.manager if latest is not None else None
+
+    manager, other = manager_for(club), manager_for(opponent)
     team = [report for report in past if report.club == club]
     tenure = [report for report in team if report.manager == manager]
     head_to_head = [report for report in tenure if report.opposing_manager == other]

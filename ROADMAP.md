@@ -8,9 +8,9 @@
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
   - Source-backed 2026/27 rules, chip allocation and chip-aware transfer/XI choices are implemented. Joint future chip interactions remain open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
-  - Deadline-filtered features are implemented. Source tables still require verified publication evidence.
+  - First structured official lineup, substitution and manager observations captured with receipt evidence. Historical manager tenure coverage remains open.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
-  - Official league rest/congestion and digest-bound context admission are tested. Matchup and weather coverage remain open.
+  - Official league rest, verified fixture-code joins and weather adapter are tested. Verified venue mappings and broad matchup coverage remain open.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
   - Estimation, calibration, simulation, chronological ablation and the deadline event-training join pass controlled tests. Independent outcomes remain open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.

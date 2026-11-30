@@ -1,0 +1,17 @@
+{
+  "classification": "Uncalibrated counterfactual replay of the same frozen XI and captain; no outcomes used",
+  "prior_fixture_weight_to_expected_net_points": {
+    "gw13": {
+      "0": 90.8,
+      "3": 62.8817,
+      "6": 50.1915,
+      "10": 41.1674
+    },
+    "gw14": {
+      "0": 101.0,
+      "3": 65.3651,
+      "6": 51.1111,
+      "10": 41.6084
+    }
+  }
+}

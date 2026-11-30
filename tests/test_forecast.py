@@ -41,3 +41,19 @@ class ForecastTests(unittest.TestCase):
             forecast(**(self.inputs | {"fixtures_captured_at": self.inputs["deadline"]}))
         with self.assertRaisesRegex(ValueError, "complete forecast horizon"):
             forecast(**(self.inputs | {"covered_weeks": frozenset({12})}))
+
+    def test_shrinkage_moves_sparse_high_scores_toward_position(self):
+        from datetime import datetime, timedelta, timezone
+        from fpl_engine.forecast import Fixture, Observation, Player, forecast
+
+        deadline = datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+        early = deadline - timedelta(hours=1)
+        args = dict(
+            start_week=38, deadline=deadline, players_captured_at=early,
+            fixtures_captured_at=early, players=(Player(1, 1, "MID", 50),),
+            fixtures=(Fixture(2, 38, 1, 2),), covered_weeks=frozenset({38}),
+            history=(Observation(1, "MID", 1, 37, 12, early),
+                     Observation(2, "MID", 1, 37, 0, early)),
+        )
+        self.assertEqual(forecast(**args)[0].weekly_points, (12,))
+        self.assertAlmostEqual(forecast(**args, prior_fixtures=6)[0].weekly_points[0], 48 / 7)
