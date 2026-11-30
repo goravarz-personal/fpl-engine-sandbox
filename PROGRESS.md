@@ -238,3 +238,23 @@ restoration and a controlled GW38 Bench Boost scoring 32 net points.
 Implementation: `git log -1 --oneline -- fpl_engine/chips.py`. GitHub
 denied the new draft PR API call and hosted Actions queries. The prepared
 PR body is at `/workspace/scratch/fpl-engine-phase2-pr.md`.
+
+## Football feature contracts
+
+Added an as-of feature builder for manager announcements and tenure,
+manager head-to-head results, last known formation, player starts and
+substitution minutes, club and individual opponent exposure, player rest,
+seven-day workloads, and archived weather forecasts. It filters late reports
+and chooses the latest admissible version. Individual opponent exposure
+counts shared fixtures from the supplied reports, without claiming direct
+duels or overlapping minutes. Appointment, lineup and weather histories
+still need verified population. The features are not yet fitted or scored.
+
+The 27-test suite passed. The football test exercises exclusion of
+deadline-time announcements, reports and weather, plus target-fixture
+exclusion and a known 74-hour rest case. Implementation:
+`git log -1 --oneline -- fpl_engine/football.py`.
+Next: verify external appointment/report archives and immutable fixture
+and price availability, then connect the tested feature contracts to
+chronological model comparisons. Chip timing and full-season validation
+remain open pending the earlier checkpoints.

@@ -1,0 +1,118 @@
+"""Build point-in-time football features from published source records."""
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from statistics import mean
+
+from fpl_engine.forecast import before_deadline
+
+
+@dataclass(frozen=True)
+class Appointment:
+    club: int
+    manager: str
+    effective_at: datetime
+    published_at: datetime
+
+
+@dataclass(frozen=True)
+class TeamReport:
+    fixture_id: int
+    club: int
+    opponent: int
+    manager: str
+    opposing_manager: str
+    kickoff: datetime
+    published_at: datetime
+    formation: str
+    starters: frozenset[int]
+    substitute_minutes: tuple[tuple[int, int], ...]
+    opposition_players: frozenset[int]
+    player_minutes: tuple[tuple[int, int], ...]
+    goals: int
+    goals_against: int
+
+
+@dataclass(frozen=True)
+class WeatherForecast:
+    fixture_id: int
+    issued_at: datetime
+    temperature_c: float
+    wind_kph: float
+
+
+@dataclass(frozen=True)
+class FootballFeatures:
+    manager: str | None
+    opposing_manager: str | None
+    manager_matches: int
+    manager_head_to_head: int
+    manager_head_to_head_points: float | None
+    formation: str | None
+    starts_fraction: float | None
+    mean_substitute_minutes: float | None
+    opponent_minutes: int
+    opposing_player_minutes: int | None
+    hours_since_played: float | None
+    minutes_last_seven_days: int
+    weather: WeatherForecast | None
+
+
+def build_features(
+    *, deadline: datetime, kickoff: datetime, club: int, opponent: int, player: int,
+    fixture_id: int, opposing_player: int | None, appointments: tuple[Appointment, ...],
+    reports: tuple[TeamReport, ...], weather: tuple[WeatherForecast, ...],
+) -> FootballFeatures:
+    """Use reports published before the deadline and weather forecasts for this fixture."""
+    if not before_deadline(deadline, kickoff):
+        raise ValueError("Target kickoff must follow the deadline")
+    known = [
+        row for row in appointments
+        if before_deadline(row.published_at, deadline) and before_deadline(row.effective_at, deadline)
+    ]
+
+    def manager_for(team):
+        changes = [row for row in known if row.club == team]
+        return max(changes, key=lambda row: (row.effective_at, row.published_at)).manager if changes else None
+
+    manager, other = manager_for(club), manager_for(opponent)
+    published = [
+        report for report in reports
+        if report.fixture_id != fixture_id
+        and before_deadline(report.published_at, deadline)
+        and before_deadline(report.kickoff, report.published_at)
+    ]
+    versions = {}
+    for report in sorted(published, key=lambda row: row.published_at):
+        versions[report.fixture_id, report.club] = report
+    past = tuple(versions.values())
+    team = [report for report in past if report.club == club]
+    tenure = [report for report in team if report.manager == manager]
+    head_to_head = [report for report in tenure if report.opposing_manager == other]
+    recent = max(tenure, key=lambda report: report.kickoff, default=None)
+    # Player history can include matches with an earlier club.
+    played = [(report, dict(report.player_minutes)[player]) for report in past
+              if dict(report.player_minutes).get(player, 0) > 0]
+    latest = max((report.kickoff for report, _ in played), default=None)
+    substitutions = [
+        minute for report in tenure
+        for substitute, minute in report.substitute_minutes if substitute == player
+    ]
+    forecasts = [
+        item for item in weather if item.fixture_id == fixture_id
+        and before_deadline(item.issued_at, deadline)
+    ]
+    return FootballFeatures(
+        manager, other, len(tenure), len(head_to_head),
+        mean(3 if row.goals > row.goals_against else int(row.goals == row.goals_against)
+             for row in head_to_head) if head_to_head else None,
+        recent.formation if recent else None,
+        mean(player in row.starters for row in tenure) if tenure else None,
+        mean(substitutions) if substitutions else None,
+        sum(minutes for report, minutes in played if report.opponent == opponent),
+        sum(minutes for report, minutes in played if opposing_player in report.opposition_players)
+        if opposing_player is not None else None,
+        (kickoff - latest).total_seconds() / 3600 if latest else None,
+        sum(minutes for report, minutes in played if kickoff - report.kickoff <= timedelta(days=7)),
+        max(forecasts, key=lambda item: item.issued_at, default=None),
+    )
