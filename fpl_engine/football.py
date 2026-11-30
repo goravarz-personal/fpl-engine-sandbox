@@ -132,3 +132,26 @@ def model_features(context: FootballFeatures) -> tuple[float, ...]:
     values.extend((context.weather.temperature_c, context.weather.wind_kph)
                   if context.weather is not None else (None, None))
     return tuple(float(value) if value is not None else float("nan") for value in values)
+
+
+def official_fixture_load(snapshot, club: int) -> tuple[float | None, int | None]:
+    """Hours since a confirmed league kickoff and scheduled matches over seven days."""
+    if not before_deadline(snapshot.fixtures_captured_at, snapshot.deadline):
+        raise ValueError("Fixture load requires a predeadline schedule")
+    rows = [match for match in snapshot.fixtures if club in (match.home, match.away)]
+    target = [match for match in rows if match.week == snapshot.week]
+    if not target or any(match.kickoff_at is None for match in target):
+        return None, None
+    start = min(match.kickoff_at for match in target)
+    if not before_deadline(snapshot.deadline, start):
+        raise ValueError("Target fixture kickoff must follow the deadline")
+    previous = [match.kickoff_at for match in rows if match.finished is True
+                and match.kickoff_at is not None
+                and before_deadline(match.kickoff_at, snapshot.fixtures_captured_at)]
+    rest = (start - max(previous)).total_seconds() / 3600 if previous else None
+    cutoff = start + timedelta(days=7)
+    upcoming = [match for match in rows if match.week >= snapshot.week]
+    scheduled = None if any(match.kickoff_at is None for match in upcoming) else sum(
+        start <= match.kickoff_at < cutoff for match in upcoming
+    )
+    return rest, scheduled

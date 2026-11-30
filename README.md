@@ -134,3 +134,12 @@ hold squad from one capture. The benchmark makes no transfers or chip
 plays. Supply `"rules_file": "/path/to/configs/official-2026-27.json"`
 to use the source-backed 2026/27 profile. The public adapter checks its
 chip windows and transfer cap against the live bootstrap.
+
+Use `--paired` to settle an archived recommendation and benchmark against
+matching finalized event receipts. To replay their uncertainty simulation
+from frozen inputs, without accessing live outcomes:
+
+```sh
+python -m fpl_engine settle-archive experiments/prospective/2026-27-gw14 artifacts/settlements --paired
+python -m fpl_engine simulate-archive experiments/prospective/2026-27-gw14 --draws 1000 --seed 42
+```

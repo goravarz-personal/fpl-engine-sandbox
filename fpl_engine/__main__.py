@@ -13,7 +13,7 @@ from fpl_engine.live import LiveFeed, freeze_live_plan
 from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.scoring import Outcome
-from fpl_engine.settlement import settle_artifact, write_outcomes
+from fpl_engine.settlement import settle_artifact, settle_pair, simulate_artifact, write_outcomes
 from fpl_engine.manager import manual_state
 from fpl_engine.weekly import read_frozen
 
@@ -136,6 +136,11 @@ def main() -> None:
     settlement.add_argument("artifact", type=Path)
     settlement.add_argument("output", type=Path)
     settlement.add_argument("--attempts", type=int, default=3)
+    settlement.add_argument("--paired", action="store_true")
+    simulation = commands.add_parser("simulate-archive", help="score fixed policies using retained inputs")
+    simulation.add_argument("artifact", type=Path)
+    simulation.add_argument("--draws", type=int, default=1000)
+    simulation.add_argument("--seed", type=int, default=42)
     audit = commands.add_parser("report", help="score recommendations against finalized outcomes")
     audit.add_argument("manifest", type=Path)
     audit.add_argument("--as-of", type=parse_time)
@@ -146,7 +151,10 @@ def main() -> None:
         elif args.command == "collect-outcomes":
             result = collect(args.recommendation, args.digest, args.players, args.output)
         elif args.command == "settle-archive":
-            result = settle_artifact(args.artifact, args.output, args.attempts)
+            runner = settle_pair if args.paired else settle_artifact
+            result = runner(args.artifact, args.output, args.attempts)
+        elif args.command == "simulate-archive":
+            result = simulate_artifact(args.artifact, args.draws, args.seed)
         else:
             result = report(args.manifest, args.as_of or datetime.now(timezone.utc))
     except URLError:

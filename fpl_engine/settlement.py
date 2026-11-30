@@ -43,13 +43,16 @@ def fetch_finalized(record, players, attempts):
             sleep(2 ** attempt)
 
 
-def settle_artifact(artifact: Path, output: Path, attempts: int = 3) -> dict:
+def settle_artifact(artifact: Path, output: Path, attempts: int = 3, *,
+                    variant: str = "recommendation") -> dict:
     """Settle one archived recommendation; repeat passes reuse verified results."""
     if not 1 <= attempts <= 5:
         raise ValueError("Settlement retry count must be between one and five")
+    if variant not in {"recommendation", "benchmark"}:
+        raise ValueError("Unknown settlement variant")
     evidence = json.loads((artifact / "evidence.json").read_bytes())
-    digest = evidence["recommendation_sha256"]
-    recommendation = artifact / "recommendation.json"
+    digest = evidence[f"{variant}_sha256"]
+    recommendation = artifact / f"{variant}.json"
     record = read_frozen(recommendation, digest)
     archive = artifact / "captures.zip"
     if sha256(archive.read_bytes()).hexdigest() != evidence["capture_archive_sha256"]:
@@ -97,4 +100,66 @@ def settle_artifact(artifact: Path, output: Path, attempts: int = 3) -> dict:
     report = performance_report(
         (FinalizedAudit(recommendation, digest, finalized_at, outcomes),), datetime.now(timezone.utc),
     )
-    return {"status": "settled", "location": str(destination), "report": report}
+    return {"status": "settled", "location": str(destination), "report": report,
+            "event_sha256": receipts["event"]["sha256"]}
+
+
+
+def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
+    """Audit paired policies only when their frozen inputs and event receipts match."""
+    evidence = json.loads((artifact / "evidence.json").read_bytes())
+    forecast = read_frozen(artifact / "recommendation.json", evidence["recommendation_sha256"])
+    baseline = read_frozen(artifact / "benchmark.json", evidence["benchmark_sha256"])
+    if any(forecast[key] != baseline[key] for key in ("season", "week", "deadline", "input_digests")):
+        raise ValueError("Forecast and benchmark must share identity and source captures")
+    candidate = settle_artifact(artifact, output, attempts)
+    if candidate["status"] == "pending":
+        return candidate
+    benchmark = settle_artifact(artifact, output, attempts, variant="benchmark")
+    if benchmark["status"] == "pending":
+        return benchmark
+    if candidate["event_sha256"] != benchmark["event_sha256"]:
+        raise ValueError("Policy comparison requires identical finalized event receipts")
+    return {
+        "status": "settled", "recommendation": candidate, "benchmark": benchmark,
+        "net_points_delta": candidate["report"]["net_points"] - benchmark["report"]["net_points"],
+    }
+
+
+def simulate_artifact(artifact: Path, draws: int, seed: int) -> dict:
+    """Evaluate fixed artifact policies without making network requests."""
+    from collections import Counter
+
+    from fpl_engine.simulation import score_policy_draws
+    from fpl_engine.snapshots import CaptureEvidence, load_deadline
+
+    evidence = json.loads((artifact / "evidence.json").read_bytes())
+    policy_paths = {"recommendation": evidence["recommendation_sha256"]}
+    if "benchmark_sha256" in evidence:
+        policy_paths["benchmark"] = evidence["benchmark_sha256"]
+    archive = artifact / "captures.zip"
+    if sha256(archive.read_bytes()).hexdigest() != evidence["capture_archive_sha256"]:
+        raise ValueError("Capture archive digest mismatch")
+    with ZipFile(archive) as package:
+        manifest = json.loads(package.read("manifest.json"))
+        captures = {}
+        for name, entry in manifest.items():
+            payload = package.read(f"{name}.json")
+            digest = sha256(payload).hexdigest()
+            if digest != entry["sha256"]:
+                raise ValueError("Capture receipt digest mismatch")
+            time = datetime.fromisoformat(entry["received_at"])
+            captures[name] = payload, CaptureEvidence(
+                entry["source"], digest, digest, time, time, "Retained prospective receipt",
+            )
+    scores = {}
+    for name, digest in policy_paths.items():
+        record = read_frozen(artifact / f"{name}.json", digest)
+        if Counter(record["input_digests"]) != Counter(item["sha256"] for item in manifest.values()):
+            raise ValueError("Forecast does not bind every capture receipt")
+        snapshot = load_deadline(
+            season=record["season"], week=record["week"], deadline=datetime.fromisoformat(record["deadline"]),
+            **{key: captures[key] for key in ("players", "fixtures", "history")},
+        )
+        scores[name] = score_policy_draws(snapshot, record, draws=draws, seed=seed)
+    return scores

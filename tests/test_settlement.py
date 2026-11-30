@@ -56,3 +56,17 @@ class SettlementTests(unittest.TestCase):
             with self.assertRaises(HTTPError):
                 fetch_finalized({}, b"", 3)
             self.assertEqual(pause.call_count, 1)
+
+    def test_paired_settlement_requires_same_event_and_reports_delta(self):
+        from fpl_engine.settlement import settle_pair
+
+        artifact = Path(__file__).resolve().parents[1] / "experiments/prospective/2026-27-gw14"
+        primary = {"status": "settled", "report": {"net_points": 60}, "event_sha256": "same"}
+        benchmark = {"status": "settled", "report": {"net_points": 45}, "event_sha256": "same"}
+        with patch("fpl_engine.settlement.settle_artifact", side_effect=(primary, benchmark)) as runner:
+            self.assertEqual(settle_pair(artifact, Path("/unused"))["net_points_delta"], 15)
+            self.assertEqual(runner.call_args.kwargs, {"variant": "benchmark"})
+        with patch("fpl_engine.settlement.settle_artifact",
+                   side_effect=(primary, benchmark | {"event_sha256": "different"})):
+            with self.assertRaisesRegex(ValueError, "identical finalized"):
+                settle_pair(artifact, Path("/unused"))

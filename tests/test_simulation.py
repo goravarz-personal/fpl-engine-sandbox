@@ -23,3 +23,20 @@ class SimulationTests(unittest.TestCase):
         self.assertEqual(scenarios, simulate_gameweek(snapshot, draws=20, seed=2))
         self.assertEqual({outcomes[1].points for _, outcomes in scenarios}, {0, 3, 6})
         self.assertTrue(all(outcomes[2] == Outcome("MID", 0, False) for _, outcomes in scenarios))
+
+    def test_policy_draw_scoring_uses_chip_and_hits(self):
+        from fpl_engine.simulation import score_policy_draws
+
+        deadline = datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+        earlier = deadline - timedelta(hours=1)
+        roles = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        players = tuple(Player(i, 1, role, 50) for i, role in enumerate(roles))
+        history = tuple(Observation(i, role, 1, 12, 2, earlier, True) for i, role in enumerate(roles))
+        snapshot = DeadlineSnapshot(13, deadline, earlier, earlier, players,
+                                    (Fixture(2, 13, 1, 2),), frozenset({13}), history)
+        recommendation = {"week": 13, "starters": [0, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13],
+                          "bench": [1, 5, 6, 14], "captain": 7, "vice": 8,
+                          "hit_points": 4, "chip": "triple_captain"}
+        summary = score_policy_draws(snapshot, recommendation, draws=5, seed=42)
+        self.assertEqual(summary, {"draws": 5, "seed": 42, "mean_net_points": 22,
+                                   "p10": 22, "p50": 22, "p90": 22})

@@ -560,3 +560,27 @@ selection. The Bench Boost tie-break prefers a higher-scoring starting
 XI after fixing the full-squad objective and transfer count. The 55-test
 suite passed, including the scoring-bench transfer case. The two freezes
 retain their original model revisions and do not use later changes.
+
+## Paired scoring, uncertainty and official fixture context
+
+Paired settlement checks that the two policies bind identical captures
+and compares points only when the finalized official event hashes match.
+Both reports retain their separate digest-addressed receipts. GW14
+returned pending. No outcome or points difference has been observed.
+
+The archive simulation rechecks frozen hashes, uses a common seed and
+applies autosubs, captaincy, chips and hits to each sampled lineup. For
+the frozen GW14 policies, 1,000 draws with seed 42 gave a projected
+10th–90th percentile range of 76–122 for the candidate and 7–14 for the
+cheapest-legal hold. These are uncalibrated independent-player model
+ranges. The benchmark is deliberately weak and the simulation does not
+establish predictive advantage. The result is archived separately at
+`experiments/diagnostics/gw14-empirical-simulation.json`.
+
+The official adapter now retains fixture kickoff and completion flags
+and observed per-fixture event values. League rest uses only confirmed
+prior kickoffs, while scheduled congestion uses the captured calendar
+and preserves missing values. Manager, weather and individual matchup
+source provenance and fitted effects remain open. Fifty-eight tests
+passed, including same-event paired scoring, confirmed rest, and
+uncertainty settlement.

@@ -37,3 +37,21 @@ class FootballFeatureTests(unittest.TestCase):
         encoded = dict(zip(FOOTBALL_FEATURE_NAMES, model_features(feature)))
         self.assertEqual(encoded["hours_since_played"], 74)
         self.assertEqual(encoded["temperature_c"], 7)
+
+    def test_official_schedule_load_uses_only_confirmed_past_kickoffs_for_rest(self):
+        from datetime import datetime, timedelta, timezone
+
+        from fpl_engine.evaluation import DeadlineSnapshot
+        from fpl_engine.football import official_fixture_load
+        from fpl_engine.forecast import Fixture
+
+        deadline = datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+        target = deadline + timedelta(hours=1)
+        prior = target - timedelta(days=3)
+        fixtures = (Fixture(1, 12, 1, 2, prior, True),
+                    Fixture(2, 12, 1, 3, prior + timedelta(hours=12), False),
+                    Fixture(3, 13, 1, 3, target, False),
+                    Fixture(4, 14, 2, 1, target + timedelta(days=4), False))
+        snapshot = DeadlineSnapshot(13, deadline, deadline - timedelta(hours=1),
+                                    deadline - timedelta(hours=1), (), fixtures, frozenset({12, 13, 14}), ())
+        self.assertEqual(official_fixture_load(snapshot, 1), (72, 2))

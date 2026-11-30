@@ -67,10 +67,19 @@ def load_deadline(
         for entry in schedule["fixtures"]
     ):
         raise ValueError("Fixture must have distinct clubs and a covered gameweek")
+    fixtures_normalized = []
+    for raw in schedule["fixtures"]:
+        row = dict(raw)
+        if row.get("kickoff_at") is not None:
+            kickoff = datetime.fromisoformat(row["kickoff_at"])
+            if kickoff.utcoffset() is None:
+                raise ValueError("Fixture kickoff requires an explicit UTC offset")
+            row["kickoff_at"] = kickoff
+        fixtures_normalized.append(Fixture(**row))
     return DeadlineSnapshot(
         week, deadline, players[1].available_at, fixtures[1].available_at,
         tuple(Player(**row) for row in people["players"]),
-        tuple(Fixture(**row) for row in schedule["fixtures"]),
+        tuple(fixtures_normalized),
         coverage,
         tuple(Observation(**row, available_at=history[1].available_at)
               for row in results["observations"]),

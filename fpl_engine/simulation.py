@@ -67,3 +67,28 @@ def simulate_gameweek(snapshot, *, draws: int, seed: int):
             )
         scenarios.append((1 / draws, outcomes))
     return tuple(scenarios)
+
+
+def score_policy_draws(snapshot, recommendation: dict, *, draws: int, seed: int) -> dict:
+    """Score an already chosen XI under shared-seed empirical scenarios."""
+    from statistics import mean
+
+    from fpl_engine.scoring import settle
+
+    if recommendation["week"] != snapshot.week or (
+        snapshot.season is not None and recommendation["season"] != snapshot.season
+    ):
+        raise ValueError("Simulation and recommendation gameweeks must match")
+    chip = recommendation.get("chip")
+    values = sorted(settle(
+        tuple(recommendation["starters"]), tuple(recommendation["bench"]),
+        recommendation["captain"], recommendation["vice"], outcomes,
+        hit_points=recommendation["hit_points"], bench_boost=chip == "bench_boost",
+        triple_captain=chip == "triple_captain",
+    ).points for _, outcomes in simulate_gameweek(snapshot, draws=draws, seed=seed))
+    return {
+        "draws": draws, "seed": seed, "mean_net_points": mean(values),
+        "p10": values[(draws - 1) // 10],
+        "p50": values[(draws - 1) // 2],
+        "p90": values[9 * (draws - 1) // 10],
+    }

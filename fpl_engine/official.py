@@ -71,7 +71,9 @@ class OfficialFeed:
         if any(row["event"] not in events for row in fixtures_raw):
             raise ValueError("Unassigned fixtures prevent verifying gameweek coverage")
         fixtures = [{"fixture_id": row["id"], "week": row["event"],
-                     "home": row["team_h"], "away": row["team_a"]} for row in fixtures_raw]
+                     "home": row["team_h"], "away": row["team_a"],
+                     "kickoff_at": row.get("kickoff_time"), "finished": row.get("finished")}
+                    for row in fixtures_raw]
         fixtures_by_id = {row["fixture_id"]: row for row in fixtures}
         history = []
         parents = ["raw_bootstrap", "raw_fixtures"]
@@ -93,6 +95,7 @@ class OfficialFeed:
                         "player_id": row["id"], "position": by_id[row["id"]]["position"],
                         "fixture_id": fixture_id, "week": past,
                         "points": sum(stat["points"] for stat in stats),
+                        "events": {stat["identifier"]: stat["value"] for stat in stats},
                         "appeared": any(
                             stat["identifier"] in {"minutes", "yellow_cards", "red_cards"}
                             and stat["value"] > 0 for stat in stats

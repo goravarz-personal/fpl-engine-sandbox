@@ -22,6 +22,8 @@ class Fixture:
     week: int
     home: int
     away: int
+    kickoff_at: datetime | None = None
+    finished: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -33,6 +35,7 @@ class Observation:
     points: int
     available_at: datetime
     appeared: bool | None = None
+    events: dict[str, int] | None = None
 
 
 @dataclass(frozen=True)
