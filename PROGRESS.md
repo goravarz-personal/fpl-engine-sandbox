@@ -269,3 +269,45 @@ baseline, with no fitted event models, LightGBM or CatBoost comparisons.
 The 28-test suite passed, including deterministic reruns and exclusion
 of deadline-time result labels. Implementation:
 `git log -1 --oneline -- fpl_engine/simulation.py`.
+
+## Model and weekly artifact checkpoint
+
+Position-specific estimation now gates training features and label
+availability by deadline and compares a historical mean with histogram
+gradient boosting, LightGBM and CatBoost. The optional estimator versions
+are pinned in `requirements-models.txt`. Chronological ensemble calibration
+uses previously frozen, settled predictions and nonnegative weights
+summing to one. All four estimators executed on controlled data. This is
+a smoke test, with no historical fit, measured superiority or feature
+ablation result. The implementation commit is
+`git log -1 --oneline -- fpl_engine/models.py`.
+
+The weekly artifact interface writes recommendations without overwriting
+prior records, refuses a late freeze, and verifies the independently held
+digest before settling postdeadline scoring. Scheduling, authenticated
+time/storage, automated ingestion and monitoring remain open.
+
+The pinned environment with optional estimators passed 32 tests and
+`pip check`. Run `python -m unittest discover -s tests -v` after installing
+`requirements-models.txt` to exercise the complete suite.
+
+### Resume from here
+
+1. Independently timestamp historical source revisions for player eligibility,
+   prices, fixture versions and prior outcome availability. Independently
+   authenticate those records before building normalized captures. Keep
+   incomplete weeks out of comparative results.
+2. Source season-specific transfer and chip rules and wire them through the
+   planner. Extend current-deadline chip selection to allocate inventory
+   across the season. Add tests for eligibility gaps and season rule changes.
+3. Populate manager/report and weather tables with publication evidence and
+   connect those features to verified event targets. Calibrate and ablate on
+   a chronological validation set, then freeze choices for an untouched
+   holdout. Compare against simple policy baselines and authenticated actual
+   manager history if available.
+4. Schedule read-only ingestion and writing of recommendation artifacts to
+   authenticated, independently timestamped storage. Run a prospective dry
+   run and wait for subsequent finalized match results before live evaluation.
+5. Submit the new draft PR from the pushed branch through an authenticated
+   GitHub session and inspect hosted workflows. GitHub denied the PR and
+   hosted CI API calls from this environment. PR #1 was left merged.

@@ -33,3 +33,19 @@ The replay writes fresh CSVs, logs, pinned runtime versions, metrics and a
 SHA-256 comparison. It exits with a failure if a delivered CSV differs.
 See the [checkpoint](PROGRESS.md) for the deadline audit findings and the
 scope of the forecasting and transfer-planning modules.
+
+## Phase 2 interfaces
+
+- `fpl_engine.snapshots.load_deadline` admits digest-bound player, schedule and
+  result snapshots. Verify source availability independently before use.
+- `fpl_engine.evaluation.compare_horizons` compares 1-, 3-, 5-, 6- and
+  8-gameweek policies. Supply finalized appearance labels for scoring and
+  verified chip rules to enable chip options.
+- `fpl_engine.models` fits position-specific estimators from labeled events
+  available at the decision cutoff. For optional LightGBM and CatBoost smoke
+  tests, install `requirements-models.txt` and run
+  `python -m unittest discover -s tests -p test_models.py -v`.
+- `fpl_engine.weekly` can write a no-overwrite predeadline recommendation
+  and audit its score. Retain the returned digest independently. These
+  functions use the local UTC clock and need authenticated storage and a
+  scheduler for operational use.
