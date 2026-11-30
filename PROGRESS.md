@@ -148,3 +148,25 @@ PL Catalogue export commits (or another timestamped source), archive the raw
 player/fixture captures with digests, and admit only verified snapshots to a
 chronological horizon comparison. In parallel, extend chip policy using
 official rules for each scored season and integrate selection into planning.
+
+## Horizon comparison harness checkpoint
+
+The chronological comparison uses one initial state and common deadlines,
+rules and realized points for 1, 3, 5, 6 and 8 GW policies. It computes every
+week's decisions from the eligible snapshot before accessing that week's
+scoring labels. It commits only the first move in each proposed sequence
+and replans at the next capture. It currently settles starting-XI points
+minus hits only. Captaincy, autosubs and chips have standalone tests and
+are pending integration into this comparison.
+
+The pinned environment passed 19 tests. Controlled horizon inputs produced
+22 net XI points for each horizon. An unselected player's counterfactual
+target score did not change the choices or scores. No historical policies
+were ranked. Find the implementation commit with
+`git log -1 --oneline -- fpl_engine/evaluation.py`.
+
+The [PL Catalogue candidate manifest](experiments/migration/pl-catalogue-candidate.json)
+records hashes for the exact version of the source files. Its first verified
+availability remains unknown. Next, corroborate publication with an
+independent timestamp, acquire additional deadline coverage and verify the
+input adapter against raw captures before running the historical harness.

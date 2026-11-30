@@ -55,3 +55,25 @@ class PlanningTests(unittest.TestCase):
         self.assertNotIn(99, result.weeks[0].weekly_lineups[0])
         with self.assertRaisesRegex(ValueError, "strictly precede"):
             plan_deadline(self.state, 1, **(inputs | {"players_captured_at": deadline}))
+
+    def test_horizon_comparison_settles_labels_after_choosing_the_xi(self):
+        from fpl_engine.evaluation import DeadlineSnapshot, EvaluationRound, compare_horizons
+
+        deadline = datetime(2026, 11, 27, 18, 30, tzinfo=timezone.utc)
+        capture = deadline - timedelta(hours=1)
+        snapshot = DeadlineSnapshot(
+            12, deadline, capture, capture, self.players, (Fixture(1, 12, 0, 1),),
+            frozenset(range(12, 20)),
+            tuple(Observation(p.player_id, p.position, 2, 11, 1, capture)
+                  for p in self.players),
+        )
+        labels = dict.fromkeys((p.player_id for p in self.players), 2)
+        scores = compare_horizons((EvaluationRound(snapshot, labels),), self.state)
+        modified = compare_horizons(
+            (EvaluationRound(snapshot, {**labels, 15: 99}),), self.state,
+        )
+        self.assertEqual(tuple(scores), (1, 3, 5, 6, 8))
+        self.assertEqual(scores, modified)
+        self.assertTrue(all(entries[0].net_xi_points == 22 for entries in scores.values()))
+        with self.assertRaisesRegex(ValueError, "Missing realized outcomes"):
+            compare_horizons((EvaluationRound(snapshot, {}),), self.state)

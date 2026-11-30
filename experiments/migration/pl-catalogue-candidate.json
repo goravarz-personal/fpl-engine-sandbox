@@ -1,0 +1,34 @@
+{
+  "source": "https://github.com/oladeeayo/pl-catalogue",
+  "revision": "34243e11a6037bb8d4c84f52fdbc8995a8852d1e",
+  "git_committer_time": "2026-11-25T10:10:48+01:00",
+  "git_signature_status": "N",
+  "exported_at_as_recorded": "2026-11-24T23:44:43",
+  "gameweek_range_as_recorded": [
+    1,
+    11
+  ],
+  "counts_as_recorded": {
+    "players": 674,
+    "clubs": 20,
+    "fixtures": 380,
+    "player_fixture_rows": 7236,
+    "shots": 2746,
+    "market_rows": 1600,
+    "season_stats_rows": 38875,
+    "history_rows": 2113,
+    "xp_rows": 25612,
+    "transfer_rows": 1903,
+    "club_stats_rows": 2440,
+    "player_folders": 674,
+    "csv_files": 4739
+  },
+  "sha256": {
+    "data/2026-27/manifest.json": "8c0fa934678df1fec7948b4c12675ac745f7cecb3a45c865cf7f586100f77bf6",
+    "data/2026-27/players.csv": "04964d15844765440d9bed807be968adf23a375109b06fae4c57389d0e601c71",
+    "data/2026-27/fixtures.csv": "88b6dd6b5f3e62877901cac19df543fbe86d202e4a3233f4fa19f6c3d9a45b4e",
+    "data/2026-27/gws/merged_gw.csv": "7d496a1361b3625b107dea4899394dc35e057b0db933f37660e15cf13bad9cc7"
+  },
+  "first_verified_availability_utc": null,
+  "eligible_for_deadline_backtest": false
+}
