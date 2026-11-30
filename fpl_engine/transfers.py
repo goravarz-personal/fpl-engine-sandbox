@@ -14,6 +14,10 @@ XI_MINIMUM = {"GK": 1, "DEF": 3, "MID": 2, "FWD": 1}
 XI_MAXIMUM = {"GK": 1, "DEF": 5, "MID": 5, "FWD": 3}
 
 
+class NoLegalPlan(ValueError):
+    """The available candidate pool cannot produce a legal lineup."""
+
+
 @dataclass(frozen=True)
 class SquadState:
     purchase_prices: tuple[tuple[int, int], ...]
@@ -42,6 +46,7 @@ def optimize(
     *,
     free_transfer_cap: int = 5,
     hit_cost: int = 4,
+    max_transfers: int = 15,
 ) -> TransferDecision:
     """Plan the current deadline using a frozen squad and projected XI each week.
 
@@ -55,11 +60,12 @@ def optimize(
     n = len(players)
     if len(paid) != 15 or len(state.purchase_prices) != 15 or not paid.keys() <= set(ids):
         raise ValueError("Provide 15 unique owned players and their market prices")
-    if horizon not in HORIZONS or len(set(ids)) != n:
+    if not 1 <= horizon <= max(HORIZONS) or len(set(ids)) != n:
         raise ValueError("Unsupported horizon or duplicate player")
     if (
         not 0 <= state.free_transfers <= free_transfer_cap
         or free_transfer_cap < 1 or hit_cost < 1 or state.bank_tenths < 0
+        or not 0 <= max_transfers <= 15
         or any(player.position not in SQUAD_COUNTS or player.price_tenths <= 0 for player in players)
         or any(price <= 0 for price in paid.values())
     ):
@@ -104,6 +110,7 @@ def optimize(
         ((i, sale.get(i, market[i])) for i in range(n)),
         0, state.bank_tenths + sum(sale.values()),
     )
+    constrain(((i, 1) for i in new), 0, max_transfers)
     constrain([(i, 1) for i in new] + [(hit, -1)], -np.inf, state.free_transfers)
 
     for week in range(horizon):
@@ -130,8 +137,10 @@ def optimize(
         constraints=LinearConstraint(matrix, lower_limits, upper_limits),
         options={"mip_rel_gap": 0.0},
     )
+    if result.status == 2:
+        raise NoLegalPlan(result.message)
     if not result.success:
-        raise ValueError(f"No optimal legal transfer plan: {result.message}")
+        raise RuntimeError(f"Transfer optimization failed: {result.message}")
 
     # Among equally scoring plans, retain free transfers for the next deadline.
     transfer_objective = np.zeros(hit + 1)

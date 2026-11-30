@@ -103,3 +103,25 @@ unsigned. The GitHub commits API request was denied by the network
 proxy. Resolve the source clock, upstream collection semantics and
 version availability before adopting it. Treat older refresh coverage
 and full-week eligibility as open checks.
+
+## Multi-deadline planning checkpoint
+
+The planner calls the timestamp-gated forecaster and uses the resulting
+player snapshot as the complete buy universe. A target-week result cannot add
+a player or affect a projected score. For each simulated deadline, the search
+carries the previous squad, bank, paid prices, and free transfers forward.
+It considers hold, free-only and paid alternatives and prunes with a
+configurable beam. Market prices and eligibility are frozen at the planning
+origin. The search does not certify global optimality or model future market
+changes. The first move can be replanned with the next real capture.
+
+`python -m unittest discover -s tests -v` passed 12 tests. On one
+controlled schedule the planner waits, buys a defender in step two, then
+rebuys the original defender in step three. The test exercises planning
+windows of 1, 3, 5, 6 and 8 on identical inputs; no historical comparison
+was run. Locate the implementation commit with
+`git log -1 --oneline -- fpl_engine/planning.py`.
+
+The Git push succeeded. GitHub API calls for draft PR creation and Actions
+listing returned Forbidden. Repository PR and Actions pages returned HTTP
+404 in the workspace. Hosted CI and draft PR creation remain unverified.
