@@ -114,3 +114,43 @@ class EventTrainingTests(unittest.TestCase):
             self.assertEqual(row["targets"]["minutes"], 90)
             self.assertEqual(row["targets"]["fpl_points"], 2)
             self.assertIn(None, row["features"])
+
+    def test_evaluation_uses_one_digest_bound_holdout_for_both_models(self):
+        from hashlib import sha256
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from threadpoolctl import threadpool_limits
+
+        from fpl_engine.event_training import evaluate_event_exports
+
+        cutoff = datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / "manifest.json"
+            entries = []
+            for week, deadline, points in ((12, cutoff - timedelta(days=7), 4), (13, cutoff, 6)):
+                raw = json.dumps({
+                    "season": "2026-27", "week": week, "feature_names": ["home", "rest"],
+                    "rows": [{
+                        "player_id": 7, "fixture_id": week, "position": "MID",
+                        "feature_available_at": (deadline - timedelta(hours=1)).isoformat(),
+                        "deadline": deadline.isoformat(),
+                        "outcome_available_at": (deadline + timedelta(days=1)).isoformat(),
+                        "features": [1, 72], "targets": {"fpl_points": points},
+                    }],
+                }).encode()
+                path = root / f"week-{week}.json"
+                path.write_bytes(raw)
+                entries.append({"path": path.name, "sha256": sha256(raw).hexdigest()})
+            manifest.write_text(json.dumps({"exports": entries, "ablation_groups": {"without_rest": ["rest"]}}))
+            with threadpool_limits(limits=1):
+                result = evaluate_event_exports(manifest, target="fpl_points", holdout_start=cutoff,
+                                               audit_at=cutoff + timedelta(days=2))
+            expected = {"full": {"rows": 1, "mae": 2}, "without_rest": {"rows": 1, "mae": 2}}
+            self.assertEqual(result["models"], {"mean": expected, "hist_gradient_boosting": expected})
+            path.write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                evaluate_event_exports(manifest, target="fpl_points", holdout_start=cutoff,
+                                       audit_at=cutoff + timedelta(days=2))

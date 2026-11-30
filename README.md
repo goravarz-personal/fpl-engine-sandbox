@@ -143,3 +143,16 @@ from frozen inputs, without accessing live outcomes:
 python -m fpl_engine settle-archive experiments/prospective/2026-27-gw14 artifacts/settlements --paired
 python -m fpl_engine simulate-archive experiments/prospective/2026-27-gw14 --draws 1000 --seed 42
 ```
+
+After a settlement has been published, export the matching model rows:
+
+```sh
+python -m fpl_engine export-event-rows experiments/prospective/2026-27-gw13 artifacts/settlements
+```
+
+Save the exported JSON and independently retain its SHA-256. To compare
+models, create a manifest with an `exports` list of `path` and `sha256`
+pairs. An optional `ablation_groups` map names feature groups to remove.
+Each value is a list of feature names from the export. Use
+`python -m fpl_engine evaluate-events --help` for cutoff and model options.
+Keep holdout dates fixed before inspecting their outcomes.

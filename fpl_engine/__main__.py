@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.error import URLError
 
 from fpl_engine.chips import Allowance, Chip, ChipRules, ChipState, SeasonRules
-from fpl_engine.event_training import export_finalized_events
+from fpl_engine.event_training import evaluate_event_exports, export_finalized_events
 from fpl_engine.live import LiveFeed, freeze_live_plan
 from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
@@ -145,6 +145,15 @@ def main() -> None:
     training = commands.add_parser("export-event-rows", help="join settled official events to frozen features")
     training.add_argument("artifact", type=Path)
     training.add_argument("settlements", type=Path)
+    evaluation = commands.add_parser("evaluate-events", help="compare chronological holdout event predictions")
+    evaluation.add_argument("manifest", type=Path)
+    evaluation.add_argument("--target", required=True)
+    evaluation.add_argument("--holdout-start", required=True, type=parse_time)
+    evaluation.add_argument("--as-of", required=True, type=parse_time)
+    evaluation.add_argument(
+        "--models", nargs="+", choices=("mean", "hist_gradient_boosting", "lightgbm", "catboost"),
+        default=("mean", "hist_gradient_boosting"),
+    )
     audit = commands.add_parser("report", help="score recommendations against finalized outcomes")
     audit.add_argument("manifest", type=Path)
     audit.add_argument("--as-of", type=parse_time)
@@ -161,6 +170,11 @@ def main() -> None:
             result = simulate_artifact(args.artifact, args.draws, args.seed)
         elif args.command == "export-event-rows":
             result = export_finalized_events(args.artifact, args.settlements)
+        elif args.command == "evaluate-events":
+            result = evaluate_event_exports(
+                args.manifest, target=args.target, holdout_start=args.holdout_start, audit_at=args.as_of,
+                models=tuple(args.models),
+            )
         else:
             result = report(args.manifest, args.as_of or datetime.now(timezone.utc))
     except URLError:

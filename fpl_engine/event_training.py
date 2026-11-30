@@ -134,3 +134,62 @@ def export_finalized_events(artifact, settlement_root) -> dict:
             rows.append(output)
     return {"season": snapshot.season, "week": snapshot.week, "feature_names": FEATURE_NAMES,
             "rows": rows, "excluded": dict(excluded)}
+
+
+def evaluate_event_exports(
+    manifest_path, *, target: str, holdout_start, audit_at,
+    models: tuple[str, ...] = ("mean", "hist_gradient_boosting"),
+) -> dict:
+    """Compare frozen-position models on one digest-bound chronological holdout."""
+    from dataclasses import asdict
+    from datetime import datetime
+    from hashlib import sha256
+    import json
+
+    from fpl_engine.models import evaluate_ablations
+
+    manifest = json.loads(manifest_path.read_bytes())
+    rows, identities, weeks = [], set(), set()
+    features = None
+    for entry in manifest["exports"]:
+        raw = (manifest_path.parent / entry["path"]).read_bytes()
+        if sha256(raw).hexdigest() != entry["sha256"]:
+            raise ValueError("Event export digest mismatch")
+        export = json.loads(raw)
+        week = export["season"], export["week"]
+        if week in weeks:
+            raise ValueError("Duplicate event export gameweek")
+        weeks.add(week)
+        names = tuple(export["feature_names"])
+        if not names or len(set(names)) != len(names) or features is not None and features != names:
+            raise ValueError("Event exports require one common feature schema")
+        features = names
+        for row in export["rows"]:
+            identity = (*week, row["player_id"], row["fixture_id"])
+            if identity in identities:
+                raise ValueError("Duplicate player-fixture event row")
+            identities.add(identity)
+            rows.append(EventRow(
+                row["position"], tuple(float("nan") if value is None else value for value in row["features"]),
+                datetime.fromisoformat(row["feature_available_at"]), datetime.fromisoformat(row["deadline"]),
+                datetime.fromisoformat(row["outcome_available_at"]), row["targets"],
+            ))
+    if not rows:
+        raise ValueError("No verified event rows to evaluate")
+    groups = {
+        name: tuple(features.index(member) for member in members)
+        for name, members in manifest.get("ablation_groups", {}).items()
+    }
+    results = {}
+    for model in models:
+        results[model] = {
+            name: asdict(score) for name, score in evaluate_ablations(
+                tuple(rows), target=target, holdout_start=holdout_start,
+                audit_at=audit_at, groups=groups, model=model,
+            ).items()
+        }
+    return {
+        "target": target, "holdout_start": holdout_start.isoformat(),
+        "audit_at": audit_at.isoformat(), "verified_gameweek_exports": len(weeks),
+        "models": results,
+    }

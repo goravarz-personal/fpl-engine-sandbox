@@ -630,3 +630,22 @@ reports exclusions for player–fixture combinations outside the
 original deadline universe and rejects duplicates. A pending GW is
 refused. Sixty-one tests passed, including a controlled event export.
 No GW13 or GW14 labels have been exported as results.
+
+## Chronological model evaluation entry point
+
+The `evaluate-events` command takes separately retained export digests,
+a named target and explicit holdout and audit cutoffs. It uses the same
+holdout for all requested models and feature ablations, excludes labels
+unavailable at the training cutoff, and rejects duplicate weeks and
+mismatched feature schemas. It defaults to a position mean and histogram
+gradient boosting and can select LightGBM and CatBoost when installed.
+The 62-test suite passed. The only evaluation scores here are controlled
+test values.
+
+The frozen GW13 bytes still match `f1518bb`. Resume with
+`python -m fpl_engine settle-archive experiments/prospective/2026-27-gw13 artifacts/settlements`
+and the paired equivalent for GW14. Once the resulting artifacts are
+independently retained, run `export-event-rows` for each and prepare a
+manifest before invoking `evaluate-events`. Additional rounds or verified
+historical captures are needed for robust holdouts. Structured Premier
+League lineup and weather egress remain unavailable.
