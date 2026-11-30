@@ -116,8 +116,8 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
     """Compare a normal move with legal chip uses at this deadline.
 
     Scores include projected immediate bench/captain bonuses and value the
-    resulting permanent squad over the supplied horizon. Prices are frozen.
-    This enumerates chip types, rather than all possible chip-specific XIs.
+    resulting permanent squad over the supplied horizon. Bench Boost and
+    Triple Captain reoptimize the squad and XI. Prices are frozen.
     """
     parameters = {"free_transfer_cap": free_transfer_cap, "hit_cost": hit_cost}
     normal = optimize(forecasts, state, horizon, **parameters)
@@ -132,18 +132,20 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
     }
     if violates_free_hit_gap(rules, inventory, week):
         available.discard(Chip.FREE_HIT)
-    points = {f.player.player_id: f.weekly_points[0] for f in forecasts}
 
     for chip in sorted(available):
         choice = normal
         value = normal.net_expected_points
-        if chip == Chip.BENCH_BOOST:
-            bench = set(dict(choice.state.purchase_prices)) - set(choice.weekly_lineups[0])
-            if any(points[player] is None for player in bench):
+        if chip in (Chip.BENCH_BOOST, Chip.TRIPLE_CAPTAIN):
+            try:
+                choice = optimize(
+                    forecasts, state, horizon, **parameters,
+                    bench_boost=chip == Chip.BENCH_BOOST,
+                    extra_captain=chip == Chip.TRIPLE_CAPTAIN,
+                )
+            except NoLegalPlan:
                 continue
-            value += sum(points[player] for player in bench)
-        elif chip == Chip.TRIPLE_CAPTAIN:
-            value += max(points[player] for player in choice.weekly_lineups[0])
+            value = choice.net_expected_points
         else:
             unlimited = replace(state, free_transfers=15)
             window = 1 if chip == Chip.FREE_HIT else horizon

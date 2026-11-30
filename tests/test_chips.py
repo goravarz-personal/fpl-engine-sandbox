@@ -123,3 +123,19 @@ class ChipTests(unittest.TestCase):
                        replace(self.plan, hit_points=4))
         _, state = apply_chip(rules, ledger, 7, Chip.FREE_HIT, self.original, self.plan)
         self.assertEqual(state, replace(self.original, free_transfers=1))
+
+    def test_bench_boost_can_transfer_for_a_scoring_bench_slot(self):
+        from fpl_engine.chips import chip_options
+        from fpl_engine.forecast import Forecast, Player
+
+        positions = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        forecasts = tuple(Forecast(Player(i, i // 3, pos, 50), (3 if i == 0 else 2,))
+                          for i, pos in enumerate(positions))
+        forecasts += (Forecast(Player(15, 5, "GK", 50), (2.5,)),)
+        squad = SquadState(tuple((i, 50) for i in range(15)), 0, 1)
+        rules = ChipRules((Allowance(Chip.BENCH_BOOST, 1, 19),), True)
+        normal, boost = chip_options(forecasts, squad, ChipState(), rules, 12, 1)
+        self.assertEqual(normal.transfer.incoming, ())
+        self.assertEqual(boost.transfer.incoming, (15,))
+        self.assertNotIn(15, boost.transfer.weekly_lineups[0])
+        self.assertEqual(boost.expected_points, 31.5)

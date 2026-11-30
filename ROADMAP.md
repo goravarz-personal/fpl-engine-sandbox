@@ -6,7 +6,7 @@
 - [x] Implement autosubs, vice captain and dedicated captaincy.
   - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
-  - Deadline forecasts now drive chip allocation along a transfer trajectory. Verified season profiles and joint future chip interactions remain open.
+  - Source-backed 2026/27 rules, chip allocation and chip-aware transfer/XI choices are implemented. Joint future chip interactions remain open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
   - Deadline-filtered features are implemented. Source tables still require verified publication evidence.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
@@ -15,5 +15,5 @@
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
   - A hold-squad benchmark shares the evaluation window. Independent verified data are outstanding.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
-  - Official API access verified and a live GW13 recommendation frozen and archived. Finalized outcome scoring and automated scheduling remain open.
+  - GW13 and paired GW14 forecasts are archived. An opt-in idempotent settlement runner is available. Deployment and actual validation remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.

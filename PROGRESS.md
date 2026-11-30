@@ -542,3 +542,21 @@ A hypothetical draft can now freeze projected-points and cheapest-legal
 hold policies from the same captures. The hold policy never plays chips
 or transfers. Budget and club restrictions apply to both drafts.
 The 54-test suite passed. The original GW13 artifacts are unchanged.
+
+## Paired GW14 freeze and chip-aware lineup optimization
+
+Before either match round had settled, a separate hypothetical GW14
+recommendation and cheapest-legal hold benchmark were frozen against one
+official capture. Both cost under £100m. The projected policy spent
+£81.4m, selected Triple Captain, and projected 101.0 net points. The
+benchmark spent £61.6m and projected 6.25 with no transfers or chips.
+These early, uncalibrated forecasts are pending outcomes. Their source
+receipts and model revision are archived in
+`experiments/prospective/2026-27-gw14`. The GW13 freeze is unchanged.
+
+The current optimizer can now transfer for a scoring Bench Boost slot
+and optimize the extra captain objective jointly with transfer and XI
+selection. The Bench Boost tie-break prefers a higher-scoring starting
+XI after fixing the full-squad objective and transfer count. The 55-test
+suite passed, including the scoring-bench transfer case. The two freezes
+retain their original model revisions and do not use later changes.

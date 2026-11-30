@@ -61,12 +61,15 @@ def optimize(
     max_transfers: int = 15,
     _draft: bool = False,
     _minimize_draft_cost: bool = False,
+    bench_boost: bool = False,
+    extra_captain: bool = False,
 ) -> TransferDecision:
     """Plan the current deadline using a frozen squad and projected XI each week.
 
     Run again at the following deadline with the returned state and new captures.
-    This objective includes starting XI points and today's hits. Captaincy,
-    autosubs, chips and hypothetical future transfers are outside this solver.
+    The base objective includes starting XI points and today's hits. Chip
+    modes can replace first-week XI points with full squad points or add
+    one extra captain score. Autosubs and vice cover are settled separately.
     """
     paid = dict(state.purchase_prices)
     players = [entry.player for entry in forecasts]
@@ -93,7 +96,8 @@ def optimize(
     if any(len(row) != horizon or any(value is not None and not isfinite(value) for value in row) for row in points):
         raise ValueError("Provide a full horizon of finite scores or missing values")
 
-    hit = n * (horizon + 1)
+    captain_start = n * (horizon + 1)
+    hit = captain_start + (n if extra_captain else 0)
     objective = np.zeros(hit + 1)
     upper = np.ones(hit + 1)
     for i in new:
@@ -144,8 +148,19 @@ def optimize(
             constrain(((x, 1), (i, -1)), -np.inf, 0)
             if row[week] is None:
                 upper[x] = 0
-            else:
+            elif week or not bench_boost:
                 objective[x] = -row[week]
+            if week == 0 and bench_boost:
+                if row[0] is None:
+                    upper[i] = 0
+                else:
+                    objective[i] = -row[0]
+    if extra_captain:
+        constrain(((captain_start + i, 1) for i in range(n)), 1, 1)
+        for i, row in enumerate(points):
+            constrain(((captain_start + i, 1), (n + i, -1)), -np.inf, 0)
+            if row[0] is not None:
+                objective[captain_start + i] = -row[0]
 
     if _minimize_draft_cost:
         objective[:] = 0
@@ -177,6 +192,22 @@ def optimize(
     )
     if not tied.success:
         raise ValueError(f"Could not resolve tied transfer plans: {tied.message}")
+    if bench_boost:
+        # Prefer the strongest XI among equally scoring full squads and transfer counts.
+        lineup_objective = np.zeros(hit + 1)
+        lineup_objective[n:2 * n] = [-row[0] if row[0] is not None else 0 for row in points]
+        lineup_tie = milp(
+            lineup_objective, integrality=np.ones(hit + 1), bounds=Bounds(0, upper),
+            constraints=[
+                LinearConstraint(matrix, lower_limits, upper_limits),
+                LinearConstraint(objective, -np.inf, result.fun + 1e-8),
+                LinearConstraint(transfer_objective, -np.inf, round(tied.fun)),
+            ],
+            options={"mip_rel_gap": 0.0},
+        )
+        if not lineup_tie.success:
+            raise ValueError(f"Could not resolve Bench Boost lineup: {lineup_tie.message}")
+        tied = lineup_tie
     selected = tied.x > 0.5
     incoming = tuple(i for i in new if selected[i])
     outgoing = tuple(i for i in owned if not selected[i])
