@@ -511,3 +511,16 @@ After GW13 is officially finished and checked, extract the captures and run
 and its evidence digest. Then record and audit the finalized labels without
 changing the forecast. Additional independently scored trials and a
 prestated benchmark comparison are required to validate predictive value.
+
+## Opt-in official settlement
+
+Implemented `settle-archive` with digest-bound inputs and outputs,
+bounded retry/backoff for transient network failures, and repeatable reuse
+of finalized receipts. An unfinalized round returns pending. The command
+keeps the original forecast separate from settlement writes. A persistent
+runner can use the example crontab after deployment review. The local
+receipt clock must be corroborated by the runner or timestamped storage.
+
+The official GW13 command returned pending. The 50-test suite passed,
+including pending-to-settled transitions, retry, idempotency and altered
+receipt rejection. No GW13 result was scored.

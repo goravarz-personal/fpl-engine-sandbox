@@ -13,6 +13,7 @@ from fpl_engine.live import LiveFeed, freeze_live_plan
 from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.scoring import Outcome
+from fpl_engine.settlement import settle_artifact, write_outcomes
 from fpl_engine.transfers import SquadState
 from fpl_engine.weekly import read_frozen
 
@@ -65,16 +66,9 @@ def collect(recommendation: Path, digest: str, players: Path, directory: Path) -
     record = read_frozen(recommendation, digest)
     labels, raw = official_outcomes(record, players.read_bytes())
     directory.mkdir()
-    receipts = {}
-    for name, (data, evidence) in raw.items():
-        (directory / f"{name}.json").write_bytes(data)
-        receipts[name] = {"source": evidence.source, "sha256": evidence.digest,
-                          "received_at": evidence.available_at.isoformat()}
-    (directory / "receipts.json").write_text(json.dumps(receipts, indent=2) + "\n")
-    output = directory / "outcomes.json"
-    payload = (json.dumps(labels, sort_keys=True, indent=2) + "\n").encode()
-    output.write_bytes(payload)
-    return {"outcomes": str(output), "sha256": sha256(payload).hexdigest()}
+    output = write_outcomes(directory, labels, raw)
+    return {"outcomes": str(output), "sha256": sha256(output.read_bytes()).hexdigest()}
+
 
 
 def report(manifest: Path, as_of: datetime) -> dict:
@@ -112,6 +106,10 @@ def main() -> None:
     official.add_argument("digest")
     official.add_argument("players", type=Path)
     official.add_argument("output", type=Path)
+    settlement = commands.add_parser("settle-archive", help="perform an idempotent official settlement pass")
+    settlement.add_argument("artifact", type=Path)
+    settlement.add_argument("output", type=Path)
+    settlement.add_argument("--attempts", type=int, default=3)
     audit = commands.add_parser("report", help="score recommendations against finalized outcomes")
     audit.add_argument("manifest", type=Path)
     audit.add_argument("--as-of", type=parse_time)
@@ -121,6 +119,8 @@ def main() -> None:
             result = plan(args.config, args.output, args.captures)
         elif args.command == "collect-outcomes":
             result = collect(args.recommendation, args.digest, args.players, args.output)
+        elif args.command == "settle-archive":
+            result = settle_artifact(args.artifact, args.output, args.attempts)
         else:
             result = report(args.manifest, args.as_of or datetime.now(timezone.utc))
     except URLError:

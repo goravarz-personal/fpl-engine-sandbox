@@ -10,6 +10,10 @@ from fpl_engine.forecast import before_deadline
 from fpl_engine.live import MAX_PAYLOAD, NoRedirect
 from fpl_engine.snapshots import CaptureEvidence
 
+class SettlementPending(ValueError):
+    """The official gameweek cannot yet be settled."""
+
+
 API = "https://fantasy.premierleague.com/api/"
 POSITIONS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
 
@@ -126,7 +130,7 @@ def official_outcomes(recommendation: dict, players_payload: bytes):
         raise ValueError("Player snapshot season or gameweek mismatch")
     deadline = datetime.fromisoformat(recommendation["deadline"])
     if not before_deadline(deadline, datetime.now(timezone.utc)):
-        raise ValueError("Official audit requires an elapsed deadline")
+        raise SettlementPending("Official audit requires an elapsed deadline")
     client = build_opener(NoRedirect())
     bootstrap = read_public(client, "bootstrap-static/")
     events = {row["id"]: row for row in json.loads(bootstrap[0])["events"]}
@@ -137,7 +141,7 @@ def official_outcomes(recommendation: dict, players_payload: bytes):
     if datetime.fromisoformat(event["deadline_time"]) != deadline:
         raise ValueError("Official event and recommendation deadlines differ")
     if not (event["finished"] and event["data_checked"]):
-        raise ValueError("Official event has not finalized")
+        raise SettlementPending("Official event has not finalized")
     live = read_public(client, f"event/{week}/live/")
     positions = {row["player_id"]: row["position"] for row in players["players"]}
     needed = set(recommendation["starters"] + recommendation["bench"])

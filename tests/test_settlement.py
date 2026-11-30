@@ -1,0 +1,58 @@
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from fpl_engine.official import SettlementPending
+from fpl_engine.settlement import fetch_finalized, settle_artifact
+from fpl_engine.snapshots import CaptureEvidence
+
+
+class SettlementTests(unittest.TestCase):
+    def test_pending_then_settled_then_verified_reuse(self):
+        artifact = Path(__file__).resolve().parents[1] / "experiments/prospective/2026-27-gw13"
+        record = json.loads((artifact / "recommendation.json").read_bytes())
+        received = datetime.fromisoformat(record["deadline"]) + timedelta(days=3)
+        from zipfile import ZipFile
+
+        with ZipFile(artifact / "captures.zip") as archive:
+            players = {p["player_id"]: p for p in json.loads(archive.read("players.json"))["players"]}
+        labels = {
+            "season": record["season"], "week": record["week"], "finalized_at": received.isoformat(),
+            "players": [{"player_id": player, "position": players[player]["position"],
+                         "points": 2, "appeared": True} for player in record["starters"] + record["bench"]],
+        }
+        payload = b"{}"
+        digest = sha256(payload).hexdigest()
+        evidence = CaptureEvidence("https://example.test", digest, digest, received, received, "fixture")
+        raw = {name: (payload, evidence) for name in ("bootstrap", "event")}
+        with TemporaryDirectory() as root, patch("fpl_engine.settlement.official_outcomes") as fetch, \
+             patch("fpl_engine.settlement.datetime") as clock, patch("fpl_engine.weekly.datetime") as audit:
+            clock.now.return_value = received + timedelta(seconds=1)
+            clock.fromisoformat.side_effect = datetime.fromisoformat
+            audit.now.return_value = received + timedelta(seconds=1)
+            audit.fromisoformat.side_effect = datetime.fromisoformat
+            fetch.side_effect = (SettlementPending(), (labels, raw))
+            self.assertEqual(settle_artifact(artifact, Path(root))["status"], "pending")
+            result = settle_artifact(artifact, Path(root))
+            self.assertEqual(result["report"]["net_points"], 24)
+            self.assertEqual(settle_artifact(artifact, Path(root)), result)
+            self.assertEqual(fetch.call_count, 2)
+            (Path(result["location"]) / "event.json").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "receipt digest"):
+                settle_artifact(artifact, Path(root))
+
+    def test_retries_transient_errors_only(self):
+        with patch("fpl_engine.settlement.official_outcomes") as fetch, \
+             patch("fpl_engine.settlement.sleep") as pause:
+            fetch.side_effect = (HTTPError("https://example.test", 503, "unavailable", None, None), "ok")
+            self.assertEqual(fetch_finalized({}, b"", 2), "ok")
+            pause.assert_called_once_with(1)
+            fetch.side_effect = HTTPError("https://example.test", 403, "forbidden", None, None)
+            with self.assertRaises(HTTPError):
+                fetch_finalized({}, b"", 3)
+            self.assertEqual(pause.call_count, 1)

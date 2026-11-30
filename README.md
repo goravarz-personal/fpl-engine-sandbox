@@ -108,3 +108,14 @@ python -m fpl_engine collect-outcomes recommendation.json RECOMMENDATION_SHA256 
 This writes the official source responses and receipt metadata alongside
 `finalized/outcomes.json`. It uses the deadline capture's player positions.
 Add the output paths and digests to the audit manifest and run `report`.
+
+For opt-in periodic settlement on a persistent runner, review
+`ops/settlement.cron.example`. The underlying command is safe to repeat:
+
+```sh
+python -m fpl_engine settle-archive experiments/prospective/2026-27-gw13 artifacts/settlements
+```
+
+A successful finalized run writes a separate digest-addressed settlement
+with official receipts. Store the completion and its digest independently
+using timestamped storage. Pending runs do not write a settlement.
