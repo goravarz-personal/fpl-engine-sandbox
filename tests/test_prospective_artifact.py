@@ -55,3 +55,21 @@ class ProspectiveArtifactTests(unittest.TestCase):
         self.assertEqual(profile["chips"]["allowances"], windows)
         self.assertEqual(profile["free_transfer_cap"],
                          1 + bootstrap["game_settings"]["max_extra_free_transfers"])
+
+    def test_matched_prior_trial_and_observed_context_have_separate_origins(self):
+        from fpl_engine.context_preview import preview
+        from fpl_engine.settlement import archived_snapshot
+
+        root = Path(__file__).resolve().parents[1]
+        path = root / "experiments/prospective/2026-27-gw13-matched-prior3"
+        primary, _, _ = archived_snapshot(path)
+        baseline, _, _ = archived_snapshot(path, "benchmark")
+        self.assertEqual(primary["initial_state_sha256"], baseline["initial_state_sha256"])
+        self.assertEqual(primary["input_digests"], baseline["input_digests"])
+        self.assertEqual((primary["forecast_prior_fixtures"], baseline["forecast_prior_fixtures"]), (3, 0))
+        context = preview(path, root / "experiments/context/gw12-batch",
+                          datetime.fromisoformat("2026-11-30T18:03:40+00:00"))
+        self.assertEqual(context["confirmed_prior_team_reports"], 20)
+        self.assertTrue(all(item["last_observed_manager"] for item in context["fixtures"]))
+        self.assertGreater(datetime.fromisoformat(context["as_of"]),
+                           datetime.fromisoformat(primary["frozen_at"]))

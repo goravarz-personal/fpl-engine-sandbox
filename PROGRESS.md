@@ -730,3 +730,24 @@ Next executable preview and prospective entry point:
 python -m fpl_engine.season_preview experiments/prospective/2026-27-gw14 configs/official-2026-27.json --horizon 1 --prior 3
 python -m fpl_engine plan deadline.json recommendation.json captures --benchmark benchmark.json
 ```
+
+## Matched GW13 prospective trial and club context coverage
+
+Created a separate GW13 matched-prior trial, retaining the original
+hypothetical roster, bank and purchase prices with one free transfer.
+The predeclared weight-3 challenger and unshrunk recent-points champion
+shared one fresh capture, optimizer, one-week horizon and 2026/27 chip
+allowances. Neither made a recommended transfer or chip play and both
+chose the same lineup and captain. Their forecast estimates were 62.88
+and 90.80 respectively. That will test forecast calibration in this
+round, with no policy decision difference. Original GW13 and GW14
+forecasts remain unchanged.
+
+All ten GW12 structured match captures succeeded. The separate GW13
+context diagnostic uses a later, still predeadline cutoff and covers all
+20 clubs with last-observed manager and formation. Shared fixture exposure
+is available in the receipts. Direct duels, manager tenure and causal
+formation effects cannot be inferred. Context was not used in the
+already-frozen matched trial. Wikidata, OpenStreetMap and Open-Meteo's
+geocoding host returned proxy 403, leaving verified venue coordinates
+pending. The forecast weather endpoint remains available.

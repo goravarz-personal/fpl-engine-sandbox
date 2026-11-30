@@ -1,0 +1,78 @@
+{
+  "provider": "official",
+  "season": "2026-27",
+  "week": 13,
+  "deadline": "2026-12-01T18:30:00+00:00",
+  "rules_file": "../../../configs/official-2026-27.json",
+  "model_revision": "09379d259835b902cbc6d4930afa6c906b9fbac7",
+  "horizon": 1,
+  "prior_fixtures": 3,
+  "benchmark_policy": "matched_lag",
+  "squad": {
+    "purchase_prices": [
+      [
+        4,
+        81
+      ],
+      [
+        31,
+        49
+      ],
+      [
+        166,
+        73
+      ],
+      [
+        60,
+        57
+      ],
+      [
+        68,
+        68
+      ],
+      [
+        79,
+        67
+      ],
+      [
+        95,
+        62
+      ],
+      [
+        295,
+        55
+      ],
+      [
+        385,
+        51
+      ],
+      [
+        366,
+        76
+      ],
+      [
+        112,
+        53
+      ],
+      [
+        161,
+        50
+      ],
+      [
+        184,
+        47
+      ],
+      [
+        422,
+        43
+      ],
+      [
+        497,
+        39
+      ]
+    ],
+    "bank_tenths": 129,
+    "free_transfers": 1,
+    "played_chips": []
+  }
+}
