@@ -10,6 +10,7 @@ from urllib.error import URLError
 
 from fpl_engine.chips import Allowance, Chip, ChipRules, ChipState, SeasonRules
 from fpl_engine.live import LiveFeed, freeze_live_plan
+from fpl_engine.official import OfficialFeed
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.scoring import Outcome
 from fpl_engine.transfers import SquadState
@@ -29,9 +30,13 @@ def parse_time(value: str) -> datetime:
 
 def plan(config: Path, output: Path, captures: Path) -> dict:
     settings = read_json(config)
-    token = os.environ.get("FPL_FEED_TOKEN")
-    if not token:
-        raise ValueError("FPL_FEED_TOKEN is required for prospective planning")
+    if settings.get("provider") == "official":
+        feed, token = OfficialFeed(settings.get("history_weeks", 5)), None
+    else:
+        token = os.environ.get("FPL_FEED_TOKEN")
+        if not token:
+            raise ValueError("FPL_FEED_TOKEN is required for prospective planning")
+        feed = LiveFeed(settings["feed_url"])
     profile = settings["rules"]
     chip_settings = profile["chips"]
     rules = SeasonRules(
@@ -46,7 +51,7 @@ def plan(config: Path, output: Path, captures: Path) -> dict:
     squad = settings["squad"]
     inventory = ChipState(tuple((week, Chip(chip)) for week, chip in settings.get("played_chips", [])))
     digest = freeze_live_plan(
-        output, feed=LiveFeed(settings["feed_url"]), token=token,
+        output, feed=feed, token=token,
         season=settings["season"], week=settings["week"], deadline=parse_time(settings["deadline"]),
         model_revision=settings["model_revision"], horizon=settings["horizon"],
         squad=SquadState(tuple(tuple(item) for item in squad["purchase_prices"]),

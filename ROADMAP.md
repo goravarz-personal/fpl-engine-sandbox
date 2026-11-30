@@ -14,5 +14,5 @@
   - Estimation, calibration, simulation and chronological ablation pass controlled tests. Historical evaluation remains open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
-  - Planning and independent outcome auditing have tested command-line entry points. Live provider configuration, external timestamping and scheduling remain open.
+  - Planning supports a fixture-tested public FPL API adapter and independent outcome audit commands. Live endpoint access, external timestamping and scheduling remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.

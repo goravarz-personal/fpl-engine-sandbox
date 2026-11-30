@@ -89,3 +89,11 @@ The audit manifest contains a `weeks` list. Each row gives a
 Outcome files contain `season`, `week`, `finalized_at` and `players`
 with player ID, position, points and appearance. Retain both digests in a
 trusted store, and obtain finalized labels from an independent source.
+
+To use the public FPL API directly, set `"provider": "official"` in
+the deadline config instead of supplying `feed_url` or a token. The
+runner uses unauthenticated HTTPS GET and retains raw API responses
+alongside normalized captures. Set `history_weeks` to a value from 1
+through 8 to change the recent result window. The execution environment
+must allow `fantasy.premierleague.com`. Unassigned fixture dates fail
+closed, because a projected blank cannot be verified in that case.

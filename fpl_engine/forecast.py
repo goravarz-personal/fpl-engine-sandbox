@@ -13,6 +13,7 @@ class Player:
     club: int
     position: str
     price_tenths: int
+    buyable: bool = True
 
 
 @dataclass(frozen=True)

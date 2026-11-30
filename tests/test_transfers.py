@@ -56,3 +56,10 @@ class TransferTests(unittest.TestCase):
     def test_sale_price_rounds_down_gains_and_takes_full_loss(self):
         self.assertEqual(sale_price(50, 53), 51)
         self.assertEqual(sale_price(50, 47), 47)
+
+    def test_does_not_buy_a_player_marked_ineligible(self):
+        from dataclasses import replace
+
+        ineligible = replace(self.incoming, player=replace(self.incoming.player, buyable=False))
+        decision = optimize(self.forecasts + (ineligible,), SquadState(self.paid, 2, 1), 3)
+        self.assertEqual(decision.incoming, ())

@@ -65,7 +65,7 @@ class LiveFeed:
 
 
 def freeze_live_plan(
-    destination: Path, *, feed: LiveFeed, token: str, season: str, week: int,
+    destination: Path, *, feed, token: str | None, season: str, week: int,
     deadline: datetime, model_revision: str, squad: SquadState, horizon: int,
     rules: SeasonRules | None = None, inventory: ChipState = ChipState(), final_week: int = 38,
     capture_directory: Path | None = None,
@@ -79,7 +79,8 @@ def freeze_live_plan(
         raise ValueError("Unsupported planning horizon")
     captures = feed.capture(season, week, deadline, token)
     snapshot = load_deadline(season=season, week=week, deadline=deadline,
-                             final_week=final_week, **captures)
+                             final_week=final_week,
+                             **{name: captures[name] for name in ("players", "fixtures", "history")})
     if capture_directory is not None:
         capture_directory.mkdir()
         manifest = {}
@@ -125,7 +126,7 @@ def freeze_live_plan(
         expected += sum(scores[player] for player in bench)
     return freeze_recommendation(
         destination, season=season, week=week, deadline=deadline, model_revision=model_revision,
-        input_digests=tuple(captures[name][1].digest for name in ("players", "fixtures", "history")),
+        input_digests=tuple(evidence.digest for _, evidence in captures.values()),
         starters=lineup, bench=bench, captain=captain, vice=vice, hit_points=transfer.hit_points,
         chip=chip, incoming=transfer.incoming, outgoing=transfer.outgoing,
         expected_net_points=expected,

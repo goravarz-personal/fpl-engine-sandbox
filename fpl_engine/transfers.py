@@ -81,6 +81,9 @@ def optimize(
     hit = n * (horizon + 1)
     objective = np.zeros(hit + 1)
     upper = np.ones(hit + 1)
+    for i in new:
+        if not players[i].buyable:
+            upper[i] = 0
     upper[hit] = 15
     objective[hit] = hit_cost
     row_indices, col_indices, coefficients = [], [], []

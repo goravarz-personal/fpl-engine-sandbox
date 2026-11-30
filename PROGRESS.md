@@ -433,3 +433,25 @@ required for real prospective operation and validation.
 
 Run `python -m unittest discover -s tests -v` in the pinned optional-model
 environment. The 42-test suite passed.
+
+## Public FPL API planning adapter
+
+Supervisor instructions are taken from the remote branch's
+`SUPERVISOR.md`. Fetched and integrated handoff `8f305e7` without force
+pushing. The supervisor reported hosted checks passed for `fa794f6`.
+
+The official adapter reads public bootstrap, fixtures and recent settled
+event resources over HTTPS GET, without credentials. It verifies the
+official deadline, complete home/away fixture pairing and gameweek
+assignment before normalizing inputs. It retains raw response receipts
+alongside normalized inputs. Player purchase eligibility is conservative
+for unavailable and unknown status codes. Historical outcome features
+are limited to earlier events marked finished and checked, and receipt
+times only establish prospective availability.
+
+The 45-test suite passed, including official payload fixtures, deadline
+mismatch, unassigned fixture rejection, and ineligible purchase rejection.
+The live bootstrap probe returned a proxy 403. To run prospectively,
+allow `fantasy.premierleague.com` in the execution environment, retain
+receipts independently and supply the verified deadline, season rule
+profile and squad. No API credential is required for the public adapter.
