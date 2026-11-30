@@ -487,3 +487,27 @@ verified approved feed. The next executable live check is to freeze one
 genuinely predeadline recommendation with a verified season profile and
 initial squad, retain the source receipts and digest independently,
 collect the finalized outcomes, and compare against the hold baseline.
+
+## First live predeadline freeze
+
+The updated allowlist took effect in the current session. Official bootstrap,
+fixtures, and GW8–GW12 live endpoint probes returned HTTP 200. The live
+adapter read 675 player entries and a complete 380-fixture assigned schedule.
+On 30 November 2026 at 16:55:57 UTC it froze a hypothetical GW13 squad ahead
+of the verified 1 December 2026 18:30 UTC deadline. The squad spends £87.1m
+against the official £100.0m budget and uses no chip or transfers. The
+one-week policy projected 90.8 net points, which remain uncalibrated and
+unverified against results. This trial has no linkage to a user account.
+
+The [prospective artifact](experiments/prospective/2026-27-gw13/) preserves
+both raw and normalized inputs, first-receipt metadata, the recommendation,
+frozen model revision, and integrity digests. The bootstrap captured eight
+official chip windows. A full season profile still needs verification of
+chip interactions and transfer rules. Forty-eight local tests passed,
+including the archive digest, deadline, squad position and budget checks.
+
+After GW13 is officially finished and checked, extract the captures and run
+`python -m fpl_engine collect-outcomes` against the frozen recommendation
+and its evidence digest. Then record and audit the finalized labels without
+changing the forecast. Additional independently scored trials and a
+prestated benchmark comparison are required to validate predictive value.

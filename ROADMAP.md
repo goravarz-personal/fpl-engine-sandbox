@@ -15,5 +15,5 @@
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
   - A hold-squad benchmark shares the evaluation window. Independent verified data are outstanding.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
-  - Planning supports a fixture-tested public FPL API adapter and independent outcome audit commands. Live endpoint access, external timestamping and scheduling remain open.
+  - Official API access verified and a live GW13 recommendation frozen and archived. Finalized outcome scoring and automated scheduling remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.
