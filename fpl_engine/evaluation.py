@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from fpl_engine.captaincy import select_captains
+from fpl_engine.chips import Chip, ChipRules, ChipState, chip_options
 from fpl_engine.forecast import Fixture, HORIZONS, Observation, Player, before_deadline, forecast
 from fpl_engine.planning import plan_sequence
 from fpl_engine.scoring import Outcome, Score, settle
@@ -38,6 +39,7 @@ class EvaluationScore:
     realized_xi_points: int
     hits: int
     official_score: Score | None = None
+    chip: Chip | None = None
 
     @property
     def net_points(self) -> int:
@@ -55,6 +57,7 @@ def compare_horizons(
     beam_width: int = 4,
     free_transfer_cap: int = 5,
     hit_cost: int = 4,
+    chip_rules: ChipRules | None = None,
 ) -> dict[int, tuple[EvaluationScore, ...]]:
     """Replan each policy at each deadline and settle the first XI.
 
@@ -72,8 +75,12 @@ def compare_horizons(
     if len({round_.appearances is not None for round_ in rounds}) != 1:
         raise ValueError("Use the same scoring mode for all evaluation rounds")
 
+    if chip_rules is not None and rounds[0].appearances is None:
+        raise ValueError("Chip evaluation requires finalized appearance labels")
+
     horizons = (1, *HORIZONS)
     states = dict.fromkeys(horizons, initial)
+    ledgers = dict.fromkeys(horizons, ChipState())
     scores = {horizon: [] for horizon in horizons}
     for round_ in rounds:
         capture = round_.snapshot
@@ -92,6 +99,22 @@ def compare_horizons(
             ).weeks[0]
             for horizon in horizons
         }
+        chosen_chips = {}
+        if chip_rules is not None:
+            for horizon in horizons:
+                length = min(horizon, capture.final_week - capture.week + 1)
+                options = chip_options(
+                    forecasts, states[horizon], ledgers[horizon], chip_rules,
+                    capture.week, length, free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
+                )
+                normal, *alternatives = options
+                # Preserve the multi-deadline normal path. Compare estimated chip uplift
+                # against the same frozen-squad proxy used to value all chip options.
+                chosen = max((normal, *alternatives), key=lambda option: option.expected_points)
+                if chosen.chip is not None:
+                    decisions[horizon] = chosen.transfer
+                    chosen_chips[horizon] = chosen
+
         projected = {entry.player.player_id: entry.weekly_points[0] for entry in forecasts}
         positions = {entry.player.player_id: entry.player.position for entry in forecasts}
 
@@ -113,14 +136,22 @@ def compare_horizons(
             needed = lineup + bench if full_scoring else lineup
             if not set(needed) <= round_.final_points.keys():
                 raise ValueError(f"Missing realized outcomes for week {capture.week}")
+            chosen = chosen_chips.get(horizon)
+            chip = chosen.chip if chosen is not None else None
             official = None
             if full_scoring:
                 outcomes = {player: Outcome(positions[player], round_.final_points[player],
                                             player in round_.appearances) for player in needed}
-                official = settle(lineup, bench, captain, vice, outcomes, hit_points=decision.hit_points)
+                official = settle(
+                    lineup, bench, captain, vice, outcomes, hit_points=decision.hit_points,
+                    bench_boost=chip == Chip.BENCH_BOOST,
+                    triple_captain=chip == Chip.TRIPLE_CAPTAIN,
+                )
             scores[horizon].append(EvaluationScore(
                 capture.week, lineup, len(decision.incoming),
-                sum(round_.final_points[player] for player in lineup), decision.hit_points, official,
+                sum(round_.final_points[player] for player in lineup), decision.hit_points, official, chip,
             ))
-            states[horizon] = decision.state
+            states[horizon] = chosen.carried if chosen is not None else decision.state
+            if chosen is not None:
+                ledgers[horizon] = chosen.inventory
     return {horizon: tuple(results) for horizon, results in scores.items()}

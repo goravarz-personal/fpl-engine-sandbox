@@ -222,3 +222,19 @@ the frozen choices. A separate test rejected a deadline-time observation
 from the captaincy estimate. Implementation: `git log -1 --oneline --
 fpl_engine/captaincy.py`. Next: make rule settings explicit, optimize chip
 choices and carry the chip ledger through evaluation.
+
+## Chip planning checkpoint
+
+The evaluation can compare available wildcard, Free Hit, Bench Boost and
+Triple Captain options alongside normal transfers. Per-policy ledgers enforce
+caller-supplied allowance windows. Wildcard plans retain ownership and Free
+Hit plans restore permanent state. The policy chooses chips at the current
+deadline using a fixed-squad estimate, then settles bonuses on finalized
+appearances. Full-season chip timing, effective season rule configuration
+from authoritative sources and joint lineup/chip optimisation remain open.
+
+The 26-test suite passed, including all four chip alternatives, Free Hit
+restoration and a controlled GW38 Bench Boost scoring 32 net points.
+Implementation: `git log -1 --oneline -- fpl_engine/chips.py`. GitHub
+denied the new draft PR API call and hosted Actions queries. The prepared
+PR body is at `/workspace/scratch/fpl-engine-phase2-pr.md`.

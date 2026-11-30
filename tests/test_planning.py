@@ -103,3 +103,23 @@ class PlanningTests(unittest.TestCase):
             self.assertEqual(score.net_points, 24)
             self.assertIn((0, 1), score.official_score.substitutions)
             self.assertEqual(score.official_score.bonus_player, 2)
+
+    def test_chip_policy_uses_available_bench_boost_and_scores_full_squad(self):
+        from fpl_engine.chips import Allowance, Chip, ChipRules
+        from fpl_engine.evaluation import DeadlineSnapshot, EvaluationRound, compare_horizons
+
+        deadline = datetime(2026, 11, 27, 18, 30, tzinfo=timezone.utc)
+        early = deadline - timedelta(hours=1)
+        owned = self.players[:-1]
+        snapshot = DeadlineSnapshot(
+            38, deadline, early, early, owned,
+            (Fixture(1, 38, 0, 1), Fixture(2, 38, 2, 3), Fixture(3, 38, 4, 5)),
+            frozenset({38}), tuple(Observation(p.player_id, p.position, 9, 37, 2, early)
+                                   for p in owned),
+        )
+        labels = {p.player_id: 2 for p in owned}
+        rounds = (EvaluationRound(snapshot, labels, frozenset(labels)),)
+        rules = ChipRules((Allowance(Chip.BENCH_BOOST, 38, 38),), True)
+        for entries in compare_horizons(rounds, self.state, chip_rules=rules).values():
+            self.assertEqual(entries[0].chip, Chip.BENCH_BOOST)
+            self.assertEqual(entries[0].net_points, 32)

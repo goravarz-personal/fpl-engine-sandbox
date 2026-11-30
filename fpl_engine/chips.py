@@ -3,7 +3,7 @@
 from dataclasses import dataclass, replace
 from enum import StrEnum
 
-from fpl_engine.transfers import SquadState, TransferDecision
+from fpl_engine.transfers import NoLegalPlan, SquadState, TransferDecision, optimize
 
 
 class Chip(StrEnum):
@@ -72,3 +72,59 @@ def apply_chip(
             free_transfers=free_transfers,
         )
     return ChipState(inventory.played + ((week, chip),)), carried
+
+
+@dataclass(frozen=True)
+class ChipDecision:
+    transfer: TransferDecision
+    chip: Chip | None
+    inventory: ChipState
+    carried: SquadState
+    expected_points: float
+
+
+def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_transfer_cap=5, hit_cost=4):
+    """Compare a normal move with legal chip uses at this deadline.
+
+    Scores include projected immediate bench/captain bonuses and value the
+    resulting permanent squad over the supplied horizon. Prices are frozen.
+    This enumerates chip types, rather than all possible chip-specific XIs.
+    """
+    parameters = {"free_transfer_cap": free_transfer_cap, "hit_cost": hit_cost}
+    normal = optimize(forecasts, state, horizon, **parameters)
+    options = [ChipDecision(normal, None, inventory, normal.state, normal.net_expected_points)]
+    if inventory.played and week <= inventory.played[-1][0]:
+        raise ValueError("Chip options require an unused chronological gameweek")
+    available = {
+        window.chip for window in rules.allowances
+        if window.first_week <= week <= window.last_week
+        and sum(past == window.chip and window.first_week <= w <= window.last_week
+                for w, past in inventory.played) < window.count
+    }
+    points = {f.player.player_id: f.weekly_points[0] for f in forecasts}
+
+    for chip in sorted(available):
+        choice = normal
+        value = normal.net_expected_points
+        if chip == Chip.BENCH_BOOST:
+            bench = set(dict(choice.state.purchase_prices)) - set(choice.weekly_lineups[0])
+            if any(points[player] is None for player in bench):
+                continue
+            value += sum(points[player] for player in bench)
+        elif chip == Chip.TRIPLE_CAPTAIN:
+            value += max(points[player] for player in choice.weekly_lineups[0])
+        else:
+            unlimited = replace(state, free_transfers=15)
+            window = 1 if chip == Chip.FREE_HIT else horizon
+            choice = optimize(forecasts, unlimited, window, free_transfer_cap=15, hit_cost=hit_cost)
+            value = choice.net_expected_points
+            if chip == Chip.FREE_HIT and horizon > 1:
+                future = tuple(replace(f, weekly_points=f.weekly_points[1:]) for f in forecasts)
+                try:
+                    continuation = optimize(future, state, horizon - 1, **parameters)
+                except NoLegalPlan:
+                    continue
+                value += continuation.net_expected_points
+        ledger, carried = apply_chip(rules, inventory, week, chip, state, choice)
+        options.append(ChipDecision(choice, chip, ledger, carried, value))
+    return tuple(options)

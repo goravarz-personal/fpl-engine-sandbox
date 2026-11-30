@@ -29,3 +29,22 @@ class ChipTests(unittest.TestCase):
             self.rules, ChipState(), 10, Chip.WILDCARD, self.original, self.plan
         )
         self.assertEqual(state, SquadState(((2, 51),), 11, 3))
+
+    def test_chip_candidates_value_bench_and_restore_free_hit(self):
+        from fpl_engine.chips import chip_options
+        from fpl_engine.forecast import Forecast, Player
+
+        positions = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        forecasts = tuple(Forecast(Player(i, i // 3, pos, 50), (2, 2, 2))
+                          for i, pos in enumerate(positions))
+        forecasts += (Forecast(Player(15, 6, "DEF", 50), (3, 0, 0)),)
+        state = SquadState(tuple((i, 50) for i in range(15)), 0, 0)
+        rules = ChipRules(tuple(Allowance(chip, 1, 19) for chip in Chip), True)
+        options = {choice.chip: choice for choice in chip_options(
+            forecasts, state, ChipState(), rules, 12, 3,
+        )}
+        self.assertEqual(set(options), {None, *Chip})
+        self.assertEqual(options[Chip.BENCH_BOOST].expected_points, 74)
+        self.assertEqual(options[Chip.TRIPLE_CAPTAIN].expected_points, 68)
+        self.assertEqual(options[Chip.FREE_HIT].transfer.incoming, (15,))
+        self.assertEqual(options[Chip.FREE_HIT].carried, state)
