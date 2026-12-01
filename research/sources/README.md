@@ -47,3 +47,17 @@ python -m fpl_engine.fixture_source_audit \
 ```
 
 Sources: [openfootball results](https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/en.1.json), [openfootball README](https://github.com/openfootball/football.json), [Vaastav fixture mirror](https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2025-26/fixtures.csv), [Vaastav team mirror](https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2025-26/teams.csv), [StatsBomb Open Data](https://github.com/statsbomb/open-data), [official bootstrap](https://fantasy.premierleague.com/api/bootstrap-static/).
+
+## Migration archive field coverage
+
+`migration-context-coverage.json` inventories only Premier League
+matches, using the migration fixture ID marker. The 2025/26 lineups and
+incidents span 380 matches. Travel distance, temperature and wind are
+present for 48 matches each and weather text for 36. No source receipts
+or forecast issue times were identified in those columns. Secondary
+incident player fields include substitutions and cannot identify an
+opponent duel without event-specific semantics. Collection coverage is
+separate from feature eligibility, so these fields were not admitted.
+
+Reproduce with `python -m fpl_engine.archive_context_audit
+artifacts/migration/legacy/FPL-Core-Insights-main/data`.

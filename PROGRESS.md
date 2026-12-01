@@ -1070,3 +1070,10 @@ No prospective trial metrics exist yet. All three official archive
 settlement calls returned pending again. Reproduction and source blockers
 are in `research/sources/README.md`; the queue identifies the exact
 remaining acceptance tests.
+
+Checkpoint `d752c71` passed 97 local tests and reproduced the independent
+fixture comparison exactly. The follow-on migration field inventory
+covered all 380 league matches with lineup/incident rows, but only 48
+with numeric weather and travel fields and 36 with weather descriptions.
+No receipt or forecast issue timestamp was identified. The audit
+retains coverage and rejects use as verified as-of inputs.

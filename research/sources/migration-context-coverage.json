@@ -1,0 +1,132 @@
+{
+  "classification": "coverage only; unverified historical availability",
+  "seasons": {
+    "2025-2026": {
+      "lineups.csv": {
+        "file_count": 38,
+        "league_rows": 15153,
+        "league_matches": 380,
+        "nonempty": {
+          "formation": {
+            "rows": 15153,
+            "matches": 380
+          },
+          "lineup_status": {
+            "rows": 15153,
+            "matches": 380
+          }
+        }
+      },
+      "match_enrichment.csv": {
+        "file_count": 38,
+        "league_rows": 380,
+        "league_matches": 380,
+        "nonempty": {
+          "travel_distance_km": {
+            "rows": 48,
+            "matches": 48
+          },
+          "weather_description": {
+            "rows": 36,
+            "matches": 36
+          },
+          "temperature_c": {
+            "rows": 48,
+            "matches": 48
+          },
+          "wind_speed": {
+            "rows": 48,
+            "matches": 48
+          },
+          "pitch_condition": {
+            "rows": 48,
+            "matches": 48
+          }
+        }
+      },
+      "incidents.csv": {
+        "file_count": 38,
+        "league_rows": 6455,
+        "league_matches": 380,
+        "nonempty": {
+          "secondary_player_id": {
+            "rows": 3127,
+            "matches": 380
+          },
+          "assist_player_id": {
+            "rows": 448,
+            "matches": 208
+          }
+        },
+        "incident_types": {
+          "card": 1470,
+          "goal": 1043,
+          "injuryTime": 378,
+          "period": 382,
+          "substitution": 3132,
+          "varDecision": 50
+        }
+      }
+    },
+    "2026-2027": {
+      "lineups.csv": {
+        "file_count": 0,
+        "league_rows": 0,
+        "league_matches": 0,
+        "nonempty": {
+          "formation": {
+            "rows": 0,
+            "matches": 0
+          },
+          "lineup_status": {
+            "rows": 0,
+            "matches": 0
+          }
+        }
+      },
+      "match_enrichment.csv": {
+        "file_count": 0,
+        "league_rows": 0,
+        "league_matches": 0,
+        "nonempty": {
+          "travel_distance_km": {
+            "rows": 0,
+            "matches": 0
+          },
+          "weather_description": {
+            "rows": 0,
+            "matches": 0
+          },
+          "temperature_c": {
+            "rows": 0,
+            "matches": 0
+          },
+          "wind_speed": {
+            "rows": 0,
+            "matches": 0
+          },
+          "pitch_condition": {
+            "rows": 0,
+            "matches": 0
+          }
+        }
+      },
+      "incidents.csv": {
+        "file_count": 0,
+        "league_rows": 0,
+        "league_matches": 0,
+        "nonempty": {
+          "secondary_player_id": {
+            "rows": 0,
+            "matches": 0
+          },
+          "assist_player_id": {
+            "rows": 0,
+            "matches": 0
+          }
+        },
+        "incident_types": {}
+      }
+    }
+  }
+}

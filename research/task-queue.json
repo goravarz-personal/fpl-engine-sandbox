@@ -78,7 +78,8 @@
       "acceptance": "Timestamped role, injuries, tenure, tactics, duels, international duty and venue/weather features pass coverage and leakage gates.",
       "status": "BLOCKED_DATA",
       "evidence": [
-        "experiments/diagnostics/observed-manager-spells.json"
+        "experiments/diagnostics/observed-manager-spells.json",
+        "research/sources/migration-context-coverage.json"
       ],
       "blocker": "Match receipts establish limited observed lineup and manager context; direct duels, publication time and venue joins are unverified.",
       "next": "Normalize newly evidenced fields and execute ablations on untouched origins."
@@ -97,6 +98,19 @@
       ],
       "blocker": "Fresh matched prospective settlement is unavailable.",
       "next": "Report forecast, decision and operational results separately after sufficient verified origins."
+    },
+    {
+      "id": "R08",
+      "priority": 8,
+      "dependencies": [],
+      "acceptance": "Quantify available legacy tactical, incident and weather fields without admitting them into historical forecasts.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/migration-context-coverage.json",
+        "tests/test_archive_context_audit.py"
+      ],
+      "blocker": null,
+      "next": "Use verified publication receipts or a distinct as-of source before modelling these fields."
     }
   ]
 }
