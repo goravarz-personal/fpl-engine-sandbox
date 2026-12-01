@@ -942,3 +942,13 @@ batch. Next provenance/operation gates:
 
 The latest full suite passed 86 tests. PR #2 remains draft and the
 branch contains only read-only advisory planning and research.
+
+## New batch A — Recent Five attribution
+
+Ordered backlog: A diagnostic complete, B incremental form running,
+C replanning counterfactual running, D chip scenarios running, E source
+audit active, F prospective eligibility pending. The attribution assigns
+73/15 lost points to the challenger roster path, 5/6 to XI, 19/2 to
+captain and vice, and zero to bench priority or hits. It is a controlled
+order-dependent diagnostic from the observed periods. Full player and
+decision outputs are in `experiments/research/mechanism-v1`.
