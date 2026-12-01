@@ -40,3 +40,21 @@ class SimulationTests(unittest.TestCase):
         summary = score_policy_draws(snapshot, recommendation, draws=5, seed=42)
         self.assertEqual(summary, {"draws": 5, "seed": 42, "mean_net_points": 22,
                                    "p10": 22, "p50": 22, "p90": 22})
+
+    def test_shared_ranks_keep_marginals_and_induce_teammate_dependence(self):
+        deadline = datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+        earlier = deadline - timedelta(hours=1)
+        players = (Player(1, 1, "MID", 50), Player(2, 1, "MID", 50),
+                   Player(3, 2, "MID", 50))
+        history = tuple(Observation(p.player_id, "MID", fixture, 12, points, earlier, bool(points))
+                        for p in players for fixture, points in ((1, 0), (2, 8)))
+        snapshot = DeadlineSnapshot(13, deadline, earlier, earlier, players,
+                                    (Fixture(3, 13, 1, 2),), frozenset({13}), history)
+        draws = simulate_gameweek(snapshot, draws=5000, seed=42, shared_club_rank=1)
+        self.assertTrue(all(outcomes[1] == outcomes[2] for _, outcomes in draws))
+        self.assertTrue(any(outcomes[1] != outcomes[3] for _, outcomes in draws))
+        for player in players:
+            mean = sum(weight * outcomes[player.player_id].points for weight, outcomes in draws)
+            self.assertAlmostEqual(mean, 4, delta=0.2)
+        with self.assertRaises(ValueError):
+            simulate_gameweek(snapshot, draws=1, seed=42, shared_club_rank=1.1)

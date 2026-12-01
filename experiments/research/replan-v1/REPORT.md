@@ -41,3 +41,16 @@ transfer across these two deadlines. The origin was too late in the
 observed sample to supply complete three- or five-Gameweek windows.
 These are two planning configurations for one event, not independent
 replications. The 2025/26 solver has a separate run.
+
+## 2025/26 observed sample
+
+For five-game planning, paid versus free averaged −18.33 net points
+over nine immediate comparisons, −23.38 over eight complete three-week
+comparisons and −20.67 over six complete five-week comparisons. For
+three-game planning, paid versus free averaged −19.13 across eight
+immediate comparisons and −30.14 across seven three-week comparisons.
+There are no fully settled five-week windows for the three-game
+variant. One five-week paid path (GW30 origin) beat free by two points
+but trailed the hold path by three. Overlapping opportunities and the
+two planning configurations share match outcomes. Sums are descriptive
+paired effects and cannot be interpreted as a season total.

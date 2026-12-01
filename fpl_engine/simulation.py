@@ -6,13 +6,16 @@ from fpl_engine.forecast import before_deadline
 from fpl_engine.scoring import Outcome
 
 
-def simulate_gameweek(snapshot, *, draws: int, seed: int):
+def simulate_gameweek(snapshot, *, draws: int, seed: int, shared_club_rank: float = 0.0):
     """Sample prior fixture outcomes per player, with a position-level fallback.
 
-    The initial model samples independently across players and fixtures. It
-    retains within-player dependence between each appearance and its points.
-    Missing prior samples for players with fixtures are an error.
+    The default samples independently. In a fraction of club-fixture draws,
+    the sensitivity model shares the same empirical rank across teammates.
+    Each player's marginal appearance and points distribution is retained.
+    The shared fraction requires calibration before predictive use.
     """
+    if not 0 <= shared_club_rank <= 1:
+        raise ValueError("Shared club-rank probability must be between zero and one")
     if draws < 1:
         raise ValueError("At least one simulation draw is required")
     if not (
@@ -36,7 +39,7 @@ def simulate_gameweek(snapshot, *, draws: int, seed: int):
         individual.setdefault(row.player_id, []).append(observation)
         position.setdefault(row.position, []).append(observation)
 
-    club_counts = {}
+    club_fixtures = {}
     fixtures = set()
     for match in snapshot.fixtures:
         if match.fixture_id in fixtures or match.home == match.away:
@@ -44,24 +47,32 @@ def simulate_gameweek(snapshot, *, draws: int, seed: int):
         fixtures.add(match.fixture_id)
         if match.week == snapshot.week:
             for club in (match.home, match.away):
-                club_counts[club] = club_counts.get(club, 0) + 1
+                club_fixtures.setdefault(club, []).append(match.fixture_id)
 
     pools = {}
     for player in snapshot.players:
         sample = individual.get(player.player_id) or position.get(player.position)
-        count = club_counts.get(player.club, 0)
-        if count and not sample:
+        keys = tuple((player.club, fixture) for fixture in club_fixtures.get(player.club, ()))
+        if keys and not sample:
             raise ValueError(f"No prior appearance sample for player {player.player_id}")
         if player.player_id in pools:
             raise ValueError("Duplicate eligible player")
-        pools[player.player_id] = (player.position, count, sample)
+        ranked = sorted(sample) if shared_club_rank and keys else sample
+        pools[player.player_id] = (player.position, keys, ranked)
 
     rng = Random(seed)
     scenarios = []
     for _ in range(draws):
         outcomes = {}
-        for player, (role, count, sample) in sorted(pools.items()):
-            selected = [rng.choice(sample) for _ in range(count)]
+        ranks = {}
+        if shared_club_rank:
+            for club, matches in sorted(club_fixtures.items()):
+                for fixture in sorted(matches):
+                    if rng.random() < shared_club_rank:
+                        ranks[club, fixture] = rng.random()
+        for player, (role, keys, sample) in sorted(pools.items()):
+            selected = [sample[int(ranks[key] * len(sample))] if key in ranks else rng.choice(sample)
+                        for key in keys]
             outcomes[player] = Outcome(
                 role, sum(points for points, _ in selected), any(played for _, played in selected)
             )
@@ -69,7 +80,8 @@ def simulate_gameweek(snapshot, *, draws: int, seed: int):
     return tuple(scenarios)
 
 
-def score_policy_draws(snapshot, recommendation: dict, *, draws: int, seed: int) -> dict:
+def score_policy_draws(snapshot, recommendation: dict, *, draws: int, seed: int,
+                       shared_club_rank: float = 0.0) -> dict:
     """Score an already chosen XI under shared-seed empirical scenarios."""
     from statistics import mean
 
@@ -85,7 +97,9 @@ def score_policy_draws(snapshot, recommendation: dict, *, draws: int, seed: int)
         recommendation["captain"], recommendation["vice"], outcomes,
         hit_points=recommendation["hit_points"], bench_boost=chip == "bench_boost",
         triple_captain=chip == "triple_captain",
-    ).points for _, outcomes in simulate_gameweek(snapshot, draws=draws, seed=seed))
+    ).points for _, outcomes in simulate_gameweek(
+        snapshot, draws=draws, seed=seed, shared_club_rank=shared_club_rank
+    ))
     return {
         "draws": draws, "seed": seed, "mean_net_points": mean(values),
         "p10": values[(draws - 1) // 10],

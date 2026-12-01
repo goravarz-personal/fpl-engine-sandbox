@@ -1014,3 +1014,36 @@ five-Gameweek evaluation windows are unavailable for this season.
 All 92 local tests passed and `pip check` reported no broken requirements.
 The exact next replay step is to collect and check the 2025/26 output or
 run the same command with `--season 2025-2026` and an empty output path.
+
+### Batch status after the 2025/26 replay and club sensitivity
+
+The complete replay finished. With five-game planning, paid versus free
+averaged −18.33 immediate (n=9), −23.38 after three weeks (n=8), and
+−20.67 after five weeks (n=6). The GW30 origin was +2 versus free
+after five weeks and −3 versus hold. The windows overlap, the calendar
+is retrospective and no hit threshold has been promoted.
+
+The opt-in club-rank sensitivity uses archived receipt-bound scenarios.
+Under full rank dependence, the matched GW13 p10–p90 widened from
+71–111 to 65–118. Identical archived decisions gave identical return
+draws. Simulation is uncalibrated and is separate from settlement.
+The full suite passed 93 local tests and `pip check` passed.
+
+- A complete for the observed periods. Repeat attribution on new observed
+  or independent results only after verified settlement.
+- B fixed recency candidates and dependence sensitivity complete. Future
+  candidate calibration needs an untouched eligible origin, including
+  independent minutes and events evidence for any feature claims.
+- C complete for the fixed retrospective sample. Verified replay requires
+  predeadline versioned universes/fixtures. Do not turn the results into
+  a prospective rule without that evidence or matched prospective data.
+- D synthetic timing mechanisms complete. Replace hypothetical schedules
+  and availability with archived as-of scenarios before ranking live chips.
+- E official match evidence and follow-up source checks complete for this
+  batch. Exact manager appointment, injury, direct duel, player travel and
+  venue/weather sources remain unresolved.
+- F official settlement pending. Retry `python -m fpl_engine settle-archive
+  experiments/prospective/2026-27-gw14 artifacts/settlements --paired`
+  and the two GW13 equivalents after results are checked. Run the existing
+  GW15 command in `experiments/protocols/GW15.md` only when its guard admits
+  capture. Broader independent and production acceptance remain open.
