@@ -9,7 +9,7 @@
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
   - Source-backed 2026/27 rules and chip-aware squad choices are implemented and sensitivity-tested. Executed immediate, deferred and no-chip synthetic scenarios for all four chips. Independent validation of chip timing remains open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
-  - Forty official matches of lineup, formation and substitution evidence retained with receipt times. Observed manager transitions are bounded by match evidence. Receipt-bounded formation interactions found no repeated manager pair. Exact appointment timing and historical coverage remain open.
+  - Forty official matches of lineup, formation and substitution evidence retained with receipt times. Observed manager transitions are bounded by match evidence. Receipt-bounded formation interactions found no repeated manager pair. Appointment corrections and player-usage denominators are software tested. Exact appointment timing and historical coverage remain open.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
   - Official league rest, verified fixture-code joins and weather adapter are tested. Migration weather and travel coverage was inventoried with its publication limits. Verified venue mappings and broad matchup coverage remain open.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.

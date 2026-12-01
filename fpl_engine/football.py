@@ -13,6 +13,8 @@ class Appointment:
     manager: str
     effective_at: datetime
     published_at: datetime
+    appointment_id: str | None = None
+    withdrawn: bool = False
 
 
 @dataclass(frozen=True)
@@ -56,6 +58,27 @@ class FootballFeatures:
     hours_since_played: float | None
     minutes_last_seven_days: int
     weather: WeatherForecast | None
+    observed_appearances: int = 0
+    observed_start_fraction: float | None = None
+    observed_substitution_times: int = 0
+
+
+def known_appointments(appointments, deadline):
+    """Resolve published corrections before applying the effective-date filter."""
+    versions = {}
+    for row in sorted(appointments, key=lambda item: item.published_at):
+        if not before_deadline(row.published_at, deadline):
+            continue
+        if row.withdrawn and not row.appointment_id:
+            raise ValueError("A withdrawal requires an appointment identifier")
+        identity = ((row.club, row.appointment_id) if row.appointment_id is not None
+                    else (row.club, row.effective_at))
+        previous = versions.get(identity)
+        if previous is not None and previous.published_at == row.published_at and previous != row:
+            raise ValueError("Conflicting appointment versions have the same publication time")
+        versions[identity] = row
+    return tuple(row for row in versions.values()
+                 if not row.withdrawn and before_deadline(row.effective_at, deadline))
 
 
 def published_reports(reports, deadline, *, exclude_fixture=None):
@@ -80,10 +103,7 @@ def build_features(
     """Use reports published before the deadline and weather forecasts for this fixture."""
     if not before_deadline(deadline, kickoff):
         raise ValueError("Target kickoff must follow the deadline")
-    known = [
-        row for row in appointments
-        if before_deadline(row.published_at, deadline) and before_deadline(row.effective_at, deadline)
-    ]
+    known = known_appointments(appointments, deadline)
 
     past = published_reports(reports, deadline, exclude_fixture=fixture_id)
 
@@ -105,6 +125,7 @@ def build_features(
     played = [(report, dict(report.player_minutes)[player]) for report in past
               if dict(report.player_minutes).get(player, 0) > 0]
     latest = max((report.kickoff for report, _ in played), default=None)
+    observed = [report for report in tenure if dict(report.player_minutes).get(player, 0) > 0]
     substitutions = [
         minute for report in tenure
         for substitute, minute in report.substitute_minutes if substitute == player
@@ -126,6 +147,9 @@ def build_features(
         (kickoff - latest).total_seconds() / 3600 if latest else None,
         sum(minutes for report, minutes in played if kickoff - report.kickoff <= timedelta(days=7)),
         max(forecasts, key=lambda item: item.issued_at, default=None),
+        len(observed),
+        mean(player in row.starters for row in observed) if observed else None,
+        len(substitutions),
     )
 
 

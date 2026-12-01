@@ -1152,3 +1152,12 @@ deadline-time availability. Real historical admission remains open.
 Queue dependencies now link historical and operational acceptance to
 their concrete engineering and acquisition prerequisites. Next is E04,
 appointment correction ordering.
+
+Checkpoint `1193fe0` passed 103 tests and dependency checks. E04 and E06
+add tested football-context primitives. Appointment corrections resolve
+by publication before effective-date filtering, including withdrawals
+and delayed effective dates. Usage reports distinguish starts among
+observed appearances and report the achieved appearance and substitution
+coverage. Full squad eligibility is still unknown for incomplete
+lineups. These primitives do not alter the stable live model feature
+vector. Tests were synthetic. Next is E05, explicit direct-event links.

@@ -216,12 +216,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Validate appointment ordering and corrections independently of lineup-only observed spells.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "fpl_engine/football.py",
+        "tests/test_football.py"
       ],
       "blocker": null,
-      "next": "Validate appointment ordering and corrections independently of lineup-only observed spells."
+      "next": "Acquire independent appointment and full player selection coverage before predictive evaluation."
     },
     {
       "id": "E05",
@@ -244,12 +245,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Add timestamp-gated minutes and substitution denominators and sparse-history tests.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "fpl_engine/football.py",
+        "tests/test_football.py"
       ],
       "blocker": null,
-      "next": "Add timestamp-gated minutes and substitution denominators and sparse-history tests."
+      "next": "Acquire independent appointment and full player selection coverage before predictive evaluation."
     },
     {
       "id": "E07",

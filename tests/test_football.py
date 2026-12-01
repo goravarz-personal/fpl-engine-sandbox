@@ -55,3 +55,34 @@ class FootballFeatureTests(unittest.TestCase):
         snapshot = DeadlineSnapshot(13, deadline, deadline - timedelta(hours=1),
                                     deadline - timedelta(hours=1), (), fixtures, frozenset({12, 13, 14}), ())
         self.assertEqual(official_fixture_load(snapshot, 1), (72, 2))
+
+    def test_appointments_apply_predeadline_corrections_before_effective_date_filter(self):
+        from fpl_engine.football import known_appointments
+
+        deadline = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        early = deadline - timedelta(days=3)
+        base = Appointment(1, "A", early, early, "a")
+        moved = replace(base, effective_at=deadline + timedelta(days=1),
+                        published_at=deadline - timedelta(hours=1))
+        late = replace(moved, effective_at=early, published_at=deadline)
+        self.assertEqual(known_appointments((late, moved, base), deadline), ())
+        self.assertEqual(known_appointments((late, base), deadline), (base,))
+        self.assertEqual(known_appointments((base, replace(moved, withdrawn=True)), deadline), ())
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            known_appointments((base, replace(base, manager="B")), deadline)
+
+    def test_usage_coverage_counts_appearances_and_substitutions_within_manager_sample(self):
+        deadline = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        early = deadline - timedelta(days=2)
+        base = TeamReport(1, 1, 2, "A", "B", early, early + timedelta(hours=2),
+                          "4-3-3", frozenset({7}), (), frozenset(), ((7, 90),), 1, 0)
+        substitute = replace(base, fixture_id=2, starters=frozenset(),
+                             player_minutes=((7, 15),), substitute_minutes=((7, 75),))
+        missing = replace(base, fixture_id=3, starters=frozenset(), player_minutes=())
+        args = dict(deadline=deadline, kickoff=deadline + timedelta(hours=1), club=1,
+                    opponent=2, fixture_id=8, opposing_player=None, appointments=(), weather=(),
+                    reports=(base, substitute, missing))
+        feature = build_features(**args, player=7)
+        self.assertEqual((feature.observed_appearances, feature.observed_substitution_times), (2, 1))
+        self.assertEqual(feature.observed_start_fraction, 0.5)
+        self.assertIsNone(build_features(**args, player=99).observed_start_fraction)
