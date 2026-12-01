@@ -53,3 +53,35 @@ def load_context(payload: bytes, evidence: CaptureEvidence, *, season: str, dead
         raise ValueError("Weather values must be finite with nonnegative wind")
     # Admit records no earlier than the independently verified capture availability.
     return FootballContext(evidence.available_at, appointments, reports, weather)
+
+
+@dataclass(frozen=True)
+class Venue:
+    venue_id: str
+    latitude: float
+    longitude: float
+
+
+def fixture_venue(payload, evidence, *, season, fixture_id, kickoff, deadline):
+    """Return coordinates only from a trusted fixture-to-venue assignment."""
+    data = evidence.read(payload, deadline)
+    if data["season"] != season or not before_deadline(deadline, kickoff):
+        raise ValueError("Venue lookup requires a future fixture in the captured season")
+    candidates = []
+    for row in data["venues"]:
+        if row["fixture_id"] != fixture_id:
+            continue
+        start = datetime.fromisoformat(row["effective_from"])
+        end = datetime.fromisoformat(row["effective_until"]) if row.get("effective_until") else None
+        if end is not None and not before_deadline(start, end):
+            raise ValueError("Invalid venue effective interval")
+        if before_deadline(kickoff, start) or (end is not None and not before_deadline(kickoff, end)):
+            continue
+        lat, lon = row["latitude"], row["longitude"]
+        if (not row["venue_id"] or not isfinite(lat) or not isfinite(lon)
+                or not -90 <= lat <= 90 or not -180 <= lon <= 180):
+            raise ValueError("Invalid venue coordinates")
+        candidates.append(Venue(row["venue_id"], lat, lon))
+    if len(candidates) != 1:
+        raise ValueError("Fixture requires a unique bound venue for kickoff")
+    return candidates[0]

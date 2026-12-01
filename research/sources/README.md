@@ -74,3 +74,12 @@ each input digest and existing snapshot rules. A publisher-provided
 manifest or commit's author date alone does not prove public availability.
 The software regression uses a synthetic receipt. No historical release
 was admitted through this path.
+
+For verified venue integration, `capture-context` accepts
+`--venue-receipt MANIFEST EVIDENCE` with the weather coordinates and HTTPS
+source. The manifest identifies the season and contains fixture/venue
+assignments with `fixture_id`, `venue_id`, coordinates, `effective_from`
+and optional `effective_until` timestamps. The evidence is a JSON
+`CaptureEvidence` record from a separately trusted source. The join
+rejects absent, expired, overlapping or inconsistent venue assignments.
+No candidate venue receipt was independently admitted.

@@ -18,6 +18,7 @@ from fpl_engine.scoring import Outcome
 from fpl_engine.providers import structured_match, weather_capture
 from fpl_engine.settlement import settle_artifact, settle_pair, simulate_artifact, write_outcomes
 from fpl_engine.manager import manual_state
+from fpl_engine.snapshots import CaptureEvidence
 from fpl_engine.weekly import read_frozen
 
 
@@ -185,6 +186,7 @@ def main() -> None:
     context.add_argument("output", type=Path)
     context.add_argument("--deadline", type=parse_time, required=True)
     context.add_argument("--venue", nargs=3, metavar=("LAT", "LON", "SOURCE"))
+    context.add_argument("--venue-receipt", nargs=2, type=Path, metavar=("MANIFEST", "EVIDENCE"))
     audit = commands.add_parser("report", help="score recommendations against finalized outcomes")
     audit.add_argument("manifest", type=Path)
     audit.add_argument("--as-of", type=parse_time)
@@ -210,10 +212,20 @@ def main() -> None:
                 models=tuple(args.models),
             )
         elif args.command == "capture-context":
+            venue_receipt = None
+            if args.venue_receipt:
+                if not args.venue:
+                    raise ValueError("A venue receipt requires a weather capture")
+                manifest, evidence_file = args.venue_receipt
+                evidence = read_json(evidence_file)
+                for field in ("captured_at", "available_at"):
+                    evidence[field] = parse_time(evidence[field])
+                venue_receipt = manifest.read_bytes(), CaptureEvidence(**evidence)
             if args.venue:
                 lat, lon, source = args.venue
                 result = weather_capture(args.artifact, args.fixture, args.deadline,
-                                         float(lat), float(lon), source, args.output)
+                                         float(lat), float(lon), source, args.output,
+                                         venue_receipt=venue_receipt)
             else:
                 result = structured_match(args.artifact, args.fixture, args.deadline, args.output)
         else:

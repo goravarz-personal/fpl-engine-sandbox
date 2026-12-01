@@ -154,3 +154,15 @@ class EventTrainingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "digest mismatch"):
                 evaluate_event_exports(manifest, target="fpl_points", holdout_start=cutoff,
                                        audit_at=cutoff + timedelta(days=2))
+
+
+class EventTargetCoverageTests(unittest.TestCase):
+    def test_explicit_zero_and_missing_event_labels_are_distinct(self):
+        from fpl_engine.event_training import target_coverage
+
+        rows = [{"position": "DEF", "targets": {"clean_sheets": 0, "assists": 1}},
+                {"position": "DEF", "targets": {"clean_sheets": 1, "saves": None}}]
+        result = target_coverage(rows)["DEF"]["targets"]
+        self.assertEqual(result["clean_sheets"], {"observed": 2, "zero": 1, "missing": 0})
+        self.assertEqual(result["assists"], {"observed": 1, "zero": 0, "missing": 1})
+        self.assertEqual(result["saves"], {"observed": 0, "zero": 0, "missing": 2})

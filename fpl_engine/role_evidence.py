@@ -13,6 +13,36 @@ from fpl_engine.settlement import archived_snapshot
 ORDER_FIELDS = ("penalties_order", "direct_freekicks_order", "corners_and_indirect_freekicks_order")
 
 
+def role_ranks(row):
+    """Keep absent ranks unknown and reject invalid rank encodings."""
+    values = tuple(row.get(field) for field in ORDER_FIELDS)
+    if any(rank is not None and (type(rank) is not int or rank < 1) for rank in values):
+        raise ValueError("Set-piece ranks must be positive integers or missing")
+    return values
+
+
+def role_transitions(earlier, later):
+    """Compare ordered same-season receipts without imputing missing ranks."""
+    if (earlier["season"] != later["season"]
+            or not before_deadline(datetime.fromisoformat(earlier["received_at"]),
+                                   datetime.fromisoformat(later["received_at"]))):
+        raise ValueError("Role comparison requires ordered captures from one season")
+    previous = {row["id"]: row for row in earlier["players"]}
+    current = {row["id"]: row for row in later["players"]}
+    paired = [identifier for identifier in previous.keys() & current.keys()
+              if previous[identifier]["club"] == current[identifier]["club"]]
+    totals = {field: dict(paired_known=0, changed=0, gained=0, lost=0) for field in ORDER_FIELDS}
+    for identifier in paired:
+        for field, old, new in zip(ORDER_FIELDS, role_ranks(previous[identifier]), role_ranks(current[identifier])):
+            totals[field]["paired_known"] += old is not None and new is not None
+            totals[field]["changed"] += old is not None and new is not None and old != new
+            totals[field]["gained"] += old is None and new is not None
+            totals[field]["lost"] += old is not None and new is None
+    return {"same_club_players": len(paired), "fields": totals,
+            "bootstrap_sha256": [earlier["bootstrap_sha256"], later["bootstrap_sha256"]],
+            "received_at": [earlier["received_at"], later["received_at"]]}
+
+
 def official_roles(artifact):
     record, digest, snapshot = archived_snapshot(artifact)
     with ZipFile(artifact / "captures.zip") as captures:
@@ -25,8 +55,11 @@ def official_roles(artifact):
         raise ValueError("Role receipt is not bound to a predeadline capture")
     bootstrap = json.loads(raw)
     next_event = next((event["id"] for event in bootstrap["events"] if event["is_next"]), None)
+    eligible = {player.player_id: player.club for player in snapshot.players}
     records = []
     for player in bootstrap["elements"]:
+        if eligible.get(player["id"]) != player["team"]:
+            continue
         reported = player.get("news_added")
         if reported and not before_deadline(datetime.fromisoformat(reported), snapshot.deadline):
             reported = None
@@ -35,7 +68,7 @@ def official_roles(artifact):
             "status": player.get("status"), "news_added": reported,
             "next_availability": player.get("chance_of_playing_next_round") if next_event == snapshot.week else None,
         }
-        row.update({field: player.get(field) for field in ORDER_FIELDS})
+        row.update(zip(ORDER_FIELDS, role_ranks(player)))
         records.append(row)
     return {
         "classification": "Receipt-dated prospective role snapshots, not historical availability",

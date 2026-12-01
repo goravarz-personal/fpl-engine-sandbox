@@ -135,7 +135,8 @@ def normalize_match(bootstrap, match, archived_event, data, received):
     return reports
 
 
-def weather_capture(artifact, fixture_id, deadline, latitude, longitude, venue_source, output):
+def weather_capture(artifact, fixture_id, deadline, latitude, longitude, venue_source, output, *,
+                    venue_receipt=None):
     """Capture weather for a verified venue and a specific scheduled fixture hour."""
     _, digest, snapshot = archived_snapshot(artifact)
     fixture = next((row for row in snapshot.fixtures if row.fixture_id == fixture_id), None)
@@ -156,6 +157,16 @@ def weather_capture(artifact, fixture_id, deadline, latitude, longitude, venue_s
     if (not isfinite(latitude) or not isfinite(longitude) or not -90 <= latitude <= 90
             or not -180 <= longitude <= 180 or not venue_source.startswith("https://")):
         raise ValueError("Weather requires validated venue coordinates and an HTTPS source")
+    venue_mapping = {"venue_source": venue_source, "latitude": latitude, "longitude": longitude}
+    if venue_receipt is not None:
+        from fpl_engine.context_inputs import fixture_venue
+
+        payload, evidence = venue_receipt
+        venue = fixture_venue(payload, evidence, season=snapshot.season,
+                              fixture_id=fixture_id, kickoff=kickoff, deadline=deadline)
+        if (venue.latitude, venue.longitude, evidence.source) != (latitude, longitude, venue_source):
+            raise ValueError("Weather request disagrees with bound venue evidence")
+        venue_mapping.update(venue_id=venue.venue_id, venue_receipt_sha256=evidence.digest)
     day = kickoff.date().isoformat()
     url = METEO + "?" + urlencode({
         "latitude": latitude, "longitude": longitude, "start_date": day, "end_date": day,
@@ -165,7 +176,7 @@ def weather_capture(artifact, fixture_id, deadline, latitude, longitude, venue_s
     weather = weather_row(json.loads(raw), fixture_id, kickoff, receipt["received_at"])
     return write_capture(output, {"weather": (raw, receipt)}, {"season": snapshot.season, "weather": [weather]},
                          mapping={"recommendation_sha256": digest, "fixture_id": fixture_id,
-                                  "venue_source": venue_source, "latitude": latitude, "longitude": longitude})
+                                  **venue_mapping})
 
 
 def weather_row(data, fixture_id, kickoff, received_at):

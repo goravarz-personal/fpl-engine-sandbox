@@ -1170,3 +1170,15 @@ unknown minutes and rejects events outside coverage. Coappearance
 cannot supply the explicit opposing event IDs. No real direct-duel
 or international player workload records have been admitted. Next is
 E08, verified venue and weather linkage.
+
+Checkpoint `65c8f3d` passed 107 tests and dependency checks. E08 links
+weather coordinates to a trusted fixture/venue receipt with an effective
+interval and rejects ambiguous joins. E09 joins predeadline FPL
+set-piece ranks to the frozen universe and preserves missing ranks.
+GW13/GW14 retained receipts were roughly nine minutes apart. Among 675
+same-club players, 66 penalty, 72 direct free-kick and 92 corner/indirect
+free-kick ranks were paired, with zero changes in each group. That
+interval does not establish longer-term role stability. E10 reports
+scoring-target coverage per position and distinguishes explicit zero
+from an absent label. The diagnostic uses earlier fixtures from the
+GW14 receipt, without GW14 results. Next is E11, distribution scoring.

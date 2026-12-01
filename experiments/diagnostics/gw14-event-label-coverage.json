@@ -1,0 +1,206 @@
+{
+  "classification": "Prior fixture labels in GW14 capture, no GW14 outcomes",
+  "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+  "coverage": {
+    "DEF": {
+      "rows": 875,
+      "targets": {
+        "goals_scored": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 875
+        },
+        "assists": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 875
+        },
+        "clean_sheets": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 875
+        },
+        "saves": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 875
+        },
+        "bonus": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 875
+        },
+        "defensive_contribution": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 875
+        },
+        "minutes": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 875
+        },
+        "appeared": {
+          "observed": 875,
+          "zero": 464,
+          "missing": 0
+        },
+        "fpl_points": {
+          "observed": 875,
+          "zero": 506,
+          "missing": 0
+        }
+      }
+    },
+    "FWD": {
+      "rows": 316,
+      "targets": {
+        "goals_scored": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 316
+        },
+        "assists": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 316
+        },
+        "clean_sheets": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 316
+        },
+        "saves": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 316
+        },
+        "bonus": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 316
+        },
+        "defensive_contribution": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 316
+        },
+        "minutes": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 316
+        },
+        "appeared": {
+          "observed": 316,
+          "zero": 173,
+          "missing": 0
+        },
+        "fpl_points": {
+          "observed": 316,
+          "zero": 179,
+          "missing": 0
+        }
+      }
+    },
+    "GK": {
+      "rows": 301,
+      "targets": {
+        "goals_scored": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 301
+        },
+        "assists": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 301
+        },
+        "clean_sheets": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 301
+        },
+        "saves": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 301
+        },
+        "bonus": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 301
+        },
+        "defensive_contribution": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 301
+        },
+        "minutes": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 301
+        },
+        "appeared": {
+          "observed": 301,
+          "zero": 220,
+          "missing": 0
+        },
+        "fpl_points": {
+          "observed": 301,
+          "zero": 222,
+          "missing": 0
+        }
+      }
+    },
+    "MID": {
+      "rows": 1199,
+      "targets": {
+        "goals_scored": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 1199
+        },
+        "assists": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 1199
+        },
+        "clean_sheets": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 1199
+        },
+        "saves": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 1199
+        },
+        "bonus": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 1199
+        },
+        "defensive_contribution": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 1199
+        },
+        "minutes": {
+          "observed": 0,
+          "zero": 0,
+          "missing": 1199
+        },
+        "appeared": {
+          "observed": 1199,
+          "zero": 588,
+          "missing": 0
+        },
+        "fpl_points": {
+          "observed": 1199,
+          "zero": 606,
+          "missing": 0
+        }
+      }
+    }
+  }
+}

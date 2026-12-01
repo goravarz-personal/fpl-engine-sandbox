@@ -64,6 +64,35 @@ def event_row(snapshot, outcome: Observation, *, context: FootballContext | None
     )
 
 
+SCORING_TARGETS = ("goals_scored", "assists", "clean_sheets", "saves", "bonus",
+                   "defensive_contribution", "minutes", "appeared", "fpl_points")
+
+
+def target_coverage(rows):
+    """Count explicit labels separately from missing labels and genuine zeros."""
+    from collections import Counter
+
+    positions = sorted({row["position"] for row in rows})
+    totals = {position: Counter() for position in positions}
+    observed = {position: Counter() for position in positions}
+    zero = {position: Counter() for position in positions}
+    for row in rows:
+        role, targets = row["position"], row["targets"]
+        totals[role]["rows"] += 1
+        for name in SCORING_TARGETS:
+            value = targets.get(name)
+            observed[role][name] += value is not None
+            zero[role][name] += value == 0
+    return {
+        role: {"rows": totals[role]["rows"], "targets": {
+            name: {"observed": observed[role][name], "zero": zero[role][name],
+                   "missing": totals[role]["rows"] - observed[role][name]}
+            for name in SCORING_TARGETS
+        }}
+        for role in positions
+    }
+
+
 def export_finalized_events(artifact, settlement_root) -> dict:
     """Join raw event explanations to the archived inputs without network calls."""
     from collections import Counter
@@ -133,7 +162,7 @@ def export_finalized_events(artifact, settlement_root) -> dict:
             output["player_id"], output["fixture_id"] = identity
             rows.append(output)
     return {"season": snapshot.season, "week": snapshot.week, "feature_names": FEATURE_NAMES,
-            "rows": rows, "excluded": dict(excluded)}
+            "rows": rows, "excluded": dict(excluded), "target_coverage": target_coverage(rows)}
 
 
 def evaluate_event_exports(

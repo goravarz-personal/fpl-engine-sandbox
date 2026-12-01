@@ -276,12 +276,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Require venue identity and effective period in weather linkage and test conflicting coordinates.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "tests/test_venue_context.py",
+        "fpl_engine/providers.py"
       ],
       "blocker": null,
-      "next": "Require venue identity and effective period in weather linkage and test conflicting coordinates."
+      "next": "Apply this engineering path to independently sourced inputs before predictive acceptance."
     },
     {
       "id": "E09",
@@ -290,12 +291,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Normalize as-of taker ranks with explicit unknown and prior role transitions.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "tests/test_role_evidence.py",
+        "experiments/diagnostics/gw13-gw14-set-piece-transitions.json"
       ],
       "blocker": null,
-      "next": "Normalize as-of taker ranks with explicit unknown and prior role transitions."
+      "next": "Apply this engineering path to independently sourced inputs before predictive acceptance."
     },
     {
       "id": "E10",
@@ -304,12 +306,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Report scoring target coverage by position and test unavailable versus zero distinction.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "tests/test_event_training.py",
+        "experiments/diagnostics/gw14-event-label-coverage.json"
       ],
       "blocker": null,
-      "next": "Report scoring target coverage by position and test unavailable versus zero distinction."
+      "next": "Apply this engineering path to independently sourced inputs before predictive acceptance."
     },
     {
       "id": "E11",
