@@ -835,3 +835,14 @@ cannot substitute for those sources. Historical publication timing
 still prevents an independently verified backtest. Actual-manager
 trials require a manually provided private starting state, so current
 comparisons remain hypothetical.
+
+## Immediate events and selected-tail audit
+
+Appearance-conditioned points lowered aggregate MAE/RMSE in both
+migration seasons. On actual 7+ scorers, however, it increased absolute
+error in both periods. It returned weaker top captain candidates in
+2026/27, so recent-five remains the decision baseline. Position results
+for minutes and six event families, actual score bands, forecast-selected
+calibration, and official set-piece/injury receipt coverage are in
+`experiments/research/position-v1`. This is an observed-sample diagnosis,
+not tuning or prospective superiority.
