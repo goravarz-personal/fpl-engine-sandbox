@@ -459,6 +459,22 @@
       ],
       "blocker": null,
       "next": "Install on a persistent runner when available or invoke at a distinct eligible origin."
+    },
+    {
+      "id": "E20",
+      "priority": 39,
+      "kind": "exploratory",
+      "workstream": "deadline player revisions",
+      "dependencies": [
+        "E18"
+      ],
+      "acceptance": "Verify and compare two same-origin player metadata receipts without changing any forecast.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/official/gw13-player-revisions.json"
+      ],
+      "blocker": null,
+      "next": "Retain distinct-origin receipts when eligible and keep historical price and availability versions separate."
     }
   ]
 }

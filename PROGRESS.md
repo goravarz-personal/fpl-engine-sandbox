@@ -1266,3 +1266,11 @@ uses a separate path and the official capture rechecks event identity
 before collecting bytes. See `ops/input-capture.cron.example` for a
 persistent runner example. Deployment, independent archival attestations
 and prospective acceptance remain open.
+
+Checkpoint `3aad940` passed 118 tests and dependency checks. E20 compares
+the two genuine GW13 predeadline bootstrap receipts. The same 675 players
+were present. Twelve prices, eight status values and nine availability
+values changed. Team, position and set-piece ranks were stable in this
+interval. Counts can overlap by player. The later metadata is unsuitable
+as input to the earlier frozen forecast. Reproduce with
+`PYTHONPATH=. python research/tools/audit_player_revisions.py`.

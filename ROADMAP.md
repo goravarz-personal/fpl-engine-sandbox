@@ -1,7 +1,7 @@
 # Ordered roadmap
 - [x] Import original ZIP, scripts and CSVs; inventory and reproduce legacy experiments.
 - [x] Audit deadline timestamps, eligible universe, feature leakage and historical fixture availability.
-  - Independently matched all 380 observed 2025/26 fixture identities and final kickoff times. Flagged one disputed migration score from final-label use; historical publication remains unverified. A fresh input-only official capture was retained and compared to the earlier calendar. A tested source-only scheduler discovers official next deadlines. A tested release manifest loader can bind eligible historical inputs once independent receipts are available.
+  - Independently matched all 380 observed 2025/26 fixture identities and final kickoff times. Flagged one disputed migration score from final-label use; historical publication remains unverified. A fresh input-only official capture was retained and compared to the earlier calendar. A tested source-only scheduler discovers official next deadlines. Two retained GW13 receipts show late price, status and availability revisions. A tested release manifest loader can bind eligible historical inputs once independent receipts are available.
 - [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
   - Tested immediate predictions, one-to-five-club-game decisions, adaptive windows and hit buffers. Added same-state multi-deadline paid/free/hold counterfactual. Deduplicated equivalent capped beam solver calls. Verified schedules and prospective decision results remain open.
 - [x] Implement autosubs, vice captain and dedicated captaincy.
