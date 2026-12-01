@@ -63,7 +63,9 @@
       "id": "R05",
       "priority": 5,
       "dependencies": [
-        "R02"
+        "R02",
+        "E03",
+        "E14"
       ],
       "acceptance": "Versioned predeadline universes and fixtures support independent rolling transfer, historical scoring and chip timing evaluation.",
       "status": "BLOCKED_DATA",
@@ -95,7 +97,8 @@
       "priority": 7,
       "dependencies": [
         "R03",
-        "R04"
+        "R04",
+        "E13"
       ],
       "acceptance": "Independent forecast and paired decision performance, aggregate net scores, uncertainty and weekly operational audit justify production claims.",
       "status": "BLOCKED_TIME",
@@ -198,12 +201,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Test a versioned release receipt and fixture/player payload binding against late and mismatched captures.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "tests/test_snapshots.py",
+        "research/sources/README.md"
       ],
       "blocker": null,
-      "next": "Test a versioned release receipt and fixture/player payload binding against late and mismatched captures."
+      "next": "Evaluate independently dated candidate manifests from E14."
     },
     {
       "id": "E04",
@@ -322,7 +326,9 @@
       "priority": 31,
       "workstream": "rolling and chips",
       "kind": "engineering",
-      "dependencies": [],
+      "dependencies": [
+        "E01"
+      ],
       "acceptance": "Check plans against an exact reduced candidate reference and report optimization gaps and runs.",
       "status": "READY",
       "evidence": [

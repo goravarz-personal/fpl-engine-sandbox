@@ -85,3 +85,27 @@ def load_deadline(
               for row in results["observations"]),
         final_week, season,
     )
+
+
+def load_deadline_release(
+    manifest: bytes, evidence: CaptureEvidence, payloads: dict[str, bytes], *,
+    season: str, week: int, deadline: datetime, final_week: int = 38,
+) -> DeadlineSnapshot:
+    """Load an atomic historical release anchored by a caller-trusted manifest."""
+    from dataclasses import replace
+
+    release = evidence.read(manifest, deadline)
+    if (release["season"], release["week"], datetime.fromisoformat(release["deadline"])) != (
+        season, week, deadline
+    ):
+        raise ValueError("Historical release does not match the requested origin")
+    if release["revision"] != evidence.revision:
+        raise ValueError("Historical release revision does not match evidence")
+    kinds = {"players", "fixtures", "history"}
+    digests = release["sha256"]
+    if set(payloads) != kinds or set(digests) != kinds:
+        raise ValueError("Historical release requires one player, fixture and history payload")
+    return load_deadline(
+        season=season, week=week, deadline=deadline, final_week=final_week,
+        **{name: (payloads[name], replace(evidence, digest=digests[name])) for name in kinds},
+    )

@@ -1143,3 +1143,12 @@ python -m fpl_engine.tactical_interactions experiments/context/gw9-gw11 experime
 
 Next is E03, an independently trusted release manifest binding historical
 player, fixture and prior-result bytes to one origin.
+
+Checkpoint `f0ccc75` passed 102 tests and dependency checks. E03 adds an
+atomic historical-origin manifest loader with independent receipt,
+revision, deadline and all three payload bindings. The synthetic test
+rejects a wrong revision, wrong origin, changed fixture bytes and
+deadline-time availability. Real historical admission remains open.
+Queue dependencies now link historical and operational acceptance to
+their concrete engineering and acquisition prerequisites. Next is E04,
+appointment correction ordering.

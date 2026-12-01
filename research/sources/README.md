@@ -61,3 +61,16 @@ separate from feature eligibility, so these fields were not admitted.
 
 Reproduce with `python -m fpl_engine.archive_context_audit
 artifacts/migration/legacy/FPL-Core-Insights-main/data`.
+
+## Historical release admission
+
+Use `load_deadline_release` when an independently trusted receipt binds
+a historical release manifest. The manifest declares season, Gameweek,
+an offset-aware deadline, release revision and SHA-256 for each of
+`players`, `fixtures` and `history`. Retain the manifest bytes and
+independent publication evidence separately. The loader verifies the
+manifest digest, revision, requested origin, strict predeadline timing,
+each input digest and existing snapshot rules. A publisher-provided
+manifest or commit's author date alone does not prove public availability.
+The software regression uses a synthetic receipt. No historical release
+was admitted through this path.

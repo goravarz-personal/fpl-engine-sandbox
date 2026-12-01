@@ -44,3 +44,36 @@ class SnapshotTests(unittest.TestCase):
             load_deadline(**(self.inputs | {"fixtures": self.capture({
                 "covered_weeks": [12], "fixtures": [{"home": 1, "away": 2, "week": 13}],
             })}))
+
+
+class HistoricalReleaseTests(unittest.TestCase):
+    def test_atomic_manifest_binds_origin_revision_and_payloads(self):
+        from dataclasses import replace
+        from fpl_engine.snapshots import load_deadline_release
+
+        deadline = datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+        available = deadline - timedelta(hours=1)
+        season = "2026-27"
+        data = {
+            "players": {"week": 13, "players": []},
+            "fixtures": {"covered_weeks": [13], "fixtures": []},
+            "history": {"through_week": 12, "observations": []},
+        }
+        payloads = {key: json.dumps({"season": season, **value}).encode() for key, value in data.items()}
+        manifest = json.dumps({
+            "season": season, "week": 13, "deadline": deadline.isoformat(), "revision": "r1",
+            "sha256": {key: sha256(value).hexdigest() for key, value in payloads.items()},
+        }).encode()
+        evidence = CaptureEvidence("example source", "r1", sha256(manifest).hexdigest(),
+                                   available, available, "synthetic publication receipt")
+        args = {"season": season, "week": 13, "deadline": deadline}
+        result = load_deadline_release(manifest, evidence, payloads, **args)
+        self.assertEqual(result.fixtures_captured_at, available)
+        with self.assertRaisesRegex(ValueError, "revision"):
+            load_deadline_release(manifest, replace(evidence, revision="r2"), payloads, **args)
+        with self.assertRaisesRegex(ValueError, "requested origin"):
+            load_deadline_release(manifest, evidence, payloads, **(args | {"week": 14}))
+        with self.assertRaisesRegex(ValueError, "digest"):
+            load_deadline_release(manifest, evidence, payloads | {"fixtures": b"{}"}, **args)
+        with self.assertRaisesRegex(ValueError, "before the deadline"):
+            load_deadline_release(manifest, replace(evidence, available_at=deadline), payloads, **args)
