@@ -1120,3 +1120,11 @@ production acceptance and challenger promotion. The new queue exposes
 engineering, source research and software validation while prospective and
 historical evidence gates stay intact. Next task E01 is deduplication of
 identical beam optimizer calls after applying transfer caps.
+
+Checkpoint `2881f47` passed 100 tests and dependency checks. E01 removes
+duplicate optimizer calls after transfer limits are applied, keeping the
+original first-seen order for tied choices. The one-week capped fixture
+now calls the solver once (three equivalent raw options previously) and
+returns exactly the direct solver decision. The existing multiweek
+transfer regression covers horizons 1, 3, 5, 6 and 8. Next is E02,
+formation interactions and observation coverage.

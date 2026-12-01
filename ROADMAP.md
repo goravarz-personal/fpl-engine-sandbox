@@ -3,7 +3,7 @@
 - [x] Audit deadline timestamps, eligible universe, feature leakage and historical fixture availability.
   - Independently matched all 380 observed 2025/26 fixture identities and final kickoff times. Flagged one disputed migration score from final-label use; historical publication remains unverified.
 - [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
-  - Tested immediate predictions, one-to-five-club-game decisions, adaptive windows and hit buffers. Added same-state multi-deadline paid/free/hold counterfactual. Verified schedules and prospective decision results remain open.
+  - Tested immediate predictions, one-to-five-club-game decisions, adaptive windows and hit buffers. Added same-state multi-deadline paid/free/hold counterfactual. Deduplicated equivalent capped beam solver calls. Verified schedules and prospective decision results remain open.
 - [x] Implement autosubs, vice captain and dedicated captaincy.
   - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.

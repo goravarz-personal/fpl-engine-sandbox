@@ -168,12 +168,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Deduplicate normalized beam options; prove unchanged choices and fewer solver invocations.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "tests/test_planning.py",
+        "PROGRESS.md"
       ],
       "blocker": null,
-      "next": "Deduplicate normalized beam options; prove unchanged choices and fewer solver invocations."
+      "next": "Measure beam quality against E12's exact reduced reference."
     },
     {
       "id": "E02",

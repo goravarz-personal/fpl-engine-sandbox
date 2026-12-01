@@ -133,3 +133,14 @@ class PlanningTests(unittest.TestCase):
         for entries in results.values():
             self.assertEqual(entries[0].chip, Chip.BENCH_BOOST)
             self.assertEqual(entries[0].net_points, 32)
+
+    def test_equal_capped_options_solve_once_without_changing_the_plan(self):
+        from unittest.mock import patch
+        from fpl_engine.transfers import optimize
+
+        forecasts = tuple(Forecast(player, (i + 1,)) for i, player in enumerate(self.players))
+        expected = optimize(forecasts, self.state, 1, max_transfers=0)
+        with patch("fpl_engine.planning.optimize", wraps=optimize) as solver:
+            actual = plan_sequence(forecasts, self.state, 1, max_transfers=0, free_only=True)
+        self.assertEqual(actual.weeks, (expected,))
+        solver.assert_called_once()

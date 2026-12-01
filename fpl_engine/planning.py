@@ -44,13 +44,14 @@ def plan_sequence(
         points = {entry.player.player_id: entry.weekly_points[0] for entry in projected}
         next_beam = {}
         for sequence, current in beam:
-            options = {(1, 0), (1, 15), (remaining, 15), (remaining, min(current.free_transfers, 15))}
-            for window, limit in sorted(options):
+            raw_options = {(1, 0), (1, 15), (remaining, 15),
+                           (remaining, min(current.free_transfers, 15))}
+            cap = min(max_transfers, current.free_transfers if free_only else 15)
+            options = dict.fromkeys((window, min(limit, cap)) for window, limit in sorted(raw_options))
+            for window, limit in options:
                 try:
                     choice = optimize(
-                        projected, current, window, max_transfers=min(
-                            limit, max_transfers, current.free_transfers if free_only else 15,
-                        ),
+                        projected, current, window, max_transfers=limit,
                         free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
                     )
                 except NoLegalPlan:
