@@ -419,14 +419,26 @@
         "E12"
       ],
       "acceptance": "Provide an opt-in captain-inclusive first-week objective and prove its net-points accounting against a reduced exact fixture without changing existing trial defaults.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "fpl_engine/planning.py",
-        "fpl_engine/transfers.py",
-        "experiments/research/joint-captain-v1/REPORT.md"
+        "tests/test_planning.py",
+        "tests/test_transfers.py",
+        "experiments/diagnostics/captain-aware-optimizer.json"
       ],
       "blocker": null,
-      "next": "Reuse the existing captain decision variable for the opt-in non-chip objective, enforce starter linkage and preserve Triple Captain semantics. Test against exhaustive squads."
+      "next": "Evaluate real candidate decision divergence on untouched origins before promotion."
+    },
+    {
+      "id": "E18",
+      "priority": 37,
+      "kind": "acquisition",
+      "workstream": "point-in-time data collection",
+      "dependencies": [],
+      "acceptance": "Collect and seal official input receipts before a verified current deadline without running or changing any prospective trial.",
+      "status": "READY",
+      "evidence": [],
+      "blocker": null,
+      "next": "Add a read-only capture command and record a fresh, distinct predeadline receipt for origin provenance."
     }
   ]
 }

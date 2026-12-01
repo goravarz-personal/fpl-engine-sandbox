@@ -63,13 +63,16 @@ def optimize(
     _minimize_draft_cost: bool = False,
     bench_boost: bool = False,
     extra_captain: bool = False,
+    include_captain: bool = False,
 ) -> TransferDecision:
     """Plan the current deadline using a frozen squad and projected XI each week.
 
     Run again at the following deadline with the returned state and new captures.
     The base objective includes starting XI points and today's hits. Chip
     modes can replace first-week XI points with full squad points or add
-    one extra captain score. Autosubs and vice cover are settled separately.
+    one extra captain score. Opt in to include standard first-week captain
+    points. Using both flags counts both bonus copies for Triple Captain.
+    Autosubs and vice cover are settled separately.
     """
     paid = dict(state.purchase_prices)
     players = [entry.player for entry in forecasts]
@@ -97,7 +100,8 @@ def optimize(
         raise ValueError("Provide a full horizon of finite scores or missing values")
 
     captain_start = n * (horizon + 1)
-    hit = captain_start + (n if extra_captain else 0)
+    captain_copies = int(extra_captain) + int(include_captain)
+    hit = captain_start + (n if captain_copies else 0)
     objective = np.zeros(hit + 1)
     upper = np.ones(hit + 1)
     for i in new:
@@ -155,12 +159,12 @@ def optimize(
                     upper[i] = 0
                 else:
                     objective[i] = -row[0]
-    if extra_captain:
+    if captain_copies:
         constrain(((captain_start + i, 1) for i in range(n)), 1, 1)
         for i, row in enumerate(points):
             constrain(((captain_start + i, 1), (n + i, -1)), -np.inf, 0)
             if row[0] is not None:
-                objective[captain_start + i] = -row[0]
+                objective[captain_start + i] = -row[0] * captain_copies
 
     if _minimize_draft_cost:
         objective[:] = 0

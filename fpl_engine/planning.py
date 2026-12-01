@@ -23,12 +23,14 @@ def plan_sequence(
     hit_cost: int = 4,
     max_transfers: int = 15,
     free_only: bool = False,
+    include_captain: bool = False,
 ) -> Sequence:
     """Search weekly alternatives at market prices known at the origin.
 
     The beam considers hold, free-only, and paid plans using immediate and
     remaining-horizon scores. Future prices and eligibility are held fixed.
     The search compares feasible sequences and can miss the global optimum.
+    The opt-in captain proxy uses the highest expected starter score.
     """
     if not 1 <= horizon <= max(HORIZONS) or beam_width < 1:
         raise ValueError("Unsupported horizon or beam width")
@@ -53,11 +55,15 @@ def plan_sequence(
                     choice = optimize(
                         projected, current, window, max_transfers=limit,
                         free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
+                        include_captain=include_captain,
                     )
                 except NoLegalPlan:
                     continue
                 lineup = choice.weekly_lineups[:1]
-                net = sum(points[player] for player in lineup[0]) - choice.hit_points
+                lineup_points = [points[player] for player in lineup[0]]
+                net = sum(lineup_points) - choice.hit_points
+                if include_captain:
+                    net += max(lineup_points)
                 choice = replace(choice, weekly_lineups=lineup, net_expected_points=net)
                 candidate = Sequence(sequence.weeks + (choice,), sequence.net_expected_points + net)
                 previous = next_beam.get(choice.state)

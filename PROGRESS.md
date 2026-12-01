@@ -1226,3 +1226,14 @@ rather than six and returns the same MAE of 4/3, ignoring an explicit
 missing training target. The optional LightGBM and CatBoost checks pass.
 Next E17 is opt-in captain-aware squad planning with exact reduced
 verification and no change to the existing prospective protocols.
+
+Checkpoint `75b2a70` passed 115 tests and dependency checks. E17
+adds opt-in highest-expected-starter captain points to the beam and
+single-deadline solver. Its reduced two-week oracle returns 54, matching
+the planner. Regular and Triple Captain copies are counted explicitly,
+with existing defaults untouched. On one archived GW13-input replay,
+both modes held the same hypothetical squad over three weeks. The
+projected 9.4 points per week came entirely from including the captain
+in the objective, with no demonstrated decision improvement. Reproduce
+with `PYTHONPATH=. python research/tools/audit_captain_objective.py`.
+Next is E18, no-forecast capture of additional first-party inputs.

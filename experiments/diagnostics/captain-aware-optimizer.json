@@ -1,0 +1,46 @@
+{
+  "classification": "Forecast-objective diagnostic on retained inputs; no outcomes",
+  "input_recommendation_sha256": "cbafa62827a5e173c5924f1556a3e47bab44573efa2747e7e355e150d0c078eb",
+  "results": {
+    "starting_xi_only": [
+      {
+        "incoming": [],
+        "outgoing": [],
+        "hits": 0,
+        "modeled_week_points": 81.4
+      },
+      {
+        "incoming": [],
+        "outgoing": [],
+        "hits": 0,
+        "modeled_week_points": 81.4
+      },
+      {
+        "incoming": [],
+        "outgoing": [],
+        "hits": 0,
+        "modeled_week_points": 81.4
+      }
+    ],
+    "captain_proxy": [
+      {
+        "incoming": [],
+        "outgoing": [],
+        "hits": 0,
+        "modeled_week_points": 90.80000000000001
+      },
+      {
+        "incoming": [],
+        "outgoing": [],
+        "hits": 0,
+        "modeled_week_points": 90.80000000000001
+      },
+      {
+        "incoming": [],
+        "outgoing": [],
+        "hits": 0,
+        "modeled_week_points": 90.80000000000001
+      }
+    ]
+  }
+}

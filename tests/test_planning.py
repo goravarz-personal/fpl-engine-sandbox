@@ -158,16 +158,22 @@ class PlanningTests(unittest.TestCase):
         squads = (baseline, baseline - {2} | {15})
         # The only allowed external player costs 50. Defenders 3–6 sell
         # below that price, so the only affordable one-for-one move is 2↔15.
-        outcomes = {}
+        outcomes, captain_outcomes = {}, {}
         for squad in squads:
             for week in (0, 1):
-                outcomes[squad, week] = max(
-                    sum(rows[p].weekly_points[week] for p in lineup)
-                    for lineup in combinations(squad, 11) if legal_formation(lineup, positions)
-                )
+                lineups = [tuple(rows[p].weekly_points[week] for p in lineup)
+                           for lineup in combinations(squad, 11) if legal_formation(lineup, positions)]
+                outcomes[squad, week] = max(map(sum, lineups))
+                captain_outcomes[squad, week] = max(sum(lineup) + max(lineup) for lineup in lineups)
         exact = max(outcomes[first, 0] + outcomes[second, 1]
                     for first in squads for second in squads)
         tested = plan_sequence(rows, self.state, 2, free_only=True)
         self.assertEqual(exact, 37)
         self.assertEqual(tested.net_expected_points, exact)
         self.assertEqual(tuple(week.incoming for week in tested.weeks), ((), (15,)))
+
+        captain_exact = max(captain_outcomes[first, 0] + captain_outcomes[second, 1]
+                            for first in squads for second in squads)
+        captain_tested = plan_sequence(rows, self.state, 2, free_only=True, include_captain=True)
+        self.assertEqual(captain_exact, 54)
+        self.assertEqual(captain_tested.net_expected_points, captain_exact)

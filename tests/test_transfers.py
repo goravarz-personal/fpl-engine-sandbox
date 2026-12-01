@@ -80,3 +80,18 @@ class TransferTests(unittest.TestCase):
         baseline = draft_squad(forecasts, 1000, policy="budget_hold")
         self.assertGreater(baseline.bank_tenths, projected.bank_tenths)
         self.assertNotIn(self.incoming.player.player_id, dict(baseline.purchase_prices))
+
+    def test_captain_copies_do_not_change_default_triple_captain_accounting(self):
+        from fpl_engine.forecast import Forecast, Player
+        from fpl_engine.transfers import SquadState, optimize
+
+        roles = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        forecasts = tuple(Forecast(Player(i, i // 3, role, 50), (10 if i == 9 else 1,))
+                          for i, role in enumerate(roles))
+        state = SquadState(tuple((i, 50) for i in range(15)), 0, 1)
+        normal = optimize(forecasts, state, 1, max_transfers=0)
+        bonus = optimize(forecasts, state, 1, max_transfers=0, include_captain=True)
+        legacy_chip = optimize(forecasts, state, 1, max_transfers=0, extra_captain=True)
+        both = optimize(forecasts, state, 1, max_transfers=0, extra_captain=True, include_captain=True)
+        self.assertEqual([item.net_expected_points for item in (normal, bonus, legacy_chip, both)],
+                         [20, 30, 30, 40])

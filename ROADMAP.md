@@ -5,7 +5,7 @@
 - [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
   - Tested immediate predictions, one-to-five-club-game decisions, adaptive windows and hit buffers. Added same-state multi-deadline paid/free/hold counterfactual. Deduplicated equivalent capped beam solver calls. Verified schedules and prospective decision results remain open.
 - [x] Implement autosubs, vice captain and dedicated captaincy.
-  - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
+  - Evaluation settles frozen picks using appearance labels. An opt-in captain-inclusive optimizer objective matches a reduced exact oracle. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
   - Source-backed 2026/27 rules and chip-aware squad choices are implemented and sensitivity-tested. Executed immediate, deferred and no-chip synthetic scenarios for all four chips. Independent validation of chip timing remains open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
