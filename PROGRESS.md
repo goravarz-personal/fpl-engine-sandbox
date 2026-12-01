@@ -1099,3 +1099,15 @@ artifacts were checked. In the queue R03/R04/R07 require eligible
 prospective events and checked settlement. R05 requires trustworthy
 historical publication evidence. R06 requires timestamped football
 context and venue joins. Final independent acceptance remains open.
+
+## Archived trial handoff
+
+From `d8305be`, added `seal-archive` to bridge the guarded plan command
+and shared-receipt settlement. It verifies independently retained
+recommendation digests, initial-state binding for matched pairs,
+predeadline freeze, and normalized/raw capture digests before publishing
+a fresh destination. Tested it offline with the existing matched GW13
+archive. Both frozen recommendation files were reproduced byte-for-byte.
+A tampered history receipt failed and left no new output. This is a
+packaging check only. Results, release provenance and context source
+dependencies retain their existing statuses.

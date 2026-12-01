@@ -135,6 +135,15 @@ plays. Supply `"rules_file": "/path/to/configs/official-2026-27.json"`
 to use the source-backed 2026/27 profile. The public adapter checks its
 chip windows and transfer cap against the live bootstrap.
 
+Package newly frozen plans using the digests retained independently at
+freeze time. The source directory contains `recommendation.json`,
+`benchmark.json`, and `captures/`. The packaging step can occur after
+the deadline. It verifies the earlier freeze and does not replace it.
+
+```sh
+python -m fpl_engine seal-archive PLAN_DIR NEW_ARCHIVE RECOMMENDATION_SHA256 --benchmark-digest BENCHMARK_SHA256
+```
+
 Use `--paired` to settle an archived recommendation and benchmark against
 matching finalized event receipts. To replay their uncertainty simulation
 from frozen inputs, without accessing live outcomes:

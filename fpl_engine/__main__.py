@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 from urllib.error import URLError
 
+from fpl_engine.archive import seal_archive
 from fpl_engine.chips import Allowance, Chip, ChipRules, ChipState, SeasonRules
 from fpl_engine.event_training import evaluate_event_exports, export_finalized_events
 from fpl_engine.live import LiveFeed, freeze_live_plan
@@ -147,6 +148,11 @@ def main() -> None:
     prospective.add_argument("output", type=Path)
     prospective.add_argument("captures", type=Path)
     prospective.add_argument("--benchmark", type=Path)
+    seal = commands.add_parser("seal-archive", help="verify and package frozen plans for settlement")
+    seal.add_argument("source", type=Path)
+    seal.add_argument("destination", type=Path)
+    seal.add_argument("recommendation_digest")
+    seal.add_argument("--benchmark-digest")
     official = commands.add_parser("collect-outcomes", help="read finalized public FPL results")
     official.add_argument("recommendation", type=Path)
     official.add_argument("digest")
@@ -186,6 +192,9 @@ def main() -> None:
     try:
         if args.command == "plan":
             result = plan(args.config, args.output, args.captures, args.benchmark)
+        elif args.command == "seal-archive":
+            result = seal_archive(args.source, args.destination, args.recommendation_digest,
+                                  args.benchmark_digest)
         elif args.command == "collect-outcomes":
             result = collect(args.recommendation, args.digest, args.players, args.output)
         elif args.command == "settle-archive":

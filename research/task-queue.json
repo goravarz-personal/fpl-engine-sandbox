@@ -136,6 +136,19 @@
       ],
       "blocker": null,
       "next": "Update independent results only after R03/R04 meet the required evidence gates."
+    },
+    {
+      "id": "R11",
+      "priority": 11,
+      "dependencies": [],
+      "acceptance": "Package frozen outputs for settlement from independently retained digests, rejecting tampering and existing destinations.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_archive.py",
+        "README.md"
+      ],
+      "blocker": null,
+      "next": "Use on new guarded captures when R03 or R04 unblocks."
     }
   ]
 }

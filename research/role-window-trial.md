@@ -25,6 +25,10 @@ an absolute path. Set the new official event and deadline, set
 Write to a new artifact directory using the same `plan --benchmark`
 command as GW15. Never overwrite either protocol or the original captures.
 
+Retain both digests in independently timestamped storage before the deadline.
+Use `seal-archive` to package those frozen files for settlement without
+changing them.
+
 After official settlement, compare position and upper-tail errors, legal
 decisions, gross and net points, transfer costs and captain contribution.
 Aggregate paired uncertainty across prospective origins only when there is

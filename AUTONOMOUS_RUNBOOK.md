@@ -22,3 +22,7 @@ and paired net FPL decisions from identical resources. Keep PR #2 draft and
 use read-only data access. The frozen GW13/GW14 archives and GW15 protocol
 are immutable. The objective remains active while independent work or
 external validation is outstanding.
+
+For future trial outputs, retain both digests independently before the
+deadline. Use the documented `seal-archive` command on a fresh destination
+to verify and package the frozen files for `settle-archive`.
