@@ -8,11 +8,11 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from fpl_engine.challengers import SPLITS, add_rates, weekly_policies
+from fpl_engine.forecast import ROLE_FORM_WEEKS
 from fpl_engine.research import dataset
 
 
 def adjust(table, prior):
-    short = {"GK": 8, "DEF": 5, "MID": 5, "FWD": 3}
     groups = {key: rows.tail(10) for key, rows in prior.groupby("id", sort=False)}
     for index, row in table.iterrows():
         history = groups.get(row.id)
@@ -24,7 +24,7 @@ def adjust(table, prior):
         minutes = history.minutes.to_numpy(dtype=float)
         weights = 0.8 ** np.arange(len(points) - 1, -1, -1)
         ewma = np.average(points, weights=weights)
-        window = points[-short[row.role]:].mean()
+        window = points[-ROLE_FORM_WEEKS[row.role]:].mean()
         older = minutes[:-2]
         recent = minutes[-2:]
         active_change = len(older) >= 3 and abs(recent.mean() - older.mean()) >= 30

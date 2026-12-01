@@ -1047,3 +1047,15 @@ The full suite passed 93 local tests and `pip check` passed.
   and the two GW13 equivalents after results are checked. Run the existing
   GW15 command in `experiments/protocols/GW15.md` only when its guard admits
   capture. Broader independent and production acceptance remain open.
+
+## Persistent autonomous research
+
+Read supervisor successor `80549d4` and added the separate post-GW15
+role-window trial specified in that review. It shares captured outcomes,
+starting squad, official season rules and a free-only immediate
+optimizer with Recent Five. The all-position Recent Five benchmark and
+the fixed role windows differ only in the length of the observed
+Gameweek scoring window. This remains a predeclared trial, with no
+new forecast or prospective result. See `research/role-window-trial.md`,
+`AUTONOMOUS_RUNBOOK.md` and `research/task-queue.json`. Next investigate
+distinct historical archive and context sources.

@@ -12,7 +12,7 @@
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
   - Official league rest, verified fixture-code joins and weather adapter are tested. Verified venue mappings and broad matchup coverage remain open.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
-  - Chronological archives cover M1–M5, rest-only M9, M10, position-specific events and selection-weighted calibration. Simple lagged points led on net FPL points; matched decision attribution isolates roster and captain losses. Fixed role-window challengers and club residual dependence were assessed on observed periods. Independent outcomes and calibrated joint scenarios remain open.
+  - Chronological archives cover M1–M5, rest-only M9, M10, position-specific events and selection-weighted calibration. Simple lagged points led on net FPL points; matched decision attribution isolates roster and captain losses. Fixed role-window challengers and club residual dependence were assessed on observed periods. A separate post-GW15 role-window trial is predeclared and tested. Independent outcomes and calibrated joint scenarios remain open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
   - Expanded to four retrospective seasons, with per-role and top-tail diagnostics. Recent-five remains champion, with prospective independent validation pending.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.

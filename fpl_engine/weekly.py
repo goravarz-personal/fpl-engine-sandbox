@@ -25,6 +25,7 @@ def freeze_recommendation(
     initial_state_sha256: str | None = None,
     availability_cap: bool | None = None,
     forecasting_settings: dict | None = None,
+    player_forecasts: dict[int, float | None] | None = None,
 ) -> str:
     """Publish a no-overwrite local artifact and return the digest for external retention."""
     if (
@@ -49,6 +50,10 @@ def freeze_recommendation(
         "expected_net_points": expected_net_points, "hypothetical_draft": hypothetical_draft,
         "hit_points": hit_points, "chip": chip, "incoming": incoming, "outgoing": outgoing,
     }
+    if player_forecasts is not None:
+        if any(value is not None and not isfinite(value) for value in player_forecasts.values()):
+            raise ValueError("Player forecast must be finite or missing")
+        record["player_forecasts"] = player_forecasts
     if forecasting_settings is not None:
         record["forecasting_settings"] = forecasting_settings
     if availability_cap is not None:

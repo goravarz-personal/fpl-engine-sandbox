@@ -87,3 +87,22 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(result[0].weekly_points[:2], (8, 0))
         self.assertLess(result[0].weekly_points[2], 4)
         self.assertEqual(result[0].weekly_points[3], 0)
+
+    def test_role_trial_aggregates_past_doubles_and_ignores_no_longer_available_results(self):
+        deadline = self.inputs["deadline"]
+        earlier = deadline - timedelta(hours=1)
+        history = tuple(Observation(3, "FWD", i, i, i, earlier) for i in range(4, 12))
+        history += (Observation(3, "FWD", 20, 10, 5, earlier),
+                    Observation(3, "FWD", 21, 11, 100, deadline),
+                    Observation(3, "FWD", 22, 12, 100, earlier))
+        args = self.inputs | {
+            "players": (Player(3, 1, "FWD", 50), Player(4, 1, "FWD", 50)),
+            "fixtures": (Fixture(1, 12, 1, 2),), "history": history, "forecast_weeks": 1,
+        }
+        role, newcomer = forecast(**args, gameweek_form="role_windows")
+        baseline, baseline_newcomer = forecast(**args, gameweek_form="recent_five")
+        self.assertAlmostEqual(role.weekly_points[0], 35 / 3)
+        self.assertEqual(baseline.weekly_points, (10,))
+        self.assertEqual(newcomer, baseline_newcomer)
+        with self.assertRaisesRegex(ValueError, "non-double"):
+            forecast(**(args | {"fixtures": self.inputs["fixtures"]}), gameweek_form="role_windows")

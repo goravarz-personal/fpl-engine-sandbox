@@ -77,6 +77,7 @@ def freeze_live_plan(
     availability_cap: bool = False,
     club_games: int | None = None,
     free_only: bool = False,
+    role_window_trial: bool = False,
 ) -> str:
     """Read deadline data, derive one prospective recommendation, and freeze it."""
     if rules is not None:
@@ -96,6 +97,12 @@ def freeze_live_plan(
         benchmark_destination is not None and benchmark_policy == "budget_hold" and squad is not None
     ):
         raise ValueError("Budget-hold comparison requires a hypothetical draft")
+    if role_window_trial and (
+        benchmark_policy != "matched_lag" or benchmark_destination is None or squad is None
+        or not free_only or horizon != 1 or club_games is not None or prior_fixtures
+        or availability_cap or inventory != ChipState() or rules is None
+    ):
+        raise ValueError("Role-window trial requires a matched free-only immediate comparison without chips")
     captures = feed.capture(season, week, deadline, token)
     snapshot = load_deadline(season=season, week=week, deadline=deadline,
                              final_week=final_week,
@@ -127,15 +134,16 @@ def freeze_live_plan(
             json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8",
         )
 
-    def project(prior, cap=False):
+    def project(prior, cap=False, gameweek_form=None):
         return forecast(
             start_week=week, deadline=deadline, players_captured_at=snapshot.players_captured_at,
             fixtures_captured_at=snapshot.fixtures_captured_at, players=snapshot.players,
             fixtures=snapshot.fixtures, history=snapshot.history, covered_weeks=snapshot.covered_weeks,
             final_week=final_week, prior_fixtures=prior, availability_cap=cap,
+            gameweek_form=gameweek_form, **({"forecast_weeks": 1} if gameweek_form else {}),
         )
 
-    forecasts = project(prior_fixtures, availability_cap)
+    forecasts = project(prior_fixtures, availability_cap, "role_windows" if role_window_trial else None)
     if club_games is not None:
         forecasts = limit_to_club_games(forecasts, snapshot.fixtures, week, club_games)
     drafted = squad is None
@@ -152,7 +160,15 @@ def freeze_live_plan(
 
     length = min(horizon, final_week - week + 1)
     chip = None
-    if drafted and draft_policy == "budget_hold":
+    def role_trial_choice(estimates):
+        return optimize(
+            estimates, squad, 1, free_transfer_cap=rules.free_transfer_cap,
+            hit_cost=rules.hit_cost, max_transfers=squad.free_transfers,
+        )
+
+    if role_window_trial:
+        transfer = role_trial_choice(forecasts)
+    elif drafted and draft_policy == "budget_hold":
         transfer = optimize(forecasts, squad, 1, max_transfers=0)
     elif rules is None:
         transfer = plan_sequence(forecasts, squad, length, free_only=free_only).weeks[0]
@@ -163,7 +179,7 @@ def freeze_live_plan(
         ).first
         chip, transfer = planned.chip, planned.transfer
 
-    def freeze_choice(path, transfer, chip, policy, initial, estimates, prior, cap, games):
+    def freeze_choice(path, transfer, chip, policy, initial, estimates, prior, cap, games, form=None):
         lineup = transfer.weekly_lineups[0]
         scores = {entry.player.player_id: entry.weekly_points[0] for entry in estimates}
 
@@ -187,7 +203,9 @@ def freeze_live_plan(
             hypothetical_draft=drafted, policy=policy,
             expected_net_points=expected, forecast_prior_fixtures=prior,
             initial_state_sha256=state_digest(initial), availability_cap=cap,
-            forecasting_settings={"club_games": games, "free_only": free_only},
+            forecasting_settings={"club_games": games, "free_only": free_only,
+                                  **({"gameweek_form": form} if form else {})},
+            player_forecasts=scores if form else None,
         )
 
     benchmark = None
@@ -203,8 +221,10 @@ def freeze_live_plan(
         elif benchmark_policy == "matched_lag":
             baseline_prior = 0
             baseline_cap = False
-            baseline_forecast = project(baseline_prior)
-            if rules is None:
+            baseline_forecast = project(baseline_prior, gameweek_form="recent_five" if role_window_trial else None)
+            if role_window_trial:
+                benchmark = role_trial_choice(baseline_forecast)
+            elif rules is None:
                 benchmark = plan_sequence(baseline_forecast, baseline, length, free_only=free_only).weeks[0]
             else:
                 option = plan_chips(
@@ -221,9 +241,11 @@ def freeze_live_plan(
             ).first
             baseline_chip, benchmark = option.chip, option.transfer
     digest = freeze_choice(destination, transfer, chip, draft_policy if drafted else None,
-                           squad, forecasts, prior_fixtures, availability_cap, club_games)
+                           squad, forecasts, prior_fixtures, availability_cap, club_games,
+                           "role_windows" if role_window_trial else None)
     if benchmark is not None:
         freeze_choice(benchmark_destination, benchmark, baseline_chip, benchmark_policy,
                       baseline, baseline_forecast, baseline_prior, baseline_cap,
-                      None if benchmark_policy == "matched_lag" else club_games)
+                      None if benchmark_policy == "matched_lag" else club_games,
+                      "recent_five" if role_window_trial else None)
     return digest

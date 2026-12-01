@@ -34,6 +34,11 @@ def parse_time(value: str) -> datetime:
 def plan(config: Path, output: Path, captures: Path, benchmark: Path | None = None) -> dict:
     settings = read_json(config)
     window = settings.get("capture_window_hours")
+    if settings.get("role_window_trial") and (
+        settings.get("provider") != "official" or settings.get("history_weeks") != 8
+        or window != 6 or settings["week"] <= 15
+    ):
+        raise ValueError("Role-window trial requires official eight-week history and a six-hour guard after GW15")
     if window is not None:
         if type(window) is not int or not 1 <= window <= 24:
             raise ValueError("Capture window must be an integer between 1 and 24 hours")
@@ -93,6 +98,7 @@ def plan(config: Path, output: Path, captures: Path, benchmark: Path | None = No
         benchmark_policy=settings.get("benchmark_policy", "matched_hold"),
         availability_cap=settings.get("availability_cap", False),
         club_games=settings.get("club_games"), free_only=settings.get("free_only", False),
+        role_window_trial=settings.get("role_window_trial", False),
     )
     result = {"recommendation": str(output), "sha256": digest}
     if benchmark is not None:

@@ -157,10 +157,13 @@ def official_outcomes(recommendation: dict, players_payload: bytes):
     live = read_public(client, f"event/{week}/live/")
     positions = {row["player_id"]: row["position"] for row in players["players"]}
     needed = set(recommendation["starters"] + recommendation["bench"])
+    requested = needed | {int(player) for player in recommendation.get("player_forecasts", {})}
+    if not requested <= positions.keys():
+        raise ValueError("Forecast player is absent from the deadline universe")
     outcomes = {}
     for row in json.loads(live[0])["elements"]:
         player = row["id"]
-        if player not in needed:
+        if player not in requested:
             continue
         if player in outcomes:
             raise ValueError("Duplicate official player outcome")
@@ -169,7 +172,7 @@ def official_outcomes(recommendation: dict, players_payload: bytes):
             "player_id": player, "position": positions[player], "points": stats["total_points"],
             "appeared": any(stats[name] > 0 for name in ("minutes", "yellow_cards", "red_cards")),
         }
-    if needed != outcomes.keys():
+    if not needed <= outcomes.keys():
         raise ValueError("Official results are missing recommended player outcomes")
     labels = {"season": season, "week": week, "finalized_at": live[1].available_at.isoformat(),
               "players": [outcomes[player] for player in sorted(outcomes)]}

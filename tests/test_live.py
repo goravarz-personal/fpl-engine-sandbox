@@ -68,3 +68,49 @@ class LiveTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "deadline"):
                 LiveFeed("https://feed.example").capture("test", 1, now - timedelta(seconds=1), "token")
             opener.assert_not_called()
+
+    def test_role_trial_freezes_shared_resources_and_distinct_model_settings(self):
+        from fpl_engine.chips import ChipRules, SeasonRules
+        from fpl_engine.snapshots import CaptureEvidence
+        from fpl_engine.transfers import SquadState
+
+        now = datetime.now(timezone.utc)
+        roles = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        rows = [{"player_id": i, "club": i // 3, "position": role, "price_tenths": 50}
+                for i, role in enumerate(roles)]
+        data = {
+            "players": {"week": 38, "players": rows},
+            "fixtures": {"covered_weeks": [38], "fixtures": [
+                {"fixture_id": 38, "week": 38, "home": 4, "away": 5},
+            ]},
+            "history": {"through_week": 37, "observations": [
+                {"player_id": i, "position": "FWD", "fixture_id": week,
+                 "week": week, "points": 5 if week >= 35 else 0, "appeared": True}
+                for i in range(12, 15) for week in range(33, 38)
+            ]},
+        }
+        receipts = {}
+        for name, item in data.items():
+            payload = json.dumps({"season": "test", **item}).encode()
+            digest = sha256(payload).hexdigest()
+            receipts[name] = payload, CaptureEvidence("test", digest, digest, now, now, "test")
+        with TemporaryDirectory() as directory:
+            path = Path(directory)
+            candidate_path, benchmark_path = path / "candidate.json", path / "benchmark.json"
+            freeze_live_plan(
+                candidate_path, feed=MagicMock(capture=MagicMock(return_value=receipts)), token=None,
+                deadline=now + timedelta(hours=1), season="test", week=38, model_revision="test",
+                squad=SquadState(tuple((i, 50) for i in range(15)), 0, 0), horizon=1,
+                rules=SeasonRules("test", "test", 38, 5, 4, ChipRules((), True)),
+                benchmark_destination=benchmark_path, benchmark_policy="matched_lag",
+                prior_fixtures=0, free_only=True, role_window_trial=True,
+            )
+            candidate = json.loads(candidate_path.read_bytes())
+            benchmark = json.loads(benchmark_path.read_bytes())
+            for key in ("input_digests", "initial_state_sha256", "incoming", "hit_points", "chip"):
+                self.assertEqual(candidate[key], benchmark[key])
+            self.assertGreater(candidate["expected_net_points"], benchmark["expected_net_points"])
+            self.assertEqual(candidate["player_forecasts"]["12"], 5)
+            self.assertEqual(benchmark["player_forecasts"]["12"], 3)
+            self.assertEqual(candidate["forecasting_settings"]["gameweek_form"], "role_windows")
+            self.assertEqual(benchmark["forecasting_settings"]["gameweek_form"], "recent_five")
