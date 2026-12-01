@@ -49,3 +49,10 @@ error trade-off and does not retune the decay.
 python -m fpl_engine.rolling_research artifacts/migration/legacy/FPL-Core-Insights-main/data artifacts/research/rolling-v2-new --decisions --expanded
 python -m fpl_engine.rolling_research artifacts/migration/legacy/FPL-Core-Insights-main/data artifacts/research/rolling-v2-new
 ```
+
+The additional serial-risk audit resamples contiguous blocks without
+bridging missing weeks. For five-game free-only in 2025/26, the block
+interval for mean weekly delta is −0.17 to +7.83. Leave-one-week-out
+cumulative deltas range from +26 to +63. Both 2026/27 policies tied,
+and the three-week evaluation is too short for stable uncertainty.
+`serial-risk.csv` is reproducible with `python -m fpl_engine.decision_risk`.

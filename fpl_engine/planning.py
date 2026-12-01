@@ -99,6 +99,7 @@ def plan_chips(
     free_transfer_cap: int = 5, hit_cost: int = 4, allocation_weeks: int | None = None,
     max_transfers: int = 15,
     free_only: bool = False,
+    joint_lineup: bool = True,
 ) -> ChipPlan:
     """Use one origin's forecasts to allocate chips along a no-chip trajectory.
 
@@ -124,7 +125,8 @@ def plan_chips(
             first = ChipDecision(normal, None, inventory, normal.state, normal.net_expected_points)
         if any(allowance.first_week <= week <= allowance.last_week for allowance in rules.allowances):
             baseline, *options = chip_options(
-                projected, state, inventory, rules, week, window, free_only=free_only, **settings,
+                projected, state, inventory, rules, week, window, free_only=free_only,
+                joint_lineup=joint_lineup, **settings,
             )
             for option in options:
                 opportunities[week, option.chip] = option.expected_points - baseline.expected_points

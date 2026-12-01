@@ -155,3 +155,19 @@ class ChipTests(unittest.TestCase):
         self.assertEqual([row["chip"] for row in result["weeks"]], [None, Chip.BENCH_BOOST])
         self.assertEqual(result["projected_gross"], 60)
         self.assertEqual(result["projected_net"], result["projected_gross"] - result["hits"])
+
+    def test_separate_scoring_chip_does_not_buy_for_the_bench(self):
+        from fpl_engine.chips import chip_options
+        from fpl_engine.forecast import Forecast, Player
+
+        positions = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        forecasts = tuple(Forecast(Player(i, i // 3, pos, 50), (3 if i == 0 else 2,))
+                          for i, pos in enumerate(positions))
+        forecasts += (Forecast(Player(15, 5, "GK", 50), (2.5,)),)
+        squad = SquadState(tuple((i, 50) for i in range(15)), 0, 1)
+        rules = ChipRules((Allowance(Chip.BENCH_BOOST, 1, 19),), True)
+        _, separate = chip_options(forecasts, squad, ChipState(), rules, 12, 1, joint_lineup=False)
+        _, joint = chip_options(forecasts, squad, ChipState(), rules, 12, 1, joint_lineup=True)
+        self.assertEqual(separate.transfer.incoming, ())
+        self.assertEqual(joint.transfer.incoming, (15,))
+        self.assertGreater(joint.expected_points, separate.expected_points)

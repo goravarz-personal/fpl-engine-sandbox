@@ -112,7 +112,7 @@ class ChipDecision:
     expected_points: float
 
 
-def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_transfer_cap=5, hit_cost=4, max_transfers=15, free_only=False):
+def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_transfer_cap=5, hit_cost=4, max_transfers=15, free_only=False, joint_lineup=True):
     """Compare a normal move with legal chip uses at this deadline.
 
     Scores include projected immediate bench/captain bonuses and value the
@@ -137,7 +137,17 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
     for chip in sorted(available):
         choice = normal
         value = normal.net_expected_points
-        if chip in (Chip.BENCH_BOOST, Chip.TRIPLE_CAPTAIN):
+        if chip in (Chip.BENCH_BOOST, Chip.TRIPLE_CAPTAIN) and not joint_lineup:
+            points = {forecast.player.player_id: forecast.weekly_points[0] for forecast in forecasts}
+            lineup = choice.weekly_lineups[0]
+            if chip == Chip.BENCH_BOOST:
+                bench = set(dict(choice.state.purchase_prices)) - set(lineup)
+                if any(points[player] is None for player in bench):
+                    continue
+                value += sum(points[player] for player in bench)
+            else:
+                value += max(points[player] for player in lineup)
+        elif chip in (Chip.BENCH_BOOST, Chip.TRIPLE_CAPTAIN):
             try:
                 choice = optimize(
                     forecasts, state, horizon, **parameters,

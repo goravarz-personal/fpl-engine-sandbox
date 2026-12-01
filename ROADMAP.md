@@ -6,15 +6,15 @@
 - [x] Implement autosubs, vice captain and dedicated captaincy.
   - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
-  - Source-backed 2026/27 rules, chip allocation and chip-aware transfer/XI choices are implemented. Joint future chip interactions remain open.
+  - Source-backed 2026/27 rules and chip-aware squad choices are implemented and sensitivity-tested. Joint future chip interactions remain open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
   - Forty official matches of lineup, formation and substitution evidence retained with receipt times. Historical manager tenure coverage remains open.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
   - Official league rest, verified fixture-code joins and weather adapter are tested. Verified venue mappings and broad matchup coverage remain open.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
-  - Chronological archive tests cover M1–M5, rest-only M9, M10 and event targets. Simple lagged points led on net FPL points. Verified independent outcomes remain open.
+  - Chronological archives cover M1–M5, rest-only M9, M10, position-specific events and selection-weighted calibration. Simple lagged points led on net FPL points. Verified independent outcomes remain open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
   - Expanded to four retrospective seasons, with per-role and top-tail diagnostics. Recent-five remains champion, with prospective independent validation pending.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
-  - GW13 and paired GW14 forecasts are archived. An opt-in idempotent settlement runner is available. Deployment and actual validation remain open.
+  - GW13 and paired GW14 forecasts are archived. The guarded prospective GW15 protocol and opt-in settlement runner are ready. Deployment and actual validation remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.

@@ -912,3 +912,33 @@ but lost 33 overall. 2026/27 has no complete three-week paid pairs.
 These are retrospective fixed hold paths rather than a causal claim or
 a model of subsequent transfer opportunity cost. See
 `experiments/research/hit-audit-v1`.
+
+## Selection calibration, joint chips and serial risk
+
+Validation-weighted top-tail calibration scored 559/156 versus Recent
+Five's 641/168. Uniform role calibration scored 564/156. Neither
+calibrator is promoted. The joint chip experiment scored 188 versus
+177 for separate scoring chips and 168 without chips. The 11-point
+difference is one Bench Boost with hypothetical inventory and no
+future chip opportunity cost. Counts, captaincy and weekly results are in
+`experiments/research/selection-v1` and `experiments/research/chip-v1`.
+The serial-risk diagnostic leaves the five-game free challenger promising
+but unproven (paired block interval −0.17 to +7.83 points per week).
+
+Completed all independently defined fixed-input comparisons in this
+batch. Next provenance/operation gates:
+
+- The official checked states for GW13/GW14 are required to score their
+  frozen recommendations. No predeadline forecast was overwritten.
+- The guarded GW15 protocol becomes eligible inside its declared real
+  six-hour window. Before that cutoff, an execution would fail closed.
+- Historical availability, tenure, direct matchup, international travel
+  and per-ground weather need independent timestamped sources and verified
+  venue coordinates. Receipt-dated observations here are usable only
+  prospectively. The official stadium asset has names but no coordinates.
+- A manager-specific plan requires a verified private squad state. The
+  independent comparison uses the predeclared hypothetical state and
+  does not require or infer user data.
+
+The latest full suite passed 86 tests. PR #2 remains draft and the
+branch contains only read-only advisory planning and research.
