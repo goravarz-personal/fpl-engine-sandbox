@@ -1,0 +1,31 @@
+# Multi-deadline transfer counterfactual
+
+At each origin, start with the common continuing free-only squad, its
+purchase prices, available cash, and banked transfers. All three policies
+have an empty chip inventory. Paid, free and hold differ only at the
+origin. Thereafter each branch solves its own free-only decision with the
+same incoming forecasts and availability rules. Match only windows
+settled fully for all three branches. The weekly CSV records gross and net
+points, deductions, transfer counts, bank, banked transfers and market
+value including cash. Market value uses current prices and does not measure
+liquidation proceeds.
+
+The forecast budget is three or five games per club, including all matches
+in the immediate Gameweek, inserted into up to eight calendar weeks.
+Outcomes settle in complete calendar Gameweeks, reported over one, three
+and five weeks. Later blank or double Gameweeks can make these different
+from three or five club matches. The retrospective fixture sequence
+comes from a final calendar without verified as-of versions. This isolates
+a decision mechanism with a shared scenario schedule and lagged scoring
+inputs. It cannot validate predeadline historical performance. The test
+periods have also already been observed and results cannot promote a policy.
+
+```sh
+python -m fpl_engine.replan_research artifacts/migration/legacy/FPL-Core-Insights-main/data artifacts/research/replan-v1
+python -m unittest discover -s tests -p test_replan_research.py
+```
+
+Use `--season 2025-2026` or `--season 2026-2027` to isolate the solver
+runs, with separate output directories. Tests cover identical later
+forecast inputs and differing carry squads, hit-inclusive scoring and
+exclusion of unmatched windows.

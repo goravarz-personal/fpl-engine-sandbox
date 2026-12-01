@@ -983,3 +983,25 @@ historical timing or direct player duel was inferred.
 
 Batch C remains active. F settlement and guarded GW15 eligibility
 remain pending the official calendar. Existing forecasts are untouched.
+
+## New batch C/F — transfer counterfactual and prospective checkpoint
+
+Implemented a common-state paid/free/hold replay with the same free-only
+optimizer at every subsequent deadline and an empty chip inventory. The
+synthetic regression passes. Historical fixture assignment is a shared
+retrospective scenario with unverified as-of versions. The planning
+horizons are club games and the settlement windows are complete FPL
+Gameweeks. See `experiments/research/replan-v1/REPORT.md` for the command.
+
+Official settlement returned pending for the original GW13, matched GW13
+and paired GW14 archives. A byte comparison to `d10a02a` passed for the
+prospective archives and protocol directory. GW15 can only be captured
+from 1 p.m. IST on December 12 if the official event and deadline still
+match the predeclared protocol.
+
+Weather follow-up reached the official Arsenal stadium page (HTTP 200).
+The historical weather and historical forecast Open-Meteo subdomains
+both returned proxy CONNECT 403. No coordinate or forecast-issued
+weather observation was accepted. An independently timestamped historical
+gameweek universe and schedule, independently sourced injury/role,
+international duty, direct duel and venue/weather data remain missing.

@@ -2,17 +2,17 @@
 - [x] Import original ZIP, scripts and CSVs; inventory and reproduce legacy experiments.
 - [x] Audit deadline timestamps, eligible universe, feature leakage and historical fixture availability.
 - [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
-  - Tested immediate predictions, one-to-five-club-game decisions, adaptive windows and hit buffers. Verified schedules and prospective decision results remain open.
+  - Tested immediate predictions, one-to-five-club-game decisions, adaptive windows and hit buffers. Added same-state multi-deadline paid/free/hold counterfactual. Verified schedules and prospective decision results remain open.
 - [x] Implement autosubs, vice captain and dedicated captaincy.
   - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
-  - Source-backed 2026/27 rules and chip-aware squad choices are implemented and sensitivity-tested. Joint future chip interactions remain open.
+  - Source-backed 2026/27 rules and chip-aware squad choices are implemented and sensitivity-tested. Executed immediate, deferred and no-chip synthetic scenarios for all four chips. Independent validation of chip timing remains open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
-  - Forty official matches of lineup, formation and substitution evidence retained with receipt times. Historical manager tenure coverage remains open.
+  - Forty official matches of lineup, formation and substitution evidence retained with receipt times. Observed manager transitions are bounded by match evidence. Exact appointment timing and historical coverage remain open.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
   - Official league rest, verified fixture-code joins and weather adapter are tested. Verified venue mappings and broad matchup coverage remain open.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
-  - Chronological archives cover M1–M5, rest-only M9, M10, position-specific events and selection-weighted calibration. Simple lagged points led on net FPL points; matched decision attribution isolates roster and captain losses. Verified independent outcomes remain open.
+  - Chronological archives cover M1–M5, rest-only M9, M10, position-specific events and selection-weighted calibration. Simple lagged points led on net FPL points; matched decision attribution isolates roster and captain losses. Fixed role-window challengers and club residual dependence were assessed on observed periods. Independent outcomes and calibrated joint scenarios remain open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
   - Expanded to four retrospective seasons, with per-role and top-tail diagnostics. Recent-five remains champion, with prospective independent validation pending.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
