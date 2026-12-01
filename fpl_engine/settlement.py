@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import sleep
 from urllib.error import HTTPError, URLError
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.official import (
@@ -249,3 +249,23 @@ def simulate_artifact(artifact: Path, draws: int, seed: int) -> dict:
         record, _, snapshot = archived_snapshot(artifact, variant)
         scores[variant] = score_policy_draws(snapshot, record, draws=draws, seed=seed)
     return scores
+
+
+def settle_archives(root: Path, output: Path, attempts: int = 3) -> dict:
+    """Discover sealed archives and settle each using its retained policy structure."""
+    if not root.is_dir():
+        raise ValueError("Settlement archive root must be a directory")
+    if not 1 <= attempts <= 5:
+        raise ValueError("Settlement retry count must be between one and five")
+    results = {}
+    for artifact in sorted(root.iterdir()):
+        manifest = artifact / "evidence.json"
+        if not artifact.is_dir() or not manifest.is_file():
+            continue
+        try:
+            evidence = json.loads(manifest.read_bytes())
+            runner = settle_pair if "benchmark_sha256" in evidence else settle_artifact
+            results[artifact.name] = runner(artifact, output, attempts)
+        except (ValueError, KeyError, OSError, TypeError, BadZipFile) as error:
+            results[artifact.name] = {"status": "error", "reason": str(error)}
+    return {"archives": results, "errors": sum(row["status"] == "error" for row in results.values())}

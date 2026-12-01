@@ -475,6 +475,24 @@
       ],
       "blocker": null,
       "next": "Retain distinct-origin receipts when eligible and keep historical price and availability versions separate."
+    },
+    {
+      "id": "E21",
+      "priority": 40,
+      "kind": "engineering",
+      "workstream": "weekly settlement automation",
+      "dependencies": [
+        "R09",
+        "R11"
+      ],
+      "acceptance": "Discover sealed pairs and singles, isolate invalid receipts and report nonzero exit on error.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_settlement.py",
+        "ops/settlement.cron.example"
+      ],
+      "blocker": null,
+      "next": "Verify actual settled outcomes when the official feed marks the events checked."
     }
   ]
 }

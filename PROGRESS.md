@@ -1274,3 +1274,12 @@ values changed. Team, position and set-piece ranks were stable in this
 interval. Counts can overlap by player. The later metadata is unsuitable
 as input to the earlier frozen forecast. Reproduce with
 `PYTHONPATH=. python research/tools/audit_player_revisions.py`.
+
+## Weekly settlement discovery
+
+From `d90e5a6`, E21 replaced hard-coded cron targets with sealed archive
+discovery, including the previously omitted matched GW13 archive. A
+malformed archive is reported without suppressing other outcomes, and
+the CLI signals errors through its exit status. A live read-only smoke
+run discovered all three forecasts and reported three pending, zero
+errors. No forecast or protocol was modified.

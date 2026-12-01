@@ -137,3 +137,28 @@ class MatchedCalibrationTests(unittest.TestCase):
         self.assertEqual(report["overall"]["benchmark"]["mae"], 5)
         with self.assertRaisesRegex(ValueError, "same universe"):
             matched_player_calibration(first, {"1": 3}, observed)
+
+
+class SettlementBatchTests(unittest.TestCase):
+    def test_batch_routes_pairs_and_continues_after_a_corrupt_archive(self):
+        from fpl_engine.settlement import settle_archives
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, evidence in (
+                ("a-broken", "{"),
+                ("b-single", '{"recommendation_sha256":"candidate"}'),
+                ("c-pair", '{"recommendation_sha256":"candidate","benchmark_sha256":"benchmark"}'),
+            ):
+                path = root / name
+                path.mkdir()
+                (path / "evidence.json").write_text(evidence)
+            (root / "unsealed").mkdir()
+            with patch("fpl_engine.settlement.settle_artifact", return_value={"status": "pending"}) as single, \
+                 patch("fpl_engine.settlement.settle_pair", return_value={"status": "settled"}) as pair:
+                result = settle_archives(root, root / "output", attempts=1)
+            single.assert_called_once_with(root / "b-single", root / "output", 1)
+            pair.assert_called_once_with(root / "c-pair", root / "output", 1)
+            self.assertEqual(result["errors"], 1)
+            self.assertEqual({key: item["status"] for key, item in result["archives"].items()},
+                             {"a-broken": "error", "b-single": "pending", "c-pair": "settled"})

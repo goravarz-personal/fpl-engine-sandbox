@@ -17,7 +17,7 @@ from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.scoring import Outcome
 from fpl_engine.providers import structured_match, weather_capture
-from fpl_engine.settlement import settle_artifact, settle_pair, simulate_artifact, write_outcomes
+from fpl_engine.settlement import settle_archives, settle_artifact, settle_pair, simulate_artifact, write_outcomes
 from fpl_engine.manager import manual_state
 from fpl_engine.snapshots import CaptureEvidence
 from fpl_engine.weekly import read_frozen
@@ -175,6 +175,10 @@ def main() -> None:
     settlement.add_argument("output", type=Path)
     settlement.add_argument("--attempts", type=int, default=3)
     settlement.add_argument("--paired", action="store_true")
+    batch = commands.add_parser("settle-archives", help="settle all sealed archives in a directory")
+    batch.add_argument("root", type=Path)
+    batch.add_argument("output", type=Path)
+    batch.add_argument("--attempts", type=int, default=3)
     simulation = commands.add_parser("simulate-archive", help="score fixed policies using retained inputs")
     simulation.add_argument("artifact", type=Path)
     simulation.add_argument("--draws", type=int, default=1000)
@@ -219,6 +223,8 @@ def main() -> None:
         elif args.command == "settle-archive":
             runner = settle_pair if args.paired else settle_artifact
             result = runner(args.artifact, args.output, args.attempts)
+        elif args.command == "settle-archives":
+            result = settle_archives(args.root, args.output, args.attempts)
         elif args.command == "simulate-archive":
             result = simulate_artifact(args.artifact, args.draws, args.seed)
         elif args.command == "export-event-rows":
@@ -252,6 +258,8 @@ def main() -> None:
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f"FPL workflow failed: {error}\n")
     print(json.dumps(result, sort_keys=True, indent=2))
+    if args.command == "settle-archives" and result["errors"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
