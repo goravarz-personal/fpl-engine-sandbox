@@ -435,10 +435,13 @@
       "workstream": "point-in-time data collection",
       "dependencies": [],
       "acceptance": "Collect and seal official input receipts before a verified current deadline without running or changing any prospective trial.",
-      "status": "READY",
-      "evidence": [],
+      "status": "DONE",
+      "evidence": [
+        "tests/test_input_archive.py",
+        "research/sources/official/gw13-input-audit.json"
+      ],
       "blocker": null,
-      "next": "Add a read-only capture command and record a fresh, distinct predeadline receipt for origin provenance."
+      "next": "Collect source-only receipts at subsequent distinct origins with verified current event deadlines."
     }
   ]
 }

@@ -1237,3 +1237,20 @@ projected 9.4 points per week came entirely from including the captain
 in the objective, with no demonstrated decision improvement. Reproduce
 with `PYTHONPATH=. python research/tools/audit_captain_objective.py`.
 Next is E18, no-forecast capture of additional first-party inputs.
+
+Checkpoint `77ea8d0` passed 116 tests and dependency checks. E18 adds an
+atomic input-only official capture, a digest-verified reader, and an
+actual new GW13 bundle received before the deadline. It contains 10
+receipts, 675 players and 380 scheduled fixtures. Match assignment
+and kickoff times were unchanged from the prior day's receipt.
+No forecast or result was produced. The receipt is in
+`research/sources/official`, outside the frozen trial directories.
+
+The expanded engineering/source batch E01–E18 is complete at its
+specified software, coverage or exploratory evidence level. The
+capability audit still lists production gaps including real feature
+source acquisition, calibration, and prospective operations. Next
+external triggers are verified as-of publications for R05/R06 and
+official checked outcomes or eligible guarded trial windows for
+R03/R04/R07. Use the runbook's recursive dependency review at the next
+checkpoint. Recent Five remains provisional.

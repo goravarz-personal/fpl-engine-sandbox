@@ -41,3 +41,9 @@ external validation is outstanding.
 For future trial outputs, retain both digests independently before the
 deadline. Use the documented `seal-archive` command on a fresh destination
 to verify and package the frozen files for `settle-archive`.
+
+Source acquisition can run independently of planning. Use
+`python -m fpl_engine capture-inputs NEW_ZIP --season SEASON --week WEEK
+--deadline OFFSET_AWARE_DEADLINE` for a fresh verified official next
+event. Save the announced bundle digest separately. This is a source-only
+read and does not grant permission to run a guarded forecast early.

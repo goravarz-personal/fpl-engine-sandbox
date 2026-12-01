@@ -105,3 +105,12 @@ historical deadline nor any contemporary FPL player linkage.
 curl -fsSL https://raw.githubusercontent.com/statsbomb/open-data/master/data/events/3754217.json -o /tmp/fpl-statsbomb-3754217.json
 python -m fpl_engine.statsbomb_duels /tmp/fpl-statsbomb-3754217.json
 ```
+
+A new [GW13 input-only source bundle](official/2026-27-gw13-2026-12-01.zip)
+contains 10 official and normalized receipts obtained before the official
+deadline. It contains 675 eligible players, 380 scheduled fixtures, and
+3,360 earlier fixture observations. The fixture assignment and kickoff
+times matched the original GW13 source capture for all scheduled fixtures.
+This is a current receipt, acquired about 23 hours after the original.
+It does not establish availability at any earlier deadline.
+Reproduce with `PYTHONPATH=. python research/tools/audit_new_input.py`.

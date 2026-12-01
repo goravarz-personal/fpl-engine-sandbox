@@ -11,6 +11,7 @@ from urllib.error import URLError
 from fpl_engine.archive import seal_archive
 from fpl_engine.chips import Allowance, Chip, ChipRules, ChipState, SeasonRules
 from fpl_engine.event_training import evaluate_event_exports, export_finalized_events
+from fpl_engine.input_archive import capture_inputs
 from fpl_engine.live import LiveFeed, freeze_live_plan
 from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
@@ -149,6 +150,12 @@ def main() -> None:
     prospective.add_argument("output", type=Path)
     prospective.add_argument("captures", type=Path)
     prospective.add_argument("--benchmark", type=Path)
+    inputs = commands.add_parser("capture-inputs", help="retain official next-event inputs without forecasting")
+    inputs.add_argument("output", type=Path)
+    inputs.add_argument("--season", required=True)
+    inputs.add_argument("--week", required=True, type=int)
+    inputs.add_argument("--deadline", required=True, type=parse_time)
+    inputs.add_argument("--history-weeks", type=int, default=5)
     seal = commands.add_parser("seal-archive", help="verify and package frozen plans for settlement")
     seal.add_argument("source", type=Path)
     seal.add_argument("destination", type=Path)
@@ -194,6 +201,9 @@ def main() -> None:
     try:
         if args.command == "plan":
             result = plan(args.config, args.output, args.captures, args.benchmark)
+        elif args.command == "capture-inputs":
+            result = capture_inputs(args.output, season=args.season, week=args.week,
+                                    deadline=args.deadline, history_weeks=args.history_weeks)
         elif args.command == "seal-archive":
             result = seal_archive(args.source, args.destination, args.recommendation_digest,
                                   args.benchmark_digest)
