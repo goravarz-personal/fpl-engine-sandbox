@@ -111,6 +111,29 @@
       ],
       "blocker": null,
       "next": "Use verified publication receipts or a distinct as-of source before modelling these fields."
+    },
+    {
+      "id": "R09",
+      "priority": 9,
+      "dependencies": [],
+      "acceptance": "Pair settlement derives both policies’ scoring from one checked, digest-verified event receipt; reruns reuse the receipts.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_settlement.py",
+        "PROGRESS.md"
+      ],
+      "blocker": null,
+      "next": "Exercise the shared-receipt path against checked outcomes when R04 unblocks."
+    },
+    {
+      "id": "R10",
+      "priority": 10,
+      "dependencies": [],
+      "acceptance": "Publish an interim research report with reproducible artifacts, evidence boundaries, and the exact independent validation criteria.",
+      "status": "READY",
+      "evidence": [],
+      "blocker": null,
+      "next": "Consolidate existing verified diagnostic and retrospective reports, without using pending prospective outcomes."
     }
   ]
 }

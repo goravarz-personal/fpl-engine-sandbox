@@ -10,8 +10,11 @@ from urllib.error import HTTPError, URLError
 from zipfile import ZipFile
 
 from fpl_engine.monitoring import FinalizedAudit, performance_report
-from fpl_engine.official import SettlementPending, official_outcomes
+from fpl_engine.official import (
+    SettlementPending, check_finalized_event, official_outcomes, outcomes_from_receipt,
+)
 from fpl_engine.scoring import Outcome
+from fpl_engine.snapshots import CaptureEvidence
 from fpl_engine.weekly import read_frozen
 
 
@@ -43,8 +46,25 @@ def fetch_finalized(record, players, attempts):
             sleep(2 ** attempt)
 
 
+def verified_outcome_receipts(directory: Path):
+    manifest = json.loads((directory / "receipts.json").read_bytes())
+    if set(manifest) != {"bootstrap", "event"}:
+        raise ValueError("Stored official receipt digest mismatch")
+    raw = {}
+    for name, receipt in manifest.items():
+        payload = (directory / f"{name}.json").read_bytes()
+        digest = sha256(payload).hexdigest()
+        if digest != receipt["sha256"]:
+            raise ValueError("Stored official receipt digest mismatch")
+        received = datetime.fromisoformat(receipt["received_at"])
+        raw[name] = payload, CaptureEvidence(
+            receipt["source"], digest, digest, received, received, "Retained settlement receipt",
+        )
+    return raw
+
+
 def settle_artifact(artifact: Path, output: Path, attempts: int = 3, *,
-                    variant: str = "recommendation") -> dict:
+                    variant: str = "recommendation", shared_receipts: Path | None = None) -> dict:
     """Settle one archived recommendation; repeat passes reuse verified results."""
     if not 1 <= attempts <= 5:
         raise ValueError("Settlement retry count must be between one and five")
@@ -64,7 +84,12 @@ def settle_artifact(artifact: Path, output: Path, attempts: int = 3, *,
     destination = output / digest
     if not destination.exists():
         try:
-            labels, raw = fetch_finalized(record, players, attempts)
+            if shared_receipts is None:
+                labels, raw = fetch_finalized(record, players, attempts)
+            else:
+                raw = verified_outcome_receipts(shared_receipts)
+                check_finalized_event(record, raw["bootstrap"][0])
+                labels = outcomes_from_receipt(record, players, raw["event"])
         except SettlementPending:
             return {"status": "pending", "season": record["season"], "week": record["week"]}
         with TemporaryDirectory(dir=output) as work:
@@ -85,12 +110,7 @@ def settle_artifact(artifact: Path, output: Path, attempts: int = 3, *,
     payload = (destination / "outcomes.json").read_bytes()
     if binding != {"recommendation_sha256": digest, "outcomes_sha256": sha256(payload).hexdigest()}:
         raise ValueError("Stored settlement digest mismatch")
-    receipts = json.loads((destination / "receipts.json").read_bytes())
-    if set(receipts) != {"bootstrap", "event"} or any(
-        sha256((destination / f"{name}.json").read_bytes()).hexdigest() != receipt["sha256"]
-        for name, receipt in receipts.items()
-    ):
-        raise ValueError("Stored official receipt digest mismatch")
+    receipts = verified_outcome_receipts(destination)
     labels = json.loads(payload)
     if (labels["season"], labels["week"]) != (record["season"], record["week"]):
         raise ValueError("Stored settlement belongs to a different gameweek")
@@ -101,7 +121,7 @@ def settle_artifact(artifact: Path, output: Path, attempts: int = 3, *,
         (FinalizedAudit(recommendation, digest, finalized_at, outcomes),), datetime.now(timezone.utc),
     )
     return {"status": "settled", "location": str(destination), "report": report,
-            "event_sha256": receipts["event"]["sha256"]}
+            "event_sha256": receipts["event"][1].digest}
 
 
 
@@ -156,7 +176,9 @@ def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
     candidate = settle_artifact(artifact, output, attempts)
     if candidate["status"] == "pending":
         return candidate
-    benchmark = settle_artifact(artifact, output, attempts, variant="benchmark")
+    benchmark = settle_artifact(
+        artifact, output, attempts, variant="benchmark", shared_receipts=Path(candidate["location"]),
+    )
     if benchmark["status"] == "pending":
         return benchmark
     if candidate["event_sha256"] != benchmark["event_sha256"]:

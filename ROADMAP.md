@@ -17,5 +17,5 @@
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
   - Expanded to four retrospective seasons, with per-role and top-tail diagnostics. Recent-five remains champion, with prospective independent validation pending.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
-  - GW13 and paired GW14 forecasts are archived. The guarded prospective GW15 protocol and opt-in settlement runner are ready. Deployment and actual validation remain open.
+  - GW13 and paired GW14 forecasts are archived. The guarded prospective GW15 protocol and opt-in settlement runner are ready. Paired settlement now uses one checked event receipt for both policies. Deployment and actual validation remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.

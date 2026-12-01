@@ -1077,3 +1077,16 @@ covered all 380 league matches with lineup/incident rows, but only 48
 with numeric weather and travel fields and 36 with weather descriptions.
 No receipt or forecast issue timestamp was identified. The audit
 retains coverage and rejects use as verified as-of inputs.
+
+## Matched prospective settlement receipt
+
+Starting from `24b7261`, fixed paired settlement so both frozen squads
+are scored from the same checked official event receipt. Previously
+each policy called the public API separately, leaving a valid pair
+unreportable if finalized response bytes differed between calls.
+The second policy now verifies and reuses the first policy's event
+receipt, deriving its own labels from the shared deadline player
+universe. Receipt integrity checks and the failure for mismatched
+existing caches remain in place. An end-to-end mocked HTTP test settles
+different archived GW14 squads with one event fetch and verifies cached
+reruns. All three real archives returned pending on December 1 IST.

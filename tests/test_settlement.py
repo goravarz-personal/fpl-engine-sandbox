@@ -61,15 +61,58 @@ class SettlementTests(unittest.TestCase):
         from fpl_engine.settlement import settle_pair
 
         artifact = Path(__file__).resolve().parents[1] / "experiments/prospective/2026-27-gw14"
-        primary = {"status": "settled", "report": {"net_points": 60}, "event_sha256": "same"}
+        primary = {"status": "settled", "location": "/candidate", "report": {"net_points": 60},
+                   "event_sha256": "same"}
         benchmark = {"status": "settled", "report": {"net_points": 45}, "event_sha256": "same"}
         with patch("fpl_engine.settlement.settle_artifact", side_effect=(primary, benchmark)) as runner:
             self.assertEqual(settle_pair(artifact, Path("/unused"))["net_points_delta"], 15)
-            self.assertEqual(runner.call_args.kwargs, {"variant": "benchmark"})
+            self.assertEqual(runner.call_args.kwargs, {"variant": "benchmark", "shared_receipts": Path("/candidate")})
         with patch("fpl_engine.settlement.settle_artifact",
                    side_effect=(primary, benchmark | {"event_sha256": "different"})):
             with self.assertRaisesRegex(ValueError, "identical finalized"):
                 settle_pair(artifact, Path("/unused"))
+
+
+    def test_pair_fetches_one_official_event_for_both_squads(self):
+        from fpl_engine.settlement import settle_pair
+
+        artifact = Path(__file__).resolve().parents[1] / "experiments/prospective/2026-27-gw14"
+        candidate, benchmark = (
+            json.loads((artifact / f"{variant}.json").read_bytes())
+            for variant in ("recommendation", "benchmark")
+        )
+        deadline = datetime.fromisoformat(candidate["deadline"])
+        received = deadline + timedelta(days=3)
+        players = set(candidate["starters"] + candidate["bench"] + benchmark["starters"] + benchmark["bench"])
+        bootstrap = {"events": [
+            {"id": 1, "deadline_time": "2026-08-15T12:00:00+00:00"},
+            {"id": candidate["week"], "deadline_time": candidate["deadline"],
+             "finished": True, "data_checked": True},
+        ]}
+        event = {"elements": [
+            {"id": player, "stats": {"total_points": 2, "minutes": 90,
+                                      "yellow_cards": 0, "red_cards": 0}}
+            for player in sorted(players)
+        ]}
+
+        def receipt(body):
+            payload = json.dumps(body).encode()
+            digest = sha256(payload).hexdigest()
+            return payload, CaptureEvidence("https://example.test", digest, digest, received, received, "fixture")
+
+        with TemporaryDirectory() as root, patch("fpl_engine.official.read_public") as fetch, \
+             patch("fpl_engine.official.datetime") as public_clock, \
+             patch("fpl_engine.settlement.datetime") as clock, patch("fpl_engine.weekly.datetime") as audit:
+            for module_clock in (public_clock, clock, audit):
+                module_clock.now.return_value = received + timedelta(seconds=1)
+                module_clock.fromisoformat.side_effect = datetime.fromisoformat
+            fetch.side_effect = (receipt(bootstrap), receipt(event))
+            result = settle_pair(artifact, Path(root))
+            self.assertEqual(result["status"], "settled")
+            self.assertEqual(result["net_points_delta"], 2)
+            self.assertEqual(result, settle_pair(artifact, Path(root)))
+            self.assertEqual([call.args[1] for call in fetch.call_args_list],
+                             ["bootstrap-static/", f"event/{candidate['week']}/live/"])
 
 
 class MatchedCalibrationTests(unittest.TestCase):

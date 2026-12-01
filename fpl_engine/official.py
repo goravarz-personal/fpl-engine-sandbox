@@ -134,18 +134,22 @@ def read_public(client, endpoint: str) -> tuple[bytes, CaptureEvidence]:
 
 def official_outcomes(recommendation: dict, players_payload: bytes):
     """Collect settled scores using roles from the digest-bound deadline capture."""
-    if sha256(players_payload).hexdigest() not in recommendation["input_digests"]:
-        raise ValueError("Player snapshot is not bound to the recommendation")
-    players = json.loads(players_payload)
-    week, season = recommendation["week"], recommendation["season"]
-    if players["week"] != week or players["season"] != season:
-        raise ValueError("Player snapshot season or gameweek mismatch")
+    verify_player_receipt(recommendation, players_payload)
+    week = recommendation["week"]
     deadline = datetime.fromisoformat(recommendation["deadline"])
     if not before_deadline(deadline, datetime.now(timezone.utc)):
         raise SettlementPending("Official audit requires an elapsed deadline")
     client = build_opener(NoRedirect())
     bootstrap = read_public(client, "bootstrap-static/")
-    events = {row["id"]: row for row in json.loads(bootstrap[0])["events"]}
+    check_finalized_event(recommendation, bootstrap[0])
+    live = read_public(client, f"event/{week}/live/")
+    return outcomes_from_receipt(recommendation, players_payload, live), {"bootstrap": bootstrap, "event": live}
+
+
+def check_finalized_event(recommendation: dict, bootstrap: bytes):
+    week, season = recommendation["week"], recommendation["season"]
+    deadline = datetime.fromisoformat(recommendation["deadline"])
+    events = {row["id"]: row for row in json.loads(bootstrap)["events"]}
     start = datetime.fromisoformat(events[1]["deadline_time"]).year
     if season != f"{start}-{(start + 1) % 100:02d}" or week not in events:
         raise ValueError("Official feed no longer serves the recommendation season and week")
@@ -154,7 +158,22 @@ def official_outcomes(recommendation: dict, players_payload: bytes):
         raise ValueError("Official event and recommendation deadlines differ")
     if not (event["finished"] and event["data_checked"]):
         raise SettlementPending("Official event has not finalized")
-    live = read_public(client, f"event/{week}/live/")
+
+
+def verify_player_receipt(recommendation: dict, players_payload: bytes):
+    if sha256(players_payload).hexdigest() not in recommendation["input_digests"]:
+        raise ValueError("Player snapshot is not bound to the recommendation")
+    players = json.loads(players_payload)
+    week, season = recommendation["week"], recommendation["season"]
+    if players["week"] != week or players["season"] != season:
+        raise ValueError("Player snapshot season or gameweek mismatch")
+    return players
+
+
+def outcomes_from_receipt(recommendation: dict, players_payload: bytes, live):
+    """Normalize one checked event receipt using deadline player roles."""
+    players = verify_player_receipt(recommendation, players_payload)
+    week, season = recommendation["week"], recommendation["season"]
     positions = {row["player_id"]: row["position"] for row in players["players"]}
     needed = set(recommendation["starters"] + recommendation["bench"])
     requested = needed | {int(player) for player in recommendation.get("player_forecasts", {})}
@@ -176,4 +195,4 @@ def official_outcomes(recommendation: dict, players_payload: bytes):
         raise ValueError("Official results are missing recommended player outcomes")
     labels = {"season": season, "week": week, "finalized_at": live[1].available_at.isoformat(),
               "players": [outcomes[player] for player in sorted(outcomes)]}
-    return labels, {"bootstrap": bootstrap, "event": live}
+    return labels
