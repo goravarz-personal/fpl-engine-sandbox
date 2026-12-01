@@ -126,9 +126,11 @@ def weekly_policies(frame, rounds, names, *, free_cap, projector=None):
             entries = (projector(table, model, window) if projector and model.startswith("rolling")
                        else candidates(table, model, window))
             score = {entry.player.player_id: entry.weekly_points[0] for entry in entries}
+            penalty = 4 + (int(mode.removeprefix("buffer")) if mode.startswith("buffer") else 0)
             choice = optimize(entries, state, window,
-                              free_transfer_cap=free_cap, hit_cost=4, max_transfers=cap,
+                              free_transfer_cap=free_cap, hit_cost=penalty, max_transfers=cap,
                               extra_captain=captain_policy == "joint")
+            hits = 4 * max(0, len(choice.incoming) - state.free_transfers)
             carry[key] = choice.state
             lineup = choice.weekly_lineups[0]
             squad = dict(choice.state.purchase_prices)
@@ -148,10 +150,10 @@ def weekly_policies(frame, rounds, names, *, free_cap, projector=None):
                 continue
             outcome = {row.id: Outcome(row.role, int(row.points), bool(row.appeared))
                        for row in labels.itertuples()}
-            final = settle(lineup, bench, captain, vice, outcome, hit_points=choice.hit_points)
+            final = settle(lineup, bench, captain, vice, outcome, hit_points=hits)
             rows.append({
                 "policy": key, "week": week, "net": final.points,
-                "gross": final.points + choice.hit_points, "hits": choice.hit_points,
+                "gross": final.points + hits, "hits": hits,
                 "transfers": len(choice.incoming), "captain_bonus": final.captain_bonus,
                 "bank_tenths": choice.state.bank_tenths, "failure": "",
             })

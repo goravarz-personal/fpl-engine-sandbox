@@ -2,19 +2,19 @@
 - [x] Import original ZIP, scripts and CSVs; inventory and reproduce legacy experiments.
 - [x] Audit deadline timestamps, eligible universe, feature leakage and historical fixture availability.
 - [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
-  - Added prior-only immediate and next 3–5-club-game research, plus matched net decision replays. Verified schedules and prospective decision results remain open.
+  - Tested immediate predictions, one-to-five-club-game decisions, adaptive windows and hit buffers. Verified schedules and prospective decision results remain open.
 - [x] Implement autosubs, vice captain and dedicated captaincy.
   - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
   - Source-backed 2026/27 rules, chip allocation and chip-aware transfer/XI choices are implemented. Joint future chip interactions remain open.
 - [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
-  - First structured official lineup, substitution and manager observations captured with receipt evidence. Historical manager tenure coverage remains open.
+  - Forty official matches of lineup, formation and substitution evidence retained with receipt times. Historical manager tenure coverage remains open.
 - [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
   - Official league rest, verified fixture-code joins and weather adapter are tested. Verified venue mappings and broad matchup coverage remain open.
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
   - Chronological archive tests cover M1–M5, rest-only M9, M10 and event targets. Simple lagged points led on net FPL points. Verified independent outcomes remain open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
-  - Expanded two-season retrospective comparisons and uncertainty. Recent-five remains champion, with prospective independent validation pending.
+  - Expanded to four retrospective seasons, with per-role and top-tail diagnostics. Recent-five remains champion, with prospective independent validation pending.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
   - GW13 and paired GW14 forecasts are archived. An opt-in idempotent settlement runner is available. Deployment and actual validation remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.

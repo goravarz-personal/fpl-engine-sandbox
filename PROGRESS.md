@@ -864,3 +864,15 @@ and no repeated manager pairing. This supports subsequent prospective
 feature capture and lineup/formation availability checks. It cannot
 establish appointment dates, head-to-head effects, or direct player
 duels. Missing weather venue coordinates were not inferred.
+
+## Adaptive horizons and hit buffers
+
+One-to-five-game, adaptive, and buffered-hit policies ran on the same
+observed periods. Five-match free-only scored 689 and 168; adaptive
+free scored 688 and 162. Five-match +2/+4 optimization buffers cut paid
+hits, but neither improved on free-only. Realized deductions were still
+four points. The diagnostics explain the MAE/RMSE trade-off: numerous
+small-error regressions outweighed absolute-error gains, while fewer
+large errors dominated the squared loss. Results and paired downside
+statistics are in `experiments/research/rolling-v2`. Next, audit paid
+moves against a same-state free-transfer counterfactual.

@@ -41,3 +41,26 @@ class RollingForecastTests(unittest.TestCase):
         self.assertEqual(plan.weeks[0].incoming, ())
         self.assertEqual(plan.weeks[1].incoming, (15,))
         self.assertEqual(sum(week.hit_points for week in plan.weeks), 0)
+
+    def test_error_tradeoff_detects_more_small_errors_and_fewer_large_errors(self):
+        import pandas as pd
+
+        from fpl_engine.rolling_research import error_tradeoffs
+
+        data = []
+        for i, (flat, decay) in enumerate(((1, 3), (1, 3), (9, 6))):
+            for model, value in (("flat_per_match", flat), ("decay_to_position", decay)):
+                data.append({"season": "test", "split": "evaluation", "week": 1, "player_id": i,
+                             "horizon": "next_3_games", "model": model, "error": value})
+        result = error_tradeoffs(pd.DataFrame(data))
+        self.assertGreater(result.absolute_error_delta.sum(), 0)
+        self.assertLess(result.squared_error_delta.sum(), 0)
+
+    def test_adaptive_windows_are_rule_based(self):
+        from fpl_engine.rolling_research import adaptive_window
+
+        self.assertEqual(adaptive_window(2, 80, 1.4), 2)
+        self.assertEqual(adaptive_window(1, 48, 1.0), 2)
+        self.assertEqual(adaptive_window(1, 96, 1.0), 5)
+        self.assertEqual(adaptive_window(0, None, None), 5)
+        self.assertEqual(adaptive_window(1, 96, 1.5), 4)

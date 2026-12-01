@@ -128,10 +128,25 @@ def rolling_weekly_points(rate, prior, schedule, origin, window, games):
     return tuple(weekly)
 
 
-def decision_replay(root, data):
+def adaptive_window(fixture_count, rest_hours, opponent_xga):
+    if fixture_count > 1 or pd.notna(rest_hours) and rest_hours < 72:
+        return 2
+    if fixture_count == 0 or pd.notna(opponent_xga) and opponent_xga < 1.15:
+        return 5
+    return 4
+
+
+def decision_replay(root, data, *, expanded=False):
     choices = {"champion": ("recent5", 1, "hits", "top"), "hold": ("recent5", 1, "hold", "top")}
     choices.update({f"next_{games}_{mode}": (f"rolling{games}", 8, mode, "top")
                     for games in (3, 5) for mode in ("free", "hits")})
+    if expanded:
+        choices.update({f"next_{games}_{mode}": (f"rolling{games}", 8, mode, "top")
+                        for games in (1, 2, 4) for mode in ("free", "hits")})
+        choices.update({f"next_5_buffer{margin}": ("rolling5", 8, f"buffer{margin}", "top")
+                        for margin in (2, 4)})
+        choices["adaptive_free"] = ("rolling_adaptive", 8, "free", "top")
+        choices["adaptive_buffer4"] = ("rolling_adaptive", 8, "buffer4", "top")
     details, comparisons = [], []
     for season, (_, evaluation) in SPLITS.items():
         schedules = club_schedule(root, season)
@@ -157,10 +172,12 @@ def decision_replay(root, data):
         frame = pd.concat(frames, ignore_index=True)
 
         def project(table, variant, window):
-            count = int(variant.removeprefix("rolling"))
+            count = None if variant == "rolling_adaptive" else int(variant.removeprefix("rolling"))
             return tuple(Forecast(Player(row.id, row.club, row.role, row.price),
                                   rolling_weekly_points(row.fixture_rate, row.position_rate,
-                                                       schedules.get(row.club, ()), row.week, window, count))
+                                                       schedules.get(row.club, ()), row.week, window,
+                                                       count if count is not None else adaptive_window(
+                                                           row.fixture_count, row.rest_hours, row.opp_xga)))
                          for row in table.itertuples())
 
         rows, _ = weekly_policies(frame, evaluation, choices, free_cap=5, projector=project)
@@ -176,21 +193,42 @@ def decision_replay(root, data):
                 "season": season, "policy": label, "weeks": len(joined),
                 "gross": common_rows.gross.sum(), "hits": common_rows.hits.sum(),
                 "net": joined.net.sum(), "net_delta": delta.sum(),
+                "transfers": common_rows.transfers.sum(),
+                "worst_weekly_delta": delta.min(), "weeks_below_champion": int((delta < 0).sum()),
+                "delta_per_transfer": delta.sum() / common_rows.transfers.sum()
+                if common_rows.transfers.sum() else None,
                 "mean_weekly_delta_interval_low": low, "mean_weekly_delta_interval_high": high,
             })
     return pd.concat(details, ignore_index=True), pd.DataFrame(comparisons)
+
+
+def error_tradeoffs(rows):
+    """Explain aggregate MAE/RMSE disagreement on matched forecast rows."""
+    subset = rows[(rows.horizon != "next_gw") & rows.model.isin(("flat_per_match", "decay_to_position"))]
+    wide = subset.pivot(index=["season", "split", "week", "player_id", "horizon"],
+                        columns="model", values="error").dropna().reset_index()
+    wide["flat_error_band"] = pd.cut(wide.flat_per_match.abs(), [-np.inf, 2, 5, np.inf],
+                                    labels=["up to 2", "2 to 5", "above 5"])
+    wide["abs_change"] = wide.decay_to_position.abs() - wide.flat_per_match.abs()
+    wide["sq_change"] = wide.decay_to_position ** 2 - wide.flat_per_match ** 2
+    wide["abs_worsened"] = wide.abs_change > 1e-9
+    return wide.groupby(["season", "split", "horizon", "flat_error_band"], observed=True).agg(
+        rows=("abs_change", "size"), abs_worsened=("abs_worsened", "sum"),
+        absolute_error_delta=("abs_change", "sum"), squared_error_delta=("sq_change", "sum"),
+    ).reset_index()
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--decisions", action="store_true")
+    parser.add_argument("--expanded", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with threadpool_limits(limits=2):
         data = dataset(args.data)
         if args.decisions:
-            details, summary = decision_replay(args.data, data)
+            details, summary = decision_replay(args.data, data, expanded=args.expanded)
             details.to_csv(args.output / "decision-weeks.csv", index=False)
             summary.to_csv(args.output / "decision-summary.csv", index=False)
             print(summary.to_string(index=False))
@@ -201,6 +239,7 @@ def main():
         rmse=lambda x: np.sqrt(x.pow(2).mean()),
     )
     report.to_csv(args.output / "forecast-errors.csv")
+    error_tradeoffs(rows).to_csv(args.output / "error-tradeoffs.csv", index=False)
     (args.output / "coverage.json").write_text(json.dumps({
         "classification": "Retrospective fixture assignment and publication times unverified",
         "future_inputs": "Archived fixture assignment only; no future realized features",
