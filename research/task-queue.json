@@ -375,6 +375,23 @@
       ],
       "blocker": null,
       "next": "Investigate distinct sources when independently dated releases or modern mapped event coverage are identified."
+    },
+    {
+      "id": "E15",
+      "priority": 34,
+      "workstream": "event labels",
+      "kind": "engineering",
+      "dependencies": [
+        "E10"
+      ],
+      "acceptance": "Recover explicit official totals only for unambiguous single-fixture players and measure added coverage.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_event_training.py",
+        "experiments/diagnostics/official-single-fixture-targets.json"
+      ],
+      "blocker": null,
+      "next": "Exercise on finalized prospective outcomes once R04 unblocks. Preserve unknown double-Gameweek breakdowns."
     }
   ]
 }

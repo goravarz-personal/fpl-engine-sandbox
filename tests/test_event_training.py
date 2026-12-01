@@ -166,3 +166,16 @@ class EventTargetCoverageTests(unittest.TestCase):
         self.assertEqual(result["clean_sheets"], {"observed": 2, "zero": 1, "missing": 0})
         self.assertEqual(result["assists"], {"observed": 1, "zero": 0, "missing": 1})
         self.assertEqual(result["saves"], {"observed": 0, "zero": 0, "missing": 2})
+
+    def test_single_fixture_can_use_reported_aggregate_but_double_stays_sparse(self):
+        from fpl_engine.event_training import fixture_event_values
+
+        explanation = {"fixture": 11, "stats": [{"identifier": "minutes", "value": 90}]}
+        element = {"stats": {"minutes": 90, "assists": 0, "saves": 4}, "explain": [explanation]}
+        self.assertEqual(fixture_event_values(element, explanation, single_club_fixture=True),
+                         {"minutes": 90, "assists": 0, "saves": 4})
+        self.assertEqual(fixture_event_values(element, explanation, single_club_fixture=False),
+                         {"minutes": 90})
+        with self.assertRaisesRegex(ValueError, "disagrees"):
+            fixture_event_values(element | {"stats": {"minutes": 89}}, explanation,
+                                 single_club_fixture=True)

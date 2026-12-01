@@ -1207,3 +1207,13 @@ reciprocal player links in 3,732 events. Current FPL IDs and historical
 public availability remain unverified, so these events are exploratory
 and not admitted for historical forecasting. The queue preserves all
 acceptance blockers and engineering evidence separately.
+
+Checkpoint `b9a1ce4` passed 113 tests and dependency checks. A fresh
+inspection found that official fixture explanations omit some explicitly
+reported totals even for single-fixture players. E15 now recovers totals
+when the retained schedule shows exactly one club fixture and the
+official event has one matching explanation. A conflicting total fails.
+Double-Gameweek gaps remain unknown. The retained GW9–12 audit matched
+2,691 observations and recovered 2,545 defensive contribution and 2,647
+save labels, among other fields, from explicit totals. GW14 outcomes were
+not used. Reproduce with `PYTHONPATH=. python research/tools/audit_event_recovery.py`.

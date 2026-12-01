@@ -68,6 +68,21 @@ SCORING_TARGETS = ("goals_scored", "assists", "clean_sheets", "saves", "bonus",
                    "defensive_contribution", "minutes", "appeared", "fpl_points")
 
 
+def fixture_event_values(element, explanation, *, single_club_fixture):
+    """Use explicit Gameweek totals only when they map to exactly one fixture."""
+    values = {field["identifier"]: field["value"] for field in explanation["stats"]}
+    if single_club_fixture and len(element["explain"]) == 1:
+        totals = element.get("stats", {})
+        for target in SCORING_TARGETS[:-2]:
+            total = totals.get(target)
+            if total is None:
+                continue
+            if target in values and values[target] != total:
+                raise ValueError(f"Single-fixture total disagrees with explanation for {target}")
+            values[target] = total
+    return values
+
+
 def target_coverage(rows):
     """Count explicit labels separately from missing labels and genuine zeros."""
     from collections import Counter
@@ -136,6 +151,7 @@ def export_finalized_events(artifact, settlement_root) -> dict:
 
     eligible = {player.player_id: player for player in snapshot.players}
     fixtures = {match.fixture_id: match for match in snapshot.fixtures if match.week == snapshot.week}
+    club_matches = Counter(club for fixture in fixtures.values() for club in (fixture.home, fixture.away))
     rows, excluded, seen = [], Counter(), set()
     for element in payloads["event"]["elements"]:
         player = eligible.get(element["id"])
@@ -149,7 +165,7 @@ def export_finalized_events(artifact, settlement_root) -> dict:
                 excluded["not_in_deadline_player_fixture_universe"] += 1
                 continue
             stats = explanation["stats"]
-            values = {field["identifier"]: field["value"] for field in stats}
+            values = fixture_event_values(element, explanation, single_club_fixture=club_matches[player.club] == 1)
             appeared = any(values.get(key, 0) > 0 for key in ("minutes", "yellow_cards", "red_cards"))
             joined = event_row(snapshot, Observation(
                 player.player_id, player.position, fixture.fixture_id, snapshot.week,
