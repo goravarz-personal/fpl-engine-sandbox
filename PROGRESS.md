@@ -762,3 +762,19 @@ to the champion; longer hit-aware flat-score extrapolation lost points.
 The periods are retrospective, overlap earlier research, and do not
 establish independent predictive superiority. Next: evaluate genuine
 fixture-limited 3–5 game forecasts and short-horizon decisions separately.
+
+## Next-gameweek and club-game accuracy
+
+The fixture-count replay now scores the immediate GW separately from the
+next three or five club matches. It distinguishes blanks and doubles,
+and excludes changed teams, partial doubles and unavailable future labels.
+In 2025/26, immediate RMSE moved from 2.078 for recent-five to 2.003 for
+the per-match model. At three and five games, decay reduced RMSE from
+4.288 to 4.092 and from 6.403 to 5.886, while worsening MAE. The short
+2026/27 evaluation supports only 669 three-game rows and no five-game
+rows. These results use retrospective fixture assignments and are not
+time-verified predictions. See `experiments/research/rolling-v1`.
+
+All 72 local tests passed. Official settlement commands for original
+GW13, matched GW13 and paired GW14 returned pending. Development
+continued through the transfer replay instead of waiting for them.

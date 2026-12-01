@@ -102,7 +102,7 @@ def paired_interval(deltas):
     return tuple(map(float, np.quantile(boot, [0.025, 0.975])))
 
 
-def weekly_policies(frame, rounds, names, *, free_cap):
+def weekly_policies(frame, rounds, names, *, free_cap, projector=None):
     weeks = sorted(set(frame.week).intersection(rounds))
     if not weeks:
         raise ValueError("No rounds for decision comparison")
@@ -123,21 +123,24 @@ def weekly_policies(frame, rounds, names, *, free_cap):
                 continue
             window = min(horizon, 39 - week)
             cap = 0 if mode == "hold" else state.free_transfers if mode == "free" else 15
-            choice = optimize(candidates(table, model, window), state, window,
+            entries = (projector(table, model, window) if projector and model.startswith("rolling")
+                       else candidates(table, model, window))
+            score = {entry.player.player_id: entry.weekly_points[0] for entry in entries}
+            choice = optimize(entries, state, window,
                               free_transfer_cap=free_cap, hit_cost=4, max_transfers=cap)
             carry[key] = choice.state
             lineup = choice.weekly_lineups[0]
             squad = dict(choice.state.purchase_prices)
-            bench = tuple(sorted(set(squad) - set(lineup), key=lambda key: (-table.loc[key, model], key)))
+            bench = tuple(sorted(set(squad) - set(lineup), key=lambda key: (-score[key], key)))
             if captain_policy == "appearance_aware":
                 pairs = ((a, b) for a in lineup for b in lineup if a != b)
                 captain, vice = max(pairs, key=lambda pair: (
-                    table.loc[pair[0], model]
-                    + (1 - table.loc[pair[0], "p_appear"]) * table.loc[pair[1], model],
+                    score[pair[0]]
+                    + (1 - table.loc[pair[0], "p_appear"]) * score[pair[1]],
                     -pair[0], -pair[1],
                 ))
             else:
-                captain, vice = sorted(lineup, key=lambda key: (-table.loc[key, model], key))[:2]
+                captain, vice = sorted(lineup, key=lambda key: (-score[key], key))[:2]
             labels = table.loc[list(squad)]
             if labels.points.isna().any():
                 rows.append({"policy": key, "week": week, "failure": "missing owned label"})

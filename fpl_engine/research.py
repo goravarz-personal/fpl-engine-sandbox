@@ -129,7 +129,7 @@ def dataset(root):
                 for entry in rows[start:]:
                     if entry["id"] in labels.index:
                         label = labels.loc[entry["id"]]
-                        entry.update(points=label.event_points, minutes=label.minutes,
+                        entry.update(points=label.event_points, minutes=label.minutes, actual_club=int(label.team_code),
                                      appeared=bool(label.minutes > 0 or label.yellow_cards > 0 or label.red_cards > 0))
                         entry.update({f"actual_{name}": label[name] for name in EVENT_TARGETS})
             pending.append((completed, players, club_games))

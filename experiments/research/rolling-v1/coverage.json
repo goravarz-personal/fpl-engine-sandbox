@@ -1,0 +1,17 @@
+{
+  "classification": "Retrospective fixture assignment and publication times unverified",
+  "future_inputs": "Archived fixture assignment only; no future realized features",
+  "decay": 0.825,
+  "match_horizons": [
+    3,
+    5
+  ],
+  "exclusions": {
+    "next_5_games_missing_or_changed_club": 2755,
+    "next_3_games_missing_or_changed_club": 1393,
+    "next_gw_missing_or_changed_club": 21,
+    "next_5_games_partial_double_or_short_schedule": 3955,
+    "next_3_games_partial_double_or_short_schedule": 1969
+  },
+  "decision_scope": "Player forecast experiment, not cumulative policy performance"
+}
