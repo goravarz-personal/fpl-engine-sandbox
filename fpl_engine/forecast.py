@@ -149,3 +149,40 @@ def forecast(
             weekly.append(projection)
         results.append(Forecast(player, tuple(weekly)))
     return tuple(results)
+
+
+def limit_to_club_games(forecasts: tuple[Forecast, ...], fixtures: tuple[Fixture, ...],
+                        start_week: int, club_games: int) -> tuple[Forecast, ...]:
+    """Decline toward positional means beyond the full immediate gameweek."""
+    if club_games not in (3, 5):
+        raise ValueError("Club-game window must be three or five")
+    counts = {}
+    for entry in fixtures:
+        for club in (entry.home, entry.away):
+            key = club, entry.week
+            counts[key] = counts.get(key, 0) + 1
+    by_role: dict[str, list[float]] = {}
+    for item in forecasts:
+        for i, points in enumerate(item.weekly_points):
+            fixtures_in_week = counts.get((item.player.club, start_week + i), 0)
+            if fixtures_in_week and points is not None:
+                by_role.setdefault(item.player.position, []).append(points / fixtures_in_week)
+                break
+    position_means = {role: mean(values) for role, values in by_role.items()}
+    adjusted = []
+    for item in forecasts:
+        points = list(item.weekly_points)
+        elapsed = counts.get((item.player.club, start_week), 0)
+        for i, score in enumerate(points[1:], 1):
+            matches = counts.get((item.player.club, start_week + i), 0)
+            included = max(0, min(matches, club_games - elapsed))
+            if not included:
+                points[i] = 0.0
+            elif score is not None:
+                rate = score / matches
+                prior = position_means.get(item.player.position, rate)
+                points[i] = sum(prior + (rate - prior) * 0.825 ** game
+                                for game in range(elapsed, elapsed + included))
+            elapsed += matches
+        adjusted.append(Forecast(item.player, tuple(points)))
+    return tuple(adjusted)

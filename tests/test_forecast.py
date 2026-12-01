@@ -75,3 +75,15 @@ class ForecastTests(unittest.TestCase):
         )
         self.assertEqual(forecast(**inputs)[0].weekly_points, (4, 4))
         self.assertEqual(forecast(**inputs, availability_cap=True)[0].weekly_points, (2, 4))
+
+    def test_club_game_limit_does_not_discount_immediate_double(self):
+        from fpl_engine.forecast import Fixture, Forecast, Player, limit_to_club_games
+
+        forecasts = (Forecast(Player(1, 1, "MID", 50), (8, 0, 4, 4)),
+                     Forecast(Player(2, 2, "MID", 50), (2, 0, 2, 2)))
+        fixtures = (Fixture(1, 13, 1, 2), Fixture(2, 13, 3, 1),
+                    Fixture(3, 15, 1, 2), Fixture(4, 16, 2, 1))
+        result = limit_to_club_games(forecasts, fixtures, 13, 3)
+        self.assertEqual(result[0].weekly_points[:2], (8, 0))
+        self.assertLess(result[0].weekly_points[2], 4)
+        self.assertEqual(result[0].weekly_points[3], 0)

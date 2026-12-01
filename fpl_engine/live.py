@@ -10,7 +10,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from fpl_engine.captaincy import select_captains
 from fpl_engine.chips import Chip, ChipState, SeasonRules
-from fpl_engine.forecast import HORIZONS, before_deadline, forecast
+from fpl_engine.forecast import HORIZONS, before_deadline, forecast, limit_to_club_games
 from fpl_engine.planning import plan_chips, plan_sequence
 from fpl_engine.snapshots import CaptureEvidence, load_deadline
 from fpl_engine.transfers import SquadState, draft_squad, optimize
@@ -75,6 +75,8 @@ def freeze_live_plan(
     prior_fixtures: float = 6,
     benchmark_policy: str = "matched_hold",
     availability_cap: bool = False,
+    club_games: int | None = None,
+    free_only: bool = False,
 ) -> str:
     """Read deadline data, derive one prospective recommendation, and freeze it."""
     if rules is not None:
@@ -134,6 +136,8 @@ def freeze_live_plan(
         )
 
     forecasts = project(prior_fixtures, availability_cap)
+    if club_games is not None:
+        forecasts = limit_to_club_games(forecasts, snapshot.fixtures, week, club_games)
     drafted = squad is None
     if drafted:
         if "raw_bootstrap" in captures:
@@ -151,15 +155,15 @@ def freeze_live_plan(
     if drafted and draft_policy == "budget_hold":
         transfer = optimize(forecasts, squad, 1, max_transfers=0)
     elif rules is None:
-        transfer = plan_sequence(forecasts, squad, length).weeks[0]
+        transfer = plan_sequence(forecasts, squad, length, free_only=free_only).weeks[0]
     else:
         planned = plan_chips(
             forecasts, squad, week, length, rules=rules.chips, inventory=inventory,
-            free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost,
+            free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost, free_only=free_only,
         ).first
         chip, transfer = planned.chip, planned.transfer
 
-    def freeze_choice(path, transfer, chip, policy, initial, estimates, prior, cap):
+    def freeze_choice(path, transfer, chip, policy, initial, estimates, prior, cap, games):
         lineup = transfer.weekly_lineups[0]
         scores = {entry.player.player_id: entry.weekly_points[0] for entry in estimates}
 
@@ -183,6 +187,7 @@ def freeze_live_plan(
             hypothetical_draft=drafted, policy=policy,
             expected_net_points=expected, forecast_prior_fixtures=prior,
             initial_state_sha256=state_digest(initial), availability_cap=cap,
+            forecasting_settings={"club_games": games, "free_only": free_only},
         )
 
     benchmark = None
@@ -200,11 +205,11 @@ def freeze_live_plan(
             baseline_cap = False
             baseline_forecast = project(baseline_prior)
             if rules is None:
-                benchmark = plan_sequence(baseline_forecast, baseline, length).weeks[0]
+                benchmark = plan_sequence(baseline_forecast, baseline, length, free_only=free_only).weeks[0]
             else:
                 option = plan_chips(
                     baseline_forecast, baseline, week, length, rules=rules.chips, inventory=inventory,
-                    free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost,
+                    free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost, free_only=free_only,
                 ).first
                 baseline_chip, benchmark = option.chip, option.transfer
         elif rules is None:
@@ -216,8 +221,9 @@ def freeze_live_plan(
             ).first
             baseline_chip, benchmark = option.chip, option.transfer
     digest = freeze_choice(destination, transfer, chip, draft_policy if drafted else None,
-                           squad, forecasts, prior_fixtures, availability_cap)
+                           squad, forecasts, prior_fixtures, availability_cap, club_games)
     if benchmark is not None:
         freeze_choice(benchmark_destination, benchmark, baseline_chip, benchmark_policy,
-                      baseline, baseline_forecast, baseline_prior, baseline_cap)
+                      baseline, baseline_forecast, baseline_prior, baseline_cap,
+                      None if benchmark_policy == "matched_lag" else club_games)
     return digest

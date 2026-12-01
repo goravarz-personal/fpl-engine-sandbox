@@ -112,7 +112,7 @@ class ChipDecision:
     expected_points: float
 
 
-def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_transfer_cap=5, hit_cost=4, max_transfers=15):
+def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_transfer_cap=5, hit_cost=4, max_transfers=15, free_only=False):
     """Compare a normal move with legal chip uses at this deadline.
 
     Scores include projected immediate bench/captain bonuses and value the
@@ -120,7 +120,7 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
     Triple Captain reoptimize the squad and XI. Prices are frozen.
     """
     parameters = {"free_transfer_cap": free_transfer_cap, "hit_cost": hit_cost,
-                  "max_transfers": max_transfers}
+                  "max_transfers": min(max_transfers, state.free_transfers) if free_only else max_transfers}
     normal = optimize(forecasts, state, horizon, **parameters)
     options = [ChipDecision(normal, None, inventory, normal.state, normal.net_expected_points)]
     if inventory.played and week <= inventory.played[-1][0]:

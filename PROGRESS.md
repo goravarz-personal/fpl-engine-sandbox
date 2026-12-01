@@ -805,3 +805,33 @@ The next verified data task is to settle frozen policies after official
 checks, and to predeclare a free-only schedule-aware challenger versus
 recent-five on a genuinely new prospective origin. Historical venue,
 tenure, direct duel and forecast publication evidence remain unavailable.
+
+## Prospective short-horizon challenger path
+
+The live plan accepts `club_games: 3` or `5` and `free_only: true`.
+The experiment keeps the immediate GW score intact, counts the entire
+immediate double, skips blank weeks, and discounts later game forecasts
+toward the position mean. The no-hit restriction follows each branch's
+banked free transfers. Wildcard and Free Hit remain governed by their
+own allowance rules.
+
+For a future matched trial, use the same legal starting state and rules
+for both policies, select `benchmark_policy: matched_lag` and set
+`prior_fixtures: 0` for the candidate to isolate calendar truncation and
+decay. Set a short transfer horizon, ordinarily five GWs, with the
+fixture cap interpreted as club games rather than GWs. Keep the existing
+GW13 and GW14 artifacts. In a smoke run using the original matched GW13
+capture, both short-window versions proposed no immediate moves or
+hits, with XI-only expected points of 81.4. This was a replay, not a
+new freeze or scored outcome. All 75 tests passed.
+
+Remaining research dependencies: GW13 and GW14 labels still need the
+official checked state for prospective scoring; new near-deadline
+captures are required for future independent trials; no verified
+venue-coordinate source is available for weather; and timestamped
+appointments and direct-duel labels across comparable historical
+rounds are missing. Shared exposure and last-observed formations
+cannot substitute for those sources. Historical publication timing
+still prevents an independently verified backtest. Actual-manager
+trials require a manually provided private starting state, so current
+comparisons remain hypothetical.

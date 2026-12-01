@@ -169,3 +169,10 @@ For a diagnostic season projection, run
 `python -m fpl_engine.season_preview experiments/prospective/2026-27-gw14 configs/official-2026-27.json --horizon 1 --prior 3`.
 Prices, fixture assignments and forecast rates remain fixed at the
 capture. The output separates projected gross points, hits and net.
+
+For an opt-in short-horizon prospective trial, add `"club_games": 3`
+or `5` and `"free_only": true` to the plan config. The immediate GW
+retains every scheduled fixture; decay applies to later club games.
+A matched-lag benchmark uses the same resources and free-transfer
+constraint. The default live policy remains unchanged without these
+settings.

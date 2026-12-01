@@ -22,6 +22,7 @@ def plan_sequence(
     free_transfer_cap: int = 5,
     hit_cost: int = 4,
     max_transfers: int = 15,
+    free_only: bool = False,
 ) -> Sequence:
     """Search weekly alternatives at market prices known at the origin.
 
@@ -47,7 +48,9 @@ def plan_sequence(
             for window, limit in sorted(options):
                 try:
                     choice = optimize(
-                        projected, current, window, max_transfers=min(limit, max_transfers),
+                        projected, current, window, max_transfers=min(
+                            limit, max_transfers, current.free_transfers if free_only else 15,
+                        ),
                         free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
                     )
                 except NoLegalPlan:
@@ -95,6 +98,7 @@ def plan_chips(
     *, rules: ChipRules, inventory: ChipState, beam_width: int = 4,
     free_transfer_cap: int = 5, hit_cost: int = 4, allocation_weeks: int | None = None,
     max_transfers: int = 15,
+    free_only: bool = False,
 ) -> ChipPlan:
     """Use one origin's forecasts to allocate chips along a no-chip trajectory.
 
@@ -114,13 +118,13 @@ def plan_chips(
         window = min(horizon, weeks - offset)
         projected = tuple(replace(entry, weekly_points=entry.weekly_points[offset:])
                           for entry in forecasts)
-        normal = plan_sequence(projected, state, window, beam_width=beam_width, **settings).weeks[0]
+        normal = plan_sequence(projected, state, window, beam_width=beam_width, free_only=free_only, **settings).weeks[0]
         week = start_week + offset
         if first is None:
             first = ChipDecision(normal, None, inventory, normal.state, normal.net_expected_points)
         if any(allowance.first_week <= week <= allowance.last_week for allowance in rules.allowances):
             baseline, *options = chip_options(
-                projected, state, inventory, rules, week, window, **settings,
+                projected, state, inventory, rules, week, window, free_only=free_only, **settings,
             )
             for option in options:
                 opportunities[week, option.chip] = option.expected_points - baseline.expected_points

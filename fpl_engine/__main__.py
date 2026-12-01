@@ -84,6 +84,7 @@ def plan(config: Path, output: Path, captures: Path, benchmark: Path | None = No
         prior_fixtures=settings.get("prior_fixtures", 6),
         benchmark_policy=settings.get("benchmark_policy", "matched_hold"),
         availability_cap=settings.get("availability_cap", False),
+        club_games=settings.get("club_games"), free_only=settings.get("free_only", False),
     )
     result = {"recommendation": str(output), "sha256": digest}
     if benchmark is not None:

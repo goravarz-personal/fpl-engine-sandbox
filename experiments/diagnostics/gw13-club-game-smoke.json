@@ -1,0 +1,18 @@
+{
+  "classification": "Unfrozen implementation smoke test from retained inputs; no outcomes used",
+  "source_recommendation_sha256": "cbafa62827a5e173c5924f1556a3e47bab44573efa2747e7e355e150d0c078eb",
+  "results": {
+    "3": {
+      "incoming": [],
+      "outgoing": [],
+      "hits": 0,
+      "modeled_immediate_xi_points": 81.4
+    },
+    "5": {
+      "incoming": [],
+      "outgoing": [],
+      "hits": 0,
+      "modeled_immediate_xi_points": 81.4
+    }
+  }
+}

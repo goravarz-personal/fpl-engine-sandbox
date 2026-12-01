@@ -26,3 +26,18 @@ class RollingForecastTests(unittest.TestCase):
         self.assertGreater(points[2], 2)
         self.assertLess(points[2], 5)
         self.assertEqual(points[3], 0)
+
+    def test_free_only_planner_cannot_buy_on_zero_free_transfers(self):
+        from fpl_engine.forecast import Forecast, Player
+        from fpl_engine.planning import plan_sequence
+        from fpl_engine.transfers import SquadState
+
+        roles = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        players = tuple(Forecast(Player(i, i // 3, role, 50), (2, 2))
+                        for i, role in enumerate(roles))
+        target = Forecast(Player(15, 6, "MID", 50), (20, 20))
+        state = SquadState(tuple((i, 50) for i in range(15)), 0, 0)
+        plan = plan_sequence(players + (target,), state, 2, free_only=True)
+        self.assertEqual(plan.weeks[0].incoming, ())
+        self.assertEqual(plan.weeks[1].incoming, (15,))
+        self.assertEqual(sum(week.hit_points for week in plan.weeks), 0)
