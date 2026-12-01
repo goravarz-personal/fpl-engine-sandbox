@@ -2,11 +2,26 @@
 
 Work on `dev/fpl-engine-phase2`. Fetch and fast-forward safely, then read
 the remote `SUPERVISOR.md`, AGENTS.md, ROADMAP.md and PROGRESS.md.
-Select the lowest numbered READY task from [the queue](research/task-queue.json).
-Work on another READY task while data or time dependencies remain open.
-Mark finished work DONE only with executable evidence. Update the queue,
-ROADMAP and PROGRESS at each checkpoint, run the full suite and dependency
-check, commit and push, then fetch and reread SUPERVISOR.md.
+Audit capabilities from code, data, tests and runnable integration, including
+items missing from [the queue](research/task-queue.json). See
+[the capability audit](research/CAPABILITY_AUDIT.md).
+
+Resolve each task's dependencies recursively. A READY task is runnable once
+its listed task dependencies are DONE. A blocked verification task may
+contain smaller independent engineering, test, acquisition or exploratory
+tasks. Add those as separate entries, with their own prerequisites and
+acceptance evidence. Do not apply predictive acceptance gates to unrelated
+software or data work. Prioritize runnable work by impact and dependency
+order, using queue priority among similarly actionable items. Check an
+external dependency when its scheduled window arrives or there is new
+evidence. Repeated unchanged checks do not make the whole project blocked.
+
+Mark task completion with evidence at the appropriate level: software,
+retrospective, independent, or production. Before stopping for blockers,
+perform a fresh repository-wide audit, resolve the dependencies that can
+be advanced locally, and record the exact remaining triggers. Update the
+queue, ROADMAP and PROGRESS after each checkpoint. Run the full suite and
+dependency checks, commit and push, then fetch and reread SUPERVISOR.md.
 
 ```sh
 git fetch origin

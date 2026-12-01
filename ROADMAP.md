@@ -20,3 +20,7 @@
   - GW13 and paired GW14 forecasts are archived. The guarded prospective GW15 protocol and opt-in settlement runner are ready. Paired settlement uses one checked event receipt for both policies. New frozen outputs can be verified and packaged for settlement by CLI. Deployment and actual validation remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.
   - Interim report and runnable protocols are recorded in research/VALIDATION_REPORT.md. Final prospective evidence remains open.
+
+The [capability audit](research/CAPABILITY_AUDIT.md) and
+[dependency-aware backlog](research/task-queue.json) track implementation
+and validation separately across all fourteen workstreams.
