@@ -1090,3 +1090,12 @@ universe. Receipt integrity checks and the failure for mismatched
 existing caches remain in place. An end-to-end mocked HTTP test settles
 different archived GW14 squads with one event fetch and verifies cached
 reruns. All three real archives returned pending on December 1 IST.
+
+Checkpoint `3eccfef` passed 99 tests and `pip check`. The interim
+[validation report](research/VALIDATION_REPORT.md) now consolidates
+observed immediate decisions, rolling decisions, paid counterfactuals
+and the prospectively predeclared acceptance criteria. Its linked
+artifacts were checked. In the queue R03/R04/R07 require eligible
+prospective events and checked settlement. R05 requires trustworthy
+historical publication evidence. R06 requires timestamped football
+context and venue joins. Final independent acceptance remains open.

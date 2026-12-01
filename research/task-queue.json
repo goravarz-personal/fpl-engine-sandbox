@@ -130,10 +130,12 @@
       "priority": 10,
       "dependencies": [],
       "acceptance": "Publish an interim research report with reproducible artifacts, evidence boundaries, and the exact independent validation criteria.",
-      "status": "READY",
-      "evidence": [],
+      "status": "DONE",
+      "evidence": [
+        "research/VALIDATION_REPORT.md"
+      ],
       "blocker": null,
-      "next": "Consolidate existing verified diagnostic and retrospective reports, without using pending prospective outcomes."
+      "next": "Update independent results only after R03/R04 meet the required evidence gates."
     }
   ]
 }
