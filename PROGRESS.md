@@ -952,3 +952,13 @@ audit active, F prospective eligibility pending. The attribution assigns
 captain and vice, and zero to bench priority or hits. It is a controlled
 order-dependent diagnostic from the observed periods. Full player and
 decision outputs are in `experiments/research/mechanism-v1`.
+
+## New batch B — recency and club dependence
+
+The fixed role-window challenger scored 659/178 versus Recent Five
+641/168; EWMA scored 653/168. The minutes-regime blend and shallow
+EWMA adjustment had mixed results. No retuning or prospective
+promotion. Same-club centered residual covariance is positive in both
+observed seasons and exceeds the within-role/week shuffled reference.
+See `experiments/research/recency-v1`. It supports a future correlated
+scenario candidate but does not calibrate joint outcomes.
