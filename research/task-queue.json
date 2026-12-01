@@ -367,12 +367,14 @@
       "kind": "acquisition",
       "dependencies": [],
       "acceptance": "Probe distinct recoverable historical sources for release, tenure, venue and duel metadata; retain admissibility evidence.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "research/sources/independent-source-probes.json",
+        "research/sources/statsbomb-adapter-feasibility.json",
+        "tests/test_statsbomb_duels.py"
       ],
       "blocker": null,
-      "next": "Probe distinct recoverable historical sources for release, tenure, venue and duel metadata; retain admissibility evidence."
+      "next": "Investigate distinct sources when independently dated releases or modern mapped event coverage are identified."
     }
   ]
 }

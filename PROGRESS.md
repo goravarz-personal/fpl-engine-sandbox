@@ -1198,3 +1198,12 @@ global bound for full FPL. E13 adds gross points, hits, captain bonus,
 autosub effects and Bench Boost contribution to weekly and matched
 settlement reports. The archived GW14 synthetic settlement attributes
 the two-point delta to Triple Captain. Next is E14 source acquisition.
+
+Checkpoint `2c171ec` passed 112 tests and dependency checks. E14
+executed 11 fresh source probes. Independent archive visit access
+returned CONNECT 403. The StatsBomb event schema and one old match
+file were accessible. The runnable source-format audit found 26 valid
+reciprocal player links in 3,732 events. Current FPL IDs and historical
+public availability remain unverified, so these events are exploratory
+and not admitted for historical forecasting. The queue preserves all
+acceptance blockers and engineering evidence separately.

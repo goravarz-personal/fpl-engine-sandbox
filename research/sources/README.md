@@ -83,3 +83,25 @@ and optional `effective_until` timestamps. The evidence is a JSON
 `CaptureEvidence` record from a separately trusted source. The join
 rejects absent, expired, overlapping or inconsistent venue assignments.
 No candidate venue receipt was independently admitted.
+
+## Additional source acquisition
+
+The [dated probe log](independent-source-probes.json) records 11 archive,
+venue, league and event requests, with hashes for successful responses.
+Software Heritage origin visits and Common Crawl were blocked by the
+network proxy. The official stadium page was reachable, but the retained
+HTML still did not establish fixture-to-coordinate assignments.
+The archive publication and venue acceptance gates therefore stay open.
+
+The [StatsBomb Open Data event specification](https://raw.githubusercontent.com/statsbomb/open-data/master/doc/Open%20Data%20Events%20v4.0.0.pdf)
+documents explicit related event IDs, tackles and dispossessions. The
+adapter check found 26 reciprocal, same-clock opposing links in one
+2015/16 match payload with 3,732 events. It excludes unlinked coappearance
+and ambiguous event relationships. This is assessment of source format,
+using StatsBomb Open Data. It supplies neither a publication date at a
+historical deadline nor any contemporary FPL player linkage.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/statsbomb/open-data/master/data/events/3754217.json -o /tmp/fpl-statsbomb-3754217.json
+python -m fpl_engine.statsbomb_duels /tmp/fpl-statsbomb-3754217.json
+```

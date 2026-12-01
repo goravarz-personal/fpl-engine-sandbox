@@ -1,0 +1,74 @@
+[
+  {
+    "name": "common-crawl-index",
+    "url": "https://index.commoncrawl.org/collinfo.json",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "checked_at": "2026-12-01T15:50:13.129084+00:00"
+  },
+  {
+    "name": "uk-stadium-geojson",
+    "url": "https://raw.githubusercontent.com/openfootball/stadiums/master/stadiums/england.md",
+    "http": 404,
+    "checked_at": "2026-12-01T15:50:13.342617+00:00"
+  },
+  {
+    "name": "openstreetmap-stadium-lookup",
+    "url": "https://nominatim.openstreetmap.org/search?q=Emirates+Stadium%2C+London&format=jsonv2&limit=1",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "checked_at": "2026-12-01T15:50:13.130536+00:00"
+  },
+  {
+    "name": "wikimedia-venue-page",
+    "url": "https://en.wikipedia.org/wiki/Emirates_Stadium",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "checked_at": "2026-12-01T15:50:13.132408+00:00"
+  },
+  {
+    "name": "fbref-competition",
+    "url": "https://fbref.com/en/comps/9/2025-2026/schedule/2025-2026-Premier-League-Scores-and-Fixtures",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "checked_at": "2026-12-01T15:50:13.137252+00:00"
+  },
+  {
+    "name": "chronological-data-release-audit",
+    "url": "https://data.football-data.org/competitions/PL/2025",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "checked_at": "2026-12-01T15:50:13.134205+00:00"
+  },
+  {
+    "name": "software-heritage-origin-visits",
+    "url": "https://archive.softwareheritage.org/api/1/origin/https://github.com/oladeeayo/pl-catalogue/visits/",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "checked_at": "2026-12-01T15:51:04.034246+00:00"
+  },
+  {
+    "name": "common-crawl-specific-index",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=fantasy.premierleague.com%2Fapi%2Fbootstrap-static%2F&output=json",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "checked_at": "2026-12-01T15:51:04.032227+00:00"
+  },
+  {
+    "name": "statsbomb-event-spec",
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/master/doc/Open%20Data%20Events%20v4.0.0.pdf",
+    "http": 200,
+    "sha256": "05de42cc76b0c9cd26213d8e5c72610cac7d4d92c9c2ac878073a565dbb6c44a",
+    "bytes": 384530,
+    "checked_at": "2026-12-01T15:51:04.278331+00:00"
+  },
+  {
+    "name": "statsbomb-2015-sample",
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/events/3754217.json",
+    "http": 200,
+    "sha256": "f909d746de044db2d61de61c3e4585769bd7cf430b2c30cf4c3bf097a9c2aeee",
+    "bytes": 3186646,
+    "checked_at": "2026-12-01T15:51:04.428019+00:00"
+  },
+  {
+    "name": "official-stadium",
+    "url": "https://www.premierleague.com/en/clubs/1/arsenal/stadium",
+    "http": 200,
+    "sha256": "980f4795c9a6a0e6acc5c83a002d610c97dd0eaf72e63318ffabd2cef5e795a3",
+    "bytes": 92057,
+    "checked_at": "2026-12-01T15:51:05.100343+00:00"
+  }
+]
