@@ -96,3 +96,10 @@ class OfficialFeedTests(unittest.TestCase):
             opener.return_value.open.side_effect = [bootstrap]
             with self.assertRaisesRegex(ValueError, "not finalized"):
                 official_outcomes(recommendation, players)
+
+    def test_optional_next_event_guard_rejects_an_unrelated_round(self):
+        self.bootstrap["events"][1]["is_next"] = False
+        with patch("fpl_engine.official.build_opener") as opener:
+            opener.return_value.open.side_effect = list(self.responses())
+            with self.assertRaisesRegex(ValueError, "not the official next"):
+                OfficialFeed(require_next=True).capture(self.season, 2, self.deadline)

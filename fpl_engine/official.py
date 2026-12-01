@@ -21,6 +21,7 @@ POSITIONS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
 @dataclass(frozen=True)
 class OfficialFeed:
     history_weeks: int = 5
+    require_next: bool = False
 
     def capture(self, season: str, week: int, deadline: datetime, token: str | None = None):
         if token is not None:
@@ -56,6 +57,9 @@ class OfficialFeed:
             raise ValueError("Official FPL season does not match requested season")
         if week not in events or datetime.fromisoformat(events[week]["deadline_time"]) != deadline:
             raise ValueError("Requested deadline does not match the official FPL deadline")
+        if self.require_next and events[week].get("is_next") is not True:
+            raise ValueError("Requested gameweek is not the official next event")
+
         def availability(row):
             chance = row.get("chance_of_playing_next_round")
             return chance / 100 if events[week].get("is_next") is True and chance is not None else None

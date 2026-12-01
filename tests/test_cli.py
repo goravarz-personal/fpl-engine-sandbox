@@ -76,3 +76,17 @@ class CLITests(unittest.TestCase):
             self.assertEqual(process.returncode, 1)
             self.assertIn("FPL_FEED_TOKEN is required", process.stderr)
             self.assertFalse((root / "recommendation.json").exists())
+
+    def test_near_deadline_protocol_cannot_freeze_early(self):
+        from fpl_engine.__main__ import plan
+
+        deadline = datetime.now(timezone.utc) + timedelta(days=10)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = root / "config.json"
+            config.write_text(json.dumps({"deadline": deadline.isoformat(),
+                                          "provider": "official", "capture_window_hours": 6}))
+            with patch("fpl_engine.__main__.OfficialFeed") as feed:
+                with self.assertRaisesRegex(ValueError, "Outside the declared"):
+                    plan(config, root / "recommendation.json", root / "captures")
+                feed.assert_not_called()

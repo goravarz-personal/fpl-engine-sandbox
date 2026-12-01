@@ -876,3 +876,28 @@ small-error regressions outweighed absolute-error gains, while fewer
 large errors dominated the squared loss. Results and paired downside
 statistics are in `experiments/research/rolling-v2`. Next, audit paid
 moves against a same-state free-transfer counterfactual.
+
+## Decision mechanism and fresh-capture protocol
+
+The appearance-conditioned model's player-error advantage failed the
+equal-resource decision replay. Free-only Recent Five scored 641/168,
+the direct model 574/147, and the conditioned model 544/145. The change
+in captain points explains only part of the loss. The combined
+accuracy, high-score and decision evidence keeps Recent Five champion.
+See `experiments/research/position-decisions-v1`.
+
+The GW15 prospective protocol is fixed in `experiments/protocols/GW15.md`
+before outcomes. It uses a six-hour near-deadline window, the official
+next-event flag, free-only matched resources and frozen raw receipts.
+No GW15 forecast was created outside the window. Official GW13 and GW14
+settlement checks still returned pending.
+
+Calendar audit found no changes between the two retained GW13 fixture
+receipts. This checks two real versions, not historical absence of
+rescheduling. The two migration seasons showed no FPL position-category
+changes among 36,366 adjacent same-player comparisons. They did show
+2,816 status and 269 observed set-piece-order changes. These archived
+changes have no verified publication time or tactical role inference.
+The official stadium page and club-profile asset expose the venue name
+without coordinates. No timestamped historical weather or player
+international duty feed was established.

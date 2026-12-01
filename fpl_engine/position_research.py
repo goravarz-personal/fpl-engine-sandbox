@@ -7,13 +7,13 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-from fpl_engine.challengers import SPLITS, add_rates
+from fpl_engine.challengers import SPLITS, add_rates, paired_interval, weekly_policies
 from fpl_engine.research import EVENT_TARGETS, M3, dataset, estimator
 
 TARGETS = ("minutes", *[f"actual_{event}" for event in EVENT_TARGETS])
 
 
-def role_predictions(training, target):
+def point_predictions(training, target):
     eligible = training[training.points.notna()]
     appearances = eligible.appeared.astype(bool)
     p = estimator().fit(eligible[M3], appearances.astype(float)).predict(target[M3]).clip(0, 1)
@@ -23,7 +23,12 @@ def role_predictions(training, target):
     scores["direct_points"] = estimator().fit(eligible[M3], eligible.points).predict(target[M3])
     scores["conditional_points"] = p * estimator().fit(played[M3], played.points).predict(target[M3])
     scores["recent5"] = target.recent5
+    return eligible, scores
 
+
+def role_predictions(training, target):
+    eligible, scores = point_predictions(training, target)
+    p = scores.p_appearance.to_numpy()
     outputs = []
     for feature in TARGETS:
         available = eligible[eligible[feature].notna()]
@@ -127,12 +132,61 @@ def run(root, output):
           [["season", "role", "target", "model", "rows", "mae", "rmse"]].to_string(index=False))
 
 
+
+def decisions(root, output):
+    output.mkdir(parents=True, exist_ok=True)
+    details, results = [], []
+    policies = {
+        "champion_free": ("recent5", 1, "free", "top"),
+        "pooled_free": ("direct_points", 1, "free", "top"),
+        "conditioned_free": ("conditional_points", 1, "free", "top"),
+        "conditioned_minutes_aware_captain": ("conditional_points", 1, "free", "appearance_aware"),
+    }
+    with threadpool_limits(limits=2):
+        source = dataset(root)
+        for season, (_, evaluation) in SPLITS.items():
+            projected = []
+            for week in evaluation:
+                target = source[(source.season == season) & (source.week == week)].copy()
+                if target.empty:
+                    continue
+                origin = target.deadline.iloc[0]
+                prior = source[(source.deadline < origin) & (source.label_proxy < origin)
+                               & source.points.notna()]
+                history = prior[prior.season == season]
+                add_rates(target, history if not history.empty else prior.assign(id=-1))
+                _, scores = point_predictions(prior, target)
+                for field in ("direct_points", "conditional_points"):
+                    target[field] = scores[field]
+                target["p_appear"] = scores.p_appearance
+                projected.append(target)
+            frame = pd.concat(projected, ignore_index=True)
+            weekly, _ = weekly_policies(frame, evaluation, policies, free_cap=5)
+            weekly["season"] = season
+            details.append(weekly)
+            baseline = weekly[weekly.policy == "champion_free"].set_index("week").net
+            for name, group in weekly.groupby("policy"):
+                pair = pd.concat({"net": group.set_index("week").net, "baseline": baseline}, axis=1).dropna()
+                delta = pair.net - pair.baseline
+                low, high = paired_interval(delta.to_numpy())
+                scored = group[group.week.isin(pair.index)]
+                results.append({"season": season, "policy": name, "weeks": len(pair),
+                                "net": pair.net.sum(), "delta": delta.sum(),
+                                "captain_bonus": scored.captain_bonus.sum(),
+                                "transfers": scored.transfers.sum(), "hits": scored.hits.sum(),
+                                "weekly_delta_low": low, "weekly_delta_high": high})
+    pd.concat(details, ignore_index=True).to_csv(output / "weeks.csv", index=False)
+    table = pd.DataFrame(results)
+    table.to_csv(output / "summary.csv", index=False)
+    print(table.to_string(index=False))
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--decisions", action="store_true")
     args = parser.parse_args()
-    run(args.data, args.output)
+    (decisions if args.decisions else run)(args.data, args.output)
 
 
 if __name__ == "__main__":

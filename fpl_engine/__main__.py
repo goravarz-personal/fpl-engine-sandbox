@@ -1,7 +1,7 @@
 """Run read-only prospective planning and finalized performance audits."""
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import os
@@ -33,8 +33,16 @@ def parse_time(value: str) -> datetime:
 
 def plan(config: Path, output: Path, captures: Path, benchmark: Path | None = None) -> dict:
     settings = read_json(config)
+    window = settings.get("capture_window_hours")
+    if window is not None:
+        if type(window) is not int or not 1 <= window <= 24:
+            raise ValueError("Capture window must be an integer between 1 and 24 hours")
+        deadline = parse_time(settings["deadline"])
+        now = datetime.now(timezone.utc)
+        if not deadline - timedelta(hours=window) <= now < deadline:
+            raise ValueError("Outside the declared predeadline capture window")
     if settings.get("provider") == "official":
-        feed, token = OfficialFeed(settings.get("history_weeks", 5)), None
+        feed, token = OfficialFeed(settings.get("history_weeks", 5), require_next=window is not None), None
     else:
         token = os.environ.get("FPL_FEED_TOKEN")
         if not token:

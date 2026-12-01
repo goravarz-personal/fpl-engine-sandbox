@@ -51,8 +51,55 @@ def official_roles(artifact):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifact", type=Path)
+    parser.add_argument("--archive-transitions", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(official_roles(args.artifact), indent=2))
+    result = archived_transitions(args.artifact) if args.archive_transitions else official_roles(args.artifact)
+    print(json.dumps(result, indent=2))
+
+
+def archived_transitions(root: Path) -> dict:
+    """Count observed changes in archived FPL position and set-piece metadata."""
+    from collections import Counter, defaultdict
+
+    import pandas as pd
+
+    from fpl_engine.research import SEASONS
+
+    output = {}
+    for season, end in SEASONS.items():
+        transitions = []
+        coverage = defaultdict(int)
+        previous = {}
+        for week in range(1, end + 1):
+            directory = root / season / "By Gameweek" / f"GW{week}"
+            players = pd.read_csv(directory / "players.csv", usecols=["player_code", "player_id", "position"])
+            stats = pd.read_csv(directory / "player_gameweek_stats.csv",
+                                usecols=["id", "status", *ORDER_FIELDS])
+            rows = players.merge(stats, left_on="player_id", right_on="id", validate="one_to_one")
+            current = {}
+            for row in rows.to_dict(orient="records"):
+                code = int(row["player_code"])
+                current[code] = row
+                before = previous.get(code)
+                if before is None:
+                    continue
+                for key in ("position", "status", *ORDER_FIELDS):
+                    first, later = before[key], row[key]
+                    # Missing order does not distinguish non-assignment from missing publication.
+                    if pd.isna(first) or pd.isna(later):
+                        continue
+                    coverage[key] += 1
+                    if first != later:
+                        transitions.append({"week": week, "player_code": code, "field": key,
+                                            "old": first, "new": later})
+            previous = current
+        output[season] = {
+            "comparable_pairs": dict(coverage),
+            "changed_pairs": dict(Counter(row["field"] for row in transitions)),
+            "position_changes": [row for row in transitions if row["field"] == "position"],
+        }
+    return {"classification": "Retrospective archive field changes; publication and tactical roles unverified",
+            "seasons": output}
 
 
 if __name__ == "__main__":

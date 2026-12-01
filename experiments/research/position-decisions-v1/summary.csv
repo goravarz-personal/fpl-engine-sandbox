@@ -1,0 +1,9 @@
+season,policy,weeks,net,delta,captain_bonus,transfers,hits,weekly_delta_low,weekly_delta_high
+2025-2026,champion_free,12,641,0,43,12,0,0.0,0.0
+2025-2026,conditioned_free,12,544,-97,25,12,0,-18.083333333333332,1.4166666666666667
+2025-2026,conditioned_minutes_aware_captain,12,543,-98,24,12,0,-18.085416666666664,1.4166666666666667
+2025-2026,pooled_free,12,574,-67,47,12,0,-15.75,3.6666666666666665
+2026-2027,champion_free,3,168,0,14,3,0,0.0,0.0
+2026-2027,conditioned_free,3,145,-23,9,3,0,-19.0,1.0
+2026-2027,conditioned_minutes_aware_captain,3,145,-23,9,3,0,-19.0,1.0
+2026-2027,pooled_free,3,147,-21,6,3,0,-15.0,1.0
