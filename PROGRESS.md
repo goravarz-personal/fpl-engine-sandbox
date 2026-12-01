@@ -1254,3 +1254,15 @@ external triggers are verified as-of publications for R05/R06 and
 official checked outcomes or eligible guarded trial windows for
 R03/R04/R07. Use the runbook's recursive dependency review at the next
 checkpoint. Recent Five remains provisional.
+
+## Source-only scheduling
+
+E19 adds official next-event discovery and idempotent acquisition within
+a configurable window, independently of forecasting or settlement.
+The live smoke check returned `outside_window` for a one-hour window and
+`already_captured` for a six-hour window against the retained GW13
+bundle. No second GW13 capture was created. A published deadline change
+uses a separate path and the official capture rechecks event identity
+before collecting bytes. See `ops/input-capture.cron.example` for a
+persistent runner example. Deployment, independent archival attestations
+and prospective acceptance remain open.

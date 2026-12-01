@@ -47,3 +47,38 @@ class InputArchiveTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "integrity"):
                 capture_inputs(rejected, **args)
             self.assertFalse(rejected.exists())
+
+    def test_scheduler_respects_window_and_reuses_existing_origin(self):
+        from fpl_engine.input_archive import capture_next_inputs
+
+        now = datetime.now(timezone.utc)
+        deadline = now + timedelta(hours=2)
+        events = [
+            {"id": 1, "deadline_time": deadline.replace(month=8, day=15).isoformat(),
+             "is_next": False, "finished": True, "data_checked": True},
+            {"id": 13, "deadline_time": deadline.isoformat(), "is_next": True,
+             "finished": False, "data_checked": False},
+        ]
+        with TemporaryDirectory() as directory, patch("fpl_engine.official.read_public") as get, \
+             patch("fpl_engine.input_archive.capture_inputs") as capture, \
+             patch("fpl_engine.input_archive.read_input_archive") as restore:
+            root = Path(directory)
+            get.return_value = json.dumps({"events": events}).encode(), None
+            skip = capture_next_inputs(root, window_hours=1)
+            self.assertEqual(skip["status"], "outside_window")
+            capture.assert_not_called()
+
+            def write(path, **kwargs):
+                path.write_bytes(b"bundle")
+                return {"path": str(path), "sha256": sha256(b"bundle").hexdigest(), "receipts": 3}
+
+            capture.side_effect = write
+            first = capture_next_inputs(root)
+            self.assertEqual(first["status"], "captured")
+            self.assertEqual(capture.call_args.kwargs["deadline"], deadline)
+            capture.side_effect = FileExistsError()
+            restore.return_value = type("Snapshot", (), {
+                "season": capture.call_args.kwargs["season"], "week": 13, "deadline": deadline,
+            })(), {"players": None, "fixtures": None, "history": None}
+            repeat = capture_next_inputs(root)
+            self.assertEqual(repeat, first | {"status": "already_captured"})

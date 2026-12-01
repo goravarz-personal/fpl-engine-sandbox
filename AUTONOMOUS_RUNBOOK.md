@@ -47,3 +47,8 @@ Source acquisition can run independently of planning. Use
 --deadline OFFSET_AWARE_DEADLINE` for a fresh verified official next
 event. Save the announced bundle digest separately. This is a source-only
 read and does not grant permission to run a guarded forecast early.
+
+For a persistent runner, see `ops/input-capture.cron.example`. The
+source-only scheduler discovers the official next event and names its
+bundle by the published deadline. A revised deadline gets a new
+destination. Forecasts retain their separate, predeclared capture rules.

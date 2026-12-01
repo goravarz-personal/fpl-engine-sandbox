@@ -442,6 +442,23 @@
       ],
       "blocker": null,
       "next": "Collect source-only receipts at subsequent distinct origins with verified current event deadlines."
+    },
+    {
+      "id": "E19",
+      "priority": 38,
+      "kind": "engineering",
+      "workstream": "scheduled source acquisition",
+      "dependencies": [
+        "E18"
+      ],
+      "acceptance": "Discover the next official origin, skip outside the source window, and reuse verified existing bundles.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_input_archive.py",
+        "ops/input-capture.cron.example"
+      ],
+      "blocker": null,
+      "next": "Install on a persistent runner when available or invoke at a distinct eligible origin."
     }
   ]
 }
