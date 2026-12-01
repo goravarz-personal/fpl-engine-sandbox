@@ -1161,3 +1161,12 @@ observed appearances and report the achieved appearance and substitution
 coverage. Full squad eligibility is still unknown for incomplete
 lineups. These primitives do not alter the stable live model feature
 vector. Tests were synthetic. Next is E05, explicit direct-event links.
+
+Checkpoint `6e0ac0f` passed 105 tests and dependency checks. E05/E07 add
+a timestamp-gated normalized receipt for explicitly linked opposing
+player events and covered competition workload. The synthetic coverage
+test distinguishes zero minutes in a fully covered interval from
+unknown minutes and rejects events outside coverage. Coappearance
+cannot supply the explicit opposing event IDs. No real direct-duel
+or international player workload records have been admitted. Next is
+E08, verified venue and weather linkage.

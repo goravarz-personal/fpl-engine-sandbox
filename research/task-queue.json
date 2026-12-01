@@ -231,12 +231,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Validate explicitly linked opposed events without treating coappearance or results as direct duel evidence.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "fpl_engine/player_context.py",
+        "tests/test_player_context.py"
       ],
       "blocker": null,
-      "next": "Validate explicitly linked opposed events without treating coappearance or results as direct duel evidence."
+      "next": "Normalize independently sourced event links or competition coverage after E14."
     },
     {
       "id": "E06",
@@ -260,12 +261,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Define cross-competition coverage and workload schema with empty versus unobserved fixtures.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "fpl_engine/player_context.py",
+        "tests/test_player_context.py"
       ],
       "blocker": null,
-      "next": "Define cross-competition coverage and workload schema with empty versus unobserved fixtures."
+      "next": "Normalize independently sourced event links or competition coverage after E14."
     },
     {
       "id": "E08",
