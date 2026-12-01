@@ -1,0 +1,466 @@
+{
+  "classification": "Small receipt-dated historical summary for subsequent origins only",
+  "as_of": "2026-12-01T05:03:25+00:00",
+  "forecast_sha256": "cbafa62827a5e173c5924f1556a3e47bab44573efa2747e7e355e150d0c078eb",
+  "sources": [
+    "d25976a2ae341eb20b03d689e9f00a6fba4674ee6e6952b098090d912aea0c5e",
+    "1dd2edddb9704a72c2a545f3192ef2ec4afe03b6b9cd1032b50b730edf37c564"
+  ],
+  "matches": 40,
+  "manager_ids": 22,
+  "manager_pair_repeats": 0,
+  "clubs": [
+    {
+      "club": 1,
+      "matches": 4,
+      "manager_ids": [
+        "51018"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "51018",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        4,
+        2
+      ],
+      "away_points_and_games": [
+        4,
+        2
+      ],
+      "observed_substitution_minute_median": 70
+    },
+    {
+      "club": 2,
+      "matches": 4,
+      "manager_ids": [
+        "37569"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "37569",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        2,
+        2
+      ],
+      "away_points_and_games": [
+        2,
+        2
+      ],
+      "observed_substitution_minute_median": 73
+    },
+    {
+      "club": 3,
+      "matches": 4,
+      "manager_ids": [
+        "48664"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "48664",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        6,
+        2
+      ],
+      "away_points_and_games": [
+        6,
+        2
+      ],
+      "observed_substitution_minute_median": 76.5
+    },
+    {
+      "club": 4,
+      "matches": 4,
+      "manager_ids": [
+        "66206"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-3-3": 1,
+        "4-4-2": 1,
+        "4-2-3-1": 2
+      },
+      "last_observed_manager": "66206",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        6,
+        2
+      ],
+      "away_points_and_games": [
+        3,
+        2
+      ],
+      "observed_substitution_minute_median": 69.5
+    },
+    {
+      "club": 5,
+      "matches": 4,
+      "manager_ids": [
+        "53902"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "53902",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        3,
+        2
+      ],
+      "away_points_and_games": [
+        3,
+        2
+      ],
+      "observed_substitution_minute_median": 69.5
+    },
+    {
+      "club": 6,
+      "matches": 4,
+      "manager_ids": [
+        "48314"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 3,
+        "4-3-2-1": 1
+      },
+      "last_observed_manager": "48314",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        3,
+        2
+      ],
+      "away_points_and_games": [
+        0,
+        2
+      ],
+      "observed_substitution_minute_median": 73
+    },
+    {
+      "club": 7,
+      "matches": 4,
+      "manager_ids": [
+        "50167"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 3,
+        "3-4-2-1": 1
+      },
+      "last_observed_manager": "50167",
+      "last_observed_formation": "3-4-2-1",
+      "home_points_and_games": [
+        6,
+        2
+      ],
+      "away_points_and_games": [
+        0,
+        2
+      ],
+      "observed_substitution_minute_median": 72
+    },
+    {
+      "club": 8,
+      "matches": 4,
+      "manager_ids": [
+        "42831",
+        "62022"
+      ],
+      "observed_manager_changes": 1,
+      "formation_counts": {
+        "3-4-2-1": 2,
+        "4-2-3-1": 2
+      },
+      "last_observed_manager": "42831",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        0,
+        2
+      ],
+      "away_points_and_games": [
+        0,
+        2
+      ],
+      "observed_substitution_minute_median": 73
+    },
+    {
+      "club": 9,
+      "matches": 4,
+      "manager_ids": [
+        "85"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "85",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        4,
+        2
+      ],
+      "away_points_and_games": [
+        3,
+        2
+      ],
+      "observed_substitution_minute_median": 77.0
+    },
+    {
+      "club": 10,
+      "matches": 4,
+      "manager_ids": [
+        "58906"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 3,
+        "4-3-3": 1
+      },
+      "last_observed_manager": "58906",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        1,
+        2
+      ],
+      "away_points_and_games": [
+        2,
+        2
+      ],
+      "observed_substitution_minute_median": 77
+    },
+    {
+      "club": 11,
+      "matches": 4,
+      "manager_ids": [
+        "50432"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "5-4-1": 2,
+        "5-3-2": 1,
+        "4-2-3-1": 1
+      },
+      "last_observed_manager": "50432",
+      "last_observed_formation": "5-4-1",
+      "home_points_and_games": [
+        4,
+        2
+      ],
+      "away_points_and_games": [
+        3,
+        2
+      ],
+      "observed_substitution_minute_median": 75.0
+    },
+    {
+      "club": 12,
+      "matches": 4,
+      "manager_ids": [
+        "58884"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "58884",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        1,
+        2
+      ],
+      "away_points_and_games": [
+        1,
+        2
+      ],
+      "observed_substitution_minute_median": 70
+    },
+    {
+      "club": 13,
+      "matches": 4,
+      "manager_ids": [
+        "42856"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "3-4-2-1": 4
+      },
+      "last_observed_manager": "42856",
+      "last_observed_formation": "3-4-2-1",
+      "home_points_and_games": [
+        6,
+        2
+      ],
+      "away_points_and_games": [
+        3,
+        2
+      ],
+      "observed_substitution_minute_median": 77.0
+    },
+    {
+      "club": 14,
+      "matches": 4,
+      "manager_ids": [
+        "50428"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "50428",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        3,
+        2
+      ],
+      "away_points_and_games": [
+        4,
+        2
+      ],
+      "observed_substitution_minute_median": 76
+    },
+    {
+      "club": 15,
+      "matches": 4,
+      "manager_ids": [
+        "48549"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-3-3": 1,
+        "4-2-3-1": 3
+      },
+      "last_observed_manager": "48549",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        1,
+        2
+      ],
+      "away_points_and_games": [
+        1,
+        2
+      ],
+      "observed_substitution_minute_median": 73.5
+    },
+    {
+      "club": 16,
+      "matches": 4,
+      "manager_ids": [
+        "38223",
+        "56407"
+      ],
+      "observed_manager_changes": 1,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "38223",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        1,
+        2
+      ],
+      "away_points_and_games": [
+        0,
+        2
+      ],
+      "observed_substitution_minute_median": 66
+    },
+    {
+      "club": 17,
+      "matches": 4,
+      "manager_ids": [
+        "53959"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "53959",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        1,
+        2
+      ],
+      "away_points_and_games": [
+        4,
+        2
+      ],
+      "observed_substitution_minute_median": 74
+    },
+    {
+      "club": 18,
+      "matches": 4,
+      "manager_ids": [
+        "44410"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "3-4-2-1": 4
+      },
+      "last_observed_manager": "44410",
+      "last_observed_formation": "3-4-2-1",
+      "home_points_and_games": [
+        6,
+        2
+      ],
+      "away_points_and_games": [
+        0,
+        2
+      ],
+      "observed_substitution_minute_median": 72
+    },
+    {
+      "club": 19,
+      "matches": 4,
+      "manager_ids": [
+        "47376"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 3,
+        "4-3-3": 1
+      },
+      "last_observed_manager": "47376",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        6,
+        2
+      ],
+      "away_points_and_games": [
+        3,
+        2
+      ],
+      "observed_substitution_minute_median": 71.0
+    },
+    {
+      "club": 20,
+      "matches": 4,
+      "manager_ids": [
+        "58318"
+      ],
+      "observed_manager_changes": 0,
+      "formation_counts": {
+        "4-2-3-1": 4
+      },
+      "last_observed_manager": "58318",
+      "last_observed_formation": "4-2-3-1",
+      "home_points_and_games": [
+        3,
+        2
+      ],
+      "away_points_and_games": [
+        1,
+        2
+      ],
+      "observed_substitution_minute_median": 75
+    }
+  ]
+}

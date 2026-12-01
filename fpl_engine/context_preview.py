@@ -14,13 +14,7 @@ from fpl_engine.settlement import archived_snapshot
 from fpl_engine.snapshots import CaptureEvidence
 
 
-def preview(artifact: Path, context_directory: Path, as_of: datetime) -> dict:
-    _, digest, snapshot = archived_snapshot(artifact)
-    if not before_deadline(as_of, snapshot.deadline):
-        raise ValueError("Context cutoff must precede the target deadline")
-    if any(before_deadline(as_of, captured) for captured in
-           (snapshot.players_captured_at, snapshot.fixtures_captured_at)):
-        raise ValueError("Forecast captures were not available at the context cutoff")
+def read_reports(context_directory: Path, season: str, as_of: datetime):
     archive = context_directory / "captures.zip"
     evidence = json.loads((context_directory / "evidence.json").read_bytes())
     if sha256(archive.read_bytes()).hexdigest() != evidence["sha256"]:
@@ -43,8 +37,19 @@ def preview(artifact: Path, context_directory: Path, as_of: datetime) -> dict:
             context = load_context(body, CaptureEvidence(
                 "Official Premier League match data", str(match["fixture"]), match["sha256"],
                 captured, captured, "Retained public HTTPS receipt",
-            ), season=snapshot.season, deadline=as_of)
+            ), season=season, deadline=as_of)
             reports.extend(context.reports)
+    return tuple(reports), evidence["sha256"]
+
+
+def preview(artifact: Path, context_directory: Path, as_of: datetime) -> dict:
+    _, digest, snapshot = archived_snapshot(artifact)
+    if not before_deadline(as_of, snapshot.deadline):
+        raise ValueError("Context cutoff must precede the target deadline")
+    if any(before_deadline(as_of, captured) for captured in
+           (snapshot.players_captured_at, snapshot.fixtures_captured_at)):
+        raise ValueError("Forecast captures were not available at the context cutoff")
+    reports, source = read_reports(context_directory, snapshot.season, as_of)
     results = []
     for fixture in snapshot.fixtures:
         if fixture.week != snapshot.week or fixture.kickoff_at is None:
@@ -62,7 +67,7 @@ def preview(artifact: Path, context_directory: Path, as_of: datetime) -> dict:
                 "observed_h2h_matches": features.manager_head_to_head,
             })
     return {"classification": "prospective context diagnostic; not fitted or used in frozen predictions",
-            "recommendation_sha256": digest, "context_archive_sha256": evidence["sha256"],
+            "recommendation_sha256": digest, "context_archive_sha256": source,
             "week": snapshot.week, "as_of": as_of.isoformat(),
             "confirmed_prior_team_reports": len(reports), "fixtures": results}
 

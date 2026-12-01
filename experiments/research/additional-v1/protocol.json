@@ -1,0 +1,201 @@
+{
+  "source": "vaastav/Fantasy-Premier-League",
+  "revision": "7ca01d3821a68ced454cd1f2195be40ed697629b",
+  "classification": "Exploratory retrospective comparison; no original publication timestamps",
+  "cutoffs": "earliest archived kickoff \u221290 min; prior labels latest archived kickoff +3h",
+  "candidates": "previous GW player rows with prior archived prices; four ordinary positions",
+  "exclusions": "archived xP, season-end roster, AM, chips and outcomes after proxy cutoff",
+  "validation_weeks": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "evaluation_weeks": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "seasons": {
+    "2023-24": {
+      "source_sha256": "e9c09c8856f1c86b4f920f46ddd5033af83409439dfda53be925df2a3e7c8a9e",
+      "transfer_cap": 2,
+      "initial_purchase_prices": [
+        [
+          6,
+          71
+        ],
+        [
+          10,
+          43
+        ],
+        [
+          19,
+          91
+        ],
+        [
+          60,
+          88
+        ],
+        [
+          129,
+          51
+        ],
+        [
+          134,
+          65
+        ],
+        [
+          141,
+          39
+        ],
+        [
+          352,
+          55
+        ],
+        [
+          353,
+          81
+        ],
+        [
+          355,
+          144
+        ],
+        [
+          400,
+          47
+        ],
+        [
+          427,
+          54
+        ],
+        [
+          438,
+          39
+        ],
+        [
+          617,
+          72
+        ],
+        [
+          637,
+          39
+        ]
+      ],
+      "initial_bank_tenths": 21,
+      "unavailable_labels": 935,
+      "common_weeks": [
+        27,
+        28,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    "2024-25": {
+      "source_sha256": "5bbbcba6353b4c72ad273adcc8e3aa451946a826564679788f45b1cb3325b84e",
+      "transfer_cap": 5,
+      "initial_purchase_prices": [
+        [
+          7,
+          47
+        ],
+        [
+          71,
+          60
+        ],
+        [
+          74,
+          51
+        ],
+        [
+          207,
+          73
+        ],
+        [
+          211,
+          48
+        ],
+        [
+          218,
+          49
+        ],
+        [
+          236,
+          48
+        ],
+        [
+          307,
+          39
+        ],
+        [
+          310,
+          55
+        ],
+        [
+          311,
+          74
+        ],
+        [
+          328,
+          137
+        ],
+        [
+          447,
+          71
+        ],
+        [
+          496,
+          42
+        ],
+        [
+          668,
+          39
+        ],
+        [
+          762,
+          60
+        ]
+      ],
+      "initial_bank_tenths": 107,
+      "unavailable_labels": 360,
+      "common_weeks": [
+        27,
+        28,
+        31,
+        32,
+        33,
+        36,
+        37,
+        38
+      ]
+    }
+  }
+}

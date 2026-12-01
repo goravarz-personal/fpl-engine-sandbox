@@ -846,3 +846,21 @@ for minutes and six event families, actual score bands, forecast-selected
 calibration, and official set-piece/injury receipt coverage are in
 `experiments/research/position-v1`. This is an observed-sample diagnosis,
 not tuning or prospective superiority.
+
+## Additional seasons and verified structured coverage
+
+Added pinned 2023/24 and 2024/25 Vaastav sources as exploratory
+retrospective comparisons. Using common label coverage, the two
+Recent Five policies scored 720/349 with hits allowed and 737/369
+when free-only. Shrinkage-3 free scored 737/372. Chips were excluded
+for all models. The separate publication and cutoff limitations,
+missing labels, season caps and source hashes are recorded in
+`experiments/research/additional-v1`.
+
+Thirty newly retained official GW9–11 receipts joined the ten GW12
+captures. The new observational study covers 40 matches, 20 clubs
+and 22 manager IDs, with two observed changes between match reports
+and no repeated manager pairing. This supports subsequent prospective
+feature capture and lineup/formation availability checks. It cannot
+establish appointment dates, head-to-head effects, or direct player
+duels. Missing weather venue coordinates were not inferred.
