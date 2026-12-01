@@ -102,7 +102,30 @@ def paired_interval(deltas):
     return tuple(map(float, np.quantile(boot, [0.025, 0.975])))
 
 
-def weekly_policies(frame, rounds, names, *, free_cap, projector=None):
+def score_decision(table, score, choice, captain_policy, hits, offset=0, chip=None):
+    lineup = choice.weekly_lineups[offset]
+    squad = dict(choice.state.purchase_prices)
+    bench = tuple(sorted(set(squad) - set(lineup), key=lambda key: (-score[key], key)))
+    if captain_policy == "appearance_aware":
+        pairs = ((a, b) for a in lineup for b in lineup if a != b)
+        captain, vice = max(pairs, key=lambda pair: (
+            score[pair[0]] + (1 - table.loc[pair[0], "p_appear"]) * score[pair[1]],
+            -pair[0], -pair[1],
+        ))
+    else:
+        captain, vice = sorted(lineup, key=lambda key: (-score[key], key))[:2]
+    if not set(squad) <= set(table.index):
+        return None
+    labels = table.loc[list(squad)]
+    if labels.points.isna().any():
+        return None
+    outcome = {row.id: Outcome(row.role, int(row.points), bool(row.appeared))
+               for row in labels.itertuples()}
+    return settle(lineup, bench, captain, vice, outcome, hit_points=hits,
+                  bench_boost=chip == "bench_boost", triple_captain=chip == "triple_captain")
+
+
+def weekly_policies(frame, rounds, names, *, free_cap, projector=None, audit_hits=False):
     weeks = sorted(set(frame.week).intersection(rounds))
     if not weeks:
         raise ValueError("No rounds for decision comparison")
@@ -132,30 +155,38 @@ def weekly_policies(frame, rounds, names, *, free_cap, projector=None):
                               extra_captain=captain_policy == "joint")
             hits = 4 * max(0, len(choice.incoming) - state.free_transfers)
             carry[key] = choice.state
-            lineup = choice.weekly_lineups[0]
-            squad = dict(choice.state.purchase_prices)
-            bench = tuple(sorted(set(squad) - set(lineup), key=lambda key: (-score[key], key)))
-            if captain_policy == "appearance_aware":
-                pairs = ((a, b) for a in lineup for b in lineup if a != b)
-                captain, vice = max(pairs, key=lambda pair: (
-                    score[pair[0]]
-                    + (1 - table.loc[pair[0], "p_appear"]) * score[pair[1]],
-                    -pair[0], -pair[1],
-                ))
-            else:
-                captain, vice = sorted(lineup, key=lambda key: (-score[key], key))[:2]
-            labels = table.loc[list(squad)]
-            if labels.points.isna().any():
+            final = score_decision(table, score, choice, captain_policy, hits)
+            if final is None:
                 rows.append({"policy": key, "week": week, "failure": "missing owned label"})
                 continue
-            outcome = {row.id: Outcome(row.role, int(row.points), bool(row.appeared))
-                       for row in labels.itertuples()}
-            final = settle(lineup, bench, captain, vice, outcome, hit_points=hits)
+            counter = {}
+            if audit_hits and hits:
+                free = optimize(entries, state, window, free_transfer_cap=free_cap,
+                                hit_cost=4, max_transfers=state.free_transfers,
+                                extra_captain=captain_policy == "joint")
+                free_final = score_decision(table, score, free, captain_policy, 0)
+                if free_final is not None:
+                    counter = {"same_state_free_gross": free_final.points,
+                               "paid_vs_free_same_week_net": final.points - free_final.points,
+                               "modeled_window_net_delta": choice.net_expected_points
+                               + choice.hit_points - hits - free.net_expected_points}
+                    if window >= 3 and captain_policy == "top":
+                        deltas = [final.points - free_final.points]
+                        for offset in (1, 2):
+                            labels = frame[frame.week == week + offset].set_index("id", drop=False)
+                            expected = {entry.player.player_id: entry.weekly_points[offset] for entry in entries}
+                            paid = score_decision(labels, expected, choice, "top", 0, offset)
+                            unpaid = score_decision(labels, expected, free, "top", 0, offset)
+                            if paid is None or unpaid is None:
+                                break
+                            deltas.append(paid.points - unpaid.points)
+                        if len(deltas) == 3:
+                            counter["paid_vs_free_three_week_hold_net"] = sum(deltas)
             rows.append({
                 "policy": key, "week": week, "net": final.points,
                 "gross": final.points + hits, "hits": hits,
                 "transfers": len(choice.incoming), "captain_bonus": final.captain_bonus,
-                "bank_tenths": choice.state.bank_tenths, "failure": "",
+                "bank_tenths": choice.state.bank_tenths, "failure": "", **counter,
             })
     return pd.DataFrame(rows), initial
 

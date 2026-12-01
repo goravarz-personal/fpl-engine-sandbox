@@ -901,3 +901,14 @@ changes have no verified publication time or tactical role inference.
 The official stadium page and club-profile asset expose the venue name
 without coordinates. No timestamped historical weather or player
 international duty feed was established.
+
+## Same-state paid-transfer audit
+
+Added immediate and fixed three-week paid-versus-free counterfactuals.
+Standard paid five-match policy won once in seven same-week cases in
+2025/26, but lost 62 points overall and won none over the following
+three-week hold path. The +2 buffer won twice in seven three-week cases
+but lost 33 overall. 2026/27 has no complete three-week paid pairs.
+These are retrospective fixed hold paths rather than a causal claim or
+a model of subsequent transfer opportunity cost. See
+`experiments/research/hit-audit-v1`.

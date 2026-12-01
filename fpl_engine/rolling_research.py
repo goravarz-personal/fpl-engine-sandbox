@@ -136,7 +136,7 @@ def adaptive_window(fixture_count, rest_hours, opponent_xga):
     return 4
 
 
-def decision_replay(root, data, *, expanded=False):
+def decision_replay(root, data, *, expanded=False, audit_hits=False):
     choices = {"champion": ("recent5", 1, "hits", "top"), "hold": ("recent5", 1, "hold", "top")}
     choices.update({f"next_{games}_{mode}": (f"rolling{games}", 8, mode, "top")
                     for games in (3, 5) for mode in ("free", "hits")})
@@ -147,6 +147,9 @@ def decision_replay(root, data, *, expanded=False):
                         for margin in (2, 4)})
         choices["adaptive_free"] = ("rolling_adaptive", 8, "free", "top")
         choices["adaptive_buffer4"] = ("rolling_adaptive", 8, "buffer4", "top")
+    if audit_hits:
+        choices = {key: value for key, value in choices.items()
+                   if key in {"champion", "next_5_hits", "next_5_buffer2", "next_5_buffer4"}}
     details, comparisons = [], []
     for season, (_, evaluation) in SPLITS.items():
         schedules = club_schedule(root, season)
@@ -180,7 +183,7 @@ def decision_replay(root, data, *, expanded=False):
                                                            row.fixture_count, row.rest_hours, row.opp_xga)))
                          for row in table.itertuples())
 
-        rows, _ = weekly_policies(frame, evaluation, choices, free_cap=5, projector=project)
+        rows, _ = weekly_policies(frame, evaluation, choices, free_cap=5, projector=project, audit_hits=audit_hits)
         rows["season"] = season
         details.append(rows)
         champion = rows[rows.policy == "champion"].set_index("week").net
@@ -223,12 +226,14 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--decisions", action="store_true")
     parser.add_argument("--expanded", action="store_true")
+    parser.add_argument("--audit-hits", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with threadpool_limits(limits=2):
         data = dataset(args.data)
-        if args.decisions:
-            details, summary = decision_replay(args.data, data, expanded=args.expanded)
+        if args.decisions or args.audit_hits:
+            details, summary = decision_replay(args.data, data, expanded=args.expanded or args.audit_hits,
+                                               audit_hits=args.audit_hits)
             details.to_csv(args.output / "decision-weeks.csv", index=False)
             summary.to_csv(args.output / "decision-summary.csv", index=False)
             print(summary.to_string(index=False))
