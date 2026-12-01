@@ -392,6 +392,41 @@
       ],
       "blocker": null,
       "next": "Exercise on finalized prospective outcomes once R04 unblocks. Preserve unknown double-Gameweek breakdowns."
+    },
+    {
+      "id": "E16",
+      "priority": 35,
+      "kind": "engineering",
+      "workstream": "event model scalability",
+      "dependencies": [
+        "E15"
+      ],
+      "acceptance": "Batch unchanged chronological ablation cohorts and reject unusable targets without fabricating labels.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_models.py"
+      ],
+      "blocker": null,
+      "next": "Exercise the batched model path when independently checked event exports cover the holdout."
+    },
+    {
+      "id": "E17",
+      "priority": 36,
+      "kind": "engineering",
+      "workstream": "joint captain-aware optimisation",
+      "dependencies": [
+        "E01",
+        "E12"
+      ],
+      "acceptance": "Provide an opt-in captain-inclusive first-week objective and prove its net-points accounting against a reduced exact fixture without changing existing trial defaults.",
+      "status": "READY",
+      "evidence": [
+        "fpl_engine/planning.py",
+        "fpl_engine/transfers.py",
+        "experiments/research/joint-captain-v1/REPORT.md"
+      ],
+      "blocker": null,
+      "next": "Reuse the existing captain decision variable for the opt-in non-chip objective, enforce starter linkage and preserve Triple Captain semantics. Test against exhaustive squads."
     }
   ]
 }

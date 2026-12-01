@@ -1217,3 +1217,12 @@ Double-Gameweek gaps remain unknown. The retained GW9–12 audit matched
 2,691 observations and recovered 2,545 defensive contribution and 2,647
 save labels, among other fields, from explicit totals. GW14 outcomes were
 not used. Reproduce with `PYTHONPATH=. python research/tools/audit_event_recovery.py`.
+
+Checkpoint `58e54b4` passed 114 tests and dependency checks. E16
+batches chronological ablation fitting by position and feature set.
+Training remains locked to labels available before the holdout begins.
+A three-row, two-feature-set regression now uses two prediction batches
+rather than six and returns the same MAE of 4/3, ignoring an explicit
+missing training target. The optional LightGBM and CatBoost checks pass.
+Next E17 is opt-in captain-aware squad planning with exact reduced
+verification and no change to the existing prospective protocols.

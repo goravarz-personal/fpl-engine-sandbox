@@ -78,3 +78,29 @@ class ModelTests(unittest.TestCase):
         result = evaluate_ablations(rows, target="saves", holdout_start=cutoff,
                                     audit_at=future, groups={"without_context": (1,)}, model="mean")
         self.assertEqual(result, {"full": AblationScore(1, 2), "without_context": AblationScore(1, 2)})
+
+    def test_ablation_fits_once_per_position_and_ignores_missing_targets(self):
+        from unittest.mock import patch
+        from fpl_engine.models import evaluate_ablations, fit_target
+
+        cutoff = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        prior = cutoff - timedelta(days=7)
+        training = (
+            EventRow("GK", (1, 0), prior - timedelta(hours=1), prior,
+                     prior + timedelta(days=1), {"saves": 2}),
+            EventRow("GK", (2, 0), prior - timedelta(hours=1), prior,
+                     prior + timedelta(days=1), {"saves": 4}),
+            EventRow("GK", (3, 0), prior - timedelta(hours=1), prior,
+                     prior + timedelta(days=1), {"saves": None}),
+        )
+        holdout = tuple(EventRow("GK", (i, 1), cutoff - timedelta(hours=1), cutoff,
+                                 cutoff + timedelta(days=1), {"saves": i})
+                        for i in (1, 3, 5))
+        with patch("fpl_engine.models.fit_target", wraps=fit_target) as fits:
+            report = evaluate_ablations(training + holdout, target="saves", holdout_start=cutoff,
+                                        audit_at=cutoff + timedelta(days=2),
+                                        groups={"without_context": (1,)}, model="mean")
+        self.assertEqual(fits.call_count, 2)
+        self.assertEqual(report["full"].rows, 3)
+        self.assertAlmostEqual(report["full"].mae, 4 / 3)
+        self.assertEqual(report["full"], report["without_context"])

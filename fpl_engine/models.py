@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from statistics import mean
+from math import isfinite
 
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
@@ -45,21 +46,30 @@ def position_predictions(
         raise ValueError("Training row has invalid temporal or feature alignment")
     output = {model: {} for model in models}
     for target in targets:
-        known = [row for row in eligible if target in row.targets]
+        known = [row for row in eligible if usable_target(row, target)]
         if not known:
             raise ValueError(f"No prior {position} labels for {target}")
-        columns = [f"feature_{index}" for index in range(len(features))]
-        x = pd.DataFrame([row.features for row in known], columns=columns)
-        forward = pd.DataFrame([features], columns=columns)
-        y = [row.targets[target] for row in known]
         for model in models:
-            if model == "mean":
-                output[model][target] = mean(y)
-                continue
-            estimator = regressor(model, seed)
-            estimator.fit(x, y)
-            output[model][target] = float(estimator.predict(forward)[0])
+            output[model][target], = fit_target(known, (features,), target, model, seed)
     return output
+
+
+def usable_target(row, target):
+    value = row.targets.get(target)
+    return value is not None and isfinite(value)
+
+
+def fit_target(known, features, target, model, seed=42):
+    y = [row.targets[target] for row in known]
+    if model == "mean":
+        return [mean(y)] * len(features)
+    estimator = regressor(model, seed)
+    if len(set(y)) == 1:
+        return [y[0]] * len(features)
+    columns = [f"feature_{index}" for index in range(len(features[0]))]
+    x = pd.DataFrame([row.features for row in known], columns=columns)
+    estimator.fit(x, y)
+    return estimator.predict(pd.DataFrame(features, columns=columns)).tolist()
 
 
 def regressor(name: str, seed: int):
@@ -140,10 +150,12 @@ def evaluate_ablations(
     holdout = [
         row for row in rows
         if not before_deadline(row.deadline, holdout_start)
-        and before_deadline(row.outcome_available_at, audit_at) and target in row.targets
+        and before_deadline(row.outcome_available_at, audit_at) and usable_target(row, target)
     ]
     if not holdout:
         raise ValueError("No settled holdout rows")
+    if any(not before_deadline(row.feature_available_at, row.deadline) for row in holdout):
+        raise ValueError("Holdout features must precede their forecast deadlines")
     if any(not before_deadline(row.deadline, row.outcome_available_at) for row in holdout):
         raise ValueError("Holdout labels must follow the forecast deadlines")
     width = len(holdout[0].features)
@@ -160,21 +172,24 @@ def evaluate_ablations(
     if any(len(row.features) != width for row in (*training, *holdout)):
         raise ValueError("Feature rows have inconsistent widths")
 
+    cohorts = {}
+    for position in sorted({row.position for row in holdout}):
+        known = [row for row in training if row.position == position and usable_target(row, target)]
+        if not known:
+            raise ValueError(f"No prior {position} labels for {target}")
+        if any(not before_deadline(row.feature_available_at, row.deadline)
+               or not before_deadline(row.deadline, row.outcome_available_at) for row in known):
+            raise ValueError("Training row has invalid temporal or feature alignment")
+        cohorts[position] = known, [row for row in holdout if row.position == position]
+
     scores = {}
     for name, excluded in {"full": (), **groups}.items():
         keep = tuple(i for i in range(width) if i not in excluded)
-        projected = tuple(replace(row, features=tuple(row.features[i] for i in keep))
-                          for row in training)
-        estimates = [
-            position_predictions(
-                projected, position=row.position, features=tuple(row.features[i] for i in keep),
-                feature_available_at=row.feature_available_at, deadline=row.deadline,
-                targets=(target,), models=(model,),
-            )[model][target]
-            for row in holdout
-        ]
-        scores[name] = AblationScore(
-            len(holdout), mean(abs(estimate - row.targets[target])
-                               for estimate, row in zip(estimates, holdout)),
-        )
+        errors = []
+        for known, observed in cohorts.values():
+            projected = tuple(replace(row, features=tuple(row.features[i] for i in keep)) for row in known)
+            features = [tuple(row.features[i] for i in keep) for row in observed]
+            estimates = fit_target(projected, features, target, model)
+            errors.extend(abs(estimate - row.targets[target]) for estimate, row in zip(estimates, observed))
+        scores[name] = AblationScore(len(errors), mean(errors))
     return scores
