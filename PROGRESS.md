@@ -1059,3 +1059,14 @@ Gameweek scoring window. This remains a predeclared trial, with no
 new forecast or prospective result. See `research/role-window-trial.md`,
 `AUTONOMOUS_RUNBOOK.md` and `research/task-queue.json`. Next investigate
 distinct historical archive and context sources.
+
+Checkpoint `5609eb1` passed 95 tests and dependency checks. The
+follow-on source audit cross-checked 380/380 final fixture identities and
+kickoff times and uncovered one disputed migration score, 0–1 versus a
+1–2 corroboration in both external sources. Prior availability remains
+unverified. The paired settlement path now reports common-player MAE,
+RMSE, signed error and coverage by position and for realized 7+ scorers.
+No prospective trial metrics exist yet. All three official archive
+settlement calls returned pending again. Reproduction and source blockers
+are in `research/sources/README.md`; the queue identifies the exact
+remaining acceptance tests.

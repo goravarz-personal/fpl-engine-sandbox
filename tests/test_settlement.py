@@ -70,3 +70,24 @@ class SettlementTests(unittest.TestCase):
                    side_effect=(primary, benchmark | {"event_sha256": "different"})):
             with self.assertRaisesRegex(ValueError, "identical finalized"):
                 settle_pair(artifact, Path("/unused"))
+
+
+class MatchedCalibrationTests(unittest.TestCase):
+    def test_calibration_uses_identical_observations_and_reports_missing_coverage(self):
+        from fpl_engine.settlement import matched_player_calibration
+
+        observed = [
+            {"player_id": 1, "position": "MID", "points": 8},
+            {"player_id": 2, "position": "MID", "points": 2},
+            {"player_id": 4, "position": "DEF", "points": 4},
+        ]
+        first = {"1": 6, "2": None, "3": 4}
+        second = {"1": 3, "2": 2, "3": 4}
+        report = matched_player_calibration(first, second, observed)
+        self.assertEqual(report["eligible"], 3)
+        self.assertEqual(report["overall"]["players"], 1)
+        self.assertEqual(report["by_position"]["DEF"]["players"], 0)
+        self.assertEqual(report["actual_seven_plus"]["recommendation"]["mean_error"], -2)
+        self.assertEqual(report["overall"]["benchmark"]["mae"], 5)
+        with self.assertRaisesRegex(ValueError, "same universe"):
+            matched_player_calibration(first, {"1": 3}, observed)

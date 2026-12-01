@@ -1,0 +1,23 @@
+{
+  "external_sha256": "d6070bdf731546ccf97767f062e8af4bd26dd309dee69f6092025bf9c78f43c1",
+  "archive_fixtures": 380,
+  "external_fixtures": 380,
+  "paired_fixtures": 380,
+  "archive_only": [],
+  "external_only": [],
+  "discrepancies": [
+    {
+      "fixture": "liverpool-vs-manchester-united",
+      "archive_kickoff": "2025-10-19 16:30",
+      "external_kickoff": "2025-10-19 16:30",
+      "archive_score": [
+        0,
+        1
+      ],
+      "external_score": [
+        1,
+        2
+      ]
+    }
+  ]
+}

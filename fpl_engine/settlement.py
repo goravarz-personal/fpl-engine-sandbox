@@ -105,6 +105,42 @@ def settle_artifact(artifact: Path, output: Path, attempts: int = 3, *,
 
 
 
+def matched_player_calibration(candidate, baseline, labels):
+    """Evaluate the same observed players for both frozen models."""
+    from math import sqrt
+    from statistics import mean
+
+    if candidate.keys() != baseline.keys():
+        raise ValueError("Paired player forecasts must have the same universe")
+    pairs = [
+        (row, candidate[str(row["player_id"])], baseline[str(row["player_id"])])
+        for row in labels if str(row["player_id"]) in candidate
+        and candidate[str(row["player_id"])] is not None
+        and baseline[str(row["player_id"])] is not None
+    ]
+
+    def summarize(rows):
+        metrics = {}
+        for index, name in ((1, "recommendation"), (2, "benchmark")):
+            errors = [entry[index] - entry[0]["points"] for entry in rows]
+            metrics[name] = {
+                "mae": mean(map(abs, errors)) if errors else None,
+                "rmse": sqrt(mean(error ** 2 for error in errors)) if errors else None,
+                "mean_error": mean(errors) if errors else None,
+            }
+        return {"players": len(rows), **metrics}
+
+    return {
+        "eligible": len(candidate),
+        "overall": summarize(pairs),
+        "by_position": {
+            role: summarize([entry for entry in pairs if entry[0]["position"] == role])
+            for role in ("GK", "DEF", "MID", "FWD")
+        },
+        "actual_seven_plus": summarize([entry for entry in pairs if entry[0]["points"] >= 7]),
+    }
+
+
 def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
     """Audit paired policies only when their frozen inputs and event receipts match."""
     evidence = json.loads((artifact / "evidence.json").read_bytes())
@@ -125,10 +161,16 @@ def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
         return benchmark
     if candidate["event_sha256"] != benchmark["event_sha256"]:
         raise ValueError("Policy comparison requires identical finalized event receipts")
-    return {
+    result = {
         "status": "settled", "recommendation": candidate, "benchmark": benchmark,
         "net_points_delta": candidate["report"]["net_points"] - benchmark["report"]["net_points"],
     }
+    if "player_forecasts" in forecast and "player_forecasts" in baseline:
+        labels = json.loads((Path(candidate["location"]) / "outcomes.json").read_bytes())
+        result["calibration"] = matched_player_calibration(
+            forecast["player_forecasts"], baseline["player_forecasts"], labels["players"],
+        )
+    return result
 
 
 def archived_snapshot(artifact: Path, variant: str = "recommendation"):

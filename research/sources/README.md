@@ -1,0 +1,49 @@
+# Source admission audit
+
+On 1 December 2026 (IST), the openfootball 2025/26 final results JSON
+returned HTTP 200. Its retained bytes are public domain per the upstream
+README. Its kickoff clock is consistent with Europe/London time on
+all 380 joins. The source's current copy contains no per-origin
+publication history, player universe, prices or availability. It is
+used for a completed-fixture integrity audit only.
+
+The one score disagreement is Liverpool–Manchester United, 19 October
+2025. Migration has 0–1. The independent copy and the Vaastav mirror of
+FPL fixture 75 both have 1–2. The second lookup recorded a fixture CSV
+SHA-256 of `2d7e3950d346df14ca486cb09e9b9ba406d37d943775244eed06cdc021ffb3a9`
+and team CSV SHA-256 of `b29df099cb0ad25413e284e53116099b0e0496874f99743dbc0870d8241b46c5`.
+Do not use the disputed migration score as a final label. Existing
+rolling research uses fixture identity and kickoff there. Current
+forecast and historical replay modules do not consume those two score
+columns. Migration bytes are preserved.
+
+The official bootstrap returned HTTP 200 and carried unchecked GW13
+and GW14, with GW16 scheduled for 4:30 p.m. IST on December 19. It is a
+current receipt and cannot validate the historical publication of an
+earlier state. Official settlement of both GW13 archives and paired GW14
+returned pending. Recheck the live event guard before any new capture.
+
+Recent independent source probes found:
+
+- StatsBomb Open Data index and two league match exports were accessible.
+  Its Premier League scope is 2003/04 and 2015/16. Data update fields
+  do not show availability around historical deadlines. An inspected
+  2015/16 events file contains related event IDs and player identities,
+  which could support exploratory review of explicitly documented
+  interactions after semantic validation. It cannot supply recent
+  opponents, individual duels inferred from coappearance, or verified
+  point-in-time model inputs.
+- Club travel pages, ESPN, the football-data.co.uk CSV, Wayback CDX,
+  and the Open-Meteo previous-runs subdomain returned CONNECT 403.
+  The proposed FootballData stadium CSV returned 404. No venue coordinates
+  or weather matches were admitted.
+
+Reproduce the migration score and kickoff audit:
+
+```sh
+python -m fpl_engine.fixture_source_audit \
+  'artifacts/migration/legacy/FPL-Core-Insights-main/data/2025-2026/By Gameweek' \
+  research/sources/openfootball-2025-26.json
+```
+
+Sources: [openfootball results](https://raw.githubusercontent.com/openfootball/football.json/master/2025-26/en.1.json), [openfootball README](https://github.com/openfootball/football.json), [Vaastav fixture mirror](https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2025-26/fixtures.csv), [Vaastav team mirror](https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2025-26/teams.csv), [StatsBomb Open Data](https://github.com/statsbomb/open-data), [official bootstrap](https://fantasy.premierleague.com/api/bootstrap-static/).
