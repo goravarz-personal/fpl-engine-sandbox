@@ -187,6 +187,12 @@ def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
         "status": "settled", "recommendation": candidate, "benchmark": benchmark,
         "net_points_delta": candidate["report"]["net_points"] - benchmark["report"]["net_points"],
     }
+    if "gross_points" in candidate["report"] and "gross_points" in benchmark["report"]:
+        result["score_component_deltas"] = {
+            name: candidate["report"][name] - benchmark["report"][name]
+            for name in ("gross_points", "hit_points", "captain_bonus",
+                         "substitution_points_delta", "bench_boost_points")
+        }
     if "player_forecasts" in forecast and "player_forecasts" in baseline:
         labels = json.loads((Path(candidate["location"]) / "outcomes.json").read_bytes())
         result["calibration"] = matched_player_calibration(

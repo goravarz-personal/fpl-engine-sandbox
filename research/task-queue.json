@@ -321,12 +321,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Implement paired probabilistic accuracy metrics and synthetic distribution oracle.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "fpl_engine/simulation.py",
+        "tests/test_simulation.py"
       ],
       "blocker": null,
-      "next": "Implement paired probabilistic accuracy metrics and synthetic distribution oracle."
+      "next": "Repeat with eligible independent origins or materially broader exact cases as appropriate."
     },
     {
       "id": "E12",
@@ -337,12 +338,12 @@
         "E01"
       ],
       "acceptance": "Check plans against an exact reduced candidate reference and report optimization gaps and runs.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "tests/test_planning.py"
       ],
       "blocker": null,
-      "next": "Check plans against an exact reduced candidate reference and report optimization gaps and runs."
+      "next": "Repeat with eligible independent origins or materially broader exact cases as appropriate."
     },
     {
       "id": "E13",
@@ -351,12 +352,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Emit score components and matched decision differences from saved settlement receipts.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "tests/test_settlement.py",
+        "fpl_engine/monitoring.py"
       ],
       "blocker": null,
-      "next": "Emit score components and matched decision differences from saved settlement receipts."
+      "next": "Repeat with eligible independent origins or materially broader exact cases as appropriate."
     },
     {
       "id": "E14",

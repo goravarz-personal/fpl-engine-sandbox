@@ -58,3 +58,17 @@ class SimulationTests(unittest.TestCase):
             self.assertAlmostEqual(mean, 4, delta=0.2)
         with self.assertRaises(ValueError):
             simulate_gameweek(snapshot, draws=1, seed=42, shared_club_rank=1.1)
+
+    def test_distribution_metrics_reward_marginal_accuracy_and_joint_structure(self):
+        from math import sqrt
+        from fpl_engine.simulation import compare_point_distributions
+
+        first = ((0, 0), (2, 2))
+        second = ((0, 2), (2, 0))
+        report = compare_point_distributions(first, second, (0, 0))
+        self.assertEqual(report["candidate"]["mean_crps"], 0.5)
+        self.assertEqual(report["delta_mean_crps"], 0)
+        self.assertAlmostEqual(report["delta_energy_score"], sqrt(2) - 2)
+        self.assertEqual(compare_point_distributions(((0,),), ((1,),), (0,))["delta_mean_crps"], -1)
+        with self.assertRaisesRegex(ValueError, "dimensions"):
+            compare_point_distributions(first, second, (0,))

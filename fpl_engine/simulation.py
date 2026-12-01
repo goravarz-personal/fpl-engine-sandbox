@@ -106,3 +106,30 @@ def score_policy_draws(snapshot, recommendation: dict, *, draws: int, seed: int,
         "p50": values[(draws - 1) // 2],
         "p90": values[9 * (draws - 1) // 10],
     }
+
+
+def compare_point_distributions(candidate, benchmark, actual):
+    """Score paired empirical draws on the same observed player vector."""
+    import numpy as np
+    from scipy.spatial.distance import pdist
+
+    actual = np.asarray(actual, dtype=float)
+    if actual.ndim != 1 or not actual.size or not np.isfinite(actual).all():
+        raise ValueError("Distribution scoring requires a finite observed player vector")
+
+    def score(draws):
+        draws = np.asarray(draws, dtype=float)
+        if (draws.ndim != 2 or not len(draws) or draws.shape[1] != len(actual)
+                or not np.isfinite(draws).all()):
+            raise ValueError("Draws must share the finite observed player dimensions")
+        count = len(draws)
+        ordered = np.sort(draws, axis=0)
+        weights = (2 * np.arange(count) + 1 - count) / count ** 2
+        crps = np.abs(draws - actual).mean(axis=0) - weights @ ordered
+        energy = np.linalg.norm(draws - actual, axis=1).mean() - pdist(draws).sum() / count ** 2
+        return {"draws": count, "mean_crps": float(crps.mean()), "energy_score": float(energy)}
+
+    first, second = score(candidate), score(benchmark)
+    return {"players": len(actual), "candidate": first, "benchmark": second,
+            "delta_mean_crps": first["mean_crps"] - second["mean_crps"],
+            "delta_energy_score": first["energy_score"] - second["energy_score"]}

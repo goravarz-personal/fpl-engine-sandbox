@@ -1182,3 +1182,19 @@ interval does not establish longer-term role stability. E10 reports
 scoring-target coverage per position and distinguishes explicit zero
 from an absent label. The diagnostic uses earlier fixtures from the
 GW14 receipt, without GW14 results. Next is E11, distribution scoring.
+
+Checkpoint `b300b1b` passed 110 tests and dependency checks. Its GW14
+legacy normalized history receipt contains 2,691 fixture observations
+and no event breakdown fields. Missing counts in that diagnostic refer
+to the normalized history. Raw event explanations are distinct and
+contain scoring entries for a subset of observations.
+
+E11 adds paired empirical CRPS and joint energy score. A two-player
+oracle with equal marginals gives both models mean CRPS 0.5 and
+different joint energy scores. E12 exhaustively enumerates lineups and
+both affordable squads over a two-week fixture and finds 37 points,
+matching the beam. This restricted free-only optimum does not imply a
+global bound for full FPL. E13 adds gross points, hits, captain bonus,
+autosub effects and Bench Boost contribution to weekly and matched
+settlement reports. The archived GW14 synthetic settlement attributes
+the two-point delta to Triple Captain. Next is E14 source acquisition.

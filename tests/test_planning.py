@@ -144,3 +144,30 @@ class PlanningTests(unittest.TestCase):
             actual = plan_sequence(forecasts, self.state, 1, max_transfers=0, free_only=True)
         self.assertEqual(actual.weeks, (expected,))
         solver.assert_called_once()
+
+    def test_two_week_beam_against_exhaustive_reduced_squad_oracle(self):
+        from itertools import combinations
+
+        from fpl_engine.scoring import Outcome, legal_formation
+
+        rows = tuple(Forecast(player, (1, 1)) for player in self.players)
+        rows = (rows[:2] + (Forecast(self.players[2], (9, 0)),)
+                + rows[3:-1] + (Forecast(self.players[-1], (0, 8)),))
+        positions = {row.player.player_id: Outcome(row.player.position, 0, True) for row in rows}
+        baseline = frozenset(dict(self.state.purchase_prices))
+        squads = (baseline, baseline - {2} | {15})
+        # The only allowed external player costs 50. Defenders 3–6 sell
+        # below that price, so the only affordable one-for-one move is 2↔15.
+        outcomes = {}
+        for squad in squads:
+            for week in (0, 1):
+                outcomes[squad, week] = max(
+                    sum(rows[p].weekly_points[week] for p in lineup)
+                    for lineup in combinations(squad, 11) if legal_formation(lineup, positions)
+                )
+        exact = max(outcomes[first, 0] + outcomes[second, 1]
+                    for first in squads for second in squads)
+        tested = plan_sequence(rows, self.state, 2, free_only=True)
+        self.assertEqual(exact, 37)
+        self.assertEqual(tested.net_expected_points, exact)
+        self.assertEqual(tuple(week.incoming for week in tested.weeks), ((), (15,)))

@@ -110,6 +110,9 @@ class SettlementTests(unittest.TestCase):
             result = settle_pair(artifact, Path(root))
             self.assertEqual(result["status"], "settled")
             self.assertEqual(result["net_points_delta"], 2)
+            self.assertEqual(result["score_component_deltas"],
+                             {"gross_points": 2, "hit_points": 0, "captain_bonus": 2,
+                              "substitution_points_delta": 0, "bench_boost_points": 0})
             self.assertEqual(result, settle_pair(artifact, Path(root)))
             self.assertEqual([call.args[1] for call in fetch.call_args_list],
                              ["bootstrap-static/", f"event/{candidate['week']}/live/"])
