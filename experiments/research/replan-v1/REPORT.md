@@ -29,3 +29,15 @@ Use `--season 2025-2026` or `--season 2026-2027` to isolate the solver
 runs, with separate output directories. Tests cover identical later
 forecast inputs and differing carry squads, hit-inclusive scoring and
 exclusion of unmatched windows.
+
+## 2026/27 observed sample
+
+Only GW10 qualified for a paid comparison. The three- and five-game
+planning variants chose identical paths for this origin. Immediate net
+was 76 paid, 80 free and 66 hold, including a four-point deduction on the
+paid path. After independently replanning GW11, the two-Gameweek net
+totals were 110 paid, 110 free and 96 hold. The paid path spent one extra
+transfer across these two deadlines. The origin was too late in the
+observed sample to supply complete three- or five-Gameweek windows.
+These are two planning configurations for one event, not independent
+replications. The 2025/26 solver has a separate run.

@@ -1005,3 +1005,12 @@ both returned proxy CONNECT 403. No coordinate or forecast-issued
 weather observation was accepted. An independently timestamped historical
 gameweek universe and schedule, independently sourced injury/role,
 international duty, direct duel and venue/weather data remain missing.
+
+The 2026/27 replay completed from checkpoint `eb0b849`: one matched
+paid origin (GW10), 76 paid/80 free/66 hold immediately, then 110/110/96
+over the available two Gameweeks. The three- and five-club-game
+configuration produced identical decisions at that origin. Three- and
+five-Gameweek evaluation windows are unavailable for this season.
+All 92 local tests passed and `pip check` reported no broken requirements.
+The exact next replay step is to collect and check the 2025/26 output or
+run the same command with `--season 2025-2026` and an empty output path.
