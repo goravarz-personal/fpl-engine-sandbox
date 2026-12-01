@@ -1,0 +1,468 @@
+{
+  "classification": "Observed manager spells; appointment and departure dates unknown",
+  "as_of": "2026-12-01T06:00:00+00:00",
+  "archives": [
+    "d25976a2ae341eb20b03d689e9f00a6fba4674ee6e6952b098090d912aea0c5e",
+    "1dd2edddb9704a72c2a545f3192ef2ec4afe03b6b9cd1032b50b730edf37c564"
+  ],
+  "clubs": [
+    {
+      "club": 1,
+      "observed_spells": [
+        {
+          "manager": "51018",
+          "first_observed_match": "2026-11-01T16:30:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            87,
+            91,
+            109,
+            111
+          ],
+          "last_observed_match": "2026-11-29T16:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 2,
+      "observed_spells": [
+        {
+          "manager": "37569",
+          "first_observed_match": "2026-10-31T20:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            81,
+            98,
+            101,
+            116
+          ],
+          "last_observed_match": "2026-11-28T17:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 3,
+      "observed_spells": [
+        {
+          "manager": "48664",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            82,
+            96,
+            102,
+            115
+          ],
+          "last_observed_match": "2026-11-29T14:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 4,
+      "observed_spells": [
+        {
+          "manager": "66206",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "4-3-3",
+            "4-4-2",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            83,
+            92,
+            103,
+            118
+          ],
+          "last_observed_match": "2026-11-28T15:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 5,
+      "observed_spells": [
+        {
+          "manager": "53902",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            88,
+            92,
+            106,
+            112
+          ],
+          "last_observed_match": "2026-11-29T14:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 6,
+      "observed_spells": [
+        {
+          "manager": "48314",
+          "first_observed_match": "2026-10-31T12:30:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-3-2-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            84,
+            100,
+            104,
+            119
+          ],
+          "last_observed_match": "2026-11-27T20:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 7,
+      "observed_spells": [
+        {
+          "manager": "50167",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "3-4-2-1"
+          ],
+          "fixtures": [
+            85,
+            94,
+            105,
+            117
+          ],
+          "last_observed_match": "2026-11-28T15:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 8,
+      "observed_spells": [
+        {
+          "manager": "62022",
+          "first_observed_match": "2026-10-31T17:30:00+00:00",
+          "formations": [
+            "3-4-2-1",
+            "3-4-2-1"
+          ],
+          "fixtures": [
+            90,
+            93
+          ],
+          "last_observed_match": "2026-11-08T14:00:00+00:00"
+        },
+        {
+          "manager": "42831",
+          "first_observed_match": "2026-11-21T15:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            105,
+            113
+          ],
+          "last_observed_match": "2026-11-29T14:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 9,
+      "observed_spells": [
+        {
+          "manager": "85",
+          "first_observed_match": "2026-11-02T20:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            89,
+            94,
+            103,
+            114
+          ],
+          "last_observed_match": "2026-11-29T12:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 10,
+      "observed_spells": [
+        {
+          "manager": "58906",
+          "first_observed_match": "2026-10-31T20:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-3-3",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            81,
+            95,
+            108,
+            115
+          ],
+          "last_observed_match": "2026-11-29T14:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 11,
+      "observed_spells": [
+        {
+          "manager": "50432",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "5-4-1",
+            "5-3-2",
+            "4-2-3-1",
+            "5-4-1"
+          ],
+          "fixtures": [
+            86,
+            91,
+            106,
+            113
+          ],
+          "last_observed_match": "2026-11-29T14:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 12,
+      "observed_spells": [
+        {
+          "manager": "58884",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            86,
+            96,
+            110,
+            116
+          ],
+          "last_observed_match": "2026-11-28T17:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 13,
+      "observed_spells": [
+        {
+          "manager": "42856",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "3-4-2-1",
+            "3-4-2-1",
+            "3-4-2-1",
+            "3-4-2-1"
+          ],
+          "fixtures": [
+            82,
+            97,
+            104,
+            117
+          ],
+          "last_observed_match": "2026-11-28T15:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 14,
+      "observed_spells": [
+        {
+          "manager": "50428",
+          "first_observed_match": "2026-11-01T16:30:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            87,
+            93,
+            107,
+            114
+          ],
+          "last_observed_match": "2026-11-29T12:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 15,
+      "observed_spells": [
+        {
+          "manager": "48549",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "4-3-3",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            88,
+            99,
+            108,
+            111
+          ],
+          "last_observed_match": "2026-11-29T16:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 16,
+      "observed_spells": [
+        {
+          "manager": "56407",
+          "first_observed_match": "2026-10-31T12:30:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            84,
+            98
+          ],
+          "last_observed_match": "2026-11-08T16:30:00+00:00"
+        },
+        {
+          "manager": "38223",
+          "first_observed_match": "2026-11-22T16:30:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            107,
+            118
+          ],
+          "last_observed_match": "2026-11-28T15:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 17,
+      "observed_spells": [
+        {
+          "manager": "53959",
+          "first_observed_match": "2026-11-02T20:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            89,
+            95,
+            109,
+            112
+          ],
+          "last_observed_match": "2026-11-29T14:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 18,
+      "observed_spells": [
+        {
+          "manager": "44410",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "3-4-2-1",
+            "3-4-2-1",
+            "3-4-2-1",
+            "3-4-2-1"
+          ],
+          "fixtures": [
+            83,
+            99,
+            102,
+            119
+          ],
+          "last_observed_match": "2026-11-27T20:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 19,
+      "observed_spells": [
+        {
+          "manager": "47376",
+          "first_observed_match": "2026-10-31T17:30:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-3-3",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            90,
+            97,
+            110,
+            120
+          ],
+          "last_observed_match": "2026-11-29T14:05:00+00:00"
+        }
+      ]
+    },
+    {
+      "club": 20,
+      "observed_spells": [
+        {
+          "manager": "58318",
+          "first_observed_match": "2026-10-31T15:00:00+00:00",
+          "formations": [
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1",
+            "4-2-3-1"
+          ],
+          "fixtures": [
+            85,
+            100,
+            101,
+            120
+          ],
+          "last_observed_match": "2026-11-29T14:05:00+00:00"
+        }
+      ]
+    }
+  ]
+}

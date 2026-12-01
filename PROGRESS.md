@@ -962,3 +962,24 @@ promotion. Same-club centered residual covariance is positive in both
 observed seasons and exceeds the within-role/week shuffled reference.
 See `experiments/research/recency-v1`. It supports a future correlated
 scenario candidate but does not calibrate joint outcomes.
+
+## New batch D/E — chip opportunity and observed tenure
+
+Executed 36 matched chip scenarios for all four chips, immediate
+versus deferred versus no chip. Triple Captain averaged 102 deferred
+versus 100.33 now; Bench Boost averaged 109.33 now versus 106.67
+deferred. These are synthetic assumptions and do not supply predictive
+evidence. See `experiments/research/chip-opportunity-v1`.
+
+The retained official context supports two observed club manager changes.
+For club 8 the outgoing manager was last observed 8 November and the
+incoming was first observed 21 November. For club 16 the bounds are
+8 November and 22 November. This is match observation, with exact
+appointment dates, continuity and causal tactics unknown. The output
+uses the existing forty official receipt-backed match records. The
+Premier League search route returned 404 and Wikidata/Open-Meteo
+geocoding remained blocked by 403. No weather venue, international duty,
+historical timing or direct player duel was inferred.
+
+Batch C remains active. F settlement and guarded GW15 eligibility
+remain pending the official calendar. Existing forecasts are untouched.
