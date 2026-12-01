@@ -23,6 +23,7 @@ def freeze_recommendation(
     policy: str | None = None,
     forecast_prior_fixtures: float | None = None,
     initial_state_sha256: str | None = None,
+    availability_cap: bool | None = None,
 ) -> str:
     """Publish a no-overwrite local artifact and return the digest for external retention."""
     if (
@@ -47,6 +48,8 @@ def freeze_recommendation(
         "expected_net_points": expected_net_points, "hypothetical_draft": hypothetical_draft,
         "hit_points": hit_points, "chip": chip, "incoming": incoming, "outgoing": outgoing,
     }
+    if availability_cap is not None:
+        record["availability_cap"] = availability_cap
     if initial_state_sha256 is not None:
         record["initial_state_sha256"] = initial_state_sha256
     if forecast_prior_fixtures is not None:

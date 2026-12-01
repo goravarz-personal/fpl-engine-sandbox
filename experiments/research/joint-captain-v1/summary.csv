@@ -1,0 +1,13 @@
+season,policy,weeks,net,delta,hits,captain_bonus,mean_weekly_delta_interval_low,mean_weekly_delta_interval_high
+2025-2026,blend_shallow_free,12,670,28,0,51,-3.75,8.25
+2025-2026,blend_shallow_joint_free,12,670,28,0,51,-3.75,8.25
+2025-2026,champion,12,642,0,0,43,0.0,0.0
+2025-2026,recent5_free,12,641,-1,0,43,-1.0,0.75
+2025-2026,recent5_joint,12,641,-1,0,43,-1.0,0.75
+2025-2026,recent5_joint_free,12,642,0,0,43,0.0,0.0
+2026-2027,blend_shallow_free,3,160,-8,0,11,-12.0,4.0
+2026-2027,blend_shallow_joint_free,3,160,-8,0,11,-12.0,4.0
+2026-2027,champion,3,168,0,0,14,0.0,0.0
+2026-2027,recent5_free,3,168,0,0,14,0.0,0.0
+2026-2027,recent5_joint,3,168,0,0,14,0.0,0.0
+2026-2027,recent5_joint_free,3,168,0,0,14,0.0,0.0

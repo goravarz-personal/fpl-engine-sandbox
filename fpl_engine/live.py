@@ -74,6 +74,7 @@ def freeze_live_plan(
     benchmark_destination: Path | None = None,
     prior_fixtures: float = 6,
     benchmark_policy: str = "matched_hold",
+    availability_cap: bool = False,
 ) -> str:
     """Read deadline data, derive one prospective recommendation, and freeze it."""
     if rules is not None:
@@ -124,15 +125,15 @@ def freeze_live_plan(
             json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8",
         )
 
-    def project(prior):
+    def project(prior, cap=False):
         return forecast(
             start_week=week, deadline=deadline, players_captured_at=snapshot.players_captured_at,
             fixtures_captured_at=snapshot.fixtures_captured_at, players=snapshot.players,
             fixtures=snapshot.fixtures, history=snapshot.history, covered_weeks=snapshot.covered_weeks,
-            final_week=final_week, prior_fixtures=prior,
+            final_week=final_week, prior_fixtures=prior, availability_cap=cap,
         )
 
-    forecasts = project(prior_fixtures)
+    forecasts = project(prior_fixtures, availability_cap)
     drafted = squad is None
     if drafted:
         if "raw_bootstrap" in captures:
@@ -158,7 +159,7 @@ def freeze_live_plan(
         ).first
         chip, transfer = planned.chip, planned.transfer
 
-    def freeze_choice(path, transfer, chip, policy, initial, estimates, prior):
+    def freeze_choice(path, transfer, chip, policy, initial, estimates, prior, cap):
         lineup = transfer.weekly_lineups[0]
         scores = {entry.player.player_id: entry.weekly_points[0] for entry in estimates}
 
@@ -181,13 +182,14 @@ def freeze_live_plan(
             chip=chip, incoming=transfer.incoming, outgoing=transfer.outgoing,
             hypothetical_draft=drafted, policy=policy,
             expected_net_points=expected, forecast_prior_fixtures=prior,
-            initial_state_sha256=state_digest(initial),
+            initial_state_sha256=state_digest(initial), availability_cap=cap,
         )
 
     benchmark = None
     baseline_chip = None
     baseline = squad
     baseline_prior = prior_fixtures
+    baseline_cap = availability_cap
     baseline_forecast = forecasts
     if benchmark_destination is not None:
         if benchmark_policy == "budget_hold":
@@ -195,6 +197,7 @@ def freeze_live_plan(
             benchmark = optimize(forecasts, baseline, 1, max_transfers=0)
         elif benchmark_policy == "matched_lag":
             baseline_prior = 0
+            baseline_cap = False
             baseline_forecast = project(baseline_prior)
             if rules is None:
                 benchmark = plan_sequence(baseline_forecast, baseline, length).weeks[0]
@@ -213,8 +216,8 @@ def freeze_live_plan(
             ).first
             baseline_chip, benchmark = option.chip, option.transfer
     digest = freeze_choice(destination, transfer, chip, draft_policy if drafted else None,
-                           squad, forecasts, prior_fixtures)
+                           squad, forecasts, prior_fixtures, availability_cap)
     if benchmark is not None:
         freeze_choice(benchmark_destination, benchmark, baseline_chip, benchmark_policy,
-                      baseline, baseline_forecast, baseline_prior)
+                      baseline, baseline_forecast, baseline_prior, baseline_cap)
     return digest

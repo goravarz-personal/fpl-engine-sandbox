@@ -15,6 +15,7 @@ class Player:
     position: str
     price_tenths: int
     buyable: bool = True
+    next_availability: float | None = None
 
 
 @dataclass(frozen=True)
@@ -74,6 +75,7 @@ def forecast(
     final_week: int = 38,
     forecast_weeks: int = max(HORIZONS),
     prior_fixtures: float = 0,
+    availability_cap: bool = False,
 ) -> tuple[Forecast, ...]:
     """Forecast one season using snapshot eligibility and prior points per fixture.
 
@@ -103,6 +105,7 @@ def forecast(
 
     player_points: dict[int, list[int]] = {}
     position_points: dict[str, list[int]] = {}
+    appearances: dict[int, list[bool]] = {}
     seen = set()
     for row in history:
         if row.week >= start_week or not before_deadline(row.available_at, deadline):
@@ -113,6 +116,8 @@ def forecast(
         seen.add(key)
         player_points.setdefault(row.player_id, []).append(row.points)
         position_points.setdefault(row.position, []).append(row.points)
+        if row.appeared is not None:
+            appearances.setdefault(row.player_id, []).append(row.appeared)
 
     match_counts: dict[tuple[int, int], int] = {}
     for fixture in fixtures:
@@ -132,6 +137,15 @@ def forecast(
         weekly = []
         for week in weeks:
             matches = match_counts.get((player.club, week), 0)
-            weekly.append(0.0 if matches == 0 else None if rate is None else rate * matches)
+            projection = 0.0 if matches == 0 else None if rate is None else rate * matches
+            if availability_cap and week == start_week and matches == 1 and player.next_availability is not None:
+                chance = player.next_availability
+                if not isfinite(chance) or not 0 <= chance <= 1:
+                    raise ValueError("Availability cap must be a probability")
+                known = appearances.get(player.player_id, ())
+                prior_appearance = mean(known) if known else 1
+                if projection is not None and projection > 0 and prior_appearance > chance:
+                    projection *= chance / prior_appearance
+            weekly.append(projection)
         results.append(Forecast(player, tuple(weekly)))
     return tuple(results)

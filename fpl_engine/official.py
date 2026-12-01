@@ -56,9 +56,14 @@ class OfficialFeed:
             raise ValueError("Official FPL season does not match requested season")
         if week not in events or datetime.fromisoformat(events[week]["deadline_time"]) != deadline:
             raise ValueError("Requested deadline does not match the official FPL deadline")
+        def availability(row):
+            chance = row.get("chance_of_playing_next_round")
+            return chance / 100 if events[week].get("is_next") is True and chance is not None else None
+
         players = [
             {"player_id": row["id"], "club": row["team"], "position": POSITIONS[row["element_type"]],
-             "price_tenths": row["now_cost"], "buyable": row["status"] in {"a", "d", "i", "s"}}
+             "price_tenths": row["now_cost"], "buyable": row["status"] in {"a", "d", "i", "s"},
+             "next_availability": availability(row)}
             for row in bootstrap["elements"]
         ]
         by_id = {player["player_id"]: player for player in players}

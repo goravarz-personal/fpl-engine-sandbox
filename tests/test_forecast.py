@@ -57,3 +57,21 @@ class ForecastTests(unittest.TestCase):
         )
         self.assertEqual(forecast(**args)[0].weekly_points, (12,))
         self.assertAlmostEqual(forecast(**args, prior_fixtures=6)[0].weekly_points[0], 48 / 7)
+
+    def test_availability_cap_adjusts_next_week_only_and_avoids_double_penalty(self):
+        from datetime import datetime, timedelta, timezone
+
+        from fpl_engine.forecast import Fixture, Observation, Player, forecast
+
+        deadline = datetime(2026, 12, 1, 18, 30, tzinfo=timezone.utc)
+        early = deadline - timedelta(hours=1)
+        inputs = dict(
+            start_week=37, deadline=deadline, players_captured_at=early,
+            fixtures_captured_at=early, players=(Player(1, 1, "MID", 50, next_availability=0.25),),
+            fixtures=(Fixture(3, 37, 1, 2), Fixture(4, 38, 1, 2)),
+            covered_weeks=frozenset({37, 38}),
+            history=(Observation(1, "MID", 1, 35, 8, early, True),
+                     Observation(1, "MID", 2, 36, 0, early, False)),
+        )
+        self.assertEqual(forecast(**inputs)[0].weekly_points, (4, 4))
+        self.assertEqual(forecast(**inputs, availability_cap=True)[0].weekly_points, (2, 4))

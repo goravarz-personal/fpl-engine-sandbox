@@ -32,3 +32,26 @@ previous experiments and are not an independent holdout.
 python -m fpl_engine.rolling_research artifacts/migration/legacy/FPL-Core-Insights-main/data artifacts/research/rolling-replay
 python -m fpl_engine.rolling_research artifacts/migration/legacy/FPL-Core-Insights-main/data artifacts/research/rolling-replay --decisions
 ```
+
+## Matched-resource decisions
+
+| Policy | 2025/26 gross | Hits | Net | 2026/27 gross | Hits | Net |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Recent five | 642 | 0 | 642 | 168 | 0 | 168 |
+| Hold | 577 | 0 | 577 | 154 | 0 | 154 |
+| Next three club games, free | 674 | 0 | 674 | 168 | 0 | 168 |
+| Next five club games, free | 689 | 0 | 689 | 168 | 0 | 168 |
+| Next three club games, hits allowed | 689 | 48 | 641 | 170 | 8 | 162 |
+| Next five club games, hits allowed | 683 | 72 | 611 | 170 | 8 | 162 |
+
+The decision solver aggregates the match prefix into gameweek points and
+retains every immediate-GW fixture. At each deadline it commits the first
+transfer and carries the squad and bank into the next observed week.
+The three- and five-game cases can use up to eight calendar slots to
+account for blanks. Input scheduling is retrospective. Chip use is
+disabled for every policy, with identical initial legal squads and
+transfer caps. The free-only five-game variant gained 47 net points in
+2025/26 and tied in 2026/27. Its 2025/26 paired mean weekly delta interval
+was −1.92 to +9.58, and bootstrap weeks do not model serial dependence.
+These diagnostics support a prospective trial of the free-only challenger.
+They do not establish superiority under genuine publication timing.

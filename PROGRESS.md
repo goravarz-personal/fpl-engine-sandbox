@@ -778,3 +778,30 @@ time-verified predictions. See `experiments/research/rolling-v1`.
 All 72 local tests passed. Official settlement commands for original
 GW13, matched GW13 and paired GW14 returned pending. Development
 continued through the transfer replay instead of waiting for them.
+
+## Rolling decisions, captain objective and live availability
+
+The matched-resource three- and five-club-game free-only variants
+scored 674 and 689 versus 642 in 2025/26, and all three scored 168 in
+2026/27. Allowing hits cut five-game net to 611 and 162. The samples
+are retrospective, fixture assignments are unverified at deadlines,
+and paired intervals do not establish superiority. Results and cases
+are in the rolling-v1 report. Recent-five remains champion.
+
+Joint captain objective did not improve free-only decisions. The
+predeclared 25% minutes blend scored 670 and 160. Retain as a challenger
+hypothesis only. Actual results are in the joint-captain report.
+
+An opt-in immediate-GW availability cap reads the official
+chance-of-playing field only for the explicitly next gameweek. It
+scales down positive single-fixture forecasts only when the published
+chance is lower than historical appearance frequency, and leaves
+future weeks and doubles alone. A live GW13 probe adjusted 34 forecasts
+and zero starters from the frozen matched trial. The source receipt and
+diagnostic archive are separate from the frozen forecasts. Seventy-three
+local tests passed.
+
+The next verified data task is to settle frozen policies after official
+checks, and to predeclare a free-only schedule-aware challenger versus
+recent-five on a genuinely new prospective origin. Historical venue,
+tenure, direct duel and forecast publication evidence remain unavailable.

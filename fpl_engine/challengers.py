@@ -127,7 +127,8 @@ def weekly_policies(frame, rounds, names, *, free_cap, projector=None):
                        else candidates(table, model, window))
             score = {entry.player.player_id: entry.weekly_points[0] for entry in entries}
             choice = optimize(entries, state, window,
-                              free_transfer_cap=free_cap, hit_cost=4, max_transfers=cap)
+                              free_transfer_cap=free_cap, hit_cost=4, max_transfers=cap,
+                              extra_captain=captain_policy == "joint")
             carry[key] = choice.state
             lineup = choice.weekly_lineups[0]
             squad = dict(choice.state.purchase_prices)

@@ -17,10 +17,10 @@ class OfficialFeedTests(unittest.TestCase):
         self.bootstrap = {
             "events": [
                 {"id": 1, "deadline_time": previous.isoformat(), "finished": True, "data_checked": True},
-                {"id": 2, "deadline_time": self.deadline.isoformat(), "finished": False, "data_checked": False},
+                {"id": 2, "deadline_time": self.deadline.isoformat(), "finished": False, "data_checked": False, "is_next": True},
             ],
             "teams": [{"id": 1}, {"id": 2}],
-            "elements": [{"id": 10, "team": 1, "element_type": 3, "now_cost": 55, "status": "a"}],
+            "elements": [{"id": 10, "team": 1, "element_type": 3, "now_cost": 55, "status": "a", "chance_of_playing_next_round": 75}],
         }
         self.fixtures = [
             {"id": 101, "event": 1, "team_h": 1, "team_a": 2},
@@ -47,6 +47,7 @@ class OfficialFeedTests(unittest.TestCase):
             snapshot = load_deadline(season=self.season, week=2, deadline=self.deadline, final_week=2,
                                      **{key: captures[key] for key in ("players", "fixtures", "history")})
         self.assertEqual(snapshot.players[0].price_tenths, 55)
+        self.assertEqual(snapshot.players[0].next_availability, 0.75)
         self.assertTrue(snapshot.players[0].buyable)
         self.assertEqual(snapshot.history[0].points, 7)
         self.assertTrue(snapshot.history[0].appeared)

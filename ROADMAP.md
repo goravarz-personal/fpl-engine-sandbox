@@ -2,7 +2,7 @@
 - [x] Import original ZIP, scripts and CSVs; inventory and reproduce legacy experiments.
 - [x] Audit deadline timestamps, eligible universe, feature leakage and historical fixture availability.
 - [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
-  - Added matched predictive benchmarks and fixed-origin season rollout. Verified multi-season source coverage and independent performance remain open.
+  - Added prior-only immediate and next 3–5-club-game research, plus matched net decision replays. Verified schedules and prospective decision results remain open.
 - [x] Implement autosubs, vice captain and dedicated captaincy.
   - Evaluation settles frozen picks using appearance labels. Historical scoring validation remains open.
 - [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
@@ -14,7 +14,7 @@
 - [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
   - Chronological archive tests cover M1–M5, rest-only M9, M10 and event targets. Simple lagged points led on net FPL points. Verified independent outcomes remain open.
 - [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
-  - Exploratory equal-state squad and hold policies ran on GW9–11. Timestamp-verified independent data are outstanding.
+  - Expanded two-season retrospective comparisons and uncertainty. Recent-five remains champion, with prospective independent validation pending.
 - [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
   - GW13 and paired GW14 forecasts are archived. An opt-in idempotent settlement runner is available. Deployment and actual validation remain open.
 - [ ] Publish reproducible report, limitations and live validation plan.

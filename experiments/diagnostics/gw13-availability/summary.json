@@ -1,0 +1,16 @@
+{
+  "classification": "prospective availability feature diagnostic; original policy unchanged",
+  "official_bootstrap_sha256": "f826fcd425333c4907cff6d208ab31fc4b49afef0246c1334f50d76d41e49143",
+  "bootstrap_received_at": "2026-12-01T03:05:09.429526+00:00",
+  "availability_counts": {
+    "1.0": 202,
+    "None": 275,
+    "0.0": 178,
+    "0.75": 16,
+    "0.25": 2,
+    "0.5": 2
+  },
+  "changed_next_week_player_forecasts": 34,
+  "changed_frozen_starters": 0,
+  "frozen_recommendation_sha256": "cbafa62827a5e173c5924f1556a3e47bab44573efa2747e7e355e150d0c078eb"
+}
