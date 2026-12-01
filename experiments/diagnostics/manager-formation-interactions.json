@@ -1,0 +1,970 @@
+{
+  "classification": "Receipt-bounded descriptive interactions; no causal estimate",
+  "as_of": "2026-12-01T15:00:00+00:00",
+  "archives": [
+    "d25976a2ae341eb20b03d689e9f00a6fba4674ee6e6952b098090d912aea0c5e",
+    "1dd2edddb9704a72c2a545f3192ef2ec4afe03b6b9cd1032b50b730edf37c564"
+  ],
+  "matchups": [
+    {
+      "manager": "37569",
+      "opponent_manager": "56407",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "37569",
+      "opponent_manager": "58318",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "37569",
+      "opponent_manager": "58884",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "37569",
+      "opponent_manager": "58906",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "38223",
+      "opponent_manager": "50428",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "38223",
+      "opponent_manager": "66206",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "42831",
+      "opponent_manager": "50167",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "42831",
+      "opponent_manager": "50432",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "5-4-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "42856",
+      "opponent_manager": "47376",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-3-3",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "42856",
+      "opponent_manager": "48314",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "42856",
+      "opponent_manager": "48664",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "42856",
+      "opponent_manager": "50167",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "44410",
+      "opponent_manager": "48314",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "44410",
+      "opponent_manager": "48549",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "44410",
+      "opponent_manager": "48664",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "44410",
+      "opponent_manager": "66206",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-3-3",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "47376",
+      "opponent_manager": "42856",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-3-3",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "47376",
+      "opponent_manager": "58318",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "47376",
+      "opponent_manager": "58884",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "47376",
+      "opponent_manager": "62022",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48314",
+      "opponent_manager": "42856",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48314",
+      "opponent_manager": "44410",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48314",
+      "opponent_manager": "56407",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48314",
+      "opponent_manager": "58318",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-3-2-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48549",
+      "opponent_manager": "44410",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48549",
+      "opponent_manager": "51018",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48549",
+      "opponent_manager": "53902",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-3-3",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48549",
+      "opponent_manager": "58906",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-3-3",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48664",
+      "opponent_manager": "42856",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48664",
+      "opponent_manager": "44410",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48664",
+      "opponent_manager": "58884",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "48664",
+      "opponent_manager": "58906",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50167",
+      "opponent_manager": "42831",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50167",
+      "opponent_manager": "42856",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50167",
+      "opponent_manager": "58318",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50167",
+      "opponent_manager": "85",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50428",
+      "opponent_manager": "38223",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50428",
+      "opponent_manager": "51018",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50428",
+      "opponent_manager": "62022",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50428",
+      "opponent_manager": "85",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50432",
+      "opponent_manager": "42831",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "5-4-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50432",
+      "opponent_manager": "51018",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "5-3-2",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50432",
+      "opponent_manager": "53902",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "50432",
+      "opponent_manager": "58884",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "5-4-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "51018",
+      "opponent_manager": "48549",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "51018",
+      "opponent_manager": "50428",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "51018",
+      "opponent_manager": "50432",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "5-3-2",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "51018",
+      "opponent_manager": "53959",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "53902",
+      "opponent_manager": "48549",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-3-3",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "53902",
+      "opponent_manager": "50432",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "53902",
+      "opponent_manager": "53959",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "53902",
+      "opponent_manager": "66206",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-4-2",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "53959",
+      "opponent_manager": "51018",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "53959",
+      "opponent_manager": "53902",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "53959",
+      "opponent_manager": "58906",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "53959",
+      "opponent_manager": "85",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "56407",
+      "opponent_manager": "37569",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "56407",
+      "opponent_manager": "48314",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58318",
+      "opponent_manager": "37569",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58318",
+      "opponent_manager": "47376",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58318",
+      "opponent_manager": "48314",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-3-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58318",
+      "opponent_manager": "50167",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58884",
+      "opponent_manager": "37569",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58884",
+      "opponent_manager": "47376",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58884",
+      "opponent_manager": "48664",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58884",
+      "opponent_manager": "50432",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "5-4-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58906",
+      "opponent_manager": "37569",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58906",
+      "opponent_manager": "48549",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-3-3",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58906",
+      "opponent_manager": "48664",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "58906",
+      "opponent_manager": "53959",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "62022",
+      "opponent_manager": "47376",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "62022",
+      "opponent_manager": "50428",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "3-4-2-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "66206",
+      "opponent_manager": "38223",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "66206",
+      "opponent_manager": "44410",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-3-3",
+          "opposition_formation": "3-4-2-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "66206",
+      "opponent_manager": "53902",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-4-2",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "66206",
+      "opponent_manager": "85",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "85",
+      "opponent_manager": "50167",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "85",
+      "opponent_manager": "50428",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "85",
+      "opponent_manager": "53959",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    },
+    {
+      "manager": "85",
+      "opponent_manager": "66206",
+      "observed_reports": 1,
+      "formation_pairs": [
+        {
+          "formation": "4-2-3-1",
+          "opposition_formation": "4-2-3-1",
+          "matches": 1
+        }
+      ]
+    }
+  ]
+}

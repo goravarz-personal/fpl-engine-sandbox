@@ -183,12 +183,13 @@
       "kind": "engineering",
       "dependencies": [],
       "acceptance": "Add as-of formation interaction coverage with unknown values distinct from observed zero.",
-      "status": "READY",
+      "status": "DONE",
       "evidence": [
-        "research/CAPABILITY_AUDIT.md"
+        "tests/test_tactical_interactions.py",
+        "experiments/diagnostics/manager-formation-interactions.json"
       ],
       "blocker": null,
-      "next": "Add as-of formation interaction coverage with unknown values distinct from observed zero."
+      "next": "Obtain repeated manager pairs and validate tactical effects before using them for forecasts."
     },
     {
       "id": "E03",

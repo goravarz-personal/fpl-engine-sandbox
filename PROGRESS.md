@@ -1128,3 +1128,18 @@ now calls the solver once (three equivalent raw options previously) and
 returns exactly the direct solver decision. The existing multiweek
 transfer regression covers horizons 1, 3, 5, 6 and 8. Next is E02,
 formation interactions and observation coverage.
+
+Checkpoint `20c5047` passed 101 tests and dependency checks. E02 adds
+two-sided formation interactions and a latest-known report version gate.
+Unpaired or mismatched context remains missing. The retained official
+GW9–12 context yielded 80 ordered manager pairs with 80 paired formation
+observations and zero repeat observations within a pair. This supports
+software and coverage validation only. No causal effects or predictive
+features were inferred from a single observation per pair. Reproduce:
+
+```sh
+python -m fpl_engine.tactical_interactions experiments/context/gw9-gw11 experiments/context/gw12-batch --as-of 2026-12-01T15:00:00+00:00
+```
+
+Next is E03, an independently trusted release manifest binding historical
+player, fixture and prior-result bytes to one origin.

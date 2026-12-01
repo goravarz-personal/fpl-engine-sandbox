@@ -58,6 +58,20 @@ class FootballFeatures:
     weather: WeatherForecast | None
 
 
+def published_reports(reports, deadline, *, exclude_fixture=None):
+    """Keep the latest report version strictly available at the origin."""
+    published = [
+        report for report in reports
+        if report.fixture_id != exclude_fixture
+        and before_deadline(report.published_at, deadline)
+        and before_deadline(report.kickoff, report.published_at)
+    ]
+    versions = {}
+    for report in sorted(published, key=lambda row: row.published_at):
+        versions[report.fixture_id, report.club] = report
+    return tuple(versions.values())
+
+
 def build_features(
     *, deadline: datetime, kickoff: datetime, club: int, opponent: int, player: int,
     fixture_id: int, opposing_player: int | None, appointments: tuple[Appointment, ...],
@@ -71,16 +85,8 @@ def build_features(
         if before_deadline(row.published_at, deadline) and before_deadline(row.effective_at, deadline)
     ]
 
-    published = [
-        report for report in reports
-        if report.fixture_id != fixture_id
-        and before_deadline(report.published_at, deadline)
-        and before_deadline(report.kickoff, report.published_at)
-    ]
-    versions = {}
-    for report in sorted(published, key=lambda row: row.published_at):
-        versions[report.fixture_id, report.club] = report
-    past = tuple(versions.values())
+    past = published_reports(reports, deadline, exclude_fixture=fixture_id)
+
     def manager_for(club_id):
         changes = [row for row in known if row.club == club_id]
         if changes:
