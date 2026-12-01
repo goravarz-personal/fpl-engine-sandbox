@@ -751,3 +751,14 @@ formation effects cannot be inferred. Context was not used in the
 already-frozen matched trial. Wikidata, OpenStreetMap and Open-Meteo's
 geocoding host returned proxy 403, leaving verified venue coordinates
 pending. The forecast weather endpoint remains available.
+
+## Expanded chronological challenger results
+
+Completed the two-season batch in `experiments/research/challengers-v2`.
+Recent-five scored 642 and 168 net points. Minutes adjustment scored 652
+and 156, and event top-tail calibration scored 622 and 152. The one-match
+window paid 348 and 56 points in hits. Free-capped horizons were close
+to the champion; longer hit-aware flat-score extrapolation lost points.
+The periods are retrospective, overlap earlier research, and do not
+establish independent predictive superiority. Next: evaluate genuine
+fixture-limited 3–5 game forecasts and short-horizon decisions separately.
