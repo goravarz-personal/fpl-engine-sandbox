@@ -1,0 +1,6 @@
+{
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q48159&props=info%7Cclaims%7Clabels&languages=en&format=json",
+  "http": 200,
+  "sha256": "9bb8ff525dfaa2ae55202678bcab92d153092d0e4fb2cf70d4e3ab455d72d9f3",
+  "received_at": "2026-12-02T05:44:23.215953+00:00"
+}

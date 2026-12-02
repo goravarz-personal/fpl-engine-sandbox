@@ -1,0 +1,2276 @@
+{
+  "classification": "Exploratory fixture scenario with later calendar and availability proxy",
+  "source_revision": "7ca01d3821a68ced454cd1f2195be40ed697629b",
+  "seasons": {
+    "2023-24": {
+      "sha256": "e9c09c8856f1c86b4f920f46ddd5033af83409439dfda53be925df2a3e7c8a9e",
+      "weeks": [
+        {
+          "week": 20,
+          "position": {
+            "GK": {
+              "rows": 88,
+              "supported": 88,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 88,
+                    "recent": 0.45909090909090916,
+                    "opponent": 0.44865912156647786
+                  },
+                  "home": {
+                    "rows": 44,
+                    "recent": 0.4,
+                    "opponent": 0.4108013470819142
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.5181818181818182,
+                    "opponent": 0.4865168960510415
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 88,
+                    "recent": 0.056818181818181816,
+                    "opponent": 0.055746298436399624
+                  },
+                  "home": {
+                    "rows": 44,
+                    "recent": 0.0690909090909091,
+                    "opponent": 0.07986788213771122
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.04454545454545455,
+                    "opponent": 0.03162471473508804
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 88,
+                    "recent": 0.035,
+                    "opponent": 0.03070248579200033
+                  },
+                  "home": {
+                    "rows": 44,
+                    "recent": 0.014545454545454549,
+                    "opponent": 0.020274599616550162
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.055454545454545465,
+                    "opponent": 0.04113037196745051
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 249,
+              "supported": 249,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 249,
+                    "recent": 0.07919678714859438,
+                    "opponent": 0.08231584346394427
+                  },
+                  "home": {
+                    "rows": 124,
+                    "recent": 0.11,
+                    "opponent": 0.1294588715440952
+                  },
+                  "away": {
+                    "rows": 125,
+                    "recent": 0.04864,
+                    "opponent": 0.03554995960843456
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 249,
+                    "recent": 0.023614457831325306,
+                    "opponent": 0.025084303475099608
+                  },
+                  "home": {
+                    "rows": 124,
+                    "recent": 0.03193548387096774,
+                    "opponent": 0.03658324081102541
+                  },
+                  "away": {
+                    "rows": 125,
+                    "recent": 0.015360000000000002,
+                    "opponent": 0.013677357637861211
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 336,
+              "supported": 336,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 336,
+                    "recent": 0.16071428571428573,
+                    "opponent": 0.15928568502193996
+                  },
+                  "home": {
+                    "rows": 161,
+                    "recent": 0.2,
+                    "opponent": 0.20409285708259634
+                  },
+                  "away": {
+                    "rows": 175,
+                    "recent": 0.12457142857142857,
+                    "opponent": 0.11806308672613612
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 336,
+                    "recent": 0.10152976190476191,
+                    "opponent": 0.10060516008115274
+                  },
+                  "home": {
+                    "rows": 161,
+                    "recent": 0.12518012422360247,
+                    "opponent": 0.12717819454778925
+                  },
+                  "away": {
+                    "rows": 175,
+                    "recent": 0.07977142857142856,
+                    "opponent": 0.07615796837184717
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 336,
+                    "recent": 0.061309523809523814,
+                    "opponent": 0.0589799884765896
+                  },
+                  "home": {
+                    "rows": 161,
+                    "recent": 0.09267080745341615,
+                    "opponent": 0.09183243492590464
+                  },
+                  "away": {
+                    "rows": 175,
+                    "recent": 0.03245714285714286,
+                    "opponent": 0.028755737743219753
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 98,
+              "supported": 98,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 98,
+                    "recent": 0.1306122448979592,
+                    "opponent": 0.13656277047159718
+                  },
+                  "home": {
+                    "rows": 45,
+                    "recent": 0.12888888888888891,
+                    "opponent": 0.12810189962924742
+                  },
+                  "away": {
+                    "rows": 53,
+                    "recent": 0.1320754716981132,
+                    "opponent": 0.1437465287339696
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 98,
+                    "recent": 0.13185714285714284,
+                    "opponent": 0.14316203969217883
+                  },
+                  "home": {
+                    "rows": 45,
+                    "recent": 0.1575111111111111,
+                    "opponent": 0.1571186349453254
+                  },
+                  "away": {
+                    "rows": 53,
+                    "recent": 0.1100754716981132,
+                    "opponent": 0.13131210032629964
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 98,
+                    "recent": 0.04571428571428572,
+                    "opponent": 0.047805626545913395
+                  },
+                  "home": {
+                    "rows": 45,
+                    "recent": 0.06133333333333335,
+                    "opponent": 0.06148604511161956
+                  },
+                  "away": {
+                    "rows": 53,
+                    "recent": 0.03245283018867925,
+                    "opponent": 0.03619017682031382
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 2,
+              "top_ranked_points": 2
+            },
+            "opponent": {
+              "top_five_high_returns": 2,
+              "top_ranked_points": 0
+            }
+          }
+        },
+        {
+          "week": 21,
+          "position": {
+            "GK": {
+              "rows": 88,
+              "supported": 88,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 88,
+                    "recent": 0.4272727272727273,
+                    "opponent": 0.42624162425424844
+                  },
+                  "home": {
+                    "rows": 44,
+                    "recent": 0.3909090909090909,
+                    "opponent": 0.31878480284742233
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.4636363636363637,
+                    "opponent": 0.5336984456610746
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 88,
+                    "recent": 0.056818181818181816,
+                    "opponent": 0.05449893587873436
+                  },
+                  "home": {
+                    "rows": 44,
+                    "recent": 0.06363636363636364,
+                    "opponent": 0.05574387762864252
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.05,
+                    "opponent": 0.053253994128826206
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 88,
+                    "recent": 0.06954545454545456,
+                    "opponent": 0.054284398442487294
+                  },
+                  "home": {
+                    "rows": 44,
+                    "recent": 0.09181818181818184,
+                    "opponent": 0.07739899581680836
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.04727272727272727,
+                    "opponent": 0.031169801068166234
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 249,
+              "supported": 249,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 249,
+                    "recent": 0.09943775100401608,
+                    "opponent": 0.10349718507757942
+                  },
+                  "home": {
+                    "rows": 124,
+                    "recent": 0.1006451612903226,
+                    "opponent": 0.09465183245414856
+                  },
+                  "away": {
+                    "rows": 125,
+                    "recent": 0.09824000000000001,
+                    "opponent": 0.11227177488002284
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 249,
+                    "recent": 0.03566265060240964,
+                    "opponent": 0.037899113254016153
+                  },
+                  "home": {
+                    "rows": 124,
+                    "recent": 0.03612903225806452,
+                    "opponent": 0.037546183432511836
+                  },
+                  "away": {
+                    "rows": 125,
+                    "recent": 0.0352,
+                    "opponent": 0.03824921963694843
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 336,
+              "supported": 336,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 336,
+                    "recent": 0.1488095238095238,
+                    "opponent": 0.15056768869734613
+                  },
+                  "home": {
+                    "rows": 175,
+                    "recent": 0.112,
+                    "opponent": 0.11205209381803424
+                  },
+                  "away": {
+                    "rows": 161,
+                    "recent": 0.18881987577639753,
+                    "opponent": 0.19243246574007644
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 336,
+                    "recent": 0.09047619047619047,
+                    "opponent": 0.09111480321587015
+                  },
+                  "home": {
+                    "rows": 175,
+                    "recent": 0.07556571428571429,
+                    "opponent": 0.07514152346451153
+                  },
+                  "away": {
+                    "rows": 161,
+                    "recent": 0.10668322981366461,
+                    "opponent": 0.10847706381517298
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 336,
+                    "recent": 0.04273809523809524,
+                    "opponent": 0.0447855786561329
+                  },
+                  "home": {
+                    "rows": 175,
+                    "recent": 0.029485714285714292,
+                    "opponent": 0.03065722617118772
+                  },
+                  "away": {
+                    "rows": 161,
+                    "recent": 0.05714285714285715,
+                    "opponent": 0.0601424835310733
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 98,
+              "supported": 98,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 98,
+                    "recent": 0.14285714285714285,
+                    "opponent": 0.15607213650575266
+                  },
+                  "home": {
+                    "rows": 53,
+                    "recent": 0.1509433962264151,
+                    "opponent": 0.16398291892546718
+                  },
+                  "away": {
+                    "rows": 45,
+                    "recent": 0.13333333333333333,
+                    "opponent": 0.1467549927669778
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 98,
+                    "recent": 0.10244897959183673,
+                    "opponent": 0.11016855485906457
+                  },
+                  "home": {
+                    "rows": 53,
+                    "recent": 0.10332075471698113,
+                    "opponent": 0.11851046434663053
+                  },
+                  "away": {
+                    "rows": 45,
+                    "recent": 0.10142222222222222,
+                    "opponent": 0.10034363924037576
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 98,
+                    "recent": 0.06408163265306123,
+                    "opponent": 0.0644761647906093
+                  },
+                  "home": {
+                    "rows": 53,
+                    "recent": 0.0528301886792453,
+                    "opponent": 0.05576711191593457
+                  },
+                  "away": {
+                    "rows": 45,
+                    "recent": 0.07733333333333334,
+                    "opponent": 0.07473349373189288
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 5
+            },
+            "opponent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 5
+            }
+          }
+        },
+        {
+          "week": 22,
+          "position": {
+            "GK": {
+              "rows": 89,
+              "supported": 89,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 89,
+                    "recent": 0.38202247191011235,
+                    "opponent": 0.37962354021160577
+                  },
+                  "home": {
+                    "rows": 45,
+                    "recent": 0.3111111111111111,
+                    "opponent": 0.30480660900139833
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.45454545454545453,
+                    "opponent": 0.4561408562220453
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 89,
+                    "recent": 0.042696629213483155,
+                    "opponent": 0.040488927461388616
+                  },
+                  "home": {
+                    "rows": 45,
+                    "recent": 0.059555555555555556,
+                    "opponent": 0.0630907646180964
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.025454545454545455,
+                    "opponent": 0.017373412187482912
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 89,
+                    "recent": 0.03101123595505619,
+                    "opponent": 0.029069434834617672
+                  },
+                  "home": {
+                    "rows": 45,
+                    "recent": 0.03288888888888889,
+                    "opponent": 0.03406606758847737
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.029090909090909098,
+                    "opponent": 0.02395924224544298
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 254,
+              "supported": 254,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 254,
+                    "recent": 0.07118110236220475,
+                    "opponent": 0.07013426892802348
+                  },
+                  "home": {
+                    "rows": 129,
+                    "recent": 0.09364341085271319,
+                    "opponent": 0.10109881049575364
+                  },
+                  "away": {
+                    "rows": 125,
+                    "recent": 0.048,
+                    "opponent": 0.03817886203012593
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 254,
+                    "recent": 0.03779527559055119,
+                    "opponent": 0.03815988507209075
+                  },
+                  "home": {
+                    "rows": 129,
+                    "recent": 0.04000000000000001,
+                    "opponent": 0.04239337270306935
+                  },
+                  "away": {
+                    "rows": 125,
+                    "recent": 0.03552,
+                    "opponent": 0.03379092583692084
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 341,
+              "supported": 341,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 341,
+                    "recent": 0.1436950146627566,
+                    "opponent": 0.13935835517027984
+                  },
+                  "home": {
+                    "rows": 163,
+                    "recent": 0.17546012269938652,
+                    "opponent": 0.17898522399673833
+                  },
+                  "away": {
+                    "rows": 178,
+                    "recent": 0.1146067415730337,
+                    "opponent": 0.10307082922245546
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 341,
+                    "recent": 0.09203519061583577,
+                    "opponent": 0.09209336177101761
+                  },
+                  "home": {
+                    "rows": 163,
+                    "recent": 0.10629447852760736,
+                    "opponent": 0.10861382032006338
+                  },
+                  "away": {
+                    "rows": 178,
+                    "recent": 0.07897752808988764,
+                    "opponent": 0.07696507669520605
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 341,
+                    "recent": 0.04316715542521994,
+                    "opponent": 0.04380664412531126
+                  },
+                  "home": {
+                    "rows": 163,
+                    "recent": 0.06355828220858896,
+                    "opponent": 0.06681447502970016
+                  },
+                  "away": {
+                    "rows": 178,
+                    "recent": 0.024494382022471915,
+                    "opponent": 0.02273767537578659
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 101,
+              "supported": 101,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 101,
+                    "recent": 0.1623762376237624,
+                    "opponent": 0.153018577753632
+                  },
+                  "home": {
+                    "rows": 49,
+                    "recent": 0.2,
+                    "opponent": 0.18452888807632048
+                  },
+                  "away": {
+                    "rows": 52,
+                    "recent": 0.12692307692307694,
+                    "opponent": 0.1233261699495602
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 101,
+                    "recent": 0.12013861386138615,
+                    "opponent": 0.12305667609953637
+                  },
+                  "home": {
+                    "rows": 49,
+                    "recent": 0.12220408163265307,
+                    "opponent": 0.11632560439727775
+                  },
+                  "away": {
+                    "rows": 52,
+                    "recent": 0.1181923076923077,
+                    "opponent": 0.12939941674204924
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 101,
+                    "recent": 0.055841584158415856,
+                    "opponent": 0.046336259688264554
+                  },
+                  "home": {
+                    "rows": 49,
+                    "recent": 0.0653061224489796,
+                    "opponent": 0.05861687710798709
+                  },
+                  "away": {
+                    "rows": 52,
+                    "recent": 0.04692307692307692,
+                    "opponent": 0.03476413942737217
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 3,
+              "top_ranked_points": 7
+            },
+            "opponent": {
+              "top_five_high_returns": 4,
+              "top_ranked_points": 7
+            }
+          }
+        },
+        {
+          "week": 23,
+          "position": {
+            "GK": {
+              "rows": 91,
+              "supported": 91,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 91,
+                    "recent": 0.4835164835164835,
+                    "opponent": 0.5073412502155221
+                  },
+                  "home": {
+                    "rows": 46,
+                    "recent": 0.5869565217391305,
+                    "opponent": 0.5570675099561234
+                  },
+                  "away": {
+                    "rows": 45,
+                    "recent": 0.37777777777777777,
+                    "opponent": 0.45650996248068526
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 91,
+                    "recent": 0.03340659340659341,
+                    "opponent": 0.03293756547882825
+                  },
+                  "home": {
+                    "rows": 46,
+                    "recent": 0.03217391304347827,
+                    "opponent": 0.030661961033030708
+                  },
+                  "away": {
+                    "rows": 45,
+                    "recent": 0.03466666666666667,
+                    "opponent": 0.035263738912310175
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 91,
+                    "recent": 0.039560439560439566,
+                    "opponent": 0.048858323315995066
+                  },
+                  "home": {
+                    "rows": 46,
+                    "recent": 0.054782608695652185,
+                    "opponent": 0.055834418616203696
+                  },
+                  "away": {
+                    "rows": 45,
+                    "recent": 0.024,
+                    "opponent": 0.04172720367578179
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 257,
+              "supported": 257,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 257,
+                    "recent": 0.04466926070038912,
+                    "opponent": 0.045269689004789004
+                  },
+                  "home": {
+                    "rows": 126,
+                    "recent": 0.044444444444444446,
+                    "opponent": 0.04183104852641057
+                  },
+                  "away": {
+                    "rows": 131,
+                    "recent": 0.044885496183206114,
+                    "opponent": 0.048577083663382
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 257,
+                    "recent": 0.02381322957198444,
+                    "opponent": 0.02235038145560119
+                  },
+                  "home": {
+                    "rows": 126,
+                    "recent": 0.03333333333333334,
+                    "opponent": 0.033453988276543015
+                  },
+                  "away": {
+                    "rows": 131,
+                    "recent": 0.014656488549618324,
+                    "opponent": 0.011670576421718216
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 348,
+              "supported": 348,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 348,
+                    "recent": 0.16724137931034483,
+                    "opponent": 0.16696276791670192
+                  },
+                  "home": {
+                    "rows": 182,
+                    "recent": 0.15494505494505495,
+                    "opponent": 0.15613190614294506
+                  },
+                  "away": {
+                    "rows": 166,
+                    "recent": 0.18072289156626506,
+                    "opponent": 0.17883756817467628
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 348,
+                    "recent": 0.08109195402298851,
+                    "opponent": 0.08085952976874881
+                  },
+                  "home": {
+                    "rows": 182,
+                    "recent": 0.0754065934065934,
+                    "opponent": 0.07746191875323467
+                  },
+                  "away": {
+                    "rows": 166,
+                    "recent": 0.0873253012048193,
+                    "opponent": 0.08458462136407158
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 348,
+                    "recent": 0.05229885057471265,
+                    "opponent": 0.052960710276113696
+                  },
+                  "home": {
+                    "rows": 182,
+                    "recent": 0.05230769230769231,
+                    "opponent": 0.053659787622609985
+                  },
+                  "away": {
+                    "rows": 166,
+                    "recent": 0.052289156626506024,
+                    "opponent": 0.052194251980557514
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 101,
+              "supported": 101,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 101,
+                    "recent": 0.1762376237623762,
+                    "opponent": 0.19408742840337784
+                  },
+                  "home": {
+                    "rows": 52,
+                    "recent": 0.15,
+                    "opponent": 0.18420931809298147
+                  },
+                  "away": {
+                    "rows": 49,
+                    "recent": 0.20408163265306123,
+                    "opponent": 0.20457032097767597
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 101,
+                    "recent": 0.12179207920792078,
+                    "opponent": 0.13297433698538286
+                  },
+                  "home": {
+                    "rows": 52,
+                    "recent": 0.11715384615384616,
+                    "opponent": 0.14841534946055737
+                  },
+                  "away": {
+                    "rows": 49,
+                    "recent": 0.1267142857142857,
+                    "opponent": 0.11658795639948329
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 101,
+                    "recent": 0.05900990099009902,
+                    "opponent": 0.07129952069716168
+                  },
+                  "home": {
+                    "rows": 52,
+                    "recent": 0.04923076923076924,
+                    "opponent": 0.06253902982767193
+                  },
+                  "away": {
+                    "rows": 49,
+                    "recent": 0.0693877551020408,
+                    "opponent": 0.08059636815049775
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 2
+            },
+            "opponent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 1
+            }
+          }
+        },
+        {
+          "week": 24,
+          "position": {
+            "GK": {
+              "rows": 92,
+              "supported": 92,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 92,
+                    "recent": 0.4956521739130434,
+                    "opponent": 0.4442775716495898
+                  },
+                  "home": {
+                    "rows": 46,
+                    "recent": 0.42173913043478267,
+                    "opponent": 0.4109084913824552
+                  },
+                  "away": {
+                    "rows": 46,
+                    "recent": 0.5695652173913043,
+                    "opponent": 0.47764665191672445
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 92,
+                    "recent": 0.037391304347826095,
+                    "opponent": 0.03733856936438237
+                  },
+                  "home": {
+                    "rows": 46,
+                    "recent": 0.029565217391304355,
+                    "opponent": 0.03332719475806492
+                  },
+                  "away": {
+                    "rows": 46,
+                    "recent": 0.045217391304347834,
+                    "opponent": 0.04134994397069982
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 92,
+                    "recent": 0.027826086956521744,
+                    "opponent": 0.02809368305761788
+                  },
+                  "home": {
+                    "rows": 46,
+                    "recent": 0.030434782608695653,
+                    "opponent": 0.03184114079070346
+                  },
+                  "away": {
+                    "rows": 46,
+                    "recent": 0.02521739130434783,
+                    "opponent": 0.024346225324532296
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 261,
+              "supported": 261,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 261,
+                    "recent": 0.057931034482758624,
+                    "opponent": 0.0597373198044275
+                  },
+                  "home": {
+                    "rows": 132,
+                    "recent": 0.043333333333333335,
+                    "opponent": 0.05093977652745095
+                  },
+                  "away": {
+                    "rows": 129,
+                    "recent": 0.07286821705426358,
+                    "opponent": 0.06873945711110116
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 261,
+                    "recent": 0.04521072796934866,
+                    "opponent": 0.04764144965951716
+                  },
+                  "home": {
+                    "rows": 132,
+                    "recent": 0.02181818181818182,
+                    "opponent": 0.027074243339416278
+                  },
+                  "away": {
+                    "rows": 129,
+                    "recent": 0.06914728682170543,
+                    "opponent": 0.06868696310334131
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 352,
+              "supported": 352,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 352,
+                    "recent": 0.16893939393939394,
+                    "opponent": 0.16659187097804093
+                  },
+                  "home": {
+                    "rows": 170,
+                    "recent": 0.16,
+                    "opponent": 0.1636574401948327
+                  },
+                  "away": {
+                    "rows": 182,
+                    "recent": 0.1772893772893773,
+                    "opponent": 0.16933282280851014
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 352,
+                    "recent": 0.08398958333333334,
+                    "opponent": 0.08331054645661656
+                  },
+                  "home": {
+                    "rows": 170,
+                    "recent": 0.0881764705882353,
+                    "opponent": 0.08953113770744985
+                  },
+                  "away": {
+                    "rows": 182,
+                    "recent": 0.08007875457875459,
+                    "opponent": 0.07750010407946457
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 352,
+                    "recent": 0.05739898989898991,
+                    "opponent": 0.05731044653334627
+                  },
+                  "home": {
+                    "rows": 170,
+                    "recent": 0.055294117647058834,
+                    "opponent": 0.05527273877540612
+                  },
+                  "away": {
+                    "rows": 182,
+                    "recent": 0.059365079365079364,
+                    "opponent": 0.05921379993362001
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 104,
+              "supported": 104,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 104,
+                    "recent": 0.1576923076923077,
+                    "opponent": 0.16781657262388158
+                  },
+                  "home": {
+                    "rows": 51,
+                    "recent": 0.19215686274509805,
+                    "opponent": 0.20549729900573496
+                  },
+                  "away": {
+                    "rows": 53,
+                    "recent": 0.12452830188679248,
+                    "opponent": 0.13155776044511705
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 104,
+                    "recent": 0.11116346153846154,
+                    "opponent": 0.12784685224128384
+                  },
+                  "home": {
+                    "rows": 51,
+                    "recent": 0.11145098039215687,
+                    "opponent": 0.12808298106438198
+                  },
+                  "away": {
+                    "rows": 53,
+                    "recent": 0.11088679245283017,
+                    "opponent": 0.127619633939812
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 104,
+                    "recent": 0.05701923076923077,
+                    "opponent": 0.0679097267180803
+                  },
+                  "home": {
+                    "rows": 51,
+                    "recent": 0.06588235294117648,
+                    "opponent": 0.08237108840792834
+                  },
+                  "away": {
+                    "rows": 53,
+                    "recent": 0.04849056603773586,
+                    "opponent": 0.05399407679011333
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 2
+            },
+            "opponent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 5
+            }
+          }
+        }
+      ]
+    },
+    "2024-25": {
+      "sha256": "5bbbcba6353b4c72ad273adcc8e3aa451946a826564679788f45b1cb3325b84e",
+      "weeks": [
+        {
+          "week": 20,
+          "position": {
+            "GK": {
+              "rows": 73,
+              "supported": 73,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 73,
+                    "recent": 0.8164383561643835,
+                    "opponent": 0.7952246904190028
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.6700000000000002,
+                    "opponent": 0.6390490468891671
+                  },
+                  "away": {
+                    "rows": 33,
+                    "recent": 0.9939393939393941,
+                    "opponent": 0.9845285007581973
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 73,
+                    "recent": 0.055342465753424656,
+                    "opponent": 0.059845772881817444
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.041,
+                    "opponent": 0.05026326795411147
+                  },
+                  "away": {
+                    "rows": 33,
+                    "recent": 0.07272727272727274,
+                    "opponent": 0.0714609303699459
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 73,
+                    "recent": 0.017534246575342468,
+                    "opponent": 0.026415766851719372
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.012000000000000002,
+                    "opponent": 0.014082668934144208
+                  },
+                  "away": {
+                    "rows": 33,
+                    "recent": 0.024242424242424242,
+                    "opponent": 0.04136497644878018
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 239,
+              "supported": 239,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 239,
+                    "recent": 0.052887029288702946,
+                    "opponent": 0.05147956033957066
+                  },
+                  "home": {
+                    "rows": 119,
+                    "recent": 0.04033613445378153,
+                    "opponent": 0.0368849532767109
+                  },
+                  "away": {
+                    "rows": 120,
+                    "recent": 0.06533333333333334,
+                    "opponent": 0.06595254567690657
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 239,
+                    "recent": 0.03297071129707113,
+                    "opponent": 0.033229805713297624
+                  },
+                  "home": {
+                    "rows": 119,
+                    "recent": 0.029915966386554624,
+                    "opponent": 0.02804112140713154
+                  },
+                  "away": {
+                    "rows": 120,
+                    "recent": 0.036000000000000004,
+                    "opponent": 0.03837525098357898
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 319,
+              "supported": 319,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 319,
+                    "recent": 0.14545454545454548,
+                    "opponent": 0.14334335543328458
+                  },
+                  "home": {
+                    "rows": 170,
+                    "recent": 0.14588235294117646,
+                    "opponent": 0.1434008542923165
+                  },
+                  "away": {
+                    "rows": 149,
+                    "recent": 0.14496644295302014,
+                    "opponent": 0.14327775270821458
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 319,
+                    "recent": 0.08486520376175548,
+                    "opponent": 0.0843974493701918
+                  },
+                  "home": {
+                    "rows": 170,
+                    "recent": 0.07468235294117648,
+                    "opponent": 0.07566135317662642
+                  },
+                  "away": {
+                    "rows": 149,
+                    "recent": 0.09648322147651008,
+                    "opponent": 0.0943648074433872
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 319,
+                    "recent": 0.0432601880877743,
+                    "opponent": 0.044453139811935154
+                  },
+                  "home": {
+                    "rows": 170,
+                    "recent": 0.03294117647058824,
+                    "opponent": 0.03439140434110807
+                  },
+                  "away": {
+                    "rows": 149,
+                    "recent": 0.055033557046979875,
+                    "opponent": 0.05593297222831504
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 78,
+              "supported": 78,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 78,
+                    "recent": 0.19487179487179487,
+                    "opponent": 0.20273694351485652
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.22000000000000003,
+                    "opponent": 0.24376851232126562
+                  },
+                  "away": {
+                    "rows": 38,
+                    "recent": 0.16842105263157894,
+                    "opponent": 0.15954581845547852
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 78,
+                    "recent": 0.1402820512820513,
+                    "opponent": 0.14760662097644509
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.1474,
+                    "opponent": 0.16115227209426886
+                  },
+                  "away": {
+                    "rows": 38,
+                    "recent": 0.13278947368421057,
+                    "opponent": 0.13334804085242
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 78,
+                    "recent": 0.07641025641025642,
+                    "opponent": 0.08208647644703856
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.099,
+                    "opponent": 0.10525215066497065
+                  },
+                  "away": {
+                    "rows": 38,
+                    "recent": 0.05263157894736842,
+                    "opponent": 0.05770155621763638
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 3,
+              "top_ranked_points": 7
+            },
+            "opponent": {
+              "top_five_high_returns": 2,
+              "top_ranked_points": 19
+            }
+          }
+        },
+        {
+          "week": 21,
+          "position": {
+            "GK": {
+              "rows": 73,
+              "supported": 73,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 73,
+                    "recent": 0.7726027397260273,
+                    "opponent": 0.8200047979402931
+                  },
+                  "home": {
+                    "rows": 33,
+                    "recent": 0.903030303030303,
+                    "opponent": 0.9327601563884458
+                  },
+                  "away": {
+                    "rows": 40,
+                    "recent": 0.665,
+                    "opponent": 0.726981627220567
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 73,
+                    "recent": 0.05424657534246576,
+                    "opponent": 0.04786119178830315
+                  },
+                  "home": {
+                    "rows": 33,
+                    "recent": 0.03393939393939394,
+                    "opponent": 0.024604171130389763
+                  },
+                  "away": {
+                    "rows": 40,
+                    "recent": 0.07100000000000002,
+                    "opponent": 0.06704823383108169
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 73,
+                    "recent": 0.047671232876712336,
+                    "opponent": 0.04075011086174953
+                  },
+                  "home": {
+                    "rows": 33,
+                    "recent": 0.05454545454545454,
+                    "opponent": 0.04169441136121092
+                  },
+                  "away": {
+                    "rows": 40,
+                    "recent": 0.04200000000000001,
+                    "opponent": 0.039971062949693874
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 240,
+              "supported": 240,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 240,
+                    "recent": 0.08166666666666668,
+                    "opponent": 0.0733646148205185
+                  },
+                  "home": {
+                    "rows": 120,
+                    "recent": 0.054666666666666676,
+                    "opponent": 0.043416716161030836
+                  },
+                  "away": {
+                    "rows": 120,
+                    "recent": 0.10866666666666668,
+                    "opponent": 0.10331251348000618
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 240,
+                    "recent": 0.04133333333333334,
+                    "opponent": 0.04114998731886278
+                  },
+                  "home": {
+                    "rows": 120,
+                    "recent": 0.01966666666666667,
+                    "opponent": 0.020352426771020816
+                  },
+                  "away": {
+                    "rows": 120,
+                    "recent": 0.063,
+                    "opponent": 0.06194754786670476
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 320,
+              "supported": 320,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 320,
+                    "recent": 0.145,
+                    "opponent": 0.1421933719127956
+                  },
+                  "home": {
+                    "rows": 149,
+                    "recent": 0.1449664429530201,
+                    "opponent": 0.1456885196491746
+                  },
+                  "away": {
+                    "rows": 171,
+                    "recent": 0.14502923976608187,
+                    "opponent": 0.13914789230624314
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 320,
+                    "recent": 0.08815625,
+                    "opponent": 0.08384962001614181
+                  },
+                  "home": {
+                    "rows": 149,
+                    "recent": 0.09217449664429532,
+                    "opponent": 0.08965952621751093
+                  },
+                  "away": {
+                    "rows": 171,
+                    "recent": 0.08465497076023393,
+                    "opponent": 0.07878718712722951
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 320,
+                    "recent": 0.051250000000000004,
+                    "opponent": 0.05036162258854957
+                  },
+                  "home": {
+                    "rows": 149,
+                    "recent": 0.05395973154362417,
+                    "opponent": 0.05545147056805038
+                  },
+                  "away": {
+                    "rows": 171,
+                    "recent": 0.0488888888888889,
+                    "opponent": 0.04592660885202547
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 78,
+              "supported": 78,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 78,
+                    "recent": 0.13333333333333333,
+                    "opponent": 0.13896105854929386
+                  },
+                  "home": {
+                    "rows": 38,
+                    "recent": 0.1105263157894737,
+                    "opponent": 0.10933862414268151
+                  },
+                  "away": {
+                    "rows": 40,
+                    "recent": 0.155,
+                    "opponent": 0.1671023712355756
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 78,
+                    "recent": 0.10766666666666666,
+                    "opponent": 0.11205575346633252
+                  },
+                  "home": {
+                    "rows": 38,
+                    "recent": 0.14515789473684212,
+                    "opponent": 0.15114184733598082
+                  },
+                  "away": {
+                    "rows": 40,
+                    "recent": 0.07205000000000002,
+                    "opponent": 0.0749239642901666
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 78,
+                    "recent": 0.04564102564102565,
+                    "opponent": 0.048293503079156364
+                  },
+                  "home": {
+                    "rows": 38,
+                    "recent": 0.02210526315789474,
+                    "opponent": 0.034023211197328
+                  },
+                  "away": {
+                    "rows": 40,
+                    "recent": 0.06800000000000002,
+                    "opponent": 0.06185028036689331
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 16
+            },
+            "opponent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 16
+            }
+          }
+        },
+        {
+          "week": 22,
+          "position": {
+            "GK": {
+              "rows": 75,
+              "supported": 75,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 75,
+                    "recent": 0.736,
+                    "opponent": 0.7354057180791161
+                  },
+                  "home": {
+                    "rows": 34,
+                    "recent": 0.7411764705882353,
+                    "opponent": 0.7369891190730711
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.7317073170731706,
+                    "opponent": 0.7340926538402266
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 75,
+                    "recent": 0.06346666666666669,
+                    "opponent": 0.06929339185052184
+                  },
+                  "home": {
+                    "rows": 34,
+                    "recent": 0.04352941176470589,
+                    "opponent": 0.05177732072483536
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.08,
+                    "opponent": 0.08381891424743262
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 75,
+                    "recent": 0.057600000000000005,
+                    "opponent": 0.06313888552409212
+                  },
+                  "home": {
+                    "rows": 34,
+                    "recent": 0.01882352941176471,
+                    "opponent": 0.0271113079777013
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.08975609756097562,
+                    "opponent": 0.09301541324548937
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 245,
+              "supported": 245,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 245,
+                    "recent": 0.07787755102040819,
+                    "opponent": 0.0832579524228069
+                  },
+                  "home": {
+                    "rows": 121,
+                    "recent": 0.045289256198347116,
+                    "opponent": 0.059528933765783165
+                  },
+                  "away": {
+                    "rows": 124,
+                    "recent": 0.10967741935483873,
+                    "opponent": 0.10641288191877361
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 245,
+                    "recent": 0.032,
+                    "opponent": 0.03347001378129603
+                  },
+                  "home": {
+                    "rows": 121,
+                    "recent": 0.021487603305785124,
+                    "opponent": 0.02377315165377485
+                  },
+                  "away": {
+                    "rows": 124,
+                    "recent": 0.04225806451612904,
+                    "opponent": 0.04293227440573202
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 322,
+              "supported": 322,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 322,
+                    "recent": 0.19813664596273292,
+                    "opponent": 0.19787351354701205
+                  },
+                  "home": {
+                    "rows": 149,
+                    "recent": 0.1422818791946309,
+                    "opponent": 0.14165544621490217
+                  },
+                  "away": {
+                    "rows": 173,
+                    "recent": 0.246242774566474,
+                    "opponent": 0.24629254263651712
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 322,
+                    "recent": 0.09428571428571428,
+                    "opponent": 0.09313535759117655
+                  },
+                  "home": {
+                    "rows": 149,
+                    "recent": 0.09087248322147652,
+                    "opponent": 0.08915360953447299
+                  },
+                  "away": {
+                    "rows": 173,
+                    "recent": 0.09722543352601157,
+                    "opponent": 0.09656472441458018
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 322,
+                    "recent": 0.06211180124223604,
+                    "opponent": 0.06503724534651843
+                  },
+                  "home": {
+                    "rows": 149,
+                    "recent": 0.05100671140939598,
+                    "opponent": 0.05301440639764972
+                  },
+                  "away": {
+                    "rows": 173,
+                    "recent": 0.07167630057803469,
+                    "opponent": 0.07539217600190244
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 80,
+              "supported": 80,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 80,
+                    "recent": 0.1975,
+                    "opponent": 0.20226952874414014
+                  },
+                  "home": {
+                    "rows": 39,
+                    "recent": 0.158974358974359,
+                    "opponent": 0.17230759530241396
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.23414634146341462,
+                    "opponent": 0.23076990445700163
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 80,
+                    "recent": 0.1401,
+                    "opponent": 0.1448627667620058
+                  },
+                  "home": {
+                    "rows": 39,
+                    "recent": 0.1404102564102564,
+                    "opponent": 0.15008050946094886
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.1398048780487805,
+                    "opponent": 0.13989954809715754
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 80,
+                    "recent": 0.0685,
+                    "opponent": 0.07439808114906664
+                  },
+                  "home": {
+                    "rows": 39,
+                    "recent": 0.07179487179487182,
+                    "opponent": 0.0709782852805678
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.06536585365853659,
+                    "opponent": 0.07765105770690701
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 2
+            },
+            "opponent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 3
+            }
+          }
+        },
+        {
+          "week": 23,
+          "position": {
+            "GK": {
+              "rows": 76,
+              "supported": 76,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 76,
+                    "recent": 0.6039473684210527,
+                    "opponent": 0.633782135228469
+                  },
+                  "home": {
+                    "rows": 42,
+                    "recent": 0.7119047619047619,
+                    "opponent": 0.69666488102667
+                  },
+                  "away": {
+                    "rows": 34,
+                    "recent": 0.47058823529411764,
+                    "opponent": 0.556103449242456
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 76,
+                    "recent": 0.06578947368421052,
+                    "opponent": 0.08652440164030457
+                  },
+                  "home": {
+                    "rows": 42,
+                    "recent": 0.03714285714285715,
+                    "opponent": 0.05833950277216758
+                  },
+                  "away": {
+                    "rows": 34,
+                    "recent": 0.1011764705882353,
+                    "opponent": 0.12134104141859142
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 76,
+                    "recent": 0.03947368421052633,
+                    "opponent": 0.042465280091503195
+                  },
+                  "home": {
+                    "rows": 42,
+                    "recent": 0.04095238095238096,
+                    "opponent": 0.04311567140014511
+                  },
+                  "away": {
+                    "rows": 34,
+                    "recent": 0.037647058823529415,
+                    "opponent": 0.04166185553376907
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 247,
+              "supported": 247,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 247,
+                    "recent": 0.07190283400809719,
+                    "opponent": 0.08949982683976995
+                  },
+                  "home": {
+                    "rows": 124,
+                    "recent": 0.039032258064516136,
+                    "opponent": 0.057543918870379414
+                  },
+                  "away": {
+                    "rows": 123,
+                    "recent": 0.10504065040650407,
+                    "opponent": 0.12171553893899292
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 247,
+                    "recent": 0.05418016194331984,
+                    "opponent": 0.056075748821784836
+                  },
+                  "home": {
+                    "rows": 124,
+                    "recent": 0.027419354838709685,
+                    "opponent": 0.031202401175891806
+                  },
+                  "away": {
+                    "rows": 123,
+                    "recent": 0.08115853658536586,
+                    "opponent": 0.08115131880626235
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 325,
+              "supported": 325,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 325,
+                    "recent": 0.144,
+                    "opponent": 0.1439455214972818
+                  },
+                  "home": {
+                    "rows": 175,
+                    "recent": 0.15542857142857142,
+                    "opponent": 0.1542154677973574
+                  },
+                  "away": {
+                    "rows": 150,
+                    "recent": 0.13066666666666668,
+                    "opponent": 0.1319639174805269
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 325,
+                    "recent": 0.06952923076923077,
+                    "opponent": 0.07201127385238536
+                  },
+                  "home": {
+                    "rows": 175,
+                    "recent": 0.0702,
+                    "opponent": 0.07480105391214036
+                  },
+                  "away": {
+                    "rows": 150,
+                    "recent": 0.06874666666666668,
+                    "opponent": 0.06875653044933787
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 325,
+                    "recent": 0.049230769230769245,
+                    "opponent": 0.05075011544267266
+                  },
+                  "home": {
+                    "rows": 175,
+                    "recent": 0.04548571428571429,
+                    "opponent": 0.04673078193409126
+                  },
+                  "away": {
+                    "rows": 150,
+                    "recent": 0.05360000000000001,
+                    "opponent": 0.05543933786935097
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 80,
+              "supported": 80,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 80,
+                    "recent": 0.14500000000000002,
+                    "opponent": 0.143738785327139
+                  },
+                  "home": {
+                    "rows": 41,
+                    "recent": 0.15121951219512195,
+                    "opponent": 0.15829759119193978
+                  },
+                  "away": {
+                    "rows": 39,
+                    "recent": 0.13846153846153847,
+                    "opponent": 0.12843337403337404
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 80,
+                    "recent": 0.12475,
+                    "opponent": 0.12678967337887573
+                  },
+                  "home": {
+                    "rows": 41,
+                    "recent": 0.11951219512195123,
+                    "opponent": 0.12928826705255578
+                  },
+                  "away": {
+                    "rows": 39,
+                    "recent": 0.13025641025641027,
+                    "opponent": 0.12416294669628897
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 80,
+                    "recent": 0.05850000000000001,
+                    "opponent": 0.0638010111108684
+                  },
+                  "home": {
+                    "rows": 41,
+                    "recent": 0.05463414634146342,
+                    "opponent": 0.07028419603543509
+                  },
+                  "away": {
+                    "rows": 39,
+                    "recent": 0.06256410256410258,
+                    "opponent": 0.056985355164529065
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 13
+            },
+            "opponent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 5
+            }
+          }
+        },
+        {
+          "week": 24,
+          "position": {
+            "GK": {
+              "rows": 84,
+              "supported": 84,
+              "metrics": {
+                "saves": {
+                  "all": {
+                    "rows": 84,
+                    "recent": 0.5825396825396827,
+                    "opponent": 0.6158014643359514
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.795,
+                    "opponent": 0.8070371686923232
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.3893939393939394,
+                    "opponent": 0.44195082401197683
+                  }
+                },
+                "clean_sheets": {
+                  "all": {
+                    "rows": 84,
+                    "recent": 0.05380952380952381,
+                    "opponent": 0.06058889921707421
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.06100000000000001,
+                    "opponent": 0.0669447152759317
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.04727272727272727,
+                    "opponent": 0.05481088461811288
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 84,
+                    "recent": 0.056666666666666664,
+                    "opponent": 0.057727376487465565
+                  },
+                  "home": {
+                    "rows": 40,
+                    "recent": 0.07,
+                    "opponent": 0.07224021295463394
+                  },
+                  "away": {
+                    "rows": 44,
+                    "recent": 0.044545454545454555,
+                    "opponent": 0.04453388879003975
+                  }
+                }
+              }
+            },
+            "DEF": {
+              "rows": 271,
+              "supported": 271,
+              "metrics": {
+                "clean_sheets": {
+                  "all": {
+                    "rows": 271,
+                    "recent": 0.07350553505535055,
+                    "opponent": 0.07659414613384805
+                  },
+                  "home": {
+                    "rows": 136,
+                    "recent": 0.08529411764705884,
+                    "opponent": 0.09208264147480663
+                  },
+                  "away": {
+                    "rows": 135,
+                    "recent": 0.06162962962962963,
+                    "opponent": 0.060990921197771254
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 271,
+                    "recent": 0.035276752767527675,
+                    "opponent": 0.035334711187714196
+                  },
+                  "home": {
+                    "rows": 136,
+                    "recent": 0.037352941176470596,
+                    "opponent": 0.035059116103173575
+                  },
+                  "away": {
+                    "rows": 135,
+                    "recent": 0.033185185185185186,
+                    "opponent": 0.035612347717325486
+                  }
+                }
+              }
+            },
+            "MID": {
+              "rows": 354,
+              "supported": 354,
+              "metrics": {
+                "involvement": {
+                  "all": {
+                    "rows": 354,
+                    "recent": 0.18700564971751413,
+                    "opponent": 0.1805909250699283
+                  },
+                  "home": {
+                    "rows": 169,
+                    "recent": 0.22130177514792904,
+                    "opponent": 0.2127672450179522
+                  },
+                  "away": {
+                    "rows": 185,
+                    "recent": 0.1556756756756757,
+                    "opponent": 0.15119742198227396
+                  }
+                },
+                "expected_goal_involvements": {
+                  "all": {
+                    "rows": 354,
+                    "recent": 0.0825527306967985,
+                    "opponent": 0.08084226925959068
+                  },
+                  "home": {
+                    "rows": 169,
+                    "recent": 0.08250887573964498,
+                    "opponent": 0.0811447642894895
+                  },
+                  "away": {
+                    "rows": 185,
+                    "recent": 0.0825927927927928,
+                    "opponent": 0.08056593596200745
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 354,
+                    "recent": 0.05039548022598871,
+                    "opponent": 0.04831131325633376
+                  },
+                  "home": {
+                    "rows": 169,
+                    "recent": 0.06414201183431953,
+                    "opponent": 0.06273317774833125
+                  },
+                  "away": {
+                    "rows": 185,
+                    "recent": 0.03783783783783785,
+                    "opponent": 0.03513674515283337
+                  }
+                }
+              }
+            },
+            "FWD": {
+              "rows": 91,
+              "supported": 91,
+              "metrics": {
+                "goals_scored": {
+                  "all": {
+                    "rows": 91,
+                    "recent": 0.2087912087912088,
+                    "opponent": 0.20536103857604285
+                  },
+                  "home": {
+                    "rows": 50,
+                    "recent": 0.228,
+                    "opponent": 0.22233785289901992
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.1853658536585366,
+                    "opponent": 0.1846576064748514
+                  }
+                },
+                "expected_goals": {
+                  "all": {
+                    "rows": 91,
+                    "recent": 0.1498681318681319,
+                    "opponent": 0.1419454135780172
+                  },
+                  "home": {
+                    "rows": 50,
+                    "recent": 0.15104,
+                    "opponent": 0.14856539683241693
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.1484390243902439,
+                    "opponent": 0.13387226326777366
+                  }
+                },
+                "high": {
+                  "all": {
+                    "rows": 91,
+                    "recent": 0.09846153846153848,
+                    "opponent": 0.09937471837529742
+                  },
+                  "home": {
+                    "rows": 50,
+                    "recent": 0.10640000000000001,
+                    "opponent": 0.10425483218816677
+                  },
+                  "away": {
+                    "rows": 41,
+                    "recent": 0.08878048780487806,
+                    "opponent": 0.09342336006692017
+                  }
+                }
+              }
+            }
+          },
+          "captain_upside_diagnostic": {
+            "recent": {
+              "top_five_high_returns": 1,
+              "top_ranked_points": 0
+            },
+            "opponent": {
+              "top_five_high_returns": 2,
+              "top_ranked_points": 2
+            }
+          }
+        }
+      ]
+    }
+  }
+}

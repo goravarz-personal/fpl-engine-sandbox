@@ -85,3 +85,34 @@ improved start and 60-minute Brier and overall minutes RMSE, while
 increasing MAE versus trailing three. The probability and minutes
 objectives penalize different errors. Calibrated hurdle components on
 future origins remain a better test than tuning the pool weight here.
+
+## Usage regimes on the predeclared GW15–19 sample
+
+Protocol commit 4fb7382 preceded execution. Run the conditional minutes
+script with the same pinned 2024/25 CSV and --regimes. The report retains
+group coverage, calibration, errors, captain bonuses, selected moves
+and the actual count of 7+ scorers among each forecast's top 25.
+Start and substitute frequency use only availability-proxy-filtered
+lag histories. Population fallback covers sparse histories. There is
+no timed injury-return cohort.
+
+| Policy | Start Brier | 60-minute Brier | Minutes MAE | Net points (4 common rounds) | Top-25 high returns (5 rounds) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Recent Five points | — | — | — | 292 | 32 |
+| Trailing three | .1096 | .1118 | 13.61 | 287 | 32 |
+| Trailing five | .1108 | .1106 | 14.48 | 292 | 31 |
+| Pooled conditional | .1161 | .1146 | 21.76 | 289 | 19 |
+| Regularized | .0981 | .1023 | 15.59 | 286 | 25 |
+| Regime conditional | .1085 | .1082 | 15.86 | 295 | 30 |
+
+GW15 lacked realized labels for at least one selected squad and was
+excluded from every policy's decision total. Required labels were
+present for GW16–19. The one-free-transfer, no-chip weekly reset
+makes these points comparable within the experiment, without
+representing continuous ownership. Positive minutes probability is
+1 minus the zero-minutes probability. Official FPL scoring can count
+cards as appearance and the settlement uses the actual appearance flag.
+The regime prior partly repaired pooling, and still trailed trailing
+three on minutes MAE. A three-point lead on four observed paired
+rounds and fewer top-25 hits do not justify promotion.
+[Full results](../experiments/diagnostics/usage-regimes-2024-25.json)

@@ -630,6 +630,74 @@
       ],
       "blocker": null,
       "next": "Run on explicitly authorized storage within predeclared window; keep deployments inactive until authorized."
+    },
+    {
+      "id": "E30",
+      "priority": 51,
+      "kind": "engineering",
+      "workstream": "persistent deployment plan",
+      "dependencies": [
+        "E29"
+      ],
+      "acceptance": "Record runnable evidence and unresolved acceptance dependencies.",
+      "status": "DONE",
+      "evidence": [
+        "ops/weekly-runner.md",
+        "tests/test_ops_plan.py"
+      ],
+      "blocker": null,
+      "next": "Obtain explicitly approved host, repository and storage settings before installing automation."
+    },
+    {
+      "id": "E31",
+      "priority": 52,
+      "kind": "exploratory",
+      "workstream": "player usage regimes",
+      "dependencies": [
+        "E26"
+      ],
+      "acceptance": "Record runnable evidence and unresolved acceptance dependencies.",
+      "status": "DONE",
+      "evidence": [
+        "research/STARTING_MINUTES.md",
+        "experiments/diagnostics/usage-regimes-2024-25.json"
+      ],
+      "blocker": null,
+      "next": "Evaluate dated injury and rotation context on new origins."
+    },
+    {
+      "id": "E32",
+      "priority": 53,
+      "kind": "exploratory",
+      "workstream": "position opponent events",
+      "dependencies": [
+        "E27"
+      ],
+      "acceptance": "Record runnable evidence and unresolved acceptance dependencies.",
+      "status": "DONE",
+      "evidence": [
+        "research/OPPONENT_STRENGTH.md",
+        "experiments/diagnostics/opponent-events-multiseason.json"
+      ],
+      "blocker": null,
+      "next": "Verify origin fixture releases and additional dated football context."
+    },
+    {
+      "id": "E33",
+      "priority": 54,
+      "kind": "engineering",
+      "workstream": "cached coordinate coverage",
+      "dependencies": [
+        "E28"
+      ],
+      "acceptance": "Record runnable evidence and unresolved acceptance dependencies.",
+      "status": "DONE",
+      "evidence": [
+        "DATA_ACQUISITION.md",
+        "research/sources/observed-venue-coordinates.json"
+      ],
+      "blocker": null,
+      "next": "Collect dated official alternate-ground and effective fixture assignment receipts."
     }
   ]
 }

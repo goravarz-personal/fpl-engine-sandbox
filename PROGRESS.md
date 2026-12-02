@@ -1386,3 +1386,17 @@ external service or schedule was activated.
 
 The new usage/opponent protocol predeclares 2024/25 GW15–19 usage and
 both 2023/24 and 2024/25 GW20–24 event opportunities before fitting.
+
+Checkpoint 4fb7382 passed 128 tests. E31 used the predeclared 2024/25
+GW15–19 regime sample. Regime minutes MAE 15.86 improved on pooled
+21.76 but trailed trailing-three 13.61. Four matched decision rounds
+scored 295 versus Recent Five 292, with fewer 7+ top-25 hits. GW15
+was excluded from all decision totals for missing selected labels.
+
+E32 evaluated 7,603 matched fixture-player observations at the distinct
+2023/24 and 2024/25 GW20–24 origins. Midfielder goal/assist MAE improved
+slightly in both seasons; other outcomes mixed or worsened. No
+promotion. E33 acquired all 20 observed ground coordinates with three
+bounded cached data batches; the result rebuilds without networking.
+Effective assignments for unobserved fixtures and verified alternate
+grounds remain open. No deployment or real FPL action occurred.

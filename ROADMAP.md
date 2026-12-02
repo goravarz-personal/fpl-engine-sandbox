@@ -44,3 +44,7 @@ An inactive GitHub Actions example and deployment limits are in ops.
 Persistent deployment has a staged self-hosted workflow, local
 write-lock test and explicit activation dependencies. Production
 activation and hosted recovery tests remain open.
+
+Separate predeclared usage and opponent event experiments have been
+run. The observed 20-ground registry now has coordinates, with
+assignments verified only for the 40 retained fixtures.

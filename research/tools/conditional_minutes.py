@@ -20,9 +20,23 @@ def historical(rows, origin):
     return rows[(rows.week < origin.week) & (rows.label_proxy < origin.deadline_proxy)]
 
 
-def replay(rows):
+def usage_regime(history):
+    if len(history) < 3:
+        return "sparse"
+    recent = history.tail(5)
+    starts = recent.starts.mean()
+    if starts >= .8:
+        return "established"
+    if starts >= .4:
+        return "rotation"
+    if ((recent.starts == 0) & (recent.minutes > 0)).mean() >= .4:
+        return "substitute"
+    return "rare"
+
+
+def replay(rows, *, regimes=False):
     rows = rows[(rows.minutes <= 90) & rows.starts.isin([0, 1])]
-    weeks = range(8, 13)
+    weeks = range(15, 20) if regimes else range(8, 13)
     reports = []
     for week in weeks:
         test = rows[rows.week == week].set_index("id", drop=False)
@@ -34,18 +48,27 @@ def replay(rows):
         candidates = previous[previous.id.isin(by_player)].set_index("id", drop=False)
         models = {key: {} for key in ("three", "five", "conditional", "regularized")}
         training = []
+        cohorts = {}
+        if regimes:
+            models["regime"] = {}
+        groups = {}
         for training_week in range(3, week):
             for row in earlier[earlier.week == training_week].itertuples():
                 past = by_player[row.id]
                 past = past[(past.week < training_week) & (past.label_proxy < row.deadline_proxy)].tail(3)
                 if len(past):
                     training.append((features(past), row.starts, row.minutes))
+                    if regimes:
+                        wider = by_player[row.id]
+                        wider = wider[(wider.week < training_week) & (wider.label_proxy < row.deadline_proxy)]
+                        cohorts.setdefault(usage_regime(wider), []).append((row.starts, row.minutes))
         x, starts, minutes = zip(*training)
         classifiers = [LogisticRegression().fit(x, y) for y in (
             starts, np.asarray(minutes) >= 60, np.asarray(minutes) == 0,
         )]
         ridge = Ridge().fit(x, minutes)
         target = []
+        priors = {group: counts(labels) for group, labels in cohorts.items()}
         for player in candidates.index:
             history = by_player[player]
             for key, width, strength in (("three", 3, 0), ("five", 5, 0), ("conditional", 5, 3)):
@@ -53,6 +76,14 @@ def replay(rows):
                 estimate = minutes_forecast(zip(past.starts, past.minutes), prior=prior, prior_weight=strength)
                 models[key][player] = (estimate.probability_start, estimate.probability_sixty,
                                       estimate.probability_zero, estimate.expected_minutes)
+            if regimes:
+                group = usage_regime(history)
+                groups[player] = group
+                base = priors.get(group, prior) if group != "sparse" else prior
+                past = history.tail(5)
+                estimate = minutes_forecast(zip(past.starts, past.minutes), prior=base, prior_weight=3)
+                models["regime"][player] = (estimate.probability_start, estimate.probability_sixty,
+                                           estimate.probability_zero, estimate.expected_minutes)
             target.append(features(history.tail(3)))
         predictions = np.column_stack([*(c.predict_proba(target)[:, 1] for c in classifiers),
                                        np.clip(ridge.predict(target), 0, 90)])
@@ -68,7 +99,22 @@ def replay(rows):
             key: {p: value[3] * rates[p] for p, value in values.items()} for key, values in models.items()
         }}
         assessments = decisions(candidates, test, scores_by_policy)
-        reports.append({"week": week, "covered": len(actual), "metrics": metrics, "decision": assessments})
+        report = {"week": week, "covered": len(actual), "metrics": metrics, "decision": assessments}
+        if regimes:
+            report["high_return_top_25"] = {}
+            for policy, points in scores_by_policy.items():
+                top = sorted(actual, key=lambda player: (-points[player], player))[:25]
+                report["high_return_top_25"][policy] = int((test.loc[top, "points"] >= 7).sum())
+            report["usage_groups"] = {
+                group: {
+                    "rows": len(members),
+                    "minutes_mae": {key: float(np.mean([abs(model[p][3] - test.loc[p, "minutes"])
+                                                       for p in members])) for key, model in models.items()}
+                }
+                for group in sorted(set(groups.values()))
+                if (members := [p for p in actual if groups[p] == group])
+            }
+        reports.append(report)
     return reports
 
 
@@ -132,8 +178,9 @@ def decisions(candidates, labels, policies):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("csv", type=Path)
+    parser.add_argument("--regimes", action="store_true")
     args = parser.parse_args()
     with threadpool_limits(limits=1):
         print(json.dumps({"classification": "Retrospective timing proxy; weekly reset to common hypothetical state",
                           "source_revision": SOURCE_COMMIT, "sha256": sha256(args.csv.read_bytes()).hexdigest(),
-                          "weeks": replay(archive_rows(args.csv))}, indent=2))
+                          "weeks": replay(archive_rows(args.csv), regimes=args.regimes)}, indent=2))

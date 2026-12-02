@@ -43,3 +43,19 @@ periods and coverage of any alternates remain open. This rate limit is
 a provider throttle, so changing the environment allowlist will not
 resolve it. Rebuild the local registry with
 PYTHONPATH=. python research/tools/venue_registry.py.
+
+## Cached coordinate expansion
+
+Three bounded Wikidata batches yielded a coordinate for every one of
+the 20 observed league grounds. The English article-title batch left
+Manchester unresolved; explicit location disambiguation identified
+Etihad Stadium Q48159 in Manchester. Raw CC0 packets are compressed and
+retained with URLs, receipt times and hashes in research/sources/venue-cache.
+Rebuild offline with PYTHONPATH=. python research/tools/merge_venue_coordinates.py.
+
+This completes coordinate coverage for the observed registry, with 40
+receipt-linked fixture assignments. It supplies no effective interval
+for unobserved fixtures and no evidence that those clubs never switch
+grounds. Coordinates are later receipts and do not backdate weather.
+Archived manager, injury return, internationals and other as-of
+publication blockers remain independent of coordinate coverage.
