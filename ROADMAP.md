@@ -123,3 +123,8 @@ Offline hosted acceptance now verifies both GW15 UTC cutoffs and
 independent-artifact recovery from retained evidence. The prospective
 usage-blend feature path and separate template are staged for the
 reserved post-role-window origin.
+
+The future midfielder ownership block now has tested opponent source
+gates, registration and independently anchored state continuity.
+No future trial was registered or executed. The strict GW7 stop
+remains without contemporary transfer-rule evidence.

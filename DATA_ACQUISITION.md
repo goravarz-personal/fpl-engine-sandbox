@@ -227,3 +227,13 @@ Reproduce by downloading the three URLs from the receipt and
 running `research/tools/international_context_probe.py 3943043
 MATCHES LINEUPS EVENTS RECEIPTS`. Honor StatsBomb attribution and
 data terms. [Pinned source](research/sources/international-context-euro2024-final.json)
+
+Three additional September 2022 historical-rules probes returned
+HTTP 503. The Common Crawl September/October 2022 index request for
+`fantasy.premierleague.com/help/rules` returned an upstream connection
+failure. Wayback CDX for `fantasy.premierleague.com/a/help` in September
+and for `fantasy.premierleague.com/help/rules/` August–September
+returned upstream timeouts. These responses reveal no GW7 rule.
+The 2022/23 replay retains its strict GW7 stop. No new individually
+mapped contemporary matchup or dated manager/injury coverage was
+admitted.

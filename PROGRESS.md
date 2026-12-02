@@ -1676,3 +1676,14 @@ common hypothetical squad and checked predeadline usage labels.
 The conservative 80/20 path ran on the previously retained GW14
 source archive as a software regression only. The locked GW15
 revision and both original trial files remain byte-identical.
+
+Checkpoint 8c3ce42 passed hosted PR tests and models in run
+46927929493. The midfielder continuation adds exact FPL endpoint
+checks, historical deadline identity and checked fixture joins,
+verified minimum group coverage and a new independent registration
+and round chain. It retains both purchase bases and checks previous
+official outcome coverage before any subsequent round. Tests cover
+unidentified sources, early or late publication, coverage, links
+and tampering. Real registration and trusted, sufficient input
+coverage remain pending the reserved trial sequence and owner
+approval. Distinct archived rules probes returned HTTP 503.

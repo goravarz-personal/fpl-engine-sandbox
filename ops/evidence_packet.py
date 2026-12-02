@@ -69,6 +69,17 @@ def attest(packet, delivery, metadata, expected_run, expected_repository, attemp
             record, _, _ = archived_snapshot(trial, variant)
             if not datetime.fromisoformat(record["frozen_at"]) <= created <= observed < datetime.fromisoformat(record["deadline"]):
                 raise ValueError("Independent timestamp falls outside the forecast evidence window")
+    for entry in sorted((stage / "ownership").glob("*/*.json")):
+        if entry.name == "registration.json":
+            start_key, end_key = "registered_at", "first_deadline"
+        elif entry.name.startswith("round-"):
+            start_key, end_key = "frozen_at", "deadline"
+        else:
+            raise ValueError("Unknown ownership evidence artifact")
+        value = json.loads(entry.read_bytes())
+        start, end = (datetime.fromisoformat(value[key]) for key in (start_key, end_key))
+        if not start <= created <= observed < end:
+            raise ValueError("Independent timestamp falls outside the ownership evidence window")
     attestations = stage / "attestations"
     attestations.mkdir(exist_ok=True)
     stem = f"{expected_run}-{attempt}"

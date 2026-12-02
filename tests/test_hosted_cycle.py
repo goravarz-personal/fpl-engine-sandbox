@@ -97,3 +97,32 @@ class HostedCycleTests(unittest.TestCase):
                         result = run(root / "ledger", root / str(index), trial="gw15")
                         self.assertEqual(result["capture_and_plan"][-1]["status"], status)
                         self.assertEqual(plan.called, status == "pinned")
+
+    def test_ownership_packet_requires_predeadline_provider_anchor(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            stage = root / "stage"
+            trial = stage / "ownership/midfield"
+            trial.mkdir(parents=True)
+            (trial / "registration.json").write_text(json.dumps({
+                "registered_at": "2027-01-01T07:00:00+00:00",
+                "first_deadline": "2027-01-01T12:00:00+00:00",
+            }))
+            packet, delivery, metadata = (root / name for name in
+                                          ("evidence-packet.zip", "delivery.zip", "meta.http"))
+            pack(stage, packet)
+            with ZipFile(delivery, "x") as archive:
+                archive.write(packet, packet.name)
+            data = {"id": 5, "name": "fpl-public-evidence-7-1",
+                    "workflow_run": {"id": 7, "repository_id": 8},
+                    "digest": "sha256:" + sha256(delivery.read_bytes()).hexdigest(),
+                    "created_at": "2027-01-01T10:00:00+00:00"}
+            for hour in (12, 11):
+                metadata.write_text(f"HTTP/2 200 OK\nDate: Fri, 01 Jan 2027 {hour}:00:00 GMT\n\n"
+                                    + json.dumps(data))
+                if hour == 12:
+                    with self.assertRaisesRegex(ValueError, "outside the ownership"):
+                        attest(packet, delivery, metadata, "7", "8", "1", stage)
+                else:
+                    attest(packet, delivery, metadata, "7", "8", "1", stage)
+                    self.assertEqual(verify_recovery(stage, "7", "1", "8")["artifact_id"], 5)
