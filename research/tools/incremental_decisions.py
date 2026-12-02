@@ -13,6 +13,10 @@ from fpl_engine.additional_seasons import SOURCE_COMMIT, archive_rows
 from research.tools.conditional_minutes import decisions, features, historical
 
 
+class InsufficientUsageLabels(ValueError):
+    pass
+
+
 def midfielder_ratios(past):
     rates = past[past.position == "MID"].copy()
     rates["involvement"] = rates.goals_scored + rates.assists
@@ -23,10 +27,13 @@ def midfielder_ratios(past):
         .85, 1.15).where(groups["size"] >= 5, 1)
 
 
-def evaluate(summary, raw, week, *, decision_rule=decisions):
+def evaluate(summary, raw, week, *, decision_rule=decisions, candidate_rule=None):
     actual = summary[summary.week == week].set_index("id")
     earlier = historical(summary, actual.iloc[0])
-    candidates = earlier[earlier.week == week - 1].set_index("id", drop=False)
+    candidates = earlier[earlier.week == week - 1]
+    if candidate_rule is not None:
+        candidates = candidate_rule(candidates, earlier, week)
+    candidates = candidates.set_index("id", drop=False)
     groups = dict(tuple(earlier.groupby("id")))
     training = []
     for origin in range(3, week):
@@ -35,6 +42,8 @@ def evaluate(summary, raw, week, *, decision_rule=decisions):
             history = history[(history.week < origin) & (history.label_proxy < row.deadline_proxy)].tail(3)
             if len(history):
                 training.append((features(history), row.starts > 0))
+    if not training or len({start for _, start in training}) != 2:
+        raise InsufficientUsageLabels("Prior archive has no usable mix of verified start labels")
     x, starts = zip(*training)
     recent_x = [features(groups[p].tail(3)) for p in candidates.index]
     start_probability = LogisticRegression().fit(x, starts).predict_proba(recent_x)[:, 1]

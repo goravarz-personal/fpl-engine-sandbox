@@ -1,0 +1,49 @@
+[
+  {
+    "name": "official-replay-record",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2367698",
+    "at": "2026-12-02T07:35:55.669601+00:00",
+    "http": 200,
+    "sha256": "7f81194a64347a59efa3fdfde73184a802f87271c94de4246a9a62c027326d1c",
+    "final_url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2367698",
+    "match": {
+      "matchId": "2367698",
+      "matchWeek": 17,
+      "kickoff": "2024-03-13 19:30:00",
+      "kickoffTimezoneString": "Europe/London",
+      "period": "FullTime",
+      "homeTeam": {
+        "score": 4,
+        "name": "Bournemouth",
+        "id": "91",
+        "halfTimeScore": 0,
+        "shortName": "Bournemouth",
+        "abbr": "BOU",
+        "redCards": 0
+      },
+      "awayTeam": {
+        "score": 3,
+        "name": "Luton Town",
+        "id": "102",
+        "halfTimeScore": 3,
+        "shortName": "Luton",
+        "abbr": "LUT",
+        "redCards": 0
+      }
+    }
+  },
+  {
+    "name": "official-match-page",
+    "url": "https://www.premierleague.com/en/match/2367698",
+    "at": "2026-12-02T07:35:55.671211+00:00",
+    "http": 200,
+    "sha256": "231680dfd18091503898b0b4b4049967a53712de065e15ae17a53131e0955ec0",
+    "final_url": "https://www.premierleague.com/en/match/2367698"
+  },
+  {
+    "name": "afcb-abandonment-candidate",
+    "url": "https://www.afcb.co.uk/news/2023/december/20/luton-town-match-to-be-replayed-in-full/",
+    "at": "2026-12-02T07:35:55.672045+00:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  }
+]

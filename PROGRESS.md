@@ -1477,3 +1477,24 @@ From d2c43e2, staged daily source/settlement and reviewed per-window
 UTC scheduling. The six GW15 example slots fit the immutable guard.
 Added exact owner configuration and acceptance steps. Predeclared
 2022/23 GW6–18 and 2024/25 GW29–38 before running longer ownership.
+
+## Ownership attribution and official calendar semantics
+
+From 5385e86, traced the prior midfielder +31 to +22 autosubs and +9
+captain extras, with tied 135-point pre-autosub XIs and zero hits.
+Retained earlier acquisitions contributed 32 compared with four
+under Recent Five. The ledger records timing, bench, vice, bank and
+squad. No fixed formulas changed. Official Bournemouth–Luton replay
+code 2367698 is Matchweek 17 in the league provider and GW28 in the
+pinned FPL table. Never count it as an observed GW17 outcome.
+
+2022/23 stopped at GW6. Prior rows had positive minutes but all
+starts zero and could not fit both classes. The strict 2024/25 run
+stopped at GW29 for missing outcomes. A separately predeclared,
+validated-calendar variant handled four structural blanks and settled
+GW29, then stopped at missing retained player 40 in GW30.
+A further stale-price carry variant is versioned separately.
+
+The official usage reader recovered 2,691 checked, identity-aligned
+labels for 675 players, with actual receipt times. It does not
+backdate the labels or activate an independent trial.

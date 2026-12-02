@@ -83,3 +83,28 @@ free-transfer, lineup and captain transitions.
 
 Reproduce with PYTHONPATH=. python research/tools/continuous_ownership.py
 and the pinned 2023/24 CSV used by the prior experiment.
+
+### Why the midfielder ownership run reversed
+
+These are descriptive settlement components, not independent causal
+estimates. Across four common rounds, both starting XIs earned 135
+points before autosubs. The midfielder path gained 27 after autosubs
+and 27 captain extras, versus Recent Five's 5 and 18. Those differences
+account exactly for the 31-point continuous margin, with zero hits.
+
+| Scoring XI origin, after autosubs | Recent Five | Midfield opponent |
+| --- | ---: | ---: |
+| Opening squad retained | 127 | 124 |
+| Acquired in an earlier replay week, then retained | 4 | 32 |
+| This week's acquisitions | 9 | 6 |
+
+The midfielder path bought Son in GW13, and he later came off the
+bench in GW16 when Haaland sat out. GW16 accounted for 22 points of
+the net gap, including nine captain-extra points from Salah versus
+Alexander-Arnold. The baseline accumulated to two free transfers
+and made two moves in GW14. The midfielder path made one move per
+round, ending with £2.1m bank versus £1.5m, both with one free move.
+These states and dynamic squads differ from the weekly reset.
+The [attribution ledger](../experiments/diagnostics/ownership-attribution-2023-24.json)
+records score components, acquisition week, starters, bench, vice,
+autosubs and bank. The fixed model stays unchanged.

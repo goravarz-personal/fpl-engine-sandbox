@@ -65,3 +65,9 @@ The fixed-formula continuous ownership scenario now carries states
 across four comparable rounds and stops at missing realized labels.
 Scheduled deployment, dated football context, chip policy validation
 and independent results remain open.
+
+Hosted activation now has a lower-cost daily cadence and explicit
+owner checks. Continuous ownership attribution separates initial XI,
+retained purchases, autosubs and captain points. Verified structural
+blanks are tested separately from missing player outcomes, and checked
+usage labels have a reusable receipt-gated reader.

@@ -102,3 +102,33 @@ changed across the two receipts. No injured-to-available case had
 corroborating dated news. This records publication availability of the
 actual newer snapshot and does not backdate it.
 [Role revisions](research/sources/official/gw14-role-revisions.json)
+
+## Bournemouth–Luton, 2023/24
+
+The official structured match endpoint returned HTTP 200 for league
+code 2367698. Its completed fixture is dated March 13, 2024 with a 4–3
+score and retains league Matchweek 17. The pinned FPL fixtures.csv maps
+the same code and kickoff (fixture ID 162) to FPL GW28. Do not treat
+league matchweek and FPL Gameweek as interchangeable. The club's
+candidate abandonment article route returned CONNECT 403, so that
+request did not confirm the original decision. The completed replay
+does not supply missing original GW17 outcomes. No GW17 missing
+scores were assigned. [Official and probe evidence](research/sources/gw17-bournemouth-luton-probes.json)
+
+Pinned fixture CSV SHA-256 is
+d8521bdbb80edb5141bc17df71bf6026275f2e56fd6a6dc6041b3ae23a39ce6a
+at 7ca01d3821a68ced454cd1f2195be40ed697629b in the Vaastav archive.
+
+The official manager profile route returned HTTP 200 HTML without the
+named manager or dated appointment data in its server response. The
+structured manager candidate endpoint returned HTTP 400. The FA national
+squad alternative returned proxy CONNECT 403. These responses establish
+no dated tenure or verified international minutes. Retained weather and
+lineup context continue to be available at their real receipt times.
+[Context probes](research/sources/football-context-probes-2026-12-02.json)
+
+The GW14 source archive now has a reusable usage-label reader. It
+recovers 2,691 aligned starts/minutes labels for 675 players from checked
+GW9–12 event receipts. Each label carries its actual availability.
+The reader excludes current-round labels, cross-club mismatches and
+ambiguous starts. It does not manufacture earlier publication times.

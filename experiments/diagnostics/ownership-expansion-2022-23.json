@@ -1,0 +1,18 @@
+{
+  "classification": "Continuous ownership retrospective calendar scenario; no chips",
+  "source_revision": "7ca01d3821a68ced454cd1f2195be40ed697629b",
+  "sha256": "b78a6d0456141f9033c32fc4122931baae780ac4a4938683451b1fce7a4fdd15",
+  "calendar_sha256": [],
+  "initial": null,
+  "settled_rounds": 0,
+  "weeks": [
+    {
+      "week": 6,
+      "decision": {
+        "status": "common_stop",
+        "reason": "Prior archive has no usable mix of verified start labels"
+      }
+    }
+  ],
+  "net": {}
+}

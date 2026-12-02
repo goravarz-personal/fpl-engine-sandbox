@@ -1,0 +1,587 @@
+{
+  "classification": "Continuous ownership retrospective calendar scenario; no chips",
+  "source_revision": "7ca01d3821a68ced454cd1f2195be40ed697629b",
+  "sha256": "5bbbcba6353b4c72ad273adcc8e3aa451946a826564679788f45b1cb3325b84e",
+  "calendar_sha256": [
+    "ce696e187569ca7c45da2562811d3c38f525b58e65575531be37bebd0769ee28",
+    "d10a6db8feca6db9e44a3ba50b15168396667ea387fee9235d6b211c7f598c3b"
+  ],
+  "initial": {
+    "squad": [
+      [
+        40,
+        39
+      ],
+      [
+        129,
+        55
+      ],
+      [
+        163,
+        52
+      ],
+      [
+        218,
+        51
+      ],
+      [
+        308,
+        39
+      ],
+      [
+        347,
+        53
+      ],
+      [
+        366,
+        83
+      ],
+      [
+        433,
+        65
+      ],
+      [
+        437,
+        44
+      ],
+      [
+        447,
+        72
+      ],
+      [
+        496,
+        41
+      ],
+      [
+        504,
+        44
+      ],
+      [
+        514,
+        75
+      ],
+      [
+        560,
+        63
+      ],
+      [
+        605,
+        44
+      ]
+    ],
+    "bank": 180,
+    "free_transfers": 1
+  },
+  "settled_rounds": 1,
+  "weeks": [
+    {
+      "week": 29,
+      "covered": 623,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.928624933119315,
+          "rmse": 1.9276650731408818,
+          "mean_error": 0.0053504547886570565,
+          "high_return_top_25": 4
+        },
+        "usage_blend": {
+          "mae": 0.9272966957491552,
+          "rmse": 1.9248111415947786,
+          "mean_error": 0.004227484334394596,
+          "high_return_top_25": 3
+        },
+        "midfield_opponent": {
+          "mae": 0.9274345476919424,
+          "rmse": 1.9034650160344486,
+          "mean_error": 0.00280161922123031,
+          "high_return_top_25": 4
+        }
+      },
+      "decision": {
+        "recent_five": {
+          "net": 39,
+          "hits": 0,
+          "captain_bonus": 2,
+          "captain": 218,
+          "vice": 447,
+          "autosubs": [],
+          "incoming": [],
+          "outgoing": [],
+          "free_in": 1,
+          "free_out": 2,
+          "bank_in": 180,
+          "bank_out": 180,
+          "squad": [
+            [
+              40,
+              39
+            ],
+            [
+              129,
+              55
+            ],
+            [
+              163,
+              52
+            ],
+            [
+              218,
+              51
+            ],
+            [
+              308,
+              39
+            ],
+            [
+              347,
+              53
+            ],
+            [
+              366,
+              83
+            ],
+            [
+              433,
+              65
+            ],
+            [
+              437,
+              44
+            ],
+            [
+              447,
+              72
+            ],
+            [
+              496,
+              41
+            ],
+            [
+              504,
+              44
+            ],
+            [
+              514,
+              75
+            ],
+            [
+              560,
+              63
+            ],
+            [
+              605,
+              44
+            ]
+          ],
+          "chip": null,
+          "starters": [
+            129,
+            163,
+            218,
+            347,
+            366,
+            433,
+            437,
+            447,
+            504,
+            514,
+            560
+          ],
+          "bench": [
+            40,
+            308,
+            496,
+            605
+          ],
+          "scoring_xi": [
+            129,
+            163,
+            218,
+            347,
+            366,
+            433,
+            437,
+            447,
+            504,
+            514,
+            560
+          ],
+          "original_xi_points": 37,
+          "autosub_delta": 0,
+          "base_points_by_ownership": {
+            "opening": 37,
+            "past_acquisition": 0,
+            "new": 0
+          },
+          "acquisition_week": {
+            "40": null,
+            "129": null,
+            "163": null,
+            "218": null,
+            "308": null,
+            "347": null,
+            "366": null,
+            "433": null,
+            "437": null,
+            "447": null,
+            "496": null,
+            "504": null,
+            "514": null,
+            "560": null,
+            "605": null
+          },
+          "confirmed_blank_players": [
+            40
+          ]
+        },
+        "usage_blend": {
+          "net": 39,
+          "hits": 0,
+          "captain_bonus": 2,
+          "captain": 218,
+          "vice": 447,
+          "autosubs": [],
+          "incoming": [],
+          "outgoing": [],
+          "free_in": 1,
+          "free_out": 2,
+          "bank_in": 180,
+          "bank_out": 180,
+          "squad": [
+            [
+              40,
+              39
+            ],
+            [
+              129,
+              55
+            ],
+            [
+              163,
+              52
+            ],
+            [
+              218,
+              51
+            ],
+            [
+              308,
+              39
+            ],
+            [
+              347,
+              53
+            ],
+            [
+              366,
+              83
+            ],
+            [
+              433,
+              65
+            ],
+            [
+              437,
+              44
+            ],
+            [
+              447,
+              72
+            ],
+            [
+              496,
+              41
+            ],
+            [
+              504,
+              44
+            ],
+            [
+              514,
+              75
+            ],
+            [
+              560,
+              63
+            ],
+            [
+              605,
+              44
+            ]
+          ],
+          "chip": null,
+          "starters": [
+            129,
+            163,
+            218,
+            347,
+            366,
+            433,
+            437,
+            447,
+            504,
+            514,
+            560
+          ],
+          "bench": [
+            40,
+            308,
+            496,
+            605
+          ],
+          "scoring_xi": [
+            129,
+            163,
+            218,
+            347,
+            366,
+            433,
+            437,
+            447,
+            504,
+            514,
+            560
+          ],
+          "original_xi_points": 37,
+          "autosub_delta": 0,
+          "base_points_by_ownership": {
+            "opening": 37,
+            "past_acquisition": 0,
+            "new": 0
+          },
+          "acquisition_week": {
+            "40": null,
+            "129": null,
+            "163": null,
+            "218": null,
+            "308": null,
+            "347": null,
+            "366": null,
+            "433": null,
+            "437": null,
+            "447": null,
+            "496": null,
+            "504": null,
+            "514": null,
+            "560": null,
+            "605": null
+          },
+          "confirmed_blank_players": [
+            40
+          ]
+        },
+        "midfield_opponent": {
+          "net": 52,
+          "hits": 0,
+          "captain_bonus": 5,
+          "captain": 433,
+          "vice": 218,
+          "autosubs": [],
+          "incoming": [
+            535
+          ],
+          "outgoing": [
+            560
+          ],
+          "free_in": 1,
+          "free_out": 1,
+          "bank_in": 180,
+          "bank_out": 194,
+          "squad": [
+            [
+              40,
+              39
+            ],
+            [
+              129,
+              55
+            ],
+            [
+              163,
+              52
+            ],
+            [
+              218,
+              51
+            ],
+            [
+              308,
+              39
+            ],
+            [
+              347,
+              53
+            ],
+            [
+              366,
+              83
+            ],
+            [
+              433,
+              65
+            ],
+            [
+              437,
+              44
+            ],
+            [
+              447,
+              72
+            ],
+            [
+              496,
+              41
+            ],
+            [
+              504,
+              44
+            ],
+            [
+              514,
+              75
+            ],
+            [
+              535,
+              49
+            ],
+            [
+              605,
+              44
+            ]
+          ],
+          "chip": null,
+          "starters": [
+            129,
+            163,
+            218,
+            347,
+            366,
+            433,
+            437,
+            447,
+            504,
+            514,
+            535
+          ],
+          "bench": [
+            40,
+            308,
+            496,
+            605
+          ],
+          "scoring_xi": [
+            129,
+            163,
+            218,
+            347,
+            366,
+            433,
+            437,
+            447,
+            504,
+            514,
+            535
+          ],
+          "original_xi_points": 47,
+          "autosub_delta": 0,
+          "base_points_by_ownership": {
+            "opening": 36,
+            "past_acquisition": 0,
+            "new": 11
+          },
+          "acquisition_week": {
+            "40": null,
+            "129": null,
+            "163": null,
+            "218": null,
+            "308": null,
+            "347": null,
+            "366": null,
+            "433": null,
+            "437": null,
+            "447": null,
+            "496": null,
+            "504": null,
+            "514": null,
+            "535": 29,
+            "605": null
+          },
+          "confirmed_blank_players": [
+            40
+          ]
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [
+          "Aston Villa",
+          "Crystal Palace",
+          "Liverpool",
+          "Newcastle"
+        ],
+        "confirmed_blank_clubs": [
+          "Aston Villa",
+          "Crystal Palace",
+          "Liverpool",
+          "Newcastle"
+        ],
+        "confirmed_double_clubs": []
+      }
+    },
+    {
+      "week": 30,
+      "covered": 623,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.8822632423756019,
+          "rmse": 1.6878103721471343,
+          "mean_error": 0.0906099518459069,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.8774694474770672,
+          "rmse": 1.6696391307673017,
+          "mean_error": 0.09358148326285325,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.8754813312445332,
+          "rmse": 1.6894036875301928,
+          "mean_error": 0.06690775144348088,
+          "high_return_top_25": 4
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              40
+            ]
+          },
+          "usage_blend": {
+            "missing_owned": [
+              40
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              40
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    }
+  ],
+  "net": {
+    "recent_five": 39,
+    "usage_blend": 39,
+    "midfield_opponent": 52
+  }
+}

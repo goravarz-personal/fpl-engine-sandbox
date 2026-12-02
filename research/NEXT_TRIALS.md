@@ -23,3 +23,25 @@ squad changes, captain and vice points, 7+ return rank, and paired player
 errors. Use cumulative points only along identical continuous ownership
 policies. Do not pool net totals across retrospective samples or trial
 families. No promotion based on one origin.
+
+## Midfielder ownership candidate
+
+Reserve a distinct block only after the role-window and usage trial
+origins are fixed. The observed ownership reversal justifies a small
+diagnostic trial, conditional on four consecutive eligible deadlines,
+verified opponent schedule, starting resources, as-of archived prices
+and outcomes for both paths. Fix the same 0.85–1.15 midfield-only
+multiplier before the block, select identical initial ownership from
+Recent Five, and carry real hypothetical states without resets. Run
+both with the same rules, transfer limits and chip inventory. Abort the
+matched comparison at missing labels and record the actual lag to
+confirmation. Report retained-acquisition points, XI, bench/automatic
+substitutes, captain/vice, transfer costs, bank and free transfers.
+This entry is a reservation rule, not an executed or authorized trial.
+
+The source-only GW14 archive passes the usage input gate for 2,691
+checked labels. At the later usage-blend origin, run the same reader
+against a new guarded input receipt before generating predictions.
+Reconfirm the shared squad and earlier checked outcomes. The verified
+label adapter is in place. Integration of the live usage-blend policy
+and a locked trial configuration remain prerequisites.
