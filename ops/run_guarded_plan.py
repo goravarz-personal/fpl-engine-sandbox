@@ -1,5 +1,7 @@
 """Publish a read-only guarded forecast and sealed receipts on a persistent runner."""
 import argparse
+from contextlib import contextmanager
+import fcntl
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -20,7 +22,21 @@ def configuration_digest(config):
     return settings, sha256(json_bytes(files)).hexdigest()
 
 
+@contextmanager
+def trial_lock(destination):
+    """Serialize writers across processes sharing the persistent archive filesystem."""
+    lockfile = destination.parent / f".{destination.name}.lock"
+    with lockfile.open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def guarded_plan(config, destination, *, paired):
+    with trial_lock(destination):
+        return _guarded_plan(config, destination, paired=paired)
+
+
+def _guarded_plan(config, destination, *, paired):
     settings, digest = configuration_digest(config)
     deadline = parse_time(settings["deadline"])
     window = settings.get("capture_window_hours")

@@ -1372,3 +1372,17 @@ shrinkage's overall minutes loss to starter underprediction (-30.30
 minutes) and unused overprediction (+16.61), despite better substitute
 MAE (15.50). Predictions and decision rules were untouched. See
 research/STARTING_MINUTES.md for cohort counts and comparisons.
+
+## Persistent deployment and separate research origins
+
+From 4ebcd52, prepared the inactive self-hosted GitHub Actions example
+with durable local state, an explicit guarded forecast invocation,
+independent settlement, and a unique filesystem lock per trial.
+Four archived/synthetic runner tests cover idempotent reuse, changed
+configuration rejection, guard enforcement, interrupted capture and
+cross-process lock contention. Approval, settings, storage, egress
+and billing decisions are documented in ops/weekly-runner.md. No
+external service or schedule was activated.
+
+The new usage/opponent protocol predeclares 2024/25 GW15–19 usage and
+both 2023/24 and 2024/25 GW20–24 event opportunities before fitting.

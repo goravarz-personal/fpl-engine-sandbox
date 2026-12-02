@@ -40,3 +40,7 @@ The observed venue registry maps 40 actual fixtures across 20 clubs,
 with coordinates verified for Emirates only. The persistent runner
 wrapper stages guarded forecasts and verifies sealed outputs on reuse.
 An inactive GitHub Actions example and deployment limits are in ops.
+
+Persistent deployment has a staged self-hosted workflow, local
+write-lock test and explicit activation dependencies. Production
+activation and hosted recovery tests remain open.

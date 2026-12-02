@@ -49,3 +49,33 @@ class GuardedOpsTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "guarded"):
                     guarded_plan(config, root / "sealed", paired=True)
                 plan.assert_not_called()
+
+    def test_failed_capture_can_retry_without_publishing_partial_archive(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = root / "plan.json"
+            output = root / "result"
+            config.write_text(json.dumps({"provider": "official", "week": 16,
+                                          "deadline": "2026-12-19T11:00:00Z", "capture_window_hours": 6}))
+            with patch("ops.run_guarded_plan.plan", side_effect=RuntimeError("interrupted")) as plan:
+                for _ in range(2):
+                    with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                        guarded_plan(config, output, paired=True)
+                    self.assertFalse(output.exists())
+                self.assertEqual(plan.call_count, 2)
+
+    def test_processes_contend_for_same_trial_lock(self):
+        import subprocess
+        from ops.run_guarded_plan import trial_lock
+
+        with TemporaryDirectory() as directory:
+            destination = Path(directory) / "result"
+            code = ("import fcntl,sys; f=open(sys.argv[1], 'a'); "
+                    "fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)")
+            import sys
+            command = [sys.executable, "-c", code, str(Path(directory) / ".result.lock")]
+            with trial_lock(destination):
+                competing = subprocess.run(command, capture_output=True)
+                self.assertNotEqual(competing.returncode, 0)
+                self.assertIn(b"BlockingIOError", competing.stderr)
+            self.assertEqual(subprocess.run(command, capture_output=True).returncode, 0)
