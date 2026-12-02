@@ -71,3 +71,10 @@ owner checks. Continuous ownership attribution separates initial XI,
 retained purchases, autosubs and captain points. Verified structural
 blanks are tested separately from missing player outcomes, and checked
 usage labels have a reusable receipt-gated reader.
+
+The independently versioned stale-price calendar scenario settled all
+ten predeclared 2024/25 rounds. Bench order, appearance-aware captaincy,
+and equal-budget draft resilience have exploratory results. The strict
+2022/23 run still stops at absent start labels. Official fixture-one
+recovery mapped all 22 starters, opening a dated acquisition path.
+Independent bench and captain decision validation remains open.

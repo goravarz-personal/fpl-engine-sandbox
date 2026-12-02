@@ -1498,3 +1498,24 @@ A further stale-price carry variant is versioned separately.
 The official usage reader recovered 2,691 checked, identity-aligned
 labels for 675 players, with actual receipt times. It does not
 backdate the labels or activate an independent trial.
+
+## Long ownership, bench and captain diagnostics
+
+Following 3a6c907, the predeclared 2024/25 stale-price sensitivity
+settled GW29–38 at 409/408/464 net with 12/12/24 hit points, 31/30/57
+captain extras and 8/8/16 autosub points. Closing values, bench forecast
+and realized points, absence Brier, invariant bench reversals and
+captain pairs, and a synthetic budget stress test are recorded in
+research/INTEGRATED_COMPARISON.md. This is exploratory.
+The complete replay still depends on archive prices through blanks.
+
+Official match code 2292810 yielded 22/22 joined starters for the
+2022/23 fixture-one pilot. Next recover coverage for completed fixtures
+needed by GW6–18, record receipts with explicit publication boundaries,
+and track GW7 as a distinct calendar case. Add a predeclared replacement
+start-label version only when coverage and identity are checked. For
+bench and captain decisions, predeclare a genuinely distinct origin and
+separate fixed-lineup from budget tradeoffs under a binding budget. Keep
+the prior experiments, forecasts and independent protocols unchanged.
+
+Local verification passed 141 tests and 13 subtests. Pip check passed.

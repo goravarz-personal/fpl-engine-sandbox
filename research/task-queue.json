@@ -127,7 +127,7 @@
       "id": "R09",
       "priority": 9,
       "dependencies": [],
-      "acceptance": "Pair settlement derives both policies’ scoring from one checked, digest-verified event receipt; reruns reuse the receipts.",
+      "acceptance": "Pair settlement derives both policies\u2019 scoring from one checked, digest-verified event receipt; reruns reuse the receipts.",
       "status": "DONE",
       "evidence": [
         "tests/test_settlement.py",
@@ -815,6 +815,38 @@
       ],
       "blocker": null,
       "next": "Acquire verified appointments, injury returns, international minutes and direct event identities from distinct eligible sources."
+    },
+    {
+      "id": "E41",
+      "priority": 62,
+      "kind": "exploratory",
+      "workstream": "calendar-aware continuous ownership and bench resilience",
+      "dependencies": [
+        "E39"
+      ],
+      "acceptance": "Publish separately versioned common-round net, hits, captain, autosubs, bank, values and decision counterfactuals.",
+      "status": "DONE",
+      "evidence": [
+        "experiments/diagnostics/ownership-expansion-2024-25-stale-price.json",
+        "experiments/diagnostics/bench-resilience-2024-25.json",
+        "experiments/diagnostics/ownership-value-2024-25.json"
+      ],
+      "blocker": null,
+      "next": "Predeclare a distinct matched origin for bench and captain effects and a binding-budget stress test."
+    },
+    {
+      "id": "E42",
+      "priority": 63,
+      "kind": "acquisition",
+      "workstream": "historical 2022/23 official lineup recovery",
+      "dependencies": [],
+      "acceptance": "Bind fixture codes and 22 FPL identities for each retained fixture, recording HTTP result, receipt and digest. Report incomplete coverage.",
+      "status": "READY",
+      "evidence": [
+        "research/sources/official/2022-lineup-coverage-pilot.json"
+      ],
+      "blocker": null,
+      "next": "Use a rate-limited official lineup acquisition with cache and map checked manager IDs and formations alongside starting labels."
     }
   ]
 }

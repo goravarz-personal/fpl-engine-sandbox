@@ -1,0 +1,236 @@
+{
+  "classification": "Archive price scenario, currency in tenths of a million pounds",
+  "initial_total": 1000,
+  "weeks": [
+    {
+      "week": 29,
+      "values": {
+        "recent_five": {
+          "bank": 180,
+          "market_with_bank": 1000,
+          "liquidation_with_bank": 1000,
+          "bench_price": 163
+        },
+        "usage_blend": {
+          "bank": 180,
+          "market_with_bank": 1000,
+          "liquidation_with_bank": 1000,
+          "bench_price": 163
+        },
+        "midfield_opponent": {
+          "bank": 194,
+          "market_with_bank": 1000,
+          "liquidation_with_bank": 1000,
+          "bench_price": 163
+        }
+      }
+    },
+    {
+      "week": 30,
+      "values": {
+        "recent_five": {
+          "bank": 80,
+          "market_with_bank": 1005,
+          "liquidation_with_bank": 1001,
+          "bench_price": 192
+        },
+        "usage_blend": {
+          "bank": 80,
+          "market_with_bank": 1005,
+          "liquidation_with_bank": 1001,
+          "bench_price": 192
+        },
+        "midfield_opponent": {
+          "bank": 100,
+          "market_with_bank": 1005,
+          "liquidation_with_bank": 1001,
+          "bench_price": 192
+        }
+      }
+    },
+    {
+      "week": 31,
+      "values": {
+        "recent_five": {
+          "bank": 75,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 1000,
+          "bench_price": 191
+        },
+        "usage_blend": {
+          "bank": 75,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 1000,
+          "bench_price": 191
+        },
+        "midfield_opponent": {
+          "bank": 101,
+          "market_with_bank": 1006,
+          "liquidation_with_bank": 1000,
+          "bench_price": 170
+        }
+      }
+    },
+    {
+      "week": 32,
+      "values": {
+        "recent_five": {
+          "bank": 89,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 999,
+          "bench_price": 169
+        },
+        "usage_blend": {
+          "bank": 89,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 999,
+          "bench_price": 169
+        },
+        "midfield_opponent": {
+          "bank": 111,
+          "market_with_bank": 1006,
+          "liquidation_with_bank": 1000,
+          "bench_price": 169
+        }
+      }
+    },
+    {
+      "week": 33,
+      "values": {
+        "recent_five": {
+          "bank": 105,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 1000,
+          "bench_price": 168
+        },
+        "usage_blend": {
+          "bank": 105,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 1000,
+          "bench_price": 168
+        },
+        "midfield_opponent": {
+          "bank": 101,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 1000,
+          "bench_price": 168
+        }
+      }
+    },
+    {
+      "week": 34,
+      "values": {
+        "recent_five": {
+          "bank": 111,
+          "market_with_bank": 1004,
+          "liquidation_with_bank": 999,
+          "bench_price": 167
+        },
+        "usage_blend": {
+          "bank": 119,
+          "market_with_bank": 1004,
+          "liquidation_with_bank": 999,
+          "bench_price": 167
+        },
+        "midfield_opponent": {
+          "bank": 109,
+          "market_with_bank": 1005,
+          "liquidation_with_bank": 1000,
+          "bench_price": 167
+        }
+      }
+    },
+    {
+      "week": 35,
+      "values": {
+        "recent_five": {
+          "bank": 137,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 999,
+          "bench_price": 167
+        },
+        "usage_blend": {
+          "bank": 136,
+          "market_with_bank": 1006,
+          "liquidation_with_bank": 999,
+          "bench_price": 167
+        },
+        "midfield_opponent": {
+          "bank": 126,
+          "market_with_bank": 1008,
+          "liquidation_with_bank": 1001,
+          "bench_price": 167
+        }
+      }
+    },
+    {
+      "week": 36,
+      "values": {
+        "recent_five": {
+          "bank": 126,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 999,
+          "bench_price": 167
+        },
+        "usage_blend": {
+          "bank": 125,
+          "market_with_bank": 1006,
+          "liquidation_with_bank": 999,
+          "bench_price": 167
+        },
+        "midfield_opponent": {
+          "bank": 195,
+          "market_with_bank": 1007,
+          "liquidation_with_bank": 1001,
+          "bench_price": 167
+        }
+      }
+    },
+    {
+      "week": 37,
+      "values": {
+        "recent_five": {
+          "bank": 194,
+          "market_with_bank": 1011,
+          "liquidation_with_bank": 1001,
+          "bench_price": 177
+        },
+        "usage_blend": {
+          "bank": 193,
+          "market_with_bank": 1010,
+          "liquidation_with_bank": 1000,
+          "bench_price": 177
+        },
+        "midfield_opponent": {
+          "bank": 158,
+          "market_with_bank": 1008,
+          "liquidation_with_bank": 1002,
+          "bench_price": 174
+        }
+      }
+    },
+    {
+      "week": 38,
+      "values": {
+        "recent_five": {
+          "bank": 201,
+          "market_with_bank": 1011,
+          "liquidation_with_bank": 1001,
+          "bench_price": 177
+        },
+        "usage_blend": {
+          "bank": 200,
+          "market_with_bank": 1010,
+          "liquidation_with_bank": 1000,
+          "bench_price": 177
+        },
+        "midfield_opponent": {
+          "bank": 157,
+          "market_with_bank": 1008,
+          "liquidation_with_bank": 1001,
+          "bench_price": 174
+        }
+      }
+    }
+  ]
+}

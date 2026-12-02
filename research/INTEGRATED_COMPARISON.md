@@ -108,3 +108,61 @@ These states and dynamic squads differ from the weekly reset.
 The [attribution ledger](../experiments/diagnostics/ownership-attribution-2023-24.json)
 records score components, acquisition week, starters, bench, vice,
 autosubs and bank. The fixed model stays unchanged.
+
+### Longer continuous ownership and bench resilience
+
+The separately predeclared stale-price variant settled 2024/25 GW29–38
+from identical £100m draft resources and season transfer rules. It carries
+a prior observed price only across a confirmed blank. Settled points use
+final official FPL assignments from the pinned archive. Historical price
+and fixture publication at the deadline remain unverified. Chips were
+disabled equally across policies.
+
+| Policy | Net points | Hit points | Captain extras | Autosub points | Closing market plus bank | Closing liquidation plus bank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Recent Five | 409 | 12 | 31 | 8 | £101.1m | £100.1m |
+| Usage blend | 408 | 12 | 30 | 8 | £101.0m | £100.0m |
+| Midfielder opponent | 464 | 24 | 57 | 16 | £100.8m | £100.1m |
+
+All finished with one free transfer. Bench cost at GW38 was £17.7m,
+£17.7m and £17.4m. The strict experiment stopped before GW29; the
+calendar-only variant settled GW29 and stopped at missing price evidence
+in GW30. Report the 10-round result only as a stale-price retrospective
+scenario.
+
+Across the ten rounds, total projected bench points were 20.6/20.0/17.6
+and realized raw bench points were 23/23/21 in policy order. Midfielder
+had six starter absences versus four in each other policy. Reversing
+bench order changed zero settled points in all three policies. The
+appearance-aware captain/vice rule changed zero pairs. Trailing-five
+selected-starter appearance Brier was .0276/.0276/.0407, worsening to
+.0419/.0419/.0523 under symmetric Beta(1,1) shrinkage. Confirmed blanks
+are excluded from this Brier. These comparisons give no evidence of
+systematically stronger benches or useful appearance shrinkage in this
+window. The captain extras explain 26 of the 55-point midfielder-policy gain
+over Recent Five, and autosubs a further eight. Prospective decision
+effects remain unknown.
+
+In the 400-draw shared GW14 synthetic budget stress test, rewarding all
+15 selected players instead of the XI raised bench spending from £17.5m
+to £20.1m, with projected XI points of 81.5 in both drafts and bank
+falling from £18.6m to £15.6m. Simulated net points with no chip changed
+from 89.98 to 90.23. The test uses archived empirical draws and two
+draft objectives; its spare budget and fixed XI projections do not
+identify a tight-budget starting-XI opportunity cost.
+
+See the three matching files under `experiments/diagnostics` and run:
+
+```sh
+PYTHONPATH=. python research/tools/bench_resilience.py ARCHIVE_CSV \
+  experiments/diagnostics/ownership-expansion-2024-25-stale-price.json \
+  --calendar-files FIXTURES_CSV TEAMS_CSV
+```
+
+For 2022/23, the archived starts column is unusable before GW16. The
+official lineup endpoint returned a full 22-player fixture-one lineup
+with all player identities joined to FPL codes. The December 2026 receipt
+supports a present-day recovery pilot. It cannot timestamp the information
+at a 2022 prediction origin. A predeclared replay also requires explicit
+GW7 calendar handling and verified settlement outcomes for each retained
+player. Recent Five remains the provisional champion.

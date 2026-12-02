@@ -132,3 +132,15 @@ recovers 2,691 aligned starts/minutes labels for 675 players from checked
 GW9–12 event receipts. Each label carries its actual availability.
 The reader excludes current-round labels, cross-club mismatches and
 ambiguous starts. It does not manufacture earlier publication times.
+
+### Historical 2022/23 start-label recovery pilot
+
+The Premier League structured provider returned HTTP 200 for
+`https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292810/lineups`.
+Pinned season fixtures map the provider match code to FPL fixture 1.
+All 22 starting player codes joined to the pinned FPL player table. The
+source receipt and all three content digests are recorded in
+`research/sources/official/2022-lineup-coverage-pilot.json`. This is evidence
+of endpoint access and identity coverage for one fixture. Confirm terms
+for retention and downstream redistribution before broader release. Whole
+window coverage and contemporaneous publication timestamps remain unknown.
