@@ -1637,3 +1637,17 @@ failed at the original window guard with no recommendation. All 149
 local tests passed. The offline two-writer evidence rehearsal again
 rejected a stale publication and restored the accepted bytes.
 Owner setup is documented in ops/DEPLOYMENT_DECISION.md.
+
+119c5f3 passed hosted runs 46910593250 and 46910612992. Separately
+prepared the prospective midfielder input and planning components.
+They require all three earlier reserved origins, a consecutive
+four-round block and matching official price and calendar receipts.
+The two policies share a £100m Recent Five opening draft with one
+free transfer, then plan from independent purchase basis, bank
+and free-transfer state. Tests use synthetic fixtures only. Trial
+registration, trusted provenance for opponent-rate inputs, complete
+chain sealing and the future official receipts are still required.
+No forecast or future trial manifest was created. September 2022
+GW7 archive probes provided no new transfer rule evidence. Keep
+the incomplete replay and record exact source failures in
+DATA_ACQUISITION.md.

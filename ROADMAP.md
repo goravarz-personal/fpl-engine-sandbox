@@ -113,3 +113,8 @@ Original GW15 execution now uses the pinned 661eaa9 source and
 configuration. Offline protected-evidence acceptance passed.
 Manual hosted acceptance still requires the owner's sandbox,
 scoped publisher and explicit budget approval.
+
+The separate midfielder trial now has tested admission, paired
+projection and free-only state planning components. Its registration,
+trusted opponent-rate evidence and independently sealed four-deadline
+execution remain pending after the earlier reserved trials.

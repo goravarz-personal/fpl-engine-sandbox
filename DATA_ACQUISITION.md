@@ -202,3 +202,12 @@ The concurrently captured official player availability was still
 for next-event GW14. The morning-to-afternoon comparison covered
 675 same-club records with no status or known set-piece rank changes.
 No injury return or GW15 availability was inferred.
+
+The next GW7 inquiry used the archive CDX for the official FPL help
+root and dated Premier League news wildcard. Both requests returned
+upstream connection timeouts, as did the September 2022 Scout archive
+query. The live Scout domain and the two official club announcement
+candidates for Chelsea and Brighton returned proxy CONNECT 403.
+These access failures establish no rule or appointment facts. The
+specific GW7 free-transfer treatment remains open and the replay
+still ends at GW7. Current-season rules were excluded.
