@@ -1624,3 +1624,16 @@ Next separate early weather receipt from the eligible near-deadline
 capture and await the explicit owner hosted acceptance. Manager
 appointment dates, injury and international duty chronology,
 and genuine contemporary direct-duel evidence are still unverified.
+
+## Locked GW15 execution and manual acceptance
+
+From 661eaa9, the hosted and manual launchers now restore the exact
+reviewed forecast source, configuration, official rules, Python and
+dependency pins from that Git revision. The subprocess is isolated
+from the current checkout. Retained forecasts must match the pinned
+configuration seal, model revision and origin. The original files,
+deadline and six-hour guard were preserved. A real early invocation
+failed at the original window guard with no recommendation. All 149
+local tests passed. The offline two-writer evidence rehearsal again
+rejected a stale publication and restored the accepted bytes.
+Owner setup is documented in ops/DEPLOYMENT_DECISION.md.

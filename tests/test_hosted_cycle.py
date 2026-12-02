@@ -62,7 +62,7 @@ class HostedCycleTests(unittest.TestCase):
             ledger.mkdir()
             with patch("ops.hosted_cycle.capture_next_inputs", return_value={"status": "outside_window"}), \
                  patch("ops.hosted_cycle.settle_archives", return_value={"archives": {}, "errors": 0}) as settle, \
-                 patch("ops.hosted_cycle.datetime") as clock, patch("ops.hosted_cycle.guarded_plan") as plan:
+                 patch("ops.hosted_cycle.datetime") as clock, patch("ops.hosted_cycle.run_locked") as plan:
                 clock.now.return_value = datetime(2026, 12, 13, tzinfo=timezone.utc)
                 result = run(ledger, staging, trial="gw15")
                 self.assertIn({"trial": "gw15", "status": "missed_window"}, result["capture_and_plan"])

@@ -264,3 +264,51 @@ No workflow was activated.
   minutes, the billing budget and alerts, and the chosen retention.
 - Give separate explicit approval for production activation, schedule
   and evidence credentials. Existing schedules remain inactive.
+
+## Minimal manual acceptance setup
+
+1. On the reviewed checkout, run the following offline checks. They
+   require the repository history and its pinned Python environment.
+
+   ```sh
+   python -m unittest discover -s tests -v
+   bash ops/test-evidence-ref.sh
+   ```
+
+2. For hosted acceptance, the owner approves a manual-only sandbox on
+   its default branch and an evidence repository and branch. Preserve
+   the Git object `661eaa9e5f5a5f412a868a6b78c7b9e3cd553ea7` in the
+   sandbox history. Copy the staged workflow into `.github/workflows/`
+   there with the entire `schedule` block removed. Keep the existing
+   draft PR and production repository unmerged and inactive.
+3. Protect the evidence branch against deletions and non-fast-forward
+   pushes. Configure the sandbox environment
+   `fpl-evidence-publication` with required reviewers and its default
+   branch restriction. Set `FPL_EVIDENCE_REPOSITORY` and
+   `FPL_EVIDENCE_BRANCH` to the approved destination. Give
+   `FPL_EVIDENCE_TOKEN` Contents write for that one evidence repository.
+   Leave `FPL_APPROVED_TRIAL` unset. Use only public evidence and
+   read-only default workflow permissions.
+4. Check allowed retention of 90 days for evidence artifacts and 30
+   days for convenience reports. Check included Actions minutes, a
+   billing cap and alerts before dispatch. Run the manual workflow with
+   empty trial and fixture inputs. In a separate authorized archived
+   acceptance, verify append-only publication, recorded receipt timing
+   and ZIP digest, an idempotent retry, a rejected conflicting write
+   and recovery from the protected ledger. Retain run IDs and timing.
+5. Approve production separately. Only an explicit approval can
+   enable scheduling, production evidence writes or a guarded trial.
+
+The original GW15 forecast can also be run manually from the reviewed
+branch, inside the existing six-hour window, with pinned dependencies:
+
+```sh
+mkdir -p artifacts/protocol-gw15
+PYTHONPATH=. python ops/gw15_locked.py artifacts/protocol-gw15/sealed
+```
+
+This launcher restores the original protocol, season rules, model
+source and guard from the pinned Git object. Its seal binds the
+configuration and both variants. Independently retain the sealed
+archive digest before the unchanged deadline. Subsequent trial
+research cannot participate in that subprocess.

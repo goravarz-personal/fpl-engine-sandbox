@@ -108,3 +108,8 @@ prospective outcomes remain open.
 Early GW15 source-only weather coverage is 10/10 with tested fixture
 identities, ground coordinates and receipt times. Shorter lead
 capture and independent decision evaluation remain open.
+
+Original GW15 execution now uses the pinned 661eaa9 source and
+configuration. Offline protected-evidence acceptance passed.
+Manual hosted acceptance still requires the owner's sandbox,
+scoped publisher and explicit budget approval.
