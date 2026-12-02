@@ -1719,3 +1719,24 @@ billed Ubuntu minutes. The original GW15 files, frozen archives,
 trial order and draft PR were preserved. The run IDs, artifact
 timestamps, digests and append-only ledger chain are in
 ops/HOSTED_ACCEPTANCE_REPORT.md. All 164 local tests passed.
+
+## Locked GW15 manual readiness
+
+From 2e5aad9, prepared a dedicated inactive workflow and owner
+runbook. The wrapper checks the exact unchanged UTC window, seals
+and official receipt origins. Existing ledger evidence counts as
+retained only after independent provider recovery. Successful
+anchoring also uploads the verified packet for a recovery append
+if the first ledger write fails. Unchanged official deadline and
+next-event agreement remain mandatory. No sandbox workflow was
+installed or dispatched, and acceptance was not rerun.
+
+The isolated rehearsal loads 661eaa9 from Git and runs its exact
+plan with archive-backed input, a reduced player pool and a
+synthetic clock. The synthetic records are temporary and have
+no independent prospective claim. An earlier full-pool rehearsal
+exceeded its 100-second test cap. The actual previous sandbox
+acceptance ledger was separately cloned, bundled and restored
+without an Actions artifact download. Its a1dd65f bundle SHA-256
+was 5b7f07516a4fbc081ec9635a1525302cbd42f8b940ee83cb63efec9f0e1ff241.
+The future GW15 bundle belongs on owner-controlled independent storage.

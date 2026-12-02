@@ -128,3 +128,9 @@ The future midfielder ownership block now has tested opponent source
 gates, registration and independently anchored state continuity.
 No future trial was registered or executed. The strict GW7 stop
 remains without contemporary transfer-rule evidence.
+
+Locked GW15 has a staged manual-only workflow, an archive-based
+execution rehearsal and a tested artifact-independent backup path.
+Owner authorization for workflow installation and dispatch, an
+unchanged official origin, and owner-held backup storage remain
+required before a prospective result can be claimed.
