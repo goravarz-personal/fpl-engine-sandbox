@@ -493,6 +493,39 @@
       ],
       "blocker": null,
       "next": "Verify actual settled outcomes when the official feed marks the events checked."
+    },
+    {
+      "id": "E22",
+      "priority": 43,
+      "kind": "engineering",
+      "workstream": "starting lineup labels",
+      "dependencies": [
+        "E15"
+      ],
+      "acceptance": "Exercise the guarded read-only path against retained fixtures.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_event_training.py",
+        "experiments/diagnostics/official-single-fixture-targets.json"
+      ],
+      "blocker": null,
+      "next": "Fit and evaluate starts on eligible checked exports once enough independent origins exist."
+    },
+    {
+      "id": "E23",
+      "priority": 44,
+      "kind": "engineering",
+      "workstream": "prospective decision attribution",
+      "dependencies": [
+        "E21"
+      ],
+      "acceptance": "Exercise the guarded read-only path against retained fixtures.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_settlement.py"
+      ],
+      "blocker": null,
+      "next": "Use classifications from the shared official settlement when outcomes are checked."
     }
   ]
 }

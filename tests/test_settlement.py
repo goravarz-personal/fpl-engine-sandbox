@@ -162,3 +162,16 @@ class SettlementBatchTests(unittest.TestCase):
             self.assertEqual(result["errors"], 1)
             self.assertEqual({key: item["status"] for key, item in result["archives"].items()},
                              {"a-broken": "error", "b-single": "pending", "c-pair": "settled"})
+
+    def test_pair_classifies_identical_actions_separately_from_shared_state(self):
+        from fpl_engine.settlement import paired_decisions
+
+        archive = Path(__file__).resolve().parents[1] / "experiments/prospective/2026-27-gw13-matched-prior3"
+        candidate, benchmark = (json.loads((archive / f"{name}.json").read_bytes())
+                                for name in ("recommendation", "benchmark"))
+        self.assertEqual(paired_decisions(candidate, benchmark),
+                         {"changed": [], "identical": True, "shared_starting_state": True})
+        self.assertEqual(paired_decisions(candidate, benchmark | {"initial_state_sha256": "different"}),
+                         {"changed": [], "identical": True, "shared_starting_state": False})
+        self.assertEqual(paired_decisions(candidate, benchmark | {"captain": benchmark["vice"]})["changed"],
+                         ["captain"])

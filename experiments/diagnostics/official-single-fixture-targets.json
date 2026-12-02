@@ -9,7 +9,8 @@
       "clean_sheets": 601,
       "defensive_contribution": 637,
       "goals_scored": 651,
-      "saves": 663
+      "saves": 663,
+      "starts": 670
     }
   },
   "raw_event_10": {
@@ -21,7 +22,8 @@
       "clean_sheets": 620,
       "defensive_contribution": 632,
       "goals_scored": 645,
-      "saves": 659
+      "saves": 659,
+      "starts": 672
     }
   },
   "raw_event_11": {
@@ -33,7 +35,8 @@
       "clean_sheets": 605,
       "defensive_contribution": 640,
       "goals_scored": 648,
-      "saves": 661
+      "saves": 661,
+      "starts": 674
     }
   },
   "raw_event_12": {
@@ -45,7 +48,8 @@
       "clean_sheets": 632,
       "defensive_contribution": 636,
       "goals_scored": 648,
-      "saves": 664
+      "saves": 664,
+      "starts": 675
     }
   }
 }

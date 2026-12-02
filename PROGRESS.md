@@ -1283,3 +1283,19 @@ malformed archive is reported without suppressing other outcomes, and
 the CLI signals errors through its exit status. A live read-only smoke
 run discovered all three forecasts and reported three pending, zero
 errors. No forecast or protocol was modified.
+
+## Starting labels and paired decisions
+
+Resumed at `16f0770`. E22 adds official start labels to the event training
+export. Auditing GW9–12 receipts recovered 2,691 explicit labels from
+single-fixture totals. Double-Gameweek totals remain unallocated, and a
+reported nonstart is distinct from missing data. Reproduce with
+`PYTHONPATH=. python research/tools/audit_event_recovery.py`.
+
+E23 records frozen decision differences and shared-state status
+separately from points and player errors. The prior-three GW13 pair
+is identical on all audited decisions and binds the same initial
+state. Real batch settlement reports three pending, zero errors.
+No prospective outcomes were used. Remaining triggers are checked
+GW13/GW14 outcomes, the guarded GW15 and post-GW15 windows, and
+independently timestamped historical and context receipts.

@@ -65,7 +65,7 @@ def event_row(snapshot, outcome: Observation, *, context: FootballContext | None
 
 
 SCORING_TARGETS = ("goals_scored", "assists", "clean_sheets", "saves", "bonus",
-                   "defensive_contribution", "minutes", "appeared", "fpl_points")
+                   "defensive_contribution", "minutes", "starts", "appeared", "fpl_points")
 
 
 def fixture_event_values(element, explanation, *, single_club_fixture):

@@ -179,3 +179,19 @@ class EventTargetCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "disagrees"):
             fixture_event_values(element | {"stats": {"minutes": 89}}, explanation,
                                  single_club_fixture=True)
+
+    def test_reported_starts_distinguish_nonstarter_and_unattributable_double(self):
+        from fpl_engine.event_training import fixture_event_values, target_coverage
+
+        first = {"fixture": 1, "stats": [{"identifier": "minutes", "value": 20}]}
+        second = {"fixture": 2, "stats": [{"identifier": "minutes", "value": 70}]}
+        starter = {"stats": {"starts": 1}, "explain": [second]}
+        substitute = {"stats": {"starts": 0}, "explain": [first]}
+        double = {"stats": {"starts": 1}, "explain": [first, second]}
+        values = [
+            fixture_event_values(starter, second, single_club_fixture=True),
+            fixture_event_values(substitute, first, single_club_fixture=True),
+            fixture_event_values(double, first, single_club_fixture=False),
+        ]
+        report = target_coverage([{"position": "DEF", "targets": row} for row in values])
+        self.assertEqual(report["DEF"]["targets"]["starts"], {"observed": 2, "zero": 1, "missing": 1})

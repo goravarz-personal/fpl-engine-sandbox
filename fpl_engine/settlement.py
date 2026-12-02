@@ -161,6 +161,19 @@ def matched_player_calibration(candidate, baseline, labels):
     }
 
 
+def paired_decisions(candidate, benchmark):
+    """Describe differences visible in the original frozen decisions."""
+    keys = ("incoming", "outgoing", "starters", "bench", "captain", "vice", "chip", "hit_points")
+    changed = [
+        key for key in keys
+        if (set(candidate[key]) != set(benchmark[key]) if key in {"incoming", "outgoing", "starters"}
+            else candidate[key] != benchmark[key])
+    ]
+    return {"changed": changed, "identical": not changed,
+            "shared_starting_state": bool(candidate.get("initial_state_sha256"))
+            and candidate.get("initial_state_sha256") == benchmark.get("initial_state_sha256")}
+
+
 def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
     """Audit paired policies only when their frozen inputs and event receipts match."""
     evidence = json.loads((artifact / "evidence.json").read_bytes())
@@ -185,6 +198,7 @@ def settle_pair(artifact: Path, output: Path, attempts: int = 3) -> dict:
         raise ValueError("Policy comparison requires identical finalized event receipts")
     result = {
         "status": "settled", "recommendation": candidate, "benchmark": benchmark,
+        "decisions": paired_decisions(forecast, baseline),
         "net_points_delta": candidate["report"]["net_points"] - benchmark["report"]["net_points"],
     }
     if "gross_points" in candidate["report"] and "gross_points" in benchmark["report"]:
