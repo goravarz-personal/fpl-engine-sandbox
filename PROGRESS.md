@@ -1753,3 +1753,11 @@ and cannot certify a prospective forecast. The hosted run is
 all previous frozen archives, protocols, and the original
 launcher. The owner still needs to retain an independently
 controlled evidence copy and authorize any live dispatch.
+
+The full-pool hosted GW14 synthetic rehearsal 46937420054 passed
+with all 675 archived players. Job time was 158 seconds, including
+120.319877 seconds planning and freeze and 0.064095 seconds sealing.
+The shadow evidence and attestation were recovered offline from
+ledger a0bd73e in a standalone bundle. No prospective run was
+dispatched. See ops/GW15_FULL_POOL_REPORT.md for measured phases,
+solver observations and the remaining owner approvals.
