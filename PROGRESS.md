@@ -1406,3 +1406,13 @@ receipt-backed GW13 injury evidence follow-up found eight status
 changes but no injured-to-available transition. The returning-injured
 regime lacks the timed coverage needed for evaluation. The deployment
 guide records measured artifact sizes and the scope of the estimate.
+
+## Hosted deployment decision and new incremental hypotheses
+
+From aa18e83, documented two concrete paths, recommending hosted
+Actions with a protected evidence ref at the measured volume and
+persistent Linux where precision scheduling is required. Direct
+GitHub/AWS/Cloudflare documentation probes returned CONNECT 403.
+Provider entitlements and billing require confirmation before activation.
+Predeclared 2023/24 GW13–17 with fixed usage blend and midfield-only
+opponent arm before running either experiment.
