@@ -104,3 +104,7 @@ price coverage after one Gameweek. A separately preregistered two-round
 verified-price sensitivity settles both deadlines. Historical fixture
 availability, a longer supported continuous path, and independent
 prospective outcomes remain open.
+
+Early GW15 source-only weather coverage is 10/10 with tested fixture
+identities, ground coordinates and receipt times. Shorter lead
+capture and independent decision evaluation remain open.

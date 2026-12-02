@@ -190,3 +190,15 @@ returned no records for this period. The admitted price reader
 checks archive bytes, source URL, original CDX digest, identity,
 next event and deadline. Exact prices at the observed capture time
 do not establish subsequent price availability or fixture revisions.
+
+All ten GW15 fixtures have a separate early source-only weather
+bundle. Official FPL fixture codes and kickoff times match the
+official league ground assignments. The existing venue receipt
+registry binds coordinates, and hourly Open-Meteo responses have
+predeadline receipt times with issue time unknown. The captures
+were made on December 2 at 14:54–14:55 UTC, about ten days before
+the GW15 deadline. Refresh near the deadline for shorter lead time.
+The concurrently captured official player availability was still
+for next-event GW14. The morning-to-afternoon comparison covered
+675 same-club records with no status or known set-piece rank changes.
+No injury return or GW15 availability was inferred.

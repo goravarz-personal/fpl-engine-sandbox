@@ -1612,3 +1612,15 @@ recover contemporaneous official fixture evidence; extend verified
 price coverage only under a distinct predeclaration. Independent
 midfielder decision validation needs a future guarded four-origin
 block after the prior locked trials and a frozen trial manifest.
+
+Checkpoint eac1818 passed both hosted workflows, 46907919131 and
+46907930388. The source-only GW15 weather batch then retained
+official assignments and predeadline weather receipts for all ten
+fixtures, tested against the exact zipped bytes and coordinate
+registry. It did not run forecasting or change the guard. The
+paired GW14 official role records showed no status or set-piece
+rank changes. The afternoon availability still belongs to GW14.
+Next separate early weather receipt from the eligible near-deadline
+capture and await the explicit owner hosted acceptance. Manager
+appointment dates, injury and international duty chronology,
+and genuine contemporary direct-duel evidence are still unverified.
