@@ -180,3 +180,11 @@ that counterfactual. Appearance-aware captain and vice choice did
 not change any pair. The ten-round replay showed the opposite
 ordering of projected bench strength, so the bench finding depends
 on the sample and the realized absence pattern.
+
+The repaired, separately predeclared 2022/23 sensitivity verified 1,914
+starts against positive-minute FPL records and settled GW6 at 39 net
+each under all three policies. All earned nine captain extras and one
+autosub point and paid zero hits. The common replay stops at GW7's
+league-wide blank pending documented transfer-state treatment. The
+original unmodified archive still stops at GW6. See
+`experiments/diagnostics/ownership-expansion-2022-23-recovered-gw6.json`.

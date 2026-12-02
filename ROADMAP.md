@@ -84,3 +84,8 @@ The 2022/23 lineup collector now reaches all 50 GW1–5 fixtures with
 context. Current receipts are suitable for archive recovery research.
 Long-ownership replay still requires the whole window and a supported
 transfer/deadline rule for the league-wide GW7 blank.
+
+The predeclared 2022/23 recovered-start variant settled GW6 at 39
+net per policy and preserved the GW7 stop. Official fixture assignments
+establish the league-wide blank. Historical deadline and transfer
+treatment remain necessary to simulate the continuous state past it.

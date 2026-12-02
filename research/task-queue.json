@@ -843,10 +843,12 @@
       "acceptance": "Bind fixture codes and 22 FPL identities for each retained fixture, recording HTTP result, receipt and digest. Report incomplete coverage.",
       "status": "READY",
       "evidence": [
-        "research/sources/official/2022-lineup-coverage-pilot.json"
+        "research/sources/official/2022-lineup-coverage-pilot.json",
+        "research/sources/official/2022-23-lineups-gw1-10.json",
+        "experiments/diagnostics/ownership-expansion-2022-23-recovered-gw6.json"
       ],
       "blocker": null,
-      "next": "Use a rate-limited official lineup acquisition with cache and map checked manager IDs and formations alongside starting labels."
+      "next": "Acquire official lineups through GW18 in bounded batches. Find independent evidence of the league-wide GW7 deadline and FPL free-transfer treatment before crossing the blank."
     }
   ]
 }

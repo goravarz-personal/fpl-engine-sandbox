@@ -1539,3 +1539,15 @@ batch covered all 87 finalized GW1–10 fixtures with both clubs and all
 starter identities joined. A fail-closed overlay and predeclared GW6
 recovery protocol now stage a separate replay. GW7 remains the next
 calendar and transfer-rule dependency after the recovered GW6 test.
+
+Checkpoint a8576ca predeclared the repaired scenario. The recovered
+archive bound 1,914 starts across 87 fixtures to positive-minute FPL
+rows. The replay settled GW6 at 39 net for each policy, with no hits,
+nine captain extras and one autosub point each. Free transfers ended
+at 2/1/2 and banks £3.1m/£2.5m/£3.1m. It then stopped at the league-wide
+GW7 blank where the player archive has no records. Preserve the stop,
+verify historical transfer accrual and the deadline, and recover dated
+official lineup receipts for the remaining coverage through GW18.
+The recovered bench/captain sample also shows that reversing the
+original midfielder bench costs three points, and all captain pairs
+remain unchanged. Full suite passed 144 tests and 13 subtests.
