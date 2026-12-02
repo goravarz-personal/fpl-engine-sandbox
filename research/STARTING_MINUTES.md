@@ -116,3 +116,19 @@ The regime prior partly repaired pooling, and still trailed trailing
 three on minutes MAE. A three-point lead on four observed paired
 rounds and fewer top-25 hits do not justify promotion.
 [Full results](../experiments/diagnostics/usage-regimes-2024-25.json)
+
+## Checked official labels and historical recovery
+
+The GW14 source-only ZIP provides 2,691 checked player–fixture usage
+labels for 675 player IDs. The loader verifies archive digests, FPL
+fixture event IDs, receipt deadlines, plausible minutes and unique
+player–fixture identities. Per-week coverage was 670, 672, 674 and 675.
+Receipts collected prior to GW14 prove availability at that origin
+and can be used at later eligible origins with stable identity. They
+cannot support an earlier freeze. The retained four rounds are too
+limited to isolate manager effects from club and player effects.
+Historical manager IDs and lineup shapes can be collected fixture by
+fixture through the separate recovery tool. A match lineup shows an
+observed match-level manager assignment and starting shape. It gives
+no dated appointment, direct duel or evidence of a causal rotation
+effect by itself.

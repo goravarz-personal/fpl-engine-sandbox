@@ -1519,3 +1519,17 @@ separate fixed-lineup from budget tradeoffs under a binding budget. Keep
 the prior experiments, forecasts and independent protocols unchanged.
 
 Local verification passed 141 tests and 13 subtests. Pip check passed.
+
+## Cached official lineup expansion
+
+From f1b89d9, expanded the 2022/23 pilot to all 50 GW1–5 fixtures.
+All returned HTTP 200, matched both FPL team codes and produced 1,100
+joined starter IDs. Observed 100 team-level manager assignments and
+formation shapes. The deadline for a historical appearance model is
+not proved by present-day recovery receipts. The validated final
+calendar has 20 blank clubs at GW7, six at GW8 and two at GW12.
+The pinned GW7 player CSV contains a header only. Recover GW6 onward
+with the cached command, verify an official GW7 deadline and free
+transfer treatment, then predeclare any replay using recovered labels.
+The strict original 2022/23 result remains at its GW6 stop. Local
+verification passed 143 tests and 13 subtests, and pip check passed.

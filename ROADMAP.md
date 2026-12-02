@@ -78,3 +78,9 @@ and equal-budget draft resilience have exploratory results. The strict
 2022/23 run still stops at absent start labels. Official fixture-one
 recovery mapped all 22 starters, opening a dated acquisition path.
 Independent bench and captain decision validation remains open.
+
+The 2022/23 lineup collector now reaches all 50 GW1–5 fixtures with
+1,100 joined starting identities and observed manager and formation
+context. Current receipts are suitable for archive recovery research.
+Long-ownership replay still requires the whole window and a supported
+transfer/deadline rule for the league-wide GW7 blank.

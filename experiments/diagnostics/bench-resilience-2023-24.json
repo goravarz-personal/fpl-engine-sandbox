@@ -1,0 +1,164 @@
+{
+  "recent_five": [
+    {
+      "week": 13,
+      "net": 37,
+      "forecast_bench_points": 4.4,
+      "realized_bench_points": 6,
+      "starter_absences": 0,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.0036363636363636346,
+      "absence_brier_shrunk": 0.025974025974025986
+    },
+    {
+      "week": 14,
+      "net": 45,
+      "forecast_bench_points": 4.4,
+      "realized_bench_points": 1,
+      "starter_absences": 1,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.09090909090909091,
+      "absence_brier_shrunk": 0.08534322820037106
+    },
+    {
+      "week": 15,
+      "net": 31,
+      "forecast_bench_points": 4.2,
+      "realized_bench_points": 5,
+      "starter_absences": 3,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.24000000000000002,
+      "absence_brier_shrunk": 0.19480519480519481
+    },
+    {
+      "week": 16,
+      "net": 45,
+      "forecast_bench_points": 4.0,
+      "realized_bench_points": 0,
+      "starter_absences": 2,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.16363636363636366,
+      "absence_brier_shrunk": 0.14471243042671614
+    }
+  ],
+  "usage_blend": [
+    {
+      "week": 13,
+      "net": 45,
+      "forecast_bench_points": 4.357612908885889,
+      "realized_bench_points": 6,
+      "starter_absences": 0,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.0036363636363636346,
+      "absence_brier_shrunk": 0.025974025974025986
+    },
+    {
+      "week": 14,
+      "net": 49,
+      "forecast_bench_points": 4.140412766113056,
+      "realized_bench_points": 2,
+      "starter_absences": 1,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.09090909090909091,
+      "absence_brier_shrunk": 0.08534322820037106
+    },
+    {
+      "week": 15,
+      "net": 35,
+      "forecast_bench_points": 4.37323995011063,
+      "realized_bench_points": 8,
+      "starter_absences": 2,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.1490909090909091,
+      "absence_brier_shrunk": 0.12987012987012989
+    },
+    {
+      "week": 16,
+      "net": 46,
+      "forecast_bench_points": 3.7261430056433937,
+      "realized_bench_points": 0,
+      "starter_absences": 1,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.10545454545454545,
+      "absence_brier_shrunk": 0.10018552875695734
+    }
+  ],
+  "midfield_opponent": [
+    {
+      "week": 13,
+      "net": 33,
+      "forecast_bench_points": 4.4,
+      "realized_bench_points": 6,
+      "starter_absences": 0,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.0036363636363636346,
+      "absence_brier_shrunk": 0.025974025974025986
+    },
+    {
+      "week": 14,
+      "net": 54,
+      "forecast_bench_points": 4.4,
+      "realized_bench_points": 1,
+      "starter_absences": 1,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.09090909090909091,
+      "absence_brier_shrunk": 0.08534322820037106
+    },
+    {
+      "week": 15,
+      "net": 35,
+      "forecast_bench_points": 8.427457850684494,
+      "realized_bench_points": 13,
+      "starter_absences": 2,
+      "reverse_bench_delta": -3,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.1490909090909091,
+      "absence_brier_shrunk": 0.12987012987012989
+    },
+    {
+      "week": 16,
+      "net": 67,
+      "forecast_bench_points": 8.129750593624223,
+      "realized_bench_points": 19,
+      "starter_absences": 2,
+      "reverse_bench_delta": 0,
+      "appearance_pair_delta": 0,
+      "appearance_pair_changed": false,
+      "evaluated_starters": 11,
+      "absence_brier_raw": 0.18181818181818182,
+      "absence_brier_shrunk": 0.150278293135436
+    }
+  ]
+}

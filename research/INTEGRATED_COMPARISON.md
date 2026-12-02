@@ -166,3 +166,8 @@ supports a present-day recovery pilot. It cannot timestamp the information
 at a 2022 prediction origin. A predeclared replay also requires explicit
 GW7 calendar handling and verified settlement outcomes for each retained
 player. Recent Five remains the provisional champion.
+
+The same fixed-decision bench and captain counterfactuals on the original
+2023/24 four-round attribution sample are saved in
+`experiments/diagnostics/bench-resilience-2023-24.json`. It is an audit of
+already observed decisions and keeps that experiment intact.

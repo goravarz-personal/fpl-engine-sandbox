@@ -1,3 +1,4 @@
+from collections import Counter
 from pathlib import Path
 import unittest
 
@@ -11,7 +12,9 @@ class UsageInputsTests(unittest.TestCase):
         digest = "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c"
         snapshot, labels = official_usage_labels(source, digest)
         self.assertEqual(snapshot.week, 14)
-        self.assertGreater(len(labels), 2000)
+        self.assertEqual(len(labels), 2691)
+        self.assertEqual(len({label.player_id for label in labels}), 675)
+        self.assertEqual(sorted(Counter(label.week for label in labels).values()), [670, 672, 674, 675])
         self.assertTrue(all(label.week < snapshot.week and label.available_at < snapshot.deadline
                             for label in labels))
         self.assertEqual(len(labels), len({(row.player_id, row.fixture_id) for row in labels}))

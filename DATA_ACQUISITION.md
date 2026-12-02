@@ -144,3 +144,14 @@ source receipt and all three content digests are recorded in
 of endpoint access and identity coverage for one fixture. Confirm terms
 for retention and downstream redistribution before broader release. Whole
 window coverage and contemporaneous publication timestamps remain unknown.
+
+The expanded cached batch covered all 50 finalized GW1–5 fixtures.
+Both provider team IDs matched the pinned FPL team identities for
+every fixture and all 1,100 starter IDs joined. All 100 team lineups
+carried one manager ID each and a formation. Per-fixture HTTP results,
+receipts, response digests, identities and formation shapes are in
+`research/sources/official/2022-23-lineups-gw1-5.json`. Reproduce with
+`research/tools/recover_official_lineups.py FIXTURES PLAYERS TEAMS CACHE`
+using the three pinned season tables. The cache is local and preserves
+the exact original response bytes. New HTTP requests are bounded and
+spaced one second apart. The collector halts on access or rate limits.
