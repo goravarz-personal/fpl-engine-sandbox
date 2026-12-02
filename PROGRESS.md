@@ -1740,3 +1740,16 @@ acceptance ledger was separately cloned, bundled and restored
 without an Actions artifact download. Its a1dd65f bundle SHA-256
 was 5b7f07516a4fbc081ec9635a1525302cbd42f8b940ee83cb63efec9f0e1ff241.
 The future GW15 bundle belongs on owner-controlled independent storage.
+
+## Approved workflow installation and historical rehearsal
+
+From af1aa5a, installed the exact reviewed manual GW15 workflow in
+sandbox commit 4473098. The live workflow has no executions.
+Sandbox commit 2cfe5b8 contains a separate GW14 synthetic workflow
+with the original 661eaa9 implementation and a digest-pinned full
+archived player universe. It uses a separate evidence namespace
+and cannot certify a prospective forecast. The hosted run is
+46937420054. The checked sandbox and development trees preserve
+all previous frozen archives, protocols, and the original
+launcher. The owner still needs to retain an independently
+controlled evidence copy and authorize any live dispatch.

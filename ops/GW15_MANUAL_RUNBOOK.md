@@ -11,24 +11,13 @@ assigned fixtures, and checked earlier event labels. It needs
 no FPL account credentials. The hosted publication credential is
 only for the evidence repository.
 
-## Install and dispatch after owner approval
+## Dispatch only after separate live authorization
 
-The dedicated workflow is staged as an example. Authorize its
-installation on sandbox main and nominate the operator who will
-dispatch it. Use the reviewed development commit containing this
-runbook as `ENGINE_REV`.
-
-```sh
-git clone https://github.com/goravarz-personal/fpl-engine-sandbox.git
-cd fpl-engine-sandbox
-git fetch https://github.com/goravarz-personal/fpl-selection-engine.git dev/fpl-engine-phase2
-git merge-base --is-ancestor 661eaa9 HEAD
-git show "$ENGINE_REV:ops/gw15_manual.py" > ops/gw15_manual.py
-git show "$ENGINE_REV:ops/gw15-manual.workflow.example.yml" > .github/workflows/gw15-manual.yml
-git add ops/gw15_manual.py .github/workflows/gw15-manual.yml
-git commit -m 'Stage manual-only locked GW15 capture'
-git push origin HEAD:main
-```
+The owner approved installation on sandbox main. Installation commit
+`4473098` copies the reviewed workflow byte-for-byte. Workflow
+`438669272` has only manual dispatch. It is separate from the
+GW14 synthetic rehearsal. Wait for explicit authorization before
+dispatching the live workflow and nominate the operator.
 
 Confirm the existing `fpl-evidence-publication` environment, its
 publisher credential, and the evidence branch's deletion and force
@@ -81,8 +70,8 @@ PYTHONPATH=. python ops/gw15_manual.py verify-published gw15-recovered
 
 The branch carries the provider response, outer ZIP and all sealed
 bytes. Artifact expiry does not affect a verified checkout or bundle.
-Before expiry verify one restored copy and record its location and
-checksum privately. The protected branch alone is one storage location.
+Before expiry verify one restored copy and record its location,
+checksum, retention owner and restore date privately. The protected branch alone is one storage location.
 
 ## Failure recovery
 
