@@ -6,8 +6,9 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from io import BytesIO
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from fpl_engine.settlement import archived_snapshot, json_bytes
@@ -88,6 +89,39 @@ def attest(packet, delivery, metadata, expected_run, expected_repository, attemp
             handle.write(content)
 
 
+def verify_recovery(ledger, run_id, attempt, repository_id):
+    """Rebuild a verified packet from a fresh ledger checkout without GitHub APIs."""
+    if not all(value.isascii() and value.isdecimal() for value in (run_id, attempt, repository_id)):
+        raise ValueError("Recovery requires numeric GitHub identity")
+    stem = f"{run_id}-{attempt}"
+    base = ledger / "attestations"
+    saved = base / f"{stem}.json"
+    metadata = base / f"{stem}-provider.http"
+    delivery = base / f"{stem}-delivery.zip"
+    receipt = json.loads(saved.read_bytes())
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        stage = root / "stage"
+        stage.mkdir()
+        for name, digest in receipt["files"].items():
+            member = PurePosixPath(name)
+            if member.is_absolute() or ".." in member.parts or not member.parts:
+                raise ValueError("Unsafe packet path")
+            raw = (ledger / member).read_bytes()
+            if sha256(raw).hexdigest() != digest:
+                raise ValueError(f"Recovered evidence digest mismatch: {name}")
+            target = stage / member
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+        packet = root / "evidence-packet.zip"
+        with ZipFile(delivery) as archive:
+            packet.write_bytes(archive.read(packet.name))
+        attest(packet, delivery, metadata, run_id, repository_id, attempt, stage)
+        if (stage / "attestations" / saved.name).read_bytes() != saved.read_bytes():
+            raise ValueError("Rebuilt provider attestation does not match the retained receipt")
+    return receipt
+
+
 def append(stage, ledger):
     """Preflight immutable paths before adding only new public evidence."""
     entries = list(files(stage))
@@ -112,6 +146,7 @@ if __name__ == "__main__":
         ("pack", ("stage", "output")),
         ("attest", ("packet", "delivery", "metadata", "expected_run", "expected_repository", "attempt", "stage")),
         ("append", ("stage", "ledger")),
+        ("verify-recovery", ("ledger", "expected_run", "attempt", "expected_repository")),
     ):
         child = sub.add_parser(command)
         for argument in arguments:
@@ -122,5 +157,8 @@ if __name__ == "__main__":
         pack(args["stage"], args["output"])
     elif operation == "attest":
         attest(**args)
-    else:
+    elif operation == "append":
         append(**args)
+    else:
+        print(json.dumps(verify_recovery(args["ledger"], args["expected_run"], args["attempt"],
+                                         args["expected_repository"]), indent=2))

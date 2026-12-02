@@ -17,7 +17,7 @@ from fpl_engine.official import OfficialFeed, official_outcomes
 from fpl_engine.monitoring import FinalizedAudit, performance_report
 from fpl_engine.scoring import Outcome
 from fpl_engine.providers import structured_match, weather_capture
-from fpl_engine.settlement import settle_archives, settle_artifact, settle_pair, simulate_artifact, write_outcomes
+from fpl_engine.settlement import archived_snapshot, settle_archives, settle_artifact, settle_pair, simulate_artifact, write_outcomes
 from fpl_engine.manager import manual_state
 from fpl_engine.snapshots import CaptureEvidence
 from fpl_engine.weekly import read_frozen
@@ -42,6 +42,23 @@ def plan(config: Path, output: Path, captures: Path, benchmark: Path | None = No
         or window != 6 or settings["week"] <= 15
     ):
         raise ValueError("Role-window trial requires official eight-week history and a six-hour guard after GW15")
+    if settings.get("usage_blend_trial"):
+        if (settings.get("provider") != "official" or settings.get("history_weeks") != 8 or window != 6
+                or settings.get("role_window_trial") or settings["week"] <= 16):
+            raise ValueError("Usage trial requires a distinct post-role official guarded origin")
+        predecessor = config.parent / settings["role_window_archive"]
+        proof = sha256((predecessor / "evidence.json").read_bytes()).hexdigest()
+        if proof != settings["role_window_evidence_sha256"]:
+            raise ValueError("Role-window predecessor digest mismatch")
+        role, _, _ = archived_snapshot(predecessor)
+        comparison, _, _ = archived_snapshot(predecessor, "benchmark")
+        if (role["season"] != settings["season"] or not 15 < role["week"] < settings["week"]
+                or (comparison["season"], comparison["week"], comparison["deadline"])
+                != (role["season"], role["week"], role["deadline"])
+                or parse_time(role["deadline"]) >= parse_time(settings["deadline"])
+                or role.get("forecasting_settings", {}).get("gameweek_form") != "role_windows"
+                or comparison.get("forecasting_settings", {}).get("gameweek_form") != "recent_five"):
+            raise ValueError("Usage trial requires its sealed matched role-window predecessor")
     if window is not None:
         if type(window) is not int or not 1 <= window <= 24:
             raise ValueError("Capture window must be an integer between 1 and 24 hours")
@@ -102,6 +119,7 @@ def plan(config: Path, output: Path, captures: Path, benchmark: Path | None = No
         availability_cap=settings.get("availability_cap", False),
         club_games=settings.get("club_games"), free_only=settings.get("free_only", False),
         role_window_trial=settings.get("role_window_trial", False),
+        usage_blend_trial=settings.get("usage_blend_trial", False),
     )
     result = {"recommendation": str(output), "sha256": digest}
     if benchmark is not None:

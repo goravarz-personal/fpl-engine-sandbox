@@ -78,6 +78,7 @@ def freeze_live_plan(
     club_games: int | None = None,
     free_only: bool = False,
     role_window_trial: bool = False,
+    usage_blend_trial: bool = False,
 ) -> str:
     """Read deadline data, derive one prospective recommendation, and freeze it."""
     if rules is not None:
@@ -97,12 +98,15 @@ def freeze_live_plan(
         benchmark_destination is not None and benchmark_policy == "budget_hold" and squad is not None
     ):
         raise ValueError("Budget-hold comparison requires a hypothetical draft")
-    if role_window_trial and (
+    if role_window_trial and usage_blend_trial:
+        raise ValueError("Role-window and usage trials require distinct origins")
+    immediate_trial = role_window_trial or usage_blend_trial
+    if immediate_trial and (
         benchmark_policy != "matched_lag" or benchmark_destination is None or squad is None
         or not free_only or horizon != 1 or club_games is not None or prior_fixtures
         or availability_cap or inventory != ChipState() or rules is None
     ):
-        raise ValueError("Role-window trial requires a matched free-only immediate comparison without chips")
+        raise ValueError("Immediate trial requires a matched free-only comparison without chips")
     captures = feed.capture(season, week, deadline, token)
     snapshot = load_deadline(season=season, week=week, deadline=deadline,
                              final_week=final_week,
@@ -143,7 +147,12 @@ def freeze_live_plan(
             gameweek_form=gameweek_form, **({"forecast_weeks": 1} if gameweek_form else {}),
         )
 
-    forecasts = project(prior_fixtures, availability_cap, "role_windows" if role_window_trial else None)
+    form = "role_windows" if role_window_trial else "recent_five" if usage_blend_trial else None
+    forecasts = project(prior_fixtures, availability_cap, form)
+    if usage_blend_trial:
+        from fpl_engine.usage_blend import blend_usage
+        from fpl_engine.usage_inputs import usage_labels
+        forecasts = blend_usage(snapshot, forecasts, usage_labels(snapshot, captures))
     if club_games is not None:
         forecasts = limit_to_club_games(forecasts, snapshot.fixtures, week, club_games)
     drafted = squad is None
@@ -160,14 +169,14 @@ def freeze_live_plan(
 
     length = min(horizon, final_week - week + 1)
     chip = None
-    def role_trial_choice(estimates):
+    def immediate_trial_choice(estimates):
         return optimize(
             estimates, squad, 1, free_transfer_cap=rules.free_transfer_cap,
             hit_cost=rules.hit_cost, max_transfers=squad.free_transfers,
         )
 
-    if role_window_trial:
-        transfer = role_trial_choice(forecasts)
+    if immediate_trial:
+        transfer = immediate_trial_choice(forecasts)
     elif drafted and draft_policy == "budget_hold":
         transfer = optimize(forecasts, squad, 1, max_transfers=0)
     elif rules is None:
@@ -221,9 +230,9 @@ def freeze_live_plan(
         elif benchmark_policy == "matched_lag":
             baseline_prior = 0
             baseline_cap = False
-            baseline_forecast = project(baseline_prior, gameweek_form="recent_five" if role_window_trial else None)
-            if role_window_trial:
-                benchmark = role_trial_choice(baseline_forecast)
+            baseline_forecast = project(baseline_prior, gameweek_form="recent_five" if immediate_trial else None)
+            if immediate_trial:
+                benchmark = immediate_trial_choice(baseline_forecast)
             elif rules is None:
                 benchmark = plan_sequence(baseline_forecast, baseline, length, free_only=free_only).weeks[0]
             else:
@@ -242,10 +251,10 @@ def freeze_live_plan(
             baseline_chip, benchmark = option.chip, option.transfer
     digest = freeze_choice(destination, transfer, chip, draft_policy if drafted else None,
                            squad, forecasts, prior_fixtures, availability_cap, club_games,
-                           "role_windows" if role_window_trial else None)
+                           "usage_blend" if usage_blend_trial else form)
     if benchmark is not None:
         freeze_choice(benchmark_destination, benchmark, baseline_chip, benchmark_policy,
                       baseline, baseline_forecast, baseline_prior, baseline_cap,
                       None if benchmark_policy == "matched_lag" else club_games,
-                      "recent_five" if role_window_trial else None)
+                      "recent_five" if immediate_trial else None)
     return digest

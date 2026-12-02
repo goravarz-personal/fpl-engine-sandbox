@@ -312,3 +312,23 @@ source and guard from the pinned Git object. Its seal binds the
 configuration and both variants. Independently retain the sealed
 archive digest before the unchanged deadline. Subsequent trial
 research cannot participate in that subprocess.
+
+### Acceptance sign-off
+
+**Offline:** run the full unittest suite and evidence-ref rehearsal.
+The tests exercise the original opening and closing UTC boundaries,
+including a late dispatch, the pinned environment and retained packet
+recovery. Run the following from a fresh protected-ledger checkout
+after publication, using the numeric IDs recorded at dispatch:
+
+```sh
+PYTHONPATH=. python ops/evidence_packet.py verify-recovery LEDGER RUN_ID RUN_ATTEMPT REPOSITORY_ID
+```
+
+**Owner/GitHub:** approve the manual sandbox and billing limits, bind
+the scoped publisher credential, set evidence branch rules and reviewers,
+and run only a manual acceptance. Verify that GitHub's artifact creation
+and metadata receipt dates both precede the cutoff and compare the
+retained packet with a fresh ledger checkout. Offline synthetic clocks
+do not verify hosted provider behavior. A job that starts too late
+records a miss and must not recreate the forecast.

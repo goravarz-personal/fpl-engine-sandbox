@@ -1660,3 +1660,19 @@ verified FPL identity join or historical publication timestamp.
 Next, seek independent dated identity bridges and complete
 competition-window coverage before deriving workload predictors.
 Do not admit present-day discovery as historical availability.
+
+## GW15 evidence recovery and usage-blend preparation
+
+From 8fd1689, exercised hosted UTC dispatch just before and exactly
+at 07:30 UTC, just before and exactly at 13:30 UTC, and just after
+closure. No live forecast was called. Offline recovery revalidates
+the provider timestamp, outer delivery, packet and all ledger bytes,
+and rejects altered recommendations. The exact P0 manual checklist
+distinguishes synthetic checks from owner-authorized GitHub acceptance.
+
+The distinct usage-blend template is staged without an assigned
+origin. It requires a sealed matched role-window predecessor, one
+common hypothetical squad and checked predeadline usage labels.
+The conservative 80/20 path ran on the previously retained GW14
+source archive as a software regression only. The locked GW15
+revision and both original trial files remain byte-identical.

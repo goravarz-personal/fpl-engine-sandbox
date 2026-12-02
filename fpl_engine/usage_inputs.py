@@ -23,6 +23,10 @@ class UsageLabel:
 def official_usage_labels(path, digest):
     """Recover aligned, checked usage labels and keep receipt-time availability."""
     snapshot, captures = read_input_archive(path, digest)
+    return snapshot, usage_labels(snapshot, captures)
+
+
+def usage_labels(snapshot, captures):
     bootstrap = json.loads(captures["raw_bootstrap"][0])
     events = {row["id"]: row for row in bootstrap["events"]}
     fixtures = {match.fixture_id: match for match in snapshot.fixtures}
@@ -59,4 +63,4 @@ def official_usage_labels(path, digest):
                 labels.append(UsageLabel(identifier, match.fixture_id, week, starts, minutes,
                                          sum(stat["points"] for stat in explanation["stats"]),
                                          receipt.available_at))
-    return snapshot, tuple(sorted(labels, key=lambda row: (row.week, row.fixture_id, row.player_id)))
+    return tuple(sorted(labels, key=lambda row: (row.week, row.fixture_id, row.player_id)))

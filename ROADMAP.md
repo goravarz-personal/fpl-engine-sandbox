@@ -118,3 +118,8 @@ The separate midfielder trial now has tested admission, paired
 projection and free-only state planning components. Its registration,
 trusted opponent-rate evidence and independently sealed four-deadline
 execution remain pending after the earlier reserved trials.
+
+Offline hosted acceptance now verifies both GW15 UTC cutoffs and
+independent-artifact recovery from retained evidence. The prospective
+usage-blend feature path and separate template are staged for the
+reserved post-role-window origin.

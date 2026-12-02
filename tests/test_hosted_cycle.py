@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
@@ -8,7 +8,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 from hashlib import sha256
 
-from ops.evidence_packet import append, attest, pack
+from ops.evidence_packet import append, attest, pack, verify_recovery
 from ops.hosted_cycle import changes_only, run
 
 
@@ -51,6 +51,12 @@ class HostedCycleTests(unittest.TestCase):
             self.assertEqual((ledger / "trials/gw13/recommendation.json").read_bytes(),
                              (self.original / "recommendation.json").read_bytes())
             self.assertEqual((ledger / "attestations/7-1-delivery.zip").read_bytes(), delivery.read_bytes())
+            self.assertEqual(verify_recovery(ledger, "7", "1", "8")["artifact_id"], 5)
+            recovered = ledger / "trials/gw13/recommendation.json"
+            recovered.write_bytes(b"tampered")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                verify_recovery(ledger, "7", "1", "8")
+            recovered.write_bytes((self.original / "recommendation.json").read_bytes())
             (trial / "recommendation.json").write_bytes(b"conflict")
             with self.assertRaisesRegex(ValueError, "Conflicting"):
                 append(delta, ledger)
@@ -70,3 +76,24 @@ class HostedCycleTests(unittest.TestCase):
                 plan.assert_not_called()
             changes_only(staging, ledger, delta)
             self.assertEqual(list(delta.iterdir()), [])
+
+    def test_gw15_exact_utc_boundary_and_late_start(self):
+        starts = datetime(2026, 12, 12, 7, 30, tzinfo=timezone.utc)
+        ends = starts + timedelta(hours=6)
+        epsilon = timedelta(microseconds=1)
+        cases = ((starts - epsilon, "outside_window"), (starts, "pinned"),
+                 (ends - epsilon, "pinned"), (ends, "missed_window"),
+                 (ends + epsilon, "missed_window"))
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch("ops.hosted_cycle.capture_next_inputs", return_value={}), \
+                 patch("ops.hosted_cycle.settle_archives", return_value={}), \
+                 patch("ops.hosted_cycle.datetime") as clock, \
+                 patch("ops.hosted_cycle.run_locked", return_value={"status": "pinned"}) as plan:
+                for index, (when, status) in enumerate(cases):
+                    with self.subTest(when=when):
+                        plan.reset_mock()
+                        clock.now.return_value = when
+                        result = run(root / "ledger", root / str(index), trial="gw15")
+                        self.assertEqual(result["capture_and_plan"][-1]["status"], status)
+                        self.assertEqual(plan.called, status == "pinned")
