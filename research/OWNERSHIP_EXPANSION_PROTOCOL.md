@@ -35,3 +35,22 @@ whose last known club had a verified blank in the prior Gameweek.
 Use the same stale-price universe for all policies. This is an explicit
 assumption about the archive, not proof of current eligibility or price.
 Continue to stop on missing labels for a club with a fixture.
+
+### Recovered 2022/23 starts candidate
+
+This separate research candidate retains the original formulas and
+starting resources. A repaired label may be used only when a dated
+provider receipt binds a complete 22-player lineup to the exact FPL
+fixture, both clubs and a unique player code mapping. Validate every
+listed starter against a positive-minute row in the pinned player
+archive. Assign starts only within fully checked fixtures and leave
+uncovered fixtures unknown. The recovery receipt is evidence for the
+present-day reconstruction. Earlier availability of the underlying
+match records and the existing label proxy must be reported as an
+exploratory assumption. Include no target-week lineups in prediction.
+
+GW7 has no FPL fixtures in the validated final calendar. Before
+crossing GW7, require a reliable official source for its deadline and
+manager transfer treatment. If absent, stop the common replay at GW7
+and report the same-round GW6 results separately. Preserve the original
+strict run and do not score missing player outcomes as zero.

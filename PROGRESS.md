@@ -1533,3 +1533,9 @@ with the cached command, verify an official GW7 deadline and free
 transfer treatment, then predeclare any replay using recovered labels.
 The strict original 2022/23 result remains at its GW6 stop. Local
 verification passed 143 tests and 13 subtests, and pip check passed.
+
+Checkpoint 96ad7bf pushed the 50-fixture acquisition. The next bounded
+batch covered all 87 finalized GW1–10 fixtures with both clubs and all
+starter identities joined. A fail-closed overlay and predeclared GW6
+recovery protocol now stage a separate replay. GW7 remains the next
+calendar and transfer-rule dependency after the recovered GW6 test.

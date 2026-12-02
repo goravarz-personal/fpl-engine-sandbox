@@ -171,3 +171,12 @@ The same fixed-decision bench and captain counterfactuals on the original
 2023/24 four-round attribution sample are saved in
 `experiments/diagnostics/bench-resilience-2023-24.json`. It is an audit of
 already observed decisions and keeps that experiment intact.
+
+In the four-round replay, the midfielder policy projected 25.36
+bench points versus 17.0 for Recent Five, and realized 39 versus 12
+raw bench points. Bench reversal cost the midfielder policy three
+settled points, leaving 19 of its 22-point autosub advantage under
+that counterfactual. Appearance-aware captain and vice choice did
+not change any pair. The ten-round replay showed the opposite
+ordering of projected bench strength, so the bench finding depends
+on the sample and the realized absence pattern.
