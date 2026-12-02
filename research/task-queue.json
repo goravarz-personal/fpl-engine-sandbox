@@ -596,6 +596,40 @@
       ],
       "blocker": null,
       "next": "Test incremental value only on newly admissible comparison origins."
+    },
+    {
+      "id": "E28",
+      "priority": 49,
+      "kind": "engineering",
+      "workstream": "observed venue assignment registry",
+      "dependencies": [
+        "E24"
+      ],
+      "acceptance": "Verify observable evidence or immutable guarded reuse.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/observed-venue-registry.json",
+        "DATA_ACQUISITION.md"
+      ],
+      "blocker": null,
+      "next": "Resume authoritative coordinate and alternate assignment research after provider throttle clears."
+    },
+    {
+      "id": "E29",
+      "priority": 50,
+      "kind": "engineering",
+      "workstream": "persistent guarded forecast wrapper",
+      "dependencies": [
+        "E21"
+      ],
+      "acceptance": "Verify observable evidence or immutable guarded reuse.",
+      "status": "DONE",
+      "evidence": [
+        "ops/weekly-runner.md",
+        "tests/test_ops_plan.py"
+      ],
+      "blocker": null,
+      "next": "Run on explicitly authorized storage within predeclared window; keep deployments inactive until authorized."
     }
   ]
 }

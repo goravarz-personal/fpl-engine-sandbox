@@ -27,3 +27,19 @@ Target values enter evaluation after prediction. Deadline-sensitive prices, avai
 ## Deployment
 
 Source-only capture and scheduled settlement have live smoke evidence. Freeze, seal and weekly review paths have unit and archive tests. Persistent deployment, checked settlement, a new guarded forecast and independent performance acceptance remain open. [Runbook](AUTONOMOUS_RUNBOOK.md)
+
+## Observed fixture-ground registry
+
+The [registry](research/sources/observed-venue-registry.json) verifies
+40 structured match payloads against retained receipt and archive
+hashes. It covers 20 home clubs and 20 ground names in 2026/27 GW9–12.
+It records actual fixture assignments and receipt times without assuming
+a club always uses the same ground. Ten candidate Wikidata IDs came
+from HTTP 200 searches. The remaining ten searches returned provider
+HTTP 429 at www.wikidata.org/w/api.php (wbsearchentities). The batch
+stopped. Only Emirates has verified coordinate evidence in this
+registry. Complete coordinates, independently effective assignment
+periods and coverage of any alternates remain open. This rate limit is
+a provider throttle, so changing the environment allowlist will not
+resolve it. Rebuild the local registry with
+PYTHONPATH=. python research/tools/venue_registry.py.

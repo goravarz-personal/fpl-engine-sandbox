@@ -35,3 +35,8 @@ Conditional start/substitute minutes and lagged opponent strength now
 have separate archive sensitivity results. Both full challengers
 underperformed their relevant simple baselines on at least one key error
 metric. No changes to the forecast champion or prospective protocols.
+
+The observed venue registry maps 40 actual fixtures across 20 clubs,
+with coordinates verified for Emirates only. The persistent runner
+wrapper stages guarded forecasts and verifies sealed outputs on reuse.
+An inactive GitHub Actions example and deployment limits are in ops.

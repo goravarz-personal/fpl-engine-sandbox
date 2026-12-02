@@ -1342,3 +1342,26 @@ E27 tests a fixed shrinkage sequence on 2,254 fixture-player rows from
 rows. The full adjustment raised MAE from .904 to 1.021. The archive
 calendar and outcome-publication proxies prevent independent claims.
 See the research reports for reproduction and the guardrails.
+
+## Observed grounds and runner deployment preparation
+
+From 21b9056, E28 binds 40 official match ground records across 20 clubs
+to the retained receipt hashes. Ten Wikidata searches produced candidate
+IDs, then ten returned provider HTTP 429. Stopped acquisition without
+retrying around the limit. Emirates is the only verified coordinate
+record. No effective periods or alternate assignments were invented.
+
+E29 adds a persistent runner wrapper for official guarded plan/seal
+with config and dependency digests, immutable publication and validated
+reuse. The archive-based regression verified single execution and
+refusal of changed settings. A real outside-window GW15 dry run
+returned the existing guard error and left no archive. Read-only
+GitHub Actions and persistent runner examples are staged outside
+activation paths. No external runner was installed or activated.
+
+Continue on new checked or otherwise admissible origins. The next
+source milestone is to confirm remaining coordinates within provider
+limits and collect dated effective fixture assignments and alternates.
+Manager appointment, injury, workload and historical release data still
+need independent attestations. Independent outcomes and the existing
+prospective guard remain open.
