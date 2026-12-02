@@ -11,3 +11,18 @@ drop only the affected player's missing score, or impute a score.
 Report fixture calendar coverage separately, and never introduce
 these scenarios into frozen forecasting. Retain the source revision
 and exact hashes. No tuning or promotion.
+
+## Calendar-aware follow-up
+
+The strict runs stay reported. For 2024/25 GW29–38 only, make a
+separate retrospective calendar-aware run using the pinned FPL
+fixture and team files. Require exactly one home and away fixture
+against each other club and valid assigned Gameweeks. A club with
+no fixture in that round has structural zero FPL involvement,
+distinct from a missing label for a club with a fixture. Apply
+that rule to the forecast scenario and the settlement only for
+its previous-round club. Keep the same formulas and stop at
+the first still-unexplained missing owned or realized label.
+Do not use this rule to repair the disputed 2023/24 GW17 archive.
+Record final-calendar doubles separately; no double-specific or
+chip coefficients are fitted.
