@@ -39,12 +39,14 @@ published="$(git -C evidence-ledger rev-parse HEAD)"
 python ops/evidence_packet.py append "$stage" evidence-ledger
 test -z "$(git -C evidence-ledger status --porcelain)"
 
-stale="$(git -C evidence-ledger log -1 --format=%T |
-  git -C evidence-ledger commit-tree -p "$initial" -m "Stale writer rehearsal $GITHUB_RUN_ID")"
-if git -C evidence-ledger push origin "$stale:refs/heads/main"; then
+tree="$(git -C evidence-ledger rev-parse HEAD^{tree})"
+stale="$(git -C evidence-ledger commit-tree "$tree" -p "$initial" -m "Stale writer rehearsal $GITHUB_RUN_ID")"
+if git -C evidence-ledger push origin "$stale:refs/heads/main" >"$RUNNER_TEMP/stale-writer.log" 2>&1; then
   echo '::error::Git accepted a stale writer'
   exit 1
 fi
+cat "$RUNNER_TEMP/stale-writer.log"
+grep -Eq 'non-fast-forward|fetch first' "$RUNNER_TEMP/stale-writer.log"
 git -C evidence-ledger fetch origin main
 git -C evidence-ledger merge-base --is-ancestor "$published" FETCH_HEAD
 

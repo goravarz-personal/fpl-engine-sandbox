@@ -1705,3 +1705,17 @@ environment without accessing secrets. Sandbox push returned HTTP
 revision, hosted preflight steps and the current no-run status are
 recorded in ops/HOSTED_ACCEPTANCE_REPORT.md. No owner settings,
 evidence ref, production scheduling, locked trial or forecast changed.
+
+## Hosted sandbox acceptance passed
+
+From 5d5ddc3, restored connector push access and installed the
+manual-only sandbox import at 4db4986. Preflight 46934651421
+passed. Run 46934682076 published recoverable evidence, then
+exposed an omitted tree argument in the stale-writer test.
+Fixed it in sandbox cf30e04, reran and passed 46934738431.
+Verified both published packets from a separate fresh clone.
+GitHub reports 81 seconds of total runner job time and zero
+billed Ubuntu minutes. The original GW15 files, frozen archives,
+trial order and draft PR were preserved. The run IDs, artifact
+timestamps, digests and append-only ledger chain are in
+ops/HOSTED_ACCEPTANCE_REPORT.md. All 164 local tests passed.
