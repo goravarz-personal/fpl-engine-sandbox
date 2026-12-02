@@ -1,0 +1,88 @@
+# Private on-demand FPL recommendation
+
+The stable command uses Recent Five. It reads public data and prints
+advice to your terminal. Keep the squad JSON and any redirected output
+in private storage outside the checkout. This command does not seal
+an experimental forecast, call a private FPL account or execute moves.
+
+## Invoke the champion
+
+Use the repository's pinned Python and requirements. For the next
+official Gameweek, run:
+
+```sh
+python -m fpl_engine.recommend /private/current-squad.json \
+  --rules configs/official-2026-27.json --club-games 5 --format text
+```
+
+Use `--format json` for automation. Choose a three- or five-match
+rolling view. Add `--allow-hit` to compare at most one paid move beyond
+the supplied free transfers. It earns a recommendation only if the
+immediate projected net justifies the deduction. A tie favors fewer
+moves. No transfer is mandatory.
+
+Supply the official **target** Gameweek as `current_gameweek`. Use
+the canonical fields in `examples/hypothetical-gw14-squad.json`:
+
+- `purchase_prices` contains 15 pairs of official player ID and price
+  paid in tenths of a million pounds, such as `[42, 65]`.
+- `bank_tenths` is cash in the same units. `free_transfers` is the
+  allowance displayed in FPL for the target round.
+- `played_chips` is the chronological list of `[week, chip]` already
+  used. Supply an empty list only if verified. Eligibility is derived
+  from this history and the official season profile.
+- Optional `selling_prices` uses the same pair format and cross-checks
+  the official-price calculation.
+
+For a screenshot or text, transcribe all 15 players, resolve each
+official ID against FPL, and confirm paid or selling prices and manager
+resources with the owner before use. Purchase basis is required even
+if a screenshot shows only a selling price. Previous XI and captain
+can be retained as notes, but do not constrain the optimizer. Arbitrary
+keep/sell restrictions and conditional analysis for unknown finances
+remain unsupported.
+
+Live mode discovers the official next round, then checks it again
+against the loaded bootstrap and official season rules. A prior round
+with unfinished or unchecked data remains provisional. It contributes
+no history to the forecast. Unavailable advanced features leave the
+baseline path usable. Current selection uses the same public price and
+fixture snapshots for all alternatives. The rolling scenario holds the
+post-transfer squad, counts club matches rather than Gameweeks and
+discounts later matches. It is a comparison of fixed states, not a
+multi-deadline transfer or chip optimization. Chips are held and
+eligibility is shown in JSON. Descriptive usage ignores unverified
+starts or minutes. For doubles, trailing completed fixture form provides
+per-fixture points across all assigned fixtures. No injury effect is
+inferred from official news, which is included for review.
+
+Optionally pass `--prior-archives /path/to/sealed` and
+`--settlements /private/audits` in live mode to settle existing
+genuine archives via the existing official settlement engine.
+Settlement files are separate and protected trial directories are
+rejected as output. Without a sealed prior forecast the command
+reports prospective comparison as unavailable.
+
+## Reproduce the full-pool historical demonstration
+
+The 15-player example is the existing public hypothetical squad at
+the archive's GW14 origin. It is not a user's squad. The target and
+snapshot are archived inputs, and the output is a lab demonstration.
+
+```sh
+python -m fpl_engine.recommend examples/hypothetical-gw14-squad.json \
+  --rules configs/official-2026-27.json \
+  --archive research/sources/official/2026-27-gw14-2026-12-02.zip \
+  --sha256 7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c \
+  --format text
+```
+
+| Capability | Operational status |
+| --- | --- |
+| Official player, price and fixture refresh with checked results only | Software tested; archived full-pool demonstration |
+| Recent Five immediate points, availability flags, descriptive usage | Recent Five provisional champion; usage feed descriptive only |
+| Budgeted hold, free moves, optional limited hits, XI, captain, ordered bench | Operates on the same resources; software tested |
+| Three or five club-match advice | Fixed-squad comparison only; no new prospective validation |
+| Current chip eligibility | Rule checked; all recommendations hold chips |
+| Existing genuine forecast settlement | Existing checked-result integration; no forecast reconstructed |
+| Tactical, opponent-event, all-chip and conditional ownership planning | Research paths only; no operational promotion |

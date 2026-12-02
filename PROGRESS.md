@@ -1761,3 +1761,24 @@ The shadow evidence and attestation were recovered offline from
 ledger a0bd73e in a standalone bundle. No prospective run was
 dispatched. See ops/GW15_FULL_POOL_REPORT.md for measured phases,
 solver observations and the remaining owner approvals.
+
+## Master charter and stable private recommendation
+
+From 68fc205, recorded CHARTER.md and implemented a separate
+`python -m fpl_engine.recommend` command with archived and live
+official inputs. It combines target-event discovery, rule and
+price validation, squad validation, checked results only, Recent
+Five and club-match comparisons. No output is written to existing
+trial paths. Existing genuine archives can be settled separately.
+Missing forecasts remain missing. Checked historical minutes and
+starts are descriptive fields, with no champion promotion.
+
+The exact 675-player archived GW14 smoke test used the published
+hypothetical squad. FPL's latest checked round in the source was
+GW12, with GW13 provisional. Hold projected 83.5 net versus 87.0
+with free transfer 4 out and 87 in, leaving £16.5m in bank. This
+measures exercised software and projected objectives only. It is
+not a genuine forecast or realized point improvement. No cumulative
+performance claim follows. The existing provisional champion and
+all frozen protocols are unchanged. Full command, validation
+examples and the capability matrix are in ops/ON_DEMAND.md.

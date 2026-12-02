@@ -134,3 +134,12 @@ execution rehearsal and a tested artifact-independent backup path.
 Owner authorization for workflow installation and dispatch, an
 unchanged official origin, and owner-held backup storage remain
 required before a prospective result can be claimed.
+
+## Master charter and stable operation
+
+CHARTER.md records the master objectives. Track A has a separate
+private on-demand command and a full-pool archived demonstration.
+Track B and Track C remain independent. Next add equivalent-condition
+captaincy and appearance evaluation, then compare receding-horizon
+transfer options and strategic chip opportunity cost without changing
+the provisional champion or locked trials.
