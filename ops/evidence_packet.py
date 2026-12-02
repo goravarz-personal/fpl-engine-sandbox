@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -30,7 +31,18 @@ def pack(root, output):
 
 def attest(packet, delivery, metadata, expected_run, expected_repository, attempt, stage):
     """Verify GitHub's independently dated outer artifact and exact packed bytes."""
-    data = json.loads(metadata.read_bytes())
+    response = metadata.read_bytes()
+    normalized = response.replace(b"\r\n", b"\n")
+    headers, body = normalized.split(b"\n\n", 1)
+    status, *fields = headers.splitlines()
+    dates = [line.split(b":", 1)[1].strip().decode("ascii") for line in fields
+             if line.lower().startswith(b"date:")]
+    if not status.startswith(b"HTTP/") or status.split()[1:2] != [b"200"] or len(dates) != 1:
+        raise ValueError("Expected a successful GitHub metadata response with one HTTP Date")
+    observed = parsedate_to_datetime(dates[0])
+    if observed.utcoffset() is None:
+        raise ValueError("Provider response timestamp needs an explicit timezone")
+    data = json.loads(body)
     run = data["workflow_run"]
     raw = delivery.read_bytes()
     digest = sha256(raw).hexdigest()
@@ -48,13 +60,13 @@ def attest(packet, delivery, metadata, expected_run, expected_repository, attemp
         if any(inner.read(name) != path.read_bytes() for name, path in expected.items()):
             raise ValueError("Staged evidence bytes differ from timestamped packet")
     created = datetime.fromisoformat(data["created_at"])
-    if created.utcoffset() is None:
+    if created.utcoffset() is None or observed < created:
         raise ValueError("Provider timestamp needs an explicit timezone")
     trials = sorted((stage / "trials").glob("*"))
     for trial in trials:
         for variant in ("recommendation", "benchmark"):
             record, _, _ = archived_snapshot(trial, variant)
-            if not datetime.fromisoformat(record["frozen_at"]) <= created < datetime.fromisoformat(record["deadline"]):
+            if not datetime.fromisoformat(record["frozen_at"]) <= created <= observed < datetime.fromisoformat(record["deadline"]):
                 raise ValueError("Independent timestamp falls outside the forecast evidence window")
     attestations = stage / "attestations"
     attestations.mkdir(exist_ok=True)
@@ -65,10 +77,13 @@ def attest(packet, delivery, metadata, expected_run, expected_repository, attemp
         handle.write(json_bytes({
             "provider": "GitHub Actions", "artifact_id": data["id"], "run_id": run["id"],
             "repository_id": run["repository_id"], "created_at": data["created_at"],
+            "observed_at": observed.isoformat(),
             "artifact_sha256": digest, "packet_sha256": sha256(packet.read_bytes()).hexdigest(),
             "files": file_digests,
         }))
-    for suffix, content in (("delivery.zip", raw), ("provider.json", metadata.read_bytes())):
+    # Retain the relevant provider status/date/body and discard unrelated headers.
+    provider = status + b"\nDate: " + dates[0].encode("ascii") + b"\n\n" + body
+    for suffix, content in (("delivery.zip", raw), ("provider.http", provider)):
         with (attestations / f"{stem}-{suffix}").open("xb") as handle:
             handle.write(content)
 

@@ -23,7 +23,7 @@ def midfielder_ratios(past):
         .85, 1.15).where(groups["size"] >= 5, 1)
 
 
-def evaluate(summary, raw, week):
+def evaluate(summary, raw, week, *, decision_rule=decisions):
     actual = summary[summary.week == week].set_index("id")
     earlier = historical(summary, actual.iloc[0])
     candidates = earlier[earlier.week == week - 1].set_index("id", drop=False)
@@ -70,7 +70,7 @@ def evaluate(summary, raw, week):
         metrics[name] = {"mae": float(abs(residual).mean()), "rmse": float(np.sqrt((residual ** 2).mean())),
                          "mean_error": float(residual.mean()),
                          "high_return_top_25": int((actual.loc[top, "points"] >= 7).sum())}
-    settlement = decisions(candidates, actual, dict(policies, recent_points=recent))
+    settlement = decision_rule(candidates, actual, dict(policies, recent_points=recent))
     settlement.pop("recent_points", None)
     return {"week": week, "covered": len(covered), "metrics": metrics, "decision": settlement}
 

@@ -60,3 +60,8 @@ purposes. Activation and independent evaluation remain open.
 Hosted publication is staged with exact artifact timestamp binding,
 append-only ref and a read-only acquisition/settlement cycle. Actual
 service acceptance and activation require owner-approved configuration.
+
+The fixed-formula continuous ownership scenario now carries states
+across four comparable rounds and stops at missing realized labels.
+Scheduled deployment, dated football context, chip policy validation
+and independent results remain open.

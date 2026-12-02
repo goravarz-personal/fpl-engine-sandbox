@@ -34,12 +34,17 @@ class HostedCycleTests(unittest.TestCase):
                     "workflow_run": {"id": 7, "repository_id": 8},
                     "digest": "sha256:" + sha256(delivery.read_bytes()).hexdigest(),
                     "created_at": frozen["deadline"]}
-            meta.write_text(json.dumps(data))
+            def metadata(date):
+                meta.write_text(f"HTTP/2.0 200 OK\r\nDate: {date}\r\n\r\n" + json.dumps(data))
+
+            metadata("Tue, 01 Dec 2026 18:30:00 GMT")
             args = (packet, delivery, meta, "7", "8", "1", delta)
             with self.assertRaisesRegex(ValueError, "outside"):
                 attest(*args)
             data["created_at"] = "2026-12-01T16:00:00+00:00"
-            meta.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "outside"):
+                attest(*args)
+            metadata("Tue, 01 Dec 2026 16:00:30 GMT")
             attest(*args)
             append(delta, ledger)
             append(delta, ledger)

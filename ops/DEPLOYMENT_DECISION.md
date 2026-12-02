@@ -178,3 +178,9 @@ a missed deadline and a local evidence ref race. GitHub provider metadata,
 actual workflow egress, branch rules and hosted acceptance remain
 unverified until an authorized sandbox run. No hosted scheduler, secrets
 or repository protections were changed.
+
+The timestamp gate also requires the successful GitHub metadata
+response's HTTP Date before the deadline. This prevents an early
+artifact creation timestamp from certifying evidence only observed
+after the deadline. Retain the status, Date and metadata body, alongside
+the exact downloaded archive, while discarding unrelated headers.

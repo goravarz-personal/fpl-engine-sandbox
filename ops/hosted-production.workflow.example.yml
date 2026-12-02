@@ -87,9 +87,9 @@ jobs:
           EVIDENCE_BRANCH: ${{ vars.FPL_EVIDENCE_BRANCH }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/anchor.json"
+          gh api --include "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/anchor.http"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/delivery.zip"
-          python ops/evidence_packet.py attest "$RUNNER_TEMP/evidence-packet.zip" "$RUNNER_TEMP/delivery.zip" "$RUNNER_TEMP/anchor.json" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/fpl-delta"
+          python ops/evidence_packet.py attest "$RUNNER_TEMP/evidence-packet.zip" "$RUNNER_TEMP/delivery.zip" "$RUNNER_TEMP/anchor.http" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/fpl-delta"
           for attempt in 1 2 3; do
             git -C evidence-ledger fetch origin "$EVIDENCE_BRANCH"
             git -C evidence-ledger reset --hard FETCH_HEAD

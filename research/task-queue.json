@@ -765,6 +765,56 @@
       ],
       "blocker": null,
       "next": "Extend dated tactical, alternate ground and forecast evidence when admissible."
+    },
+    {
+      "id": "E38",
+      "priority": 59,
+      "kind": "engineering",
+      "workstream": "hosted cycle and independent publication",
+      "dependencies": [
+        "E35"
+      ],
+      "acceptance": "Retain tested and auditable evidence with its source limits.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_hosted_cycle.py",
+        "ops/DEPLOYMENT_DECISION.md"
+      ],
+      "blocker": null,
+      "next": "Await owner approval and verify artifact receipt and Git CAS on the authorized hosted sandbox."
+    },
+    {
+      "id": "E39",
+      "priority": 60,
+      "kind": "exploratory",
+      "workstream": "continuous ownership comparison",
+      "dependencies": [
+        "E36"
+      ],
+      "acceptance": "Retain tested and auditable evidence with its source limits.",
+      "status": "DONE",
+      "evidence": [
+        "research/INTEGRATED_COMPARISON.md",
+        "experiments/diagnostics/continuous-ownership-2023-24.json"
+      ],
+      "blocker": null,
+      "next": "Use independently complete calendar and outcome data for longer ownership and chip tests."
+    },
+    {
+      "id": "E40",
+      "priority": 61,
+      "kind": "exploratory",
+      "workstream": "dated GW14 official role evidence",
+      "dependencies": [
+        "E37"
+      ],
+      "acceptance": "Retain tested and auditable evidence with its source limits.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/official/gw14-role-revisions.json"
+      ],
+      "blocker": null,
+      "next": "Acquire verified appointments, injury returns, international minutes and direct event identities from distinct eligible sources."
     }
   ]
 }

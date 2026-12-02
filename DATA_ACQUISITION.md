@@ -93,3 +93,12 @@ manager appointment timing, contemporary explicit duels, injury
 returns, international workload and dated set-piece changes still
 need corroborated source evidence.
 [Selection evidence](research/sources/observed-selection-transitions.json)
+
+A fresh official source-only GW14 capture (December 2 IST) retains
+nine more receipts, separate from the previously frozen GW14 forecast.
+There were 675 common players, ten status changes, ten availability
+changes and three changes to the news timestamp. No set-piece rank
+changed across the two receipts. No injured-to-available case had
+corroborating dated news. This records publication availability of the
+actual newer snapshot and does not backdate it.
+[Role revisions](research/sources/official/gw14-role-revisions.json)

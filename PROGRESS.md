@@ -1458,3 +1458,15 @@ Hosted acceptance and activation are not authorized or verified.
 Repository and retention steps and minute estimates are documented in
 ops/DEPLOYMENT_DECISION.md. Distinct trial sequencing is recorded in
 research/NEXT_TRIALS.md without changing the locked protocols.
+
+Checkpoint 0b3d67f passed 134 tests. Tightened independent evidence
+timestamp verification with the actual GitHub metadata response Date
+and an archived late-response regression. Hosted activation remains
+unverified and unapproved. Checkpoint cc08af5 predeclared the continuous
+replay. It scored 158/175/189 Recent Five/usage/midfielder net over
+four common rounds; all paid zero hits. GW17 stopped the whole
+comparison for missing selected outcomes. No chip opportunity cost
+was inferred. The new GW14 source-only capture retained nine receipts.
+Role revisions show no observed set-piece changes or verified injury
+returns. Continue with independently dated contexts and checked
+prospective trials. No frozen evidence or guard changed.

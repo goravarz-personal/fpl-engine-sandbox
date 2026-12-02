@@ -55,3 +55,31 @@ result is grounds for promotion.
 The [ongoing validation plan](VALIDATION_REPORT.md) distinguishes
 prediction calibration, net decision evidence, and operational
 acceptance. Production scheduling has not been activated.
+
+## Continuous ownership extension
+
+The rules were committed at cc08af5 before running. The earlier forecasts
+are unchanged. The shared GW13 draft starts at the same bank, sale-price
+basis, free-transfer count and candidate pool. From there, each policy
+carries its own squad and bank, accumulates free transfers to the
+2023/24 cap of two, can take up to one paid move per round, and settles
+captain, vice and autosubs from labels. No chips are played, so chip
+opportunity cost cannot be estimated from this run.
+
+| Policy | GW13 | GW14 | GW15 | GW16 | Net | Hits | Captain extras |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Recent Five | 37 | 45 | 31 | 45 | 158 | 0 | 18 |
+| Usage blend | 45 | 49 | 35 | 46 | 175 | 0 | 18 |
+| Midfielder opponent | 33 | 54 | 35 | 67 | 189 | 0 | 27 |
+
+The common comparison stops at GW17 due to missing realized outcomes
+for a carried squad player. Bournemouth and Luton have no retained
+match rows that week. No zero or blank player labels were imputed.
+The reversal of the midfielder result relative to weekly reset is a
+decision-path sensitivity over four observed rounds, not independent
+evidence or a promotion case. The full report retains all bank,
+free-transfer, lineup and captain transitions.
+[Continuous replay](../experiments/diagnostics/continuous-ownership-2023-24.json)
+
+Reproduce with PYTHONPATH=. python research/tools/continuous_ownership.py
+and the pinned 2023/24 CSV used by the prior experiment.
