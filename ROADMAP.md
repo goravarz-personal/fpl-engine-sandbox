@@ -1,0 +1,130 @@
+# Ordered roadmap
+- [x] Import original ZIP, scripts and CSVs; inventory and reproduce legacy experiments.
+- [x] Audit deadline timestamps, eligible universe, feature leakage and historical fixture availability.
+  - Independently matched all 380 observed 2025/26 fixture identities and final kickoff times. Flagged one disputed migration score from final-label use; historical publication remains unverified. A fresh input-only official capture was retained and compared to the earlier calendar. A tested source-only scheduler discovers official next deadlines. Two retained GW13 receipts show late price, status and availability revisions. A tested release manifest loader can bind eligible historical inputs once independent receipts are available.
+- [ ] Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits.
+  - Tested immediate predictions, one-to-five-club-game decisions, adaptive windows and hit buffers. Added same-state multi-deadline paid/free/hold counterfactual. Deduplicated equivalent capped beam solver calls. Verified schedules and prospective decision results remain open.
+- [x] Implement autosubs, vice captain and dedicated captaincy.
+  - Evaluation settles frozen picks using appearance labels. An opt-in captain-inclusive optimizer objective matches a reduced exact oracle. Historical scoring validation remains open.
+- [ ] Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules.
+  - Source-backed 2026/27 rules and chip-aware squad choices are implemented and sensitivity-tested. Executed immediate, deferred and no-chip synthetic scenarios for all four chips. Independent validation of chip timing remains open.
+- [ ] Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations.
+  - Forty official matches of lineup, formation and substitution evidence retained with receipt times. Observed manager transitions are bounded by match evidence. Receipt-bounded formation interactions found no repeated manager pair. Appointment corrections and player-usage denominators are software tested. Exact appointment timing and historical coverage remain open.
+- [ ] Model player matchups, rest, congestion and weather using verified as-of sources.
+  - Official league rest, verified fixture-code joins and weather adapter are tested. Migration weather and travel coverage was inventoried with its publication limits. Normalized direct-event and workload receipts now distinguish explicit links and complete coverage. Venue-effective receipt linkage is tested. A post-hoc StatsBomb adapter audit verifies the direct-event link shape on one old sample. Real venue mappings, contemporary IDs and broad matchup coverage remain open.
+- [ ] Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration.
+  - Chronological archives cover M1–M5, rest-only M9, M10, position-specific events and selection-weighted calibration. Simple lagged points led on net FPL points; matched decision attribution isolates roster and captain losses. Fixed role-window challengers and club residual dependence were assessed on observed periods. A separate post-GW15 role-window trial is predeclared and tested. Event export reports per-position label coverage, recovers explicit single-fixture totals including starts, and preserves ambiguous targets as missing. Chronological ablation models fit once per position and feature set. Marginal CRPS and joint energy scoring are software tested. Independent outcomes and calibrated joint scenarios remain open.
+- [ ] Run full historical seasons and independent holdouts; compare actual user points where available.
+  - Expanded to four retrospective seasons, with per-role and top-tail diagnostics. Recent-five remains champion, with prospective independent validation pending.
+- [ ] Freeze predeadline predictions and integrate weekly reviews/audits.
+  - GW13 and paired GW14 forecasts are archived. The guarded prospective GW15 protocol and opt-in settlement runner are ready. Paired settlement uses one checked event receipt for both policies. New frozen outputs can be verified and packaged for settlement by CLI. Weekly reporting includes gross, hit, captain and bench components. Batch settlement discovers all sealed single and paired archives, and paired reports distinguish decision differences from forecast calibration. Deployment and actual validation remain open.
+- [ ] Publish reproducible report, limitations and live validation plan.
+  - Interim report and runnable protocols are recorded in research/VALIDATION_REPORT.md. Final prospective evidence remains open.
+
+The [capability audit](research/CAPABILITY_AUDIT.md) and
+[dependency-aware backlog](research/task-queue.json) track implementation
+and validation separately across all fourteen workstreams.
+
+The [acquisition audit](DATA_ACQUISITION.md) separates proxy, access,
+coverage, identity and publication failures. A one-venue archive join
+is verified for feasibility. The [starts/minutes replay](research/STARTING_MINUTES.md)
+improved retrospective start Brier but worsened minutes MAE and tied
+an unconstrained points ranker. No feature or policy was promoted.
+
+Conditional start/substitute minutes and lagged opponent strength now
+have separate archive sensitivity results. Both full challengers
+underperformed their relevant simple baselines on at least one key error
+metric. No changes to the forecast champion or prospective protocols.
+
+The observed venue registry maps 40 actual fixtures across 20 clubs,
+with coordinates verified for Emirates only. The persistent runner
+wrapper stages guarded forecasts and verifies sealed outputs on reuse.
+An inactive GitHub Actions example and deployment limits are in ops.
+
+Persistent deployment has a staged self-hosted workflow, local
+write-lock test and explicit activation dependencies. Production
+activation and hosted recovery tests remain open.
+
+Separate predeclared usage and opponent event experiments have been
+run. The observed 20-ground registry now has coordinates, with
+assignments verified only for the 40 retained fixtures.
+
+The two-receipt GW13 injury audit found no injured-to-available
+transition. Dated return evidence remains an acquisition dependency.
+
+Added predeclared incremental usage and midfielder decision results,
+the integrated model comparison and 10 receipt-dated GW14 weather
+inputs. Hosted-versus-persistent deployment is decided for design
+purposes. Activation and independent evaluation remain open.
+
+Hosted publication is staged with exact artifact timestamp binding,
+append-only ref and a read-only acquisition/settlement cycle. Actual
+service acceptance and activation require owner-approved configuration.
+
+The fixed-formula continuous ownership scenario now carries states
+across four comparable rounds and stops at missing realized labels.
+Scheduled deployment, dated football context, chip policy validation
+and independent results remain open.
+
+Hosted activation now has a lower-cost daily cadence and explicit
+owner checks. Continuous ownership attribution separates initial XI,
+retained purchases, autosubs and captain points. Verified structural
+blanks are tested separately from missing player outcomes, and checked
+usage labels have a reusable receipt-gated reader.
+
+The independently versioned stale-price calendar scenario settled all
+ten predeclared 2024/25 rounds. Bench order, appearance-aware captaincy,
+and equal-budget draft resilience have exploratory results. The strict
+2022/23 run still stops at absent start labels. Official fixture-one
+recovery mapped all 22 starters, opening a dated acquisition path.
+Independent bench and captain decision validation remains open.
+
+The 2022/23 lineup collector now reaches all 50 GW1–5 fixtures with
+1,100 joined starting identities and observed manager and formation
+context. Current receipts are suitable for archive recovery research.
+Long-ownership replay still requires the whole window and a supported
+transfer/deadline rule for the league-wide GW7 blank.
+
+The predeclared 2022/23 recovered-start variant settled GW6 at 39
+net per policy and preserved the GW7 stop. Official fixture assignments
+establish the league-wide blank. Historical deadline and transfer
+treatment remain necessary to simulate the continuous state past it.
+
+Hosted CI failure was reproduced and fixed under the existing
+unittest workflow. Both hosted runs passed for the correction.
+Recovered and tested archived official GW7 deadline evidence and all
+166 match lineups through GW18. A verified GW7 free-transfer transition
+still gates the continuous replay. A binding synthetic bench-budget
+experiment was completed. The separate midfielder ownership trial has
+predeclared resources and chronology and leaves the frozen trials intact.
+
+The midfielder challenger has a separate prospective protocol and a
+completed preregistered grid. All original grid paths stop at historical
+price coverage after one Gameweek. A separately preregistered two-round
+verified-price sensitivity settles both deadlines. Historical fixture
+availability, a longer supported continuous path, and independent
+prospective outcomes remain open.
+
+Early GW15 source-only weather coverage is 10/10 with tested fixture
+identities, ground coordinates and receipt times. Shorter lead
+capture and independent decision evaluation remain open.
+
+Original GW15 execution now uses the pinned 661eaa9 source and
+configuration. Offline protected-evidence acceptance passed.
+Manual hosted acceptance still requires the owner's sandbox,
+scoped publisher and explicit budget approval.
+
+The separate midfielder trial now has tested admission, paired
+projection and free-only state planning components. Its registration,
+trusted opponent-rate evidence and independently sealed four-deadline
+execution remain pending after the earlier reserved trials.
+
+Offline hosted acceptance now verifies both GW15 UTC cutoffs and
+independent-artifact recovery from retained evidence. The prospective
+usage-blend feature path and separate template are staged for the
+reserved post-role-window origin.
+
+The future midfielder ownership block now has tested opponent source
+gates, registration and independently anchored state continuity.
+No future trial was registered or executed. The strict GW7 stop
+remains without contemporary transfer-rule evidence.

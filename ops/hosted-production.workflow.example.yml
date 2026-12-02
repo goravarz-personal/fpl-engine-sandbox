@@ -1,0 +1,113 @@
+name: Hosted FPL evidence example
+on:
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: Approved public trial, or empty for ongoing collection and settlement
+        required: false
+        type: choice
+        options: ['', gw15]
+      weather_fixtures:
+        description: Approved upcoming fixture IDs, space separated
+        required: false
+        type: string
+      past_fixtures:
+        description: Approved prior fixture IDs, space separated
+        required: false
+        type: string
+  schedule:
+    - cron: '17 9 * * *'
+    # Optional per-origin UTC entries, only with owner approval.
+    # - cron: '47 7-12 12 12 *' # locked GW15 window; guard still checks year/origin
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fpl-hosted-evidence
+  cancel-in-progress: false
+jobs:
+  cycle:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: fpl-evidence-publication
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.FPL_EVIDENCE_REPOSITORY }}
+          ref: ${{ vars.FPL_EVIDENCE_BRANCH }}
+          token: ${{ secrets.FPL_EVIDENCE_TOKEN }}
+          path: evidence-ledger
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Stage read-only cycle
+        id: cycle
+        env:
+          PYTHONPATH: .
+          TRIAL: ${{ inputs.trial || (github.event.schedule != '17 9 * * *' && vars.FPL_APPROVED_TRIAL) || '' }}
+          WEATHER_FIXTURES: ${{ inputs.weather_fixtures }}
+          PAST_FIXTURES: ${{ inputs.past_fixtures }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$TRIAL" ]]; then args+=(--trial "$TRIAL"); fi
+          read -ra weather <<< "$WEATHER_FIXTURES"
+          read -ra past <<< "$PAST_FIXTURES"
+          for fixture in "${weather[@]}"; do
+            [[ "$fixture" =~ ^[0-9]+$ ]]
+            args+=(--weather-fixture "$fixture")
+          done
+          for fixture in "${past[@]}"; do
+            [[ "$fixture" =~ ^[0-9]+$ ]]
+            args+=(--past-fixture "$fixture")
+          done
+          python ops/hosted_cycle.py evidence-ledger "$RUNNER_TEMP/fpl-stage" "$RUNNER_TEMP/fpl-delta" "${args[@]}" | tee "$RUNNER_TEMP/weekly-report.json"
+          if find "$RUNNER_TEMP/fpl-delta" -type f -print -quit | read -r changed; then
+            python ops/evidence_packet.py pack "$RUNNER_TEMP/fpl-delta" "$RUNNER_TEMP/evidence-packet.zip"
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.cycle.outputs.publish == 'true'
+        id: anchor
+        with:
+          name: fpl-public-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence-packet.zip
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify independent artifact receipt and append evidence
+        if: steps.cycle.outputs.publish == 'true'
+        env:
+          PYTHONPATH: .
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.anchor.outputs.artifact-id }}
+          EVIDENCE_BRANCH: ${{ vars.FPL_EVIDENCE_BRANCH }}
+        run: |
+          set -euo pipefail
+          gh api --include "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/anchor.http"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/delivery.zip"
+          python ops/evidence_packet.py attest "$RUNNER_TEMP/evidence-packet.zip" "$RUNNER_TEMP/delivery.zip" "$RUNNER_TEMP/anchor.http" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/fpl-delta"
+          for attempt in 1 2 3; do
+            git -C evidence-ledger fetch origin "$EVIDENCE_BRANCH"
+            git -C evidence-ledger reset --hard FETCH_HEAD
+            git -C evidence-ledger clean -fd
+            python ops/evidence_packet.py append "$RUNNER_TEMP/fpl-delta" evidence-ledger
+            git -C evidence-ledger add --all
+            if git -C evidence-ledger diff --cached --quiet; then exit 0; fi
+            git -C evidence-ledger diff --cached --quiet --diff-filter=CDMRTUXB
+            git -C evidence-ledger -c user.email=41898282+github-actions\[bot\]@users.noreply.github.com -c user.name=github-actions commit -m "Append public FPL evidence for run $GITHUB_RUN_ID"
+            if git -C evidence-ledger push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"; then exit 0; fi
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.cycle.outcome == 'success'
+        with:
+          name: weekly-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/weekly-report.json
+          retention-days: 30

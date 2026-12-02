@@ -1,0 +1,43 @@
+{
+  "classification": "Post-match venue join and weather endpoint feasibility; no verified historical forecast issue time",
+  "match": {
+    "fixture": 111,
+    "official_match_sha256": "72a594c892a7d47d8a1f388e8806645f070b3a8ad77d721fe9ebf01bba12b1ed",
+    "kickoff": "2026-11-29 16:30:00",
+    "timezone": "Europe/London",
+    "ground": "Emirates Stadium, London"
+  },
+  "coordinates": {
+    "entity": "Q163995",
+    "revision": 2561234265,
+    "latitude": 51.555,
+    "longitude": -0.10833333333333334,
+    "altitude": null,
+    "precision": 0.0002777777777777778,
+    "globe": "http://www.wikidata.org/entity/Q2"
+  },
+  "venue_receipt": {
+    "url": "https://www.wikidata.org/wiki/Special:EntityData/Q163995.json",
+    "http": 200,
+    "sha256": "da58859258a9d10191908e01a97bba780e9ecdd943b3231b47f1b2bf304da973",
+    "received_at": "2026-12-02T05:01:41.401429+00:00"
+  },
+  "weather_receipt": {
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.555&longitude=-0.10833333333333334&start_date=2026-11-29&end_date=2026-11-29&hourly=temperature_2m%2Cwind_speed_10m&timezone=GMT",
+    "http": 200,
+    "sha256": "660c31fc55e68c06e8c097e99d85e5f6d03e5521749a5d091d7de3d4e0105438",
+    "received_at": "2026-12-02T05:01:41.562280+00:00"
+  },
+  "weather_keys": [
+    "elevation",
+    "generationtime_ms",
+    "hourly",
+    "hourly_units",
+    "latitude",
+    "longitude",
+    "timezone",
+    "timezone_abbreviation",
+    "utc_offset_seconds"
+  ],
+  "hourly_rows": 24
+}

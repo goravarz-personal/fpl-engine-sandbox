@@ -1,0 +1,3265 @@
+{
+  "classification": "Current receipts of historical results for retrospective inspection",
+  "source_sha256": {
+    "2022-fixtures.csv": "e783060da73700d4ec6fd12acec4568524eac8bb3ba3ccd8ce68a374dadba8f8",
+    "2022-players_raw.csv": "a874c12817bbf4d454e60a5765629742b528d4ad0c2f39f56e4fc89640605f7f",
+    "2022-teams.csv": "be6a1fe120a61f9c441a0751ca177c933bcbf234c1d28d49b3cd8827ca18066b"
+  },
+  "expected_fixtures": 50,
+  "requested_this_run": 18,
+  "records": [
+    {
+      "fixture": 1,
+      "event": 1,
+      "match_code": 2292810,
+      "kickoff": "2022-08-05T19:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292810/lineups",
+      "captured_at": "2026-12-02T12:25:14.020852+00:00",
+      "http": 200,
+      "sha256": "c547b064dad1abbb75fd14d602278bc4bd32c087cac4ef858a22f40ff59b3313",
+      "teams": {
+        "home_team": {
+          "provider_team": 31,
+          "fpl_starters": [
+            152,
+            157,
+            165,
+            167,
+            170,
+            514,
+            161,
+            159,
+            169,
+            160,
+            166
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            42921
+          ]
+        },
+        "away_team": {
+          "provider_team": 3,
+          "fpl_starters": [
+            15,
+            10,
+            26,
+            16,
+            313,
+            7,
+            6,
+            3,
+            13,
+            28,
+            19
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            51018
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 4,
+      "event": 1,
+      "match_code": 2292813,
+      "kickoff": "2022-08-06T11:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292813/lineups",
+      "captured_at": "2026-12-02T12:25:16.130703+00:00",
+      "http": 200,
+      "sha256": "9fa12fb775f661ac36affc7703e279b943b6f40904b0e3ca22a2328b85a334d0",
+      "teams": {
+        "home_team": {
+          "provider_team": 54,
+          "fpl_starters": [
+            213,
+            215,
+            209,
+            201,
+            217,
+            211,
+            220,
+            204,
+            346,
+            205,
+            210
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41801
+          ]
+        },
+        "away_team": {
+          "provider_team": 14,
+          "fpl_starters": [
+            281,
+            285,
+            276,
+            280,
+            284,
+            275,
+            282,
+            277,
+            283,
+            279,
+            293
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            279
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 2,
+      "event": 1,
+      "match_code": 2292811,
+      "kickoff": "2022-08-06T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292811/lineups",
+      "captured_at": "2026-12-02T12:25:17.925634+00:00",
+      "http": 200,
+      "sha256": "8c70deafccff1c69578c7339ef477bb058e6c1d64a21cfdc33cb36b19b8ea02d",
+      "teams": {
+        "home_team": {
+          "provider_team": 91,
+          "fpl_starters": [
+            72,
+            64,
+            71,
+            73,
+            57,
+            68,
+            70,
+            76,
+            535,
+            66,
+            62
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            49243
+          ]
+        },
+        "away_team": {
+          "provider_team": 7,
+          "fpl_starters": [
+            31,
+            43,
+            44,
+            50,
+            33,
+            37,
+            53,
+            47,
+            45,
+            30,
+            29
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            48761
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 5,
+      "event": 1,
+      "match_code": 2292814,
+      "kickoff": "2022-08-06T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292814/lineups",
+      "captured_at": "2026-12-02T12:25:19.747940+00:00",
+      "http": 200,
+      "sha256": "1b3e92430eb38a5b4d1a0d8bed071373ca97e3e15bb223716eb4a02845811a55",
+      "teams": {
+        "home_team": {
+          "provider_team": 2,
+          "fpl_starters": [
+            238,
+            244,
+            230,
+            228,
+            235,
+            245,
+            506,
+            246,
+            225,
+            233,
+            227
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41387
+          ]
+        },
+        "away_team": {
+          "provider_team": 39,
+          "fpl_starters": [
+            478,
+            477,
+            516,
+            484,
+            487,
+            479,
+            480,
+            483,
+            493,
+            486,
+            481
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            51070
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 7,
+      "event": 1,
+      "match_code": 2292816,
+      "kickoff": "2022-08-06T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292816/lineups",
+      "captured_at": "2026-12-02T12:25:21.446272+00:00",
+      "http": 200,
+      "sha256": "a530f37c261e909d0580c37f24d007ff77848b10372bc613a5fa8e4e85ed50a5",
+      "teams": {
+        "home_team": {
+          "provider_team": 4,
+          "fpl_starters": [
+            376,
+            357,
+            366,
+            358,
+            367,
+            373,
+            374,
+            371,
+            369,
+            356,
+            368
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            38216
+          ]
+        },
+        "away_team": {
+          "provider_team": 17,
+          "fpl_starters": [
+            398,
+            388,
+            507,
+            385,
+            295,
+            524,
+            381,
+            523,
+            527,
+            394,
+            391
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            1,
+            2
+          ],
+          "manager_ids": [
+            46823
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 8,
+      "event": 1,
+      "match_code": 2292817,
+      "kickoff": "2022-08-06T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292817/lineups",
+      "captured_at": "2026-12-02T12:25:23.596094+00:00",
+      "http": 200,
+      "sha256": "13cc432caafb34b37972b7bfc3521577ab7ea0fe817dc934ac3e601fa6d89cc4",
+      "teams": {
+        "home_team": {
+          "provider_team": 6,
+          "fpl_starters": [
+            425,
+            443,
+            430,
+            432,
+            445,
+            440,
+            433,
+            436,
+            446,
+            428,
+            427
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            37788
+          ]
+        },
+        "away_team": {
+          "provider_team": 20,
+          "fpl_starters": [
+            422,
+            409,
+            414,
+            410,
+            420,
+            418,
+            407,
+            321,
+            402,
+            512,
+            408
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            5,
+            3,
+            2
+          ],
+          "manager_ids": [
+            560
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 3,
+      "event": 1,
+      "match_code": 2292812,
+      "kickoff": "2022-08-06T16:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292812/lineups",
+      "captured_at": "2026-12-02T12:25:25.319201+00:00",
+      "http": 200,
+      "sha256": "7e331d20416852d6c7f10792b445a983e5e58df68eb3b0ef609dc87915e1961c",
+      "teams": {
+        "home_team": {
+          "provider_team": 11,
+          "fpl_starters": [
+            182,
+            197,
+            193,
+            188,
+            199,
+            194,
+            534,
+            185,
+            186,
+            189,
+            195
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            5,
+            4,
+            1
+          ],
+          "manager_ids": [
+            50167
+          ]
+        },
+        "away_team": {
+          "provider_team": 8,
+          "fpl_starters": [
+            147,
+            127,
+            128,
+            520,
+            146,
+            134,
+            130,
+            139,
+            142,
+            304,
+            145
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            3
+          ],
+          "manager_ids": [
+            39237
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 6,
+      "event": 1,
+      "match_code": 2292815,
+      "kickoff": "2022-08-07T13:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292815/lineups",
+      "captured_at": "2026-12-02T12:25:27.062928+00:00",
+      "http": 200,
+      "sha256": "aa43055b1d0eeaddf25d92b01c0a892bf91adf066f0ff1e0ad65bb7dd4d4fa41",
+      "teams": {
+        "home_team": {
+          "provider_team": 13,
+          "fpl_starters": [
+            254,
+            272,
+            249,
+            257,
+            258,
+            259,
+            265,
+            266,
+            268,
+            261,
+            255
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            5,
+            1,
+            1
+          ],
+          "manager_ids": [
+            38197
+          ]
+        },
+        "away_team": {
+          "provider_team": 94,
+          "fpl_starters": [
+            81,
+            510,
+            78,
+            526,
+            85,
+            86,
+            79,
+            88,
+            95,
+            80,
+            89
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            42831
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 9,
+      "event": 1,
+      "match_code": 2292818,
+      "kickoff": "2022-08-07T13:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292818/lineups",
+      "captured_at": "2026-12-02T12:25:28.743345+00:00",
+      "http": 200,
+      "sha256": "da22e7be2c163268eb709529f0ea8975ce2386b0a08a19c85f2d685118433ae8",
+      "teams": {
+        "home_team": {
+          "provider_team": 1,
+          "fpl_starters": [
+            327,
+            342,
+            330,
+            533,
+            332,
+            338,
+            331,
+            333,
+            340,
+            519,
+            335
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            41668
+          ]
+        },
+        "away_team": {
+          "provider_team": 36,
+          "fpl_starters": [
+            113,
+            109,
+            106,
+            108,
+            104,
+            116,
+            120,
+            107,
+            101,
+            111,
+            103
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            3,
+            3,
+            1
+          ],
+          "manager_ids": [
+            46436
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 10,
+      "event": 1,
+      "match_code": 2292819,
+      "kickoff": "2022-08-07T15:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292819/lineups",
+      "captured_at": "2026-12-02T12:25:30.079137+00:00",
+      "http": 200,
+      "sha256": "b00364933bf54e8edf54076cea270f698ad12c7560c1910c0a760fea8364561a",
+      "teams": {
+        "home_team": {
+          "provider_team": 21,
+          "fpl_starters": [
+            455,
+            463,
+            471,
+            461,
+            457,
+            468,
+            467,
+            465,
+            460,
+            469,
+            458
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            85
+          ]
+        },
+        "away_team": {
+          "provider_team": 43,
+          "fpl_starters": [
+            307,
+            299,
+            312,
+            308,
+            306,
+            301,
+            315,
+            300,
+            314,
+            318,
+            305
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            37974
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 12,
+      "event": 2,
+      "match_code": 2292821,
+      "kickoff": "2022-08-13T11:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292821/lineups",
+      "captured_at": "2026-12-02T12:25:31.726102+00:00",
+      "http": 200,
+      "sha256": "601bfd6ea8f4ebc31add8986a25543f92879485c87f8ef0d50128d86c8400822",
+      "teams": {
+        "home_team": {
+          "provider_team": 7,
+          "fpl_starters": [
+            31,
+            43,
+            50,
+            39,
+            33,
+            53,
+            37,
+            47,
+            29,
+            30,
+            40
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            1,
+            2,
+            1,
+            2
+          ],
+          "manager_ids": [
+            48761
+          ]
+        },
+        "away_team": {
+          "provider_team": 11,
+          "fpl_starters": [
+            182,
+            192,
+            475,
+            199,
+            197,
+            185,
+            186,
+            194,
+            534,
+            195,
+            189
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            3
+          ],
+          "manager_ids": [
+            50167
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 11,
+      "event": 2,
+      "match_code": 2292820,
+      "kickoff": "2022-08-13T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292820/lineups",
+      "captured_at": "2026-12-02T12:25:33.369610+00:00",
+      "http": 200,
+      "sha256": "beef4f06fb9fcc209a3ac6822efe2cd86da590afdb7032284e223b05843c4fef",
+      "teams": {
+        "home_team": {
+          "provider_team": 3,
+          "fpl_starters": [
+            15,
+            10,
+            26,
+            16,
+            313,
+            7,
+            6,
+            3,
+            13,
+            28,
+            19
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            51018
+          ]
+        },
+        "away_team": {
+          "provider_team": 13,
+          "fpl_starters": [
+            254,
+            272,
+            249,
+            257,
+            258,
+            259,
+            265,
+            266,
+            268,
+            261,
+            255
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            5,
+            1,
+            1
+          ],
+          "manager_ids": [
+            38197
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 14,
+      "event": 2,
+      "match_code": 2292823,
+      "kickoff": "2022-08-13T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292823/lineups",
+      "captured_at": "2026-12-02T12:25:44.422122+00:00",
+      "http": 200,
+      "sha256": "c7808c957d69068c86f332b06866009669dd2a939cd6dea2a811660392bccfe8",
+      "teams": {
+        "home_team": {
+          "provider_team": 36,
+          "fpl_starters": [
+            113,
+            109,
+            106,
+            108,
+            107,
+            116,
+            120,
+            111,
+            101,
+            104,
+            103
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            1,
+            2
+          ],
+          "manager_ids": [
+            46436
+          ]
+        },
+        "away_team": {
+          "provider_team": 4,
+          "fpl_starters": [
+            376,
+            357,
+            366,
+            377,
+            358,
+            373,
+            374,
+            371,
+            369,
+            356,
+            368
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            38216
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 17,
+      "event": 2,
+      "match_code": 2292826,
+      "kickoff": "2022-08-13T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292826/lineups",
+      "captured_at": "2026-12-02T12:25:45.768972+00:00",
+      "http": 200,
+      "sha256": "7f960052af577c4ecdc9941dfafaf2eb1765a9d55e98fa30ac32f31719bfd770",
+      "teams": {
+        "home_team": {
+          "provider_team": 43,
+          "fpl_starters": [
+            307,
+            299,
+            312,
+            308,
+            306,
+            315,
+            300,
+            303,
+            301,
+            314,
+            318
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            37974
+          ]
+        },
+        "away_team": {
+          "provider_team": 91,
+          "fpl_starters": [
+            72,
+            71,
+            64,
+            73,
+            57,
+            67,
+            68,
+            65,
+            535,
+            69,
+            62
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            49243
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 19,
+      "event": 2,
+      "match_code": 2292828,
+      "kickoff": "2022-08-13T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292828/lineups",
+      "captured_at": "2026-12-02T12:25:47.821484+00:00",
+      "http": 200,
+      "sha256": "cdd40d94aeb5fc5202b07d7fa0b5d08e67b05642ec9caeb7418d8cf7ca060b8f",
+      "teams": {
+        "home_team": {
+          "provider_team": 20,
+          "fpl_starters": [
+            422,
+            423,
+            410,
+            420,
+            409,
+            407,
+            321,
+            418,
+            405,
+            406,
+            411
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            560
+          ]
+        },
+        "away_team": {
+          "provider_team": 2,
+          "fpl_starters": [
+            238,
+            244,
+            230,
+            228,
+            235,
+            245,
+            506,
+            246,
+            225,
+            233,
+            227
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41387
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 20,
+      "event": 2,
+      "match_code": 2292829,
+      "kickoff": "2022-08-13T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292829/lineups",
+      "captured_at": "2026-12-02T12:25:49.172748+00:00",
+      "http": 200,
+      "sha256": "32942f95d9ae68565e44cef1c374aed536271f673df16eefed5177797f3f0132",
+      "teams": {
+        "home_team": {
+          "provider_team": 39,
+          "fpl_starters": [
+            478,
+            477,
+            516,
+            484,
+            487,
+            480,
+            479,
+            493,
+            483,
+            486,
+            481
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            51070
+          ]
+        },
+        "away_team": {
+          "provider_team": 54,
+          "fpl_starters": [
+            213,
+            215,
+            209,
+            201,
+            217,
+            211,
+            220,
+            205,
+            346,
+            204,
+            210
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41801
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 13,
+      "event": 2,
+      "match_code": 2292822,
+      "kickoff": "2022-08-13T16:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292822/lineups",
+      "captured_at": "2026-12-02T12:25:50.516004+00:00",
+      "http": 200,
+      "sha256": "687df5a035f199b01a4e805a7fb5b538b834e385d4855c538ff0b4a511745bd6",
+      "teams": {
+        "home_team": {
+          "provider_team": 94,
+          "fpl_starters": [
+            81,
+            510,
+            90,
+            78,
+            526,
+            85,
+            83,
+            79,
+            88,
+            95,
+            80
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            5,
+            3,
+            2
+          ],
+          "manager_ids": [
+            42831
+          ]
+        },
+        "away_team": {
+          "provider_team": 1,
+          "fpl_starters": [
+            327,
+            342,
+            330,
+            533,
+            332,
+            519,
+            331,
+            340,
+            333,
+            335,
+            326
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41668
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 18,
+      "event": 2,
+      "match_code": 2292827,
+      "kickoff": "2022-08-14T13:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292827/lineups",
+      "captured_at": "2026-12-02T12:25:51.829105+00:00",
+      "http": 200,
+      "sha256": "6d1ed22b2cde69974687eaa589d9171100d893f22a60487137b521ab07050826",
+      "teams": {
+        "home_team": {
+          "provider_team": 17,
+          "fpl_starters": [
+            398,
+            388,
+            507,
+            385,
+            295,
+            536,
+            524,
+            523,
+            527,
+            394,
+            397
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            1,
+            2
+          ],
+          "manager_ids": [
+            46823
+          ]
+        },
+        "away_team": {
+          "provider_team": 21,
+          "fpl_starters": [
+            455,
+            463,
+            461,
+            471,
+            457,
+            468,
+            467,
+            469,
+            465,
+            458,
+            464
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            85
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 15,
+      "event": 2,
+      "match_code": 2292824,
+      "kickoff": "2022-08-14T15:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292824/lineups",
+      "captured_at": "2026-12-02T12:25:53.438495+00:00",
+      "http": 200,
+      "sha256": "df585ffa39894131d7e761ecb64c20dd30fc94a3ed6c6d69e63245baeff1ceb0",
+      "teams": {
+        "home_team": {
+          "provider_team": 8,
+          "fpl_starters": [
+            147,
+            146,
+            128,
+            520,
+            136,
+            134,
+            130,
+            142,
+            112,
+            145,
+            304
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            5,
+            2
+          ],
+          "manager_ids": [
+            39237
+          ]
+        },
+        "away_team": {
+          "provider_team": 6,
+          "fpl_starters": [
+            425,
+            443,
+            430,
+            432,
+            445,
+            433,
+            440,
+            436,
+            446,
+            428,
+            427
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            37788
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 16,
+      "event": 2,
+      "match_code": 2292825,
+      "kickoff": "2022-08-15T19:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292825/lineups",
+      "captured_at": "2026-12-02T12:25:54.778358+00:00",
+      "http": 200,
+      "sha256": "675ce15dbdffea3b28864300430a8e454832685ca2319d9e40f173cee0a05f01",
+      "teams": {
+        "home_team": {
+          "provider_team": 14,
+          "fpl_starters": [
+            281,
+            285,
+            501,
+            280,
+            284,
+            294,
+            282,
+            274,
+            283,
+            297,
+            293
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            279
+          ]
+        },
+        "away_team": {
+          "provider_team": 31,
+          "fpl_starters": [
+            152,
+            157,
+            156,
+            165,
+            167,
+            170,
+            159,
+            514,
+            161,
+            169,
+            160
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            5,
+            4,
+            1
+          ],
+          "manager_ids": [
+            42921
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 29,
+      "event": 3,
+      "match_code": 2292838,
+      "kickoff": "2022-08-20T11:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292838/lineups",
+      "captured_at": "2026-12-02T12:25:56.097360+00:00",
+      "http": 200,
+      "sha256": "b5ae998c3d69b80d9ccd446f83bc0d0284e86056b5f2b1e52d8dd70a4e7d3884",
+      "teams": {
+        "home_team": {
+          "provider_team": 6,
+          "fpl_starters": [
+            425,
+            435,
+            430,
+            432,
+            445,
+            433,
+            440,
+            448,
+            446,
+            428,
+            427
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            37788
+          ]
+        },
+        "away_team": {
+          "provider_team": 39,
+          "fpl_starters": [
+            478,
+            477,
+            516,
+            484,
+            486,
+            589,
+            480,
+            503,
+            487,
+            483,
+            579
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            5,
+            2
+          ],
+          "manager_ids": [
+            51070
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 22,
+      "event": 3,
+      "match_code": 2292831,
+      "kickoff": "2022-08-20T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292831/lineups",
+      "captured_at": "2026-12-02T12:25:57.693244+00:00",
+      "http": 200,
+      "sha256": "1f32d948ff9cb76b2837bd5dc7d1a6402a36b09622efc4174395967613cefc08",
+      "teams": {
+        "home_team": {
+          "provider_team": 31,
+          "fpl_starters": [
+            152,
+            156,
+            165,
+            167,
+            170,
+            161,
+            514,
+            169,
+            159,
+            166,
+            160
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            42921
+          ]
+        },
+        "away_team": {
+          "provider_team": 7,
+          "fpl_starters": [
+            31,
+            43,
+            44,
+            39,
+            33,
+            37,
+            53,
+            47,
+            45,
+            40,
+            42
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            48761
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 23,
+      "event": 3,
+      "match_code": 2292832,
+      "kickoff": "2022-08-20T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292832/lineups",
+      "captured_at": "2026-12-02T12:25:59.039326+00:00",
+      "http": 200,
+      "sha256": "5ba1fa6dc27d622b105b409577de8df3021983d3aa36076814cf659f71962f7e",
+      "teams": {
+        "home_team": {
+          "provider_team": 11,
+          "fpl_starters": [
+            182,
+            192,
+            475,
+            199,
+            197,
+            190,
+            186,
+            194,
+            195,
+            177,
+            189
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            3
+          ],
+          "manager_ids": [
+            50167
+          ]
+        },
+        "away_team": {
+          "provider_team": 17,
+          "fpl_starters": [
+            398,
+            388,
+            379,
+            385,
+            295,
+            536,
+            524,
+            523,
+            527,
+            394,
+            397
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            1,
+            2
+          ],
+          "manager_ids": [
+            46823
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 24,
+      "event": 3,
+      "match_code": 2292833,
+      "kickoff": "2022-08-20T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292833/lineups",
+      "captured_at": "2026-12-02T12:26:00.349566+00:00",
+      "http": 200,
+      "sha256": "3c800ea0ee671d8d0892354cec7bb1d56fb05909d77c4234bf9a19a75d1d397d",
+      "teams": {
+        "home_team": {
+          "provider_team": 54,
+          "fpl_starters": [
+            2,
+            215,
+            209,
+            201,
+            217,
+            211,
+            220,
+            219,
+            346,
+            205,
+            210
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41801
+          ]
+        },
+        "away_team": {
+          "provider_team": 94,
+          "fpl_starters": [
+            81,
+            510,
+            78,
+            526,
+            85,
+            83,
+            79,
+            88,
+            95,
+            80,
+            89
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            42831
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 26,
+      "event": 3,
+      "match_code": 2292835,
+      "kickoff": "2022-08-20T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292835/lineups",
+      "captured_at": "2026-12-02T12:26:01.671851+00:00",
+      "http": 200,
+      "sha256": "1c92f2d623eb15f4ccf39f7900e6f28301bbfa695f00c86baafa84d3f3bdd40b",
+      "teams": {
+        "home_team": {
+          "provider_team": 13,
+          "fpl_starters": [
+            254,
+            258,
+            257,
+            249,
+            268,
+            265,
+            260,
+            261,
+            266,
+            264,
+            255
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            1,
+            4,
+            1
+          ],
+          "manager_ids": [
+            38197
+          ]
+        },
+        "away_team": {
+          "provider_team": 20,
+          "fpl_starters": [
+            422,
+            409,
+            423,
+            420,
+            418,
+            407,
+            321,
+            512,
+            406,
+            408,
+            528
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            560
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 21,
+      "event": 3,
+      "match_code": 2292830,
+      "kickoff": "2022-08-20T16:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292830/lineups",
+      "captured_at": "2026-12-02T12:26:02.989188+00:00",
+      "http": 200,
+      "sha256": "3ac8940250b4b65df7dea0e80de68cc06c1ade149febde363b754632cd48517e",
+      "teams": {
+        "home_team": {
+          "provider_team": 91,
+          "fpl_starters": [
+            72,
+            71,
+            576,
+            73,
+            64,
+            57,
+            535,
+            68,
+            76,
+            62,
+            70
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            1,
+            4,
+            2
+          ],
+          "manager_ids": [
+            49243
+          ]
+        },
+        "away_team": {
+          "provider_team": 3,
+          "fpl_starters": [
+            15,
+            10,
+            26,
+            16,
+            313,
+            7,
+            6,
+            3,
+            13,
+            28,
+            19
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            51018
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 25,
+      "event": 3,
+      "match_code": 2292834,
+      "kickoff": "2022-08-21T13:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292834/lineups",
+      "captured_at": "2026-12-02T12:26:04.340664+00:00",
+      "http": 200,
+      "sha256": "ea96008aaf1b3b916fe2ed2de2d83d40293e7389f9d2860c89f9e4b3b9f94bea",
+      "teams": {
+        "home_team": {
+          "provider_team": 2,
+          "fpl_starters": [
+            238,
+            244,
+            230,
+            228,
+            235,
+            506,
+            245,
+            231,
+            246,
+            233,
+            225
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41387
+          ]
+        },
+        "away_team": {
+          "provider_team": 8,
+          "fpl_starters": [
+            147,
+            146,
+            128,
+            520,
+            136,
+            142,
+            130,
+            148,
+            112,
+            145,
+            304
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            5,
+            2
+          ],
+          "manager_ids": [
+            39237
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 30,
+      "event": 3,
+      "match_code": 2292839,
+      "kickoff": "2022-08-21T13:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292839/lineups",
+      "captured_at": "2026-12-02T12:26:05.721946+00:00",
+      "http": 200,
+      "sha256": "f6bef69247327f072eaf66b66334b919844ffda5da14df2c83ee366f7fc7d87d",
+      "teams": {
+        "home_team": {
+          "provider_team": 21,
+          "fpl_starters": [
+            455,
+            463,
+            461,
+            588,
+            457,
+            468,
+            467,
+            465,
+            469,
+            464,
+            458
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            85
+          ]
+        },
+        "away_team": {
+          "provider_team": 36,
+          "fpl_starters": [
+            113,
+            109,
+            106,
+            108,
+            107,
+            104,
+            116,
+            120,
+            111,
+            101,
+            103
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            5,
+            1,
+            1
+          ],
+          "manager_ids": [
+            46436
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 28,
+      "event": 3,
+      "match_code": 2292837,
+      "kickoff": "2022-08-21T15:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292837/lineups",
+      "captured_at": "2026-12-02T12:26:07.071078+00:00",
+      "http": 200,
+      "sha256": "cd020fe91c6db4fc72f4d67a5ea1e62fed27e5bc9394c79317b8ae9dafe76df7",
+      "teams": {
+        "home_team": {
+          "provider_team": 4,
+          "fpl_starters": [
+            376,
+            357,
+            366,
+            377,
+            358,
+            373,
+            374,
+            371,
+            369,
+            356,
+            368
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            38216
+          ]
+        },
+        "away_team": {
+          "provider_team": 43,
+          "fpl_starters": [
+            307,
+            299,
+            302,
+            308,
+            306,
+            301,
+            315,
+            300,
+            311,
+            318,
+            314
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            37974
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 27,
+      "event": 3,
+      "match_code": 2292836,
+      "kickoff": "2022-08-22T19:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292836/lineups",
+      "captured_at": "2026-12-02T12:26:08.401034+00:00",
+      "http": 200,
+      "sha256": "5cb74434b9c68eae8057ea86f67b2f8f317b6c603d69691449f284686e81ad8f",
+      "teams": {
+        "home_team": {
+          "provider_team": 1,
+          "fpl_starters": [
+            327,
+            342,
+            329,
+            533,
+            504,
+            338,
+            519,
+            340,
+            333,
+            344,
+            335
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41668
+          ]
+        },
+        "away_team": {
+          "provider_team": 14,
+          "fpl_starters": [
+            281,
+            285,
+            286,
+            280,
+            284,
+            294,
+            275,
+            274,
+            283,
+            279,
+            293
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            279
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 39,
+      "event": 4,
+      "match_code": 2292848,
+      "kickoff": "2022-08-27T11:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292848/lineups",
+      "captured_at": "2026-12-02T12:26:09.734932+00:00",
+      "http": 200,
+      "sha256": "948c52aa0df83cffabd870c20f2be1aa7759d6f774bd6a9db165ec0476eea059",
+      "teams": {
+        "home_team": {
+          "provider_team": 20,
+          "fpl_starters": [
+            422,
+            409,
+            423,
+            420,
+            418,
+            407,
+            321,
+            408,
+            512,
+            406,
+            411
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            560
+          ]
+        },
+        "away_team": {
+          "provider_team": 1,
+          "fpl_starters": [
+            327,
+            342,
+            329,
+            533,
+            504,
+            338,
+            519,
+            344,
+            333,
+            340,
+            335
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41668
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 33,
+      "event": 4,
+      "match_code": 2292842,
+      "kickoff": "2022-08-27T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292842/lineups",
+      "captured_at": "2026-12-02T12:26:11.070056+00:00",
+      "http": 200,
+      "sha256": "6c1708d304ac00ad588640874dcc783e48bce46d3a947894f2458f78f04b83f6",
+      "teams": {
+        "home_team": {
+          "provider_team": 94,
+          "fpl_starters": [
+            81,
+            510,
+            595,
+            526,
+            85,
+            83,
+            79,
+            88,
+            95,
+            80,
+            89
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            42831
+          ]
+        },
+        "away_team": {
+          "provider_team": 11,
+          "fpl_starters": [
+            182,
+            192,
+            475,
+            199,
+            197,
+            577,
+            186,
+            194,
+            195,
+            534,
+            189
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            3
+          ],
+          "manager_ids": [
+            50167
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 34,
+      "event": 4,
+      "match_code": 2292843,
+      "kickoff": "2022-08-27T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292843/lineups",
+      "captured_at": "2026-12-02T12:26:20.958158+00:00",
+      "http": 200,
+      "sha256": "eae74f7aabc35fa36a3a112f46c516778149e3e9960ad791ed70197f0f65d9bf",
+      "teams": {
+        "home_team": {
+          "provider_team": 36,
+          "fpl_starters": [
+            113,
+            109,
+            108,
+            106,
+            586,
+            107,
+            116,
+            120,
+            111,
+            104,
+            103
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            4,
+            2
+          ],
+          "manager_ids": [
+            46436
+          ]
+        },
+        "away_team": {
+          "provider_team": 2,
+          "fpl_starters": [
+            238,
+            244,
+            230,
+            228,
+            235,
+            506,
+            245,
+            231,
+            246,
+            233,
+            225
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41387
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 35,
+      "event": 4,
+      "match_code": 2292844,
+      "kickoff": "2022-08-27T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292844/lineups",
+      "captured_at": "2026-12-02T12:26:22.732293+00:00",
+      "http": 200,
+      "sha256": "fe1830064d43910e97160c673d58de2380ff34e3314223c772002cfff2664a3d",
+      "teams": {
+        "home_team": {
+          "provider_team": 8,
+          "fpl_starters": [
+            147,
+            146,
+            141,
+            128,
+            112,
+            136,
+            148,
+            130,
+            142,
+            145,
+            304
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            4,
+            2
+          ],
+          "manager_ids": [
+            39237
+          ]
+        },
+        "away_team": {
+          "provider_team": 13,
+          "fpl_starters": [
+            254,
+            258,
+            257,
+            249,
+            268,
+            269,
+            549,
+            259,
+            266,
+            264,
+            255
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            1,
+            4,
+            1
+          ],
+          "manager_ids": [
+            38197
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 36,
+      "event": 4,
+      "match_code": 2292845,
+      "kickoff": "2022-08-27T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292845/lineups",
+      "captured_at": "2026-12-02T12:26:24.109169+00:00",
+      "http": 200,
+      "sha256": "5ec8777bccf3ffd1dcb50f5fb490c22d23686faf31fade2f2da225f116916086",
+      "teams": {
+        "home_team": {
+          "provider_team": 14,
+          "fpl_starters": [
+            281,
+            285,
+            286,
+            280,
+            284,
+            294,
+            282,
+            275,
+            283,
+            279,
+            293
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            279
+          ]
+        },
+        "away_team": {
+          "provider_team": 91,
+          "fpl_starters": [
+            72,
+            57,
+            71,
+            576,
+            76,
+            67,
+            64,
+            75,
+            69,
+            535,
+            62
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            49243
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 37,
+      "event": 4,
+      "match_code": 2292846,
+      "kickoff": "2022-08-27T14:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292846/lineups",
+      "captured_at": "2026-12-02T12:26:25.466268+00:00",
+      "http": 200,
+      "sha256": "3902d183c336842bdc138f202c28cc692b49f8e1e67e2bddd5e28125799679c9",
+      "teams": {
+        "home_team": {
+          "provider_team": 43,
+          "fpl_starters": [
+            307,
+            299,
+            302,
+            312,
+            306,
+            311,
+            315,
+            303,
+            301,
+            314,
+            318
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            37974
+          ]
+        },
+        "away_team": {
+          "provider_team": 31,
+          "fpl_starters": [
+            152,
+            157,
+            156,
+            165,
+            167,
+            170,
+            159,
+            514,
+            161,
+            169,
+            166
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            5,
+            4,
+            1
+          ],
+          "manager_ids": [
+            42921
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 31,
+      "event": 4,
+      "match_code": 2292840,
+      "kickoff": "2022-08-27T16:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292840/lineups",
+      "captured_at": "2026-12-02T12:26:27.186358+00:00",
+      "http": 200,
+      "sha256": "37bac052eea13cc65a5e8b48ee03f58cab45e23bb7fa9a2c2cba0d9eecc8fa45",
+      "teams": {
+        "home_team": {
+          "provider_team": 3,
+          "fpl_starters": [
+            15,
+            10,
+            26,
+            16,
+            8,
+            7,
+            4,
+            3,
+            13,
+            28,
+            19
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            51018
+          ]
+        },
+        "away_team": {
+          "provider_team": 54,
+          "fpl_starters": [
+            2,
+            215,
+            209,
+            201,
+            217,
+            211,
+            220,
+            205,
+            346,
+            204,
+            210
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41801
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 32,
+      "event": 4,
+      "match_code": 2292841,
+      "kickoff": "2022-08-28T13:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292841/lineups",
+      "captured_at": "2026-12-02T12:26:28.535790+00:00",
+      "http": 200,
+      "sha256": "fc804ce861b34afbba6897dc2958169e1ecb87e4bb076674f91eda9c0ed29288",
+      "teams": {
+        "home_team": {
+          "provider_team": 7,
+          "fpl_starters": [
+            31,
+            43,
+            44,
+            32,
+            33,
+            46,
+            53,
+            37,
+            29,
+            40,
+            30
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            1,
+            2
+          ],
+          "manager_ids": [
+            48761
+          ]
+        },
+        "away_team": {
+          "provider_team": 21,
+          "fpl_starters": [
+            455,
+            588,
+            461,
+            457,
+            471,
+            468,
+            467,
+            469,
+            545,
+            465,
+            529
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            5,
+            2
+          ],
+          "manager_ids": [
+            85
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 40,
+      "event": 4,
+      "match_code": 2292849,
+      "kickoff": "2022-08-28T13:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292849/lineups",
+      "captured_at": "2026-12-02T12:26:29.906034+00:00",
+      "http": 200,
+      "sha256": "e4e1bb69a474d289cdfc3c47cffd30a7c0612b63d2f2ed22aeb5436a7dc76c51",
+      "teams": {
+        "home_team": {
+          "provider_team": 39,
+          "fpl_starters": [
+            478,
+            482,
+            516,
+            484,
+            477,
+            589,
+            480,
+            503,
+            579,
+            476,
+            486
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            51070
+          ]
+        },
+        "away_team": {
+          "provider_team": 4,
+          "fpl_starters": [
+            376,
+            357,
+            366,
+            377,
+            358,
+            373,
+            370,
+            371,
+            369,
+            354,
+            368
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            38216
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 38,
+      "event": 4,
+      "match_code": 2292847,
+      "kickoff": "2022-08-28T15:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292847/lineups",
+      "captured_at": "2026-12-02T12:26:31.603117+00:00",
+      "http": 200,
+      "sha256": "658b7aa035889c82572fc29613a39017ccf03758d8413a78e59af93e165faca3",
+      "teams": {
+        "home_team": {
+          "provider_team": 17,
+          "fpl_starters": [
+            398,
+            388,
+            379,
+            385,
+            295,
+            387,
+            524,
+            523,
+            394,
+            493,
+            527
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            46823
+          ]
+        },
+        "away_team": {
+          "provider_team": 6,
+          "fpl_starters": [
+            425,
+            435,
+            430,
+            432,
+            445,
+            433,
+            440,
+            448,
+            446,
+            428,
+            427
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            37788
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 43,
+      "event": 5,
+      "match_code": 2292852,
+      "kickoff": "2022-08-30T18:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292852/lineups",
+      "captured_at": "2026-12-02T12:26:33.205107+00:00",
+      "http": 200,
+      "sha256": "5b08ee6c47525720215c50195e03a44301235e3d6822a551856a32c37cda1a70",
+      "teams": {
+        "home_team": {
+          "provider_team": 31,
+          "fpl_starters": [
+            152,
+            157,
+            165,
+            167,
+            156,
+            514,
+            171,
+            161,
+            169,
+            160,
+            168
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            1,
+            4,
+            1
+          ],
+          "manager_ids": [
+            42921
+          ]
+        },
+        "away_team": {
+          "provider_team": 94,
+          "fpl_starters": [
+            81,
+            510,
+            595,
+            526,
+            85,
+            94,
+            86,
+            88,
+            95,
+            80,
+            515
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            42831
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 44,
+      "event": 5,
+      "match_code": 2292853,
+      "kickoff": "2022-08-30T18:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292853/lineups",
+      "captured_at": "2026-12-02T12:26:34.964945+00:00",
+      "http": 200,
+      "sha256": "b4840a30a19ca4210be898f2eb9a041891e26948bbd801eb23394f586703b3d4",
+      "teams": {
+        "home_team": {
+          "provider_team": 54,
+          "fpl_starters": [
+            2,
+            215,
+            209,
+            201,
+            217,
+            211,
+            220,
+            205,
+            346,
+            204,
+            210
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41801
+          ]
+        },
+        "away_team": {
+          "provider_team": 36,
+          "fpl_starters": [
+            113,
+            109,
+            106,
+            108,
+            107,
+            120,
+            116,
+            118,
+            586,
+            104,
+            111
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            5,
+            2
+          ],
+          "manager_ids": [
+            46436
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 50,
+      "event": 5,
+      "match_code": 2292859,
+      "kickoff": "2022-08-30T18:45:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292859/lineups",
+      "captured_at": "2026-12-02T12:26:36.296645+00:00",
+      "http": 200,
+      "sha256": "fced3f6f9865d9ad5cb65178a57a4bb4d4fbdc6529e0632658587475329f34fe",
+      "teams": {
+        "home_team": {
+          "provider_team": 20,
+          "fpl_starters": [
+            422,
+            409,
+            423,
+            420,
+            417,
+            416,
+            321,
+            406,
+            407,
+            408,
+            411
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            560
+          ]
+        },
+        "away_team": {
+          "provider_team": 8,
+          "fpl_starters": [
+            147,
+            127,
+            128,
+            520,
+            112,
+            136,
+            130,
+            135,
+            142,
+            304,
+            145
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            2,
+            2
+          ],
+          "manager_ids": [
+            39237
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 45,
+      "event": 5,
+      "match_code": 2292854,
+      "kickoff": "2022-08-30T19:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292854/lineups",
+      "captured_at": "2026-12-02T12:26:37.616892+00:00",
+      "http": 200,
+      "sha256": "8b325e19c1b1fdbaeb7750b38b822a150521cfa3aa82585cfa899a2c1fc46557",
+      "teams": {
+        "home_team": {
+          "provider_team": 2,
+          "fpl_starters": [
+            238,
+            244,
+            230,
+            228,
+            235,
+            506,
+            245,
+            508,
+            246,
+            233,
+            225
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41387
+          ]
+        },
+        "away_team": {
+          "provider_team": 11,
+          "fpl_starters": [
+            182,
+            197,
+            475,
+            199,
+            194,
+            190,
+            577,
+            186,
+            534,
+            189,
+            195
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            50167
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 41,
+      "event": 5,
+      "match_code": 2292851,
+      "kickoff": "2022-08-31T18:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292851/lineups",
+      "captured_at": "2026-12-02T12:26:38.968534+00:00",
+      "http": 200,
+      "sha256": "4390a6ff282b9b37ccfa0d52f74b01e1a7ef4f80eb67cbb9769fd9f8c17b8d38",
+      "teams": {
+        "home_team": {
+          "provider_team": 3,
+          "fpl_starters": [
+            15,
+            10,
+            26,
+            16,
+            8,
+            7,
+            18,
+            3,
+            13,
+            28,
+            19
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            51018
+          ]
+        },
+        "away_team": {
+          "provider_team": 7,
+          "fpl_starters": [
+            31,
+            43,
+            44,
+            39,
+            33,
+            47,
+            53,
+            37,
+            45,
+            40,
+            42
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            48761
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 42,
+      "event": 5,
+      "match_code": 2292850,
+      "kickoff": "2022-08-31T18:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292850/lineups",
+      "captured_at": "2026-12-02T12:26:40.337146+00:00",
+      "http": 200,
+      "sha256": "b233b6158fdb8e5bf482cca99c546e6960fa3b7d242c64a9c65ccb46c52efcc9",
+      "teams": {
+        "home_team": {
+          "provider_team": 91,
+          "fpl_starters": [
+            574,
+            57,
+            71,
+            73,
+            76,
+            535,
+            67,
+            64,
+            69,
+            70,
+            66
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            4,
+            2
+          ],
+          "manager_ids": [
+            58884
+          ]
+        },
+        "away_team": {
+          "provider_team": 39,
+          "fpl_starters": [
+            478,
+            482,
+            516,
+            484,
+            477,
+            589,
+            480,
+            503,
+            486,
+            476,
+            579
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            51070
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 49,
+      "event": 5,
+      "match_code": 2292858,
+      "kickoff": "2022-08-31T18:30:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292858/lineups",
+      "captured_at": "2026-12-02T12:26:41.649642+00:00",
+      "http": 200,
+      "sha256": "202d6d007a44b5f203bde8f478ff6ba02cb4c2b66bc0b958c38ef8e83822b54d",
+      "teams": {
+        "home_team": {
+          "provider_team": 43,
+          "fpl_starters": [
+            307,
+            299,
+            302,
+            312,
+            306,
+            300,
+            315,
+            311,
+            319,
+            314,
+            318
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            37974
+          ]
+        },
+        "away_team": {
+          "provider_team": 17,
+          "fpl_starters": [
+            398,
+            295,
+            388,
+            583,
+            385,
+            602,
+            387,
+            582,
+            524,
+            394,
+            493
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            5,
+            3,
+            2
+          ],
+          "manager_ids": [
+            46823
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 47,
+      "event": 5,
+      "match_code": 2292856,
+      "kickoff": "2022-08-31T18:45:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292856/lineups",
+      "captured_at": "2026-12-02T12:26:42.987503+00:00",
+      "http": 200,
+      "sha256": "11ba0e21fb0290c7f06644ab1da89ee0ff77e918ae9c6bf34266383c74a80e86",
+      "teams": {
+        "home_team": {
+          "provider_team": 21,
+          "fpl_starters": [
+            455,
+            463,
+            588,
+            461,
+            457,
+            467,
+            468,
+            465,
+            464,
+            469,
+            458
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            85
+          ]
+        },
+        "away_team": {
+          "provider_team": 6,
+          "fpl_starters": [
+            425,
+            435,
+            430,
+            432,
+            445,
+            433,
+            444,
+            448,
+            446,
+            428,
+            427
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            3,
+            4,
+            2,
+            1
+          ],
+          "manager_ids": [
+            37788
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 48,
+      "event": 5,
+      "match_code": 2292857,
+      "kickoff": "2022-08-31T19:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292857/lineups",
+      "captured_at": "2026-12-02T12:26:44.301911+00:00",
+      "http": 200,
+      "sha256": "90789bea40ab2861fc3f2301a34f7ae5ed80220b9dfa9ed114b1ec6bab99edb0",
+      "teams": {
+        "home_team": {
+          "provider_team": 14,
+          "fpl_starters": [
+            281,
+            285,
+            286,
+            280,
+            284,
+            294,
+            282,
+            275,
+            283,
+            279,
+            293
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            279
+          ]
+        },
+        "away_team": {
+          "provider_team": 4,
+          "fpl_starters": [
+            376,
+            357,
+            360,
+            358,
+            367,
+            373,
+            370,
+            371,
+            369,
+            594,
+            359
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            3,
+            3
+          ],
+          "manager_ids": [
+            38216
+          ]
+        }
+      }
+    },
+    {
+      "fixture": 46,
+      "event": 5,
+      "match_code": 2292855,
+      "kickoff": "2022-09-01T19:00:00Z",
+      "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292855/lineups",
+      "captured_at": "2026-12-02T12:26:46.041623+00:00",
+      "http": 200,
+      "sha256": "37966f8a690298c32f8f709e2259eb2d017b97d756ab5f34ccb53ba276369db4",
+      "teams": {
+        "home_team": {
+          "provider_team": 13,
+          "fpl_starters": [
+            254,
+            268,
+            265,
+            249,
+            270,
+            269,
+            261,
+            259,
+            266,
+            264,
+            255
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            1,
+            4,
+            1
+          ],
+          "manager_ids": [
+            38197
+          ]
+        },
+        "away_team": {
+          "provider_team": 1,
+          "fpl_starters": [
+            327,
+            342,
+            329,
+            533,
+            504,
+            338,
+            519,
+            344,
+            333,
+            340,
+            335
+          ],
+          "unmapped_starters": [],
+          "formation_lines": [
+            1,
+            4,
+            2,
+            3,
+            1
+          ],
+          "manager_ids": [
+            41668
+          ]
+        }
+      }
+    }
+  ]
+}

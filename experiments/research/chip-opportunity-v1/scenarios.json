@@ -1,0 +1,1158 @@
+{
+  "classification": "Synthetic mechanism only; no empirical forecast or outcome",
+  "weights": "equal illustrative scenario weights, not estimated probabilities",
+  "results": [
+    {
+      "scenario": "later_double",
+      "chip": "wildcard",
+      "policy": "now",
+      "net": 124.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 38.0,
+          "used": "wildcard",
+          "bank": 250,
+          "free_transfers": 0,
+          "owned_target": true
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "wildcard",
+      "policy": "defer",
+      "net": 122.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": "wildcard",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "wildcard",
+      "policy": "never",
+      "net": 122.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "free_hit",
+      "policy": "now",
+      "net": 110.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 38.0,
+          "used": "free_hit",
+          "bank": 250,
+          "free_transfers": 0,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "free_hit",
+      "policy": "defer",
+      "net": 122.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": "free_hit",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "free_hit",
+      "policy": "never",
+      "net": 122.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "bench_boost",
+      "policy": "now",
+      "net": 134.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 48.0,
+          "used": "bench_boost",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "bench_boost",
+      "policy": "defer",
+      "net": 134.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 62.0,
+          "used": "bench_boost",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "bench_boost",
+      "policy": "never",
+      "net": 122.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "triple_captain",
+      "policy": "now",
+      "net": 125.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 39.0,
+          "used": "triple_captain",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "triple_captain",
+      "policy": "defer",
+      "net": 132.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 60.0,
+          "used": "triple_captain",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_double",
+      "chip": "triple_captain",
+      "policy": "never",
+      "net": 122.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 50.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "wildcard",
+      "policy": "now",
+      "net": 100.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 38.0,
+          "used": "wildcard",
+          "bank": 250,
+          "free_transfers": 0,
+          "owned_target": true
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "wildcard",
+      "policy": "defer",
+      "net": 98.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": "wildcard",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "wildcard",
+      "policy": "never",
+      "net": 98.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "free_hit",
+      "policy": "now",
+      "net": 100.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 38.0,
+          "used": "free_hit",
+          "bank": 250,
+          "free_transfers": 0,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "free_hit",
+      "policy": "defer",
+      "net": 98.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": "free_hit",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "free_hit",
+      "policy": "never",
+      "net": 98.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "bench_boost",
+      "policy": "now",
+      "net": 110.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 48.0,
+          "used": "bench_boost",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "bench_boost",
+      "policy": "defer",
+      "net": 110.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 48.0,
+          "used": "bench_boost",
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "bench_boost",
+      "policy": "never",
+      "net": 98.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "triple_captain",
+      "policy": "now",
+      "net": 101.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 39.0,
+          "used": "triple_captain",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "triple_captain",
+      "policy": "defer",
+      "net": 101.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 39.0,
+          "used": "triple_captain",
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_blank",
+      "chip": "triple_captain",
+      "policy": "never",
+      "net": 98.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 26.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "wildcard",
+      "policy": "now",
+      "net": 74.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 38.0,
+          "used": "wildcard",
+          "bank": 250,
+          "free_transfers": 0,
+          "owned_target": true
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": true
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": true
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "wildcard",
+      "policy": "defer",
+      "net": 72.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": "wildcard",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "wildcard",
+      "policy": "never",
+      "net": 72.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 3,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "free_hit",
+      "policy": "now",
+      "net": 74.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 38.0,
+          "used": "free_hit",
+          "bank": 250,
+          "free_transfers": 0,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "free_hit",
+      "policy": "defer",
+      "net": 72.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": "free_hit",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "free_hit",
+      "policy": "never",
+      "net": 72.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 3,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "bench_boost",
+      "policy": "now",
+      "net": 84.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 48.0,
+          "used": "bench_boost",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 3,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "bench_boost",
+      "policy": "defer",
+      "net": 76.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 16.0,
+          "used": "bench_boost",
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 3,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "bench_boost",
+      "policy": "never",
+      "net": 72.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 3,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "triple_captain",
+      "policy": "now",
+      "net": 75.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 39.0,
+          "used": "triple_captain",
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 3,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "triple_captain",
+      "policy": "defer",
+      "net": 73.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 13.0,
+          "used": "triple_captain",
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 3,
+          "owned_target": false
+        }
+      ]
+    },
+    {
+      "scenario": "later_rotation",
+      "chip": "triple_captain",
+      "policy": "never",
+      "net": 72.0,
+      "weeks": [
+        {
+          "week": 2,
+          "net": 36.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 1,
+          "owned_target": false
+        },
+        {
+          "week": 3,
+          "net": 12.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 2,
+          "owned_target": false
+        },
+        {
+          "week": 4,
+          "net": 24.0,
+          "used": null,
+          "bank": 250,
+          "free_transfers": 3,
+          "owned_target": false
+        }
+      ]
+    }
+  ]
+}

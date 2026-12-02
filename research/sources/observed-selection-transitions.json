@@ -1,0 +1,49 @@
+{
+  "classification": "Observed match selection and formation rows; no inferred role, appointment, or direct duel",
+  "source_sha256": {
+    "gw9-gw11": "d25976a2ae341eb20b03d689e9f00a6fba4674ee6e6952b098090d912aea0c5e",
+    "gw12-batch": "1dd2edddb9704a72c2a545f3192ef2ec4afe03b6b9cd1032b50b730edf37c564"
+  },
+  "clubs": 20,
+  "team_lineups": 80,
+  "transitions": {
+    "same_manager": {
+      "comparisons": 58,
+      "formation_changes": 13,
+      "retained_starts": 521,
+      "same_formation_repeated_players": 414,
+      "same_formation_row_moves": 9
+    },
+    "changed_manager": {
+      "comparisons": 2,
+      "formation_changes": 1,
+      "retained_starts": 17,
+      "same_formation_repeated_players": 8,
+      "same_formation_row_moves": 2
+    }
+  },
+  "manager_names": {
+    "37569": "Unai Emery",
+    "38223": "Mauricio Pochettino",
+    "42831": "Thomas Frank",
+    "42856": "Daniel Farke",
+    "44410": "Oliver Glasner",
+    "47376": "Roberto De Zerbi",
+    "48314": "Xabi Alonso",
+    "48549": "Enzo Maresca",
+    "48664": "Marco Rose",
+    "50167": "Frank Lampard",
+    "50428": "Andoni Iraola",
+    "50432": "Sergej Jakirovic",
+    "51018": "Mikel Arteta",
+    "53902": "Fabian H\u00fcrzeler",
+    "53959": "Matthias Jaissle",
+    "56407": "Michael Carrick",
+    "58318": "R\u00e9gis Le Bris",
+    "58884": "Gary O'Neil",
+    "58906": "\u00c1lvaro Arbeloa",
+    "62022": "Pierre Sage",
+    "66206": "Keith Andrews",
+    "85": "David Moyes"
+  }
+}

@@ -1,0 +1,42 @@
+name: Persistent FPL runner example
+on:
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: Predeclared public trial basename, or empty for source capture and settlement only
+        required: false
+        type: string
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: fpl-persistent-default
+  cancel-in-progress: false
+jobs:
+  weekly:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: [self-hosted, linux, fpl-persistent]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Process official inputs and sealed archives independently
+        env:
+          FPL_STATE: ${{ vars.FPL_STATE_ROOT }}
+          FPL_TRIAL: ${{ inputs.trial }}
+        run: |
+          set -euo pipefail
+          test -n "$FPL_STATE"
+          test -d "$FPL_STATE"
+          fpl_python="$FPL_STATE/venv/bin/python"
+          export PYTHONPATH=.
+          capture_status=0
+          plan_status=0
+          settle_status=0
+          "$fpl_python" -m fpl_engine capture-next-inputs "$FPL_STATE/inputs" || capture_status=$?
+          if [[ -n "$FPL_TRIAL" ]]; then
+            [[ "$FPL_TRIAL" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]]
+            "$fpl_python" ops/run_guarded_plan.py "$FPL_STATE/config/$FPL_TRIAL.json" "$FPL_STATE/archives/$FPL_TRIAL" --paired || plan_status=$?
+          fi
+          "$fpl_python" -m fpl_engine settle-archives "$FPL_STATE/archives" "$FPL_STATE/settlements" || settle_status=$?
+          test "$((capture_status + plan_status + settle_status))" -eq 0

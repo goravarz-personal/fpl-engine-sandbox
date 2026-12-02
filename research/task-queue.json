@@ -1,0 +1,857 @@
+{
+  "tasks": [
+    {
+      "id": "R01",
+      "priority": 1,
+      "dependencies": [],
+      "acceptance": "Both role-window policies freeze with identical state, receipts, season rules and free-only optimization; expiry and double-Gameweek guards apply.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_forecast.py",
+        "tests/test_live.py",
+        "research/role-window-trial.md",
+        "tests/test_settlement.py"
+      ],
+      "blocker": null,
+      "next": "Prepare an eligible post-GW15 origin using the separate trial protocol.",
+      "kind": "completed"
+    },
+    {
+      "id": "R02",
+      "priority": 2,
+      "dependencies": [],
+      "acceptance": "Record HTTP evidence and timestamp semantics for distinct historical snapshot and football-context sources. Admit only fields with verified provenance.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/README.md",
+        "research/sources/openfootball-2025-26-audit.json"
+      ],
+      "blocker": null,
+      "next": "Revisit publication provenance on a distinct source when new evidence is available.",
+      "kind": "completed"
+    },
+    {
+      "id": "R03",
+      "priority": 3,
+      "dependencies": [
+        "R01"
+      ],
+      "acceptance": "Freeze and independently settle matched role-window and Recent Five forecasts from an untouched eligible origin.",
+      "status": "BLOCKED_TIME",
+      "evidence": [
+        "research/role-window-trial.md"
+      ],
+      "blocker": "The official post-GW15 next-event deadline must be within six hours; outcomes must be independently checked.",
+      "next": "Use the separate role-window protocol when the guard admits capture.",
+      "kind": "acceptance"
+    },
+    {
+      "id": "R04",
+      "priority": 4,
+      "dependencies": [],
+      "acceptance": "Verify official appearance and points outcomes for all existing archives and execute the unchanged GW15 protocol.",
+      "status": "BLOCKED_TIME",
+      "evidence": [
+        "experiments/prospective",
+        "experiments/protocols/GW15.md"
+      ],
+      "blocker": "Await official checked results and the guarded GW15 window.",
+      "next": "Run settle-archive for both GW13 archives and paired GW14; run GW15 capture only when eligible.",
+      "kind": "acceptance"
+    },
+    {
+      "id": "R05",
+      "priority": 5,
+      "dependencies": [
+        "R02",
+        "E03",
+        "E14"
+      ],
+      "acceptance": "Versioned predeadline universes and fixtures support independent rolling transfer, historical scoring and chip timing evaluation.",
+      "status": "BLOCKED_DATA",
+      "evidence": [
+        "experiments/research/replan-v1/REPORT.md"
+      ],
+      "blocker": "Final historical calendars do not establish as-of availability.",
+      "next": "Verify per-origin source releases before ingestion and run matched chronological replay.",
+      "kind": "acceptance"
+    },
+    {
+      "id": "R06",
+      "priority": 6,
+      "dependencies": [
+        "R02"
+      ],
+      "acceptance": "Timestamped role, injuries, tenure, tactics, duels, international duty and venue/weather features pass coverage and leakage gates.",
+      "status": "BLOCKED_DATA",
+      "evidence": [
+        "experiments/diagnostics/observed-manager-spells.json",
+        "research/sources/migration-context-coverage.json"
+      ],
+      "blocker": "Match receipts establish limited observed lineup and manager context; direct duels, publication time and venue joins are unverified.",
+      "next": "Normalize newly evidenced fields and execute ablations on untouched origins.",
+      "kind": "acceptance"
+    },
+    {
+      "id": "R07",
+      "priority": 7,
+      "dependencies": [
+        "R03",
+        "R04",
+        "E13"
+      ],
+      "acceptance": "Independent forecast and paired decision performance, aggregate net scores, uncertainty and weekly operational audit justify production claims.",
+      "status": "BLOCKED_TIME",
+      "evidence": [
+        "ROADMAP.md"
+      ],
+      "blocker": "Fresh matched prospective settlement is unavailable.",
+      "next": "Report forecast, decision and operational results separately after sufficient verified origins.",
+      "kind": "acceptance"
+    },
+    {
+      "id": "R08",
+      "priority": 8,
+      "dependencies": [],
+      "acceptance": "Quantify available legacy tactical, incident and weather fields without admitting them into historical forecasts.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/migration-context-coverage.json",
+        "tests/test_archive_context_audit.py"
+      ],
+      "blocker": null,
+      "next": "Use verified publication receipts or a distinct as-of source before modelling these fields.",
+      "kind": "completed"
+    },
+    {
+      "id": "R09",
+      "priority": 9,
+      "dependencies": [],
+      "acceptance": "Pair settlement derives both policies\u2019 scoring from one checked, digest-verified event receipt; reruns reuse the receipts.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_settlement.py",
+        "PROGRESS.md"
+      ],
+      "blocker": null,
+      "next": "Exercise the shared-receipt path against checked outcomes when R04 unblocks.",
+      "kind": "completed"
+    },
+    {
+      "id": "R10",
+      "priority": 10,
+      "dependencies": [],
+      "acceptance": "Publish an interim research report with reproducible artifacts, evidence boundaries, and the exact independent validation criteria.",
+      "status": "DONE",
+      "evidence": [
+        "research/VALIDATION_REPORT.md"
+      ],
+      "blocker": null,
+      "next": "Update independent results only after R03/R04 meet the required evidence gates.",
+      "kind": "completed"
+    },
+    {
+      "id": "R11",
+      "priority": 11,
+      "dependencies": [],
+      "acceptance": "Package frozen outputs for settlement from independently retained digests, rejecting tampering and existing destinations.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_archive.py",
+        "README.md"
+      ],
+      "blocker": null,
+      "next": "Use on new guarded captures when R03 or R04 unblocks.",
+      "kind": "completed"
+    },
+    {
+      "id": "E01",
+      "priority": 20,
+      "workstream": "optimizer",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Deduplicate normalized beam options; prove unchanged choices and fewer solver invocations.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_planning.py",
+        "PROGRESS.md"
+      ],
+      "blocker": null,
+      "next": "Measure beam quality against E12's exact reduced reference."
+    },
+    {
+      "id": "E02",
+      "priority": 21,
+      "workstream": "manager interactions",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Add as-of formation interaction coverage with unknown values distinct from observed zero.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_tactical_interactions.py",
+        "experiments/diagnostics/manager-formation-interactions.json"
+      ],
+      "blocker": null,
+      "next": "Obtain repeated manager pairs and validate tactical effects before using them for forecasts."
+    },
+    {
+      "id": "E03",
+      "priority": 22,
+      "workstream": "historical provenance",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Test a versioned release receipt and fixture/player payload binding against late and mismatched captures.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_snapshots.py",
+        "research/sources/README.md"
+      ],
+      "blocker": null,
+      "next": "Evaluate independently dated candidate manifests from E14."
+    },
+    {
+      "id": "E04",
+      "priority": 23,
+      "workstream": "manager tenure",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Validate appointment ordering and corrections independently of lineup-only observed spells.",
+      "status": "DONE",
+      "evidence": [
+        "fpl_engine/football.py",
+        "tests/test_football.py"
+      ],
+      "blocker": null,
+      "next": "Acquire independent appointment and full player selection coverage before predictive evaluation."
+    },
+    {
+      "id": "E05",
+      "priority": 24,
+      "workstream": "player matchups",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Validate explicitly linked opposed events without treating coappearance or results as direct duel evidence.",
+      "status": "DONE",
+      "evidence": [
+        "fpl_engine/player_context.py",
+        "tests/test_player_context.py"
+      ],
+      "blocker": null,
+      "next": "Normalize independently sourced event links or competition coverage after E14."
+    },
+    {
+      "id": "E06",
+      "priority": 25,
+      "workstream": "minutes and rotation",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Add timestamp-gated minutes and substitution denominators and sparse-history tests.",
+      "status": "DONE",
+      "evidence": [
+        "fpl_engine/football.py",
+        "tests/test_football.py"
+      ],
+      "blocker": null,
+      "next": "Acquire independent appointment and full player selection coverage before predictive evaluation."
+    },
+    {
+      "id": "E07",
+      "priority": 26,
+      "workstream": "workload",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Define cross-competition coverage and workload schema with empty versus unobserved fixtures.",
+      "status": "DONE",
+      "evidence": [
+        "fpl_engine/player_context.py",
+        "tests/test_player_context.py"
+      ],
+      "blocker": null,
+      "next": "Normalize independently sourced event links or competition coverage after E14."
+    },
+    {
+      "id": "E08",
+      "priority": 27,
+      "workstream": "venues and weather",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Require venue identity and effective period in weather linkage and test conflicting coordinates.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_venue_context.py",
+        "fpl_engine/providers.py"
+      ],
+      "blocker": null,
+      "next": "Apply this engineering path to independently sourced inputs before predictive acceptance."
+    },
+    {
+      "id": "E09",
+      "priority": 28,
+      "workstream": "set pieces",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Normalize as-of taker ranks with explicit unknown and prior role transitions.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_role_evidence.py",
+        "experiments/diagnostics/gw13-gw14-set-piece-transitions.json"
+      ],
+      "blocker": null,
+      "next": "Apply this engineering path to independently sourced inputs before predictive acceptance."
+    },
+    {
+      "id": "E10",
+      "priority": 29,
+      "workstream": "event predictions",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Report scoring target coverage by position and test unavailable versus zero distinction.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_event_training.py",
+        "experiments/diagnostics/gw14-event-label-coverage.json"
+      ],
+      "blocker": null,
+      "next": "Apply this engineering path to independently sourced inputs before predictive acceptance."
+    },
+    {
+      "id": "E11",
+      "priority": 30,
+      "workstream": "joint outcomes",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Implement paired probabilistic accuracy metrics and synthetic distribution oracle.",
+      "status": "DONE",
+      "evidence": [
+        "fpl_engine/simulation.py",
+        "tests/test_simulation.py"
+      ],
+      "blocker": null,
+      "next": "Repeat with eligible independent origins or materially broader exact cases as appropriate."
+    },
+    {
+      "id": "E12",
+      "priority": 31,
+      "workstream": "rolling and chips",
+      "kind": "engineering",
+      "dependencies": [
+        "E01"
+      ],
+      "acceptance": "Check plans against an exact reduced candidate reference and report optimization gaps and runs.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_planning.py"
+      ],
+      "blocker": null,
+      "next": "Repeat with eligible independent origins or materially broader exact cases as appropriate."
+    },
+    {
+      "id": "E13",
+      "priority": 32,
+      "workstream": "weekly reviews",
+      "kind": "engineering",
+      "dependencies": [],
+      "acceptance": "Emit score components and matched decision differences from saved settlement receipts.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_settlement.py",
+        "fpl_engine/monitoring.py"
+      ],
+      "blocker": null,
+      "next": "Repeat with eligible independent origins or materially broader exact cases as appropriate."
+    },
+    {
+      "id": "E14",
+      "priority": 33,
+      "workstream": "source acquisition",
+      "kind": "acquisition",
+      "dependencies": [],
+      "acceptance": "Probe distinct recoverable historical sources for release, tenure, venue and duel metadata; retain admissibility evidence.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/independent-source-probes.json",
+        "research/sources/statsbomb-adapter-feasibility.json",
+        "tests/test_statsbomb_duels.py"
+      ],
+      "blocker": null,
+      "next": "Investigate distinct sources when independently dated releases or modern mapped event coverage are identified."
+    },
+    {
+      "id": "E15",
+      "priority": 34,
+      "workstream": "event labels",
+      "kind": "engineering",
+      "dependencies": [
+        "E10"
+      ],
+      "acceptance": "Recover explicit official totals only for unambiguous single-fixture players and measure added coverage.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_event_training.py",
+        "experiments/diagnostics/official-single-fixture-targets.json"
+      ],
+      "blocker": null,
+      "next": "Exercise on finalized prospective outcomes once R04 unblocks. Preserve unknown double-Gameweek breakdowns."
+    },
+    {
+      "id": "E16",
+      "priority": 35,
+      "kind": "engineering",
+      "workstream": "event model scalability",
+      "dependencies": [
+        "E15"
+      ],
+      "acceptance": "Batch unchanged chronological ablation cohorts and reject unusable targets without fabricating labels.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_models.py"
+      ],
+      "blocker": null,
+      "next": "Exercise the batched model path when independently checked event exports cover the holdout."
+    },
+    {
+      "id": "E17",
+      "priority": 36,
+      "kind": "engineering",
+      "workstream": "joint captain-aware optimisation",
+      "dependencies": [
+        "E01",
+        "E12"
+      ],
+      "acceptance": "Provide an opt-in captain-inclusive first-week objective and prove its net-points accounting against a reduced exact fixture without changing existing trial defaults.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_planning.py",
+        "tests/test_transfers.py",
+        "experiments/diagnostics/captain-aware-optimizer.json"
+      ],
+      "blocker": null,
+      "next": "Evaluate real candidate decision divergence on untouched origins before promotion."
+    },
+    {
+      "id": "E18",
+      "priority": 37,
+      "kind": "acquisition",
+      "workstream": "point-in-time data collection",
+      "dependencies": [],
+      "acceptance": "Collect and seal official input receipts before a verified current deadline without running or changing any prospective trial.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_input_archive.py",
+        "research/sources/official/gw13-input-audit.json"
+      ],
+      "blocker": null,
+      "next": "Collect source-only receipts at subsequent distinct origins with verified current event deadlines."
+    },
+    {
+      "id": "E19",
+      "priority": 38,
+      "kind": "engineering",
+      "workstream": "scheduled source acquisition",
+      "dependencies": [
+        "E18"
+      ],
+      "acceptance": "Discover the next official origin, skip outside the source window, and reuse verified existing bundles.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_input_archive.py",
+        "ops/input-capture.cron.example"
+      ],
+      "blocker": null,
+      "next": "Install on a persistent runner when available or invoke at a distinct eligible origin."
+    },
+    {
+      "id": "E20",
+      "priority": 39,
+      "kind": "exploratory",
+      "workstream": "deadline player revisions",
+      "dependencies": [
+        "E18"
+      ],
+      "acceptance": "Verify and compare two same-origin player metadata receipts without changing any forecast.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/official/gw13-player-revisions.json"
+      ],
+      "blocker": null,
+      "next": "Retain distinct-origin receipts when eligible and keep historical price and availability versions separate."
+    },
+    {
+      "id": "E21",
+      "priority": 40,
+      "kind": "engineering",
+      "workstream": "weekly settlement automation",
+      "dependencies": [
+        "R09",
+        "R11"
+      ],
+      "acceptance": "Discover sealed pairs and singles, isolate invalid receipts and report nonzero exit on error.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_settlement.py",
+        "ops/settlement.cron.example"
+      ],
+      "blocker": null,
+      "next": "Verify actual settled outcomes when the official feed marks the events checked."
+    },
+    {
+      "id": "E22",
+      "priority": 43,
+      "kind": "engineering",
+      "workstream": "starting lineup labels",
+      "dependencies": [
+        "E15"
+      ],
+      "acceptance": "Exercise the guarded read-only path against retained fixtures.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_event_training.py",
+        "experiments/diagnostics/official-single-fixture-targets.json"
+      ],
+      "blocker": null,
+      "next": "Fit and evaluate starts on eligible checked exports once enough independent origins exist."
+    },
+    {
+      "id": "E23",
+      "priority": 44,
+      "kind": "engineering",
+      "workstream": "prospective decision attribution",
+      "dependencies": [
+        "E21"
+      ],
+      "acceptance": "Exercise the guarded read-only path against retained fixtures.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_settlement.py"
+      ],
+      "blocker": null,
+      "next": "Use classifications from the shared official settlement when outcomes are checked."
+    },
+    {
+      "id": "E24",
+      "priority": 45,
+      "kind": "exploratory",
+      "workstream": "source blocker classification",
+      "dependencies": [
+        "E22"
+      ],
+      "acceptance": "Record reproducible source or retrospective evaluation evidence and explicit admission limits.",
+      "status": "DONE",
+      "evidence": [
+        "DATA_ACQUISITION.md",
+        "research/sources/acquisition-probes-2026-12-02.json",
+        "research/sources/emirates-weather-feasibility.json"
+      ],
+      "blocker": null,
+      "next": "Obtain historical release attestations and verified venue/forecast run joins."
+    },
+    {
+      "id": "E25",
+      "priority": 46,
+      "kind": "exploratory",
+      "workstream": "chronological starts and minutes",
+      "dependencies": [
+        "E22"
+      ],
+      "acceptance": "Record reproducible source or retrospective evaluation evidence and explicit admission limits.",
+      "status": "DONE",
+      "evidence": [
+        "research/STARTING_MINUTES.md",
+        "experiments/diagnostics/starting-minutes.json",
+        "tests/test_starting_minutes.py"
+      ],
+      "blocker": null,
+      "next": "Test manager, substitution and congestion increments on newly admissible origins."
+    },
+    {
+      "id": "E26",
+      "priority": 47,
+      "kind": "exploratory",
+      "workstream": "conditional minutes distribution",
+      "dependencies": [
+        "E25"
+      ],
+      "acceptance": "Evaluate fixed variants on a separate retrospective sample and preserve limitations.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_minutes.py",
+        "research/STARTING_MINUTES.md"
+      ],
+      "blocker": null,
+      "next": "Test incremental value only on newly admissible comparison origins."
+    },
+    {
+      "id": "E27",
+      "priority": 48,
+      "kind": "exploratory",
+      "workstream": "opponent schedule scenario",
+      "dependencies": [
+        "E25"
+      ],
+      "acceptance": "Evaluate fixed variants on a separate retrospective sample and preserve limitations.",
+      "status": "DONE",
+      "evidence": [
+        "research/OPPONENT_STRENGTH.md",
+        "experiments/diagnostics/opponent-strength-2023-24.json"
+      ],
+      "blocker": null,
+      "next": "Test incremental value only on newly admissible comparison origins."
+    },
+    {
+      "id": "E28",
+      "priority": 49,
+      "kind": "engineering",
+      "workstream": "observed venue assignment registry",
+      "dependencies": [
+        "E24"
+      ],
+      "acceptance": "Verify observable evidence or immutable guarded reuse.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/observed-venue-registry.json",
+        "DATA_ACQUISITION.md"
+      ],
+      "blocker": null,
+      "next": "Resume authoritative coordinate and alternate assignment research after provider throttle clears."
+    },
+    {
+      "id": "E29",
+      "priority": 50,
+      "kind": "engineering",
+      "workstream": "persistent guarded forecast wrapper",
+      "dependencies": [
+        "E21"
+      ],
+      "acceptance": "Verify observable evidence or immutable guarded reuse.",
+      "status": "DONE",
+      "evidence": [
+        "ops/weekly-runner.md",
+        "tests/test_ops_plan.py"
+      ],
+      "blocker": null,
+      "next": "Run on explicitly authorized storage within predeclared window; keep deployments inactive until authorized."
+    },
+    {
+      "id": "E30",
+      "priority": 51,
+      "kind": "engineering",
+      "workstream": "persistent deployment plan",
+      "dependencies": [
+        "E29"
+      ],
+      "acceptance": "Record runnable evidence and unresolved acceptance dependencies.",
+      "status": "DONE",
+      "evidence": [
+        "ops/weekly-runner.md",
+        "tests/test_ops_plan.py"
+      ],
+      "blocker": null,
+      "next": "Obtain explicitly approved host, repository and storage settings before installing automation."
+    },
+    {
+      "id": "E31",
+      "priority": 52,
+      "kind": "exploratory",
+      "workstream": "player usage regimes",
+      "dependencies": [
+        "E26"
+      ],
+      "acceptance": "Record runnable evidence and unresolved acceptance dependencies.",
+      "status": "DONE",
+      "evidence": [
+        "research/STARTING_MINUTES.md",
+        "experiments/diagnostics/usage-regimes-2024-25.json"
+      ],
+      "blocker": null,
+      "next": "Evaluate dated injury and rotation context on new origins."
+    },
+    {
+      "id": "E32",
+      "priority": 53,
+      "kind": "exploratory",
+      "workstream": "position opponent events",
+      "dependencies": [
+        "E27"
+      ],
+      "acceptance": "Record runnable evidence and unresolved acceptance dependencies.",
+      "status": "DONE",
+      "evidence": [
+        "research/OPPONENT_STRENGTH.md",
+        "experiments/diagnostics/opponent-events-multiseason.json"
+      ],
+      "blocker": null,
+      "next": "Verify origin fixture releases and additional dated football context."
+    },
+    {
+      "id": "E33",
+      "priority": 54,
+      "kind": "engineering",
+      "workstream": "cached coordinate coverage",
+      "dependencies": [
+        "E28"
+      ],
+      "acceptance": "Record runnable evidence and unresolved acceptance dependencies.",
+      "status": "DONE",
+      "evidence": [
+        "DATA_ACQUISITION.md",
+        "research/sources/observed-venue-coordinates.json"
+      ],
+      "blocker": null,
+      "next": "Collect dated official alternate-ground and effective fixture assignment receipts."
+    },
+    {
+      "id": "E34",
+      "priority": 55,
+      "kind": "acquisition",
+      "workstream": "injury return evidence",
+      "dependencies": [
+        "E20"
+      ],
+      "acceptance": "Check dated injury transitions without inferring missing return labels.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/official/gw13-injury-status-audit.json"
+      ],
+      "blocker": null,
+      "next": "Collect dated club or official source evidence for actual injured-to-available transitions."
+    },
+    {
+      "id": "E35",
+      "priority": 56,
+      "kind": "engineering",
+      "workstream": "durable hosted deployment design",
+      "dependencies": [
+        "E30"
+      ],
+      "acceptance": "Retain executable and receipt-bound evidence with limitations.",
+      "status": "DONE",
+      "evidence": [
+        "ops/DEPLOYMENT_DECISION.md",
+        "ops/test-evidence-ref.sh"
+      ],
+      "blocker": null,
+      "next": "Obtain approvals and run an authorized hosted restore rehearsal."
+    },
+    {
+      "id": "E36",
+      "priority": 57,
+      "kind": "exploratory",
+      "workstream": "incremental decisions",
+      "dependencies": [
+        "E31"
+      ],
+      "acceptance": "Retain executable and receipt-bound evidence with limitations.",
+      "status": "DONE",
+      "evidence": [
+        "research/INCREMENTAL_PROTOCOL.md",
+        "research/INTEGRATED_COMPARISON.md"
+      ],
+      "blocker": null,
+      "next": "Use fresh matched prospective origins before promotion."
+    },
+    {
+      "id": "E37",
+      "priority": 58,
+      "kind": "engineering",
+      "workstream": "prospective weather and selection receipts",
+      "dependencies": [
+        "E33"
+      ],
+      "acceptance": "Retain executable and receipt-bound evidence with limitations.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_fixture_weather.py",
+        "research/sources/observed-selection-transitions.json"
+      ],
+      "blocker": null,
+      "next": "Extend dated tactical, alternate ground and forecast evidence when admissible."
+    },
+    {
+      "id": "E38",
+      "priority": 59,
+      "kind": "engineering",
+      "workstream": "hosted cycle and independent publication",
+      "dependencies": [
+        "E35"
+      ],
+      "acceptance": "Retain tested and auditable evidence with its source limits.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_hosted_cycle.py",
+        "ops/DEPLOYMENT_DECISION.md"
+      ],
+      "blocker": null,
+      "next": "Await owner approval and verify artifact receipt and Git CAS on the authorized hosted sandbox."
+    },
+    {
+      "id": "E39",
+      "priority": 60,
+      "kind": "exploratory",
+      "workstream": "continuous ownership comparison",
+      "dependencies": [
+        "E36"
+      ],
+      "acceptance": "Retain tested and auditable evidence with its source limits.",
+      "status": "DONE",
+      "evidence": [
+        "research/INTEGRATED_COMPARISON.md",
+        "experiments/diagnostics/continuous-ownership-2023-24.json"
+      ],
+      "blocker": null,
+      "next": "Use independently complete calendar and outcome data for longer ownership and chip tests."
+    },
+    {
+      "id": "E40",
+      "priority": 61,
+      "kind": "exploratory",
+      "workstream": "dated GW14 official role evidence",
+      "dependencies": [
+        "E37"
+      ],
+      "acceptance": "Retain tested and auditable evidence with its source limits.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/official/gw14-role-revisions.json"
+      ],
+      "blocker": null,
+      "next": "Acquire verified appointments, injury returns, international minutes and direct event identities from distinct eligible sources."
+    },
+    {
+      "id": "E41",
+      "priority": 62,
+      "kind": "exploratory",
+      "workstream": "calendar-aware continuous ownership and bench resilience",
+      "dependencies": [
+        "E39"
+      ],
+      "acceptance": "Publish separately versioned common-round net, hits, captain, autosubs, bank, values and decision counterfactuals.",
+      "status": "DONE",
+      "evidence": [
+        "experiments/diagnostics/ownership-expansion-2024-25-stale-price.json",
+        "experiments/diagnostics/bench-resilience-2024-25.json",
+        "experiments/diagnostics/ownership-value-2024-25.json"
+      ],
+      "blocker": null,
+      "next": "Predeclare a distinct matched origin for bench and captain effects and a binding-budget stress test."
+    },
+    {
+      "id": "E42",
+      "priority": 63,
+      "kind": "acquisition",
+      "workstream": "historical 2022/23 official lineup recovery",
+      "dependencies": [],
+      "acceptance": "Bind fixture codes and 22 FPL identities for each retained fixture, recording HTTP result, receipt and digest. Report incomplete coverage.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/official/2022-lineup-coverage-pilot.json",
+        "research/sources/official/2022-23-lineups-gw1-10.json",
+        "experiments/diagnostics/ownership-expansion-2022-23-recovered-gw6.json",
+        "research/sources/official/2022-23-lineups-gw1-18.json",
+        "research/sources/official/2022-23-gw7/receipts.json",
+        "experiments/diagnostics/historical-lineup-context-2022-23.json"
+      ],
+      "blocker": null,
+      "next": "Before crossing GW7, seek specific official free-transfer treatment evidence and verify complete archived predeadline fixture and price coverage separately."
+    }
+  ]
+}

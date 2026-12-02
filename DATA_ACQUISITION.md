@@ -1,0 +1,239 @@
+# Data acquisition audit
+
+December 2, 2026 IST. [New probe log](research/sources/acquisition-probes-2026-12-02.json) [archive follow-up](research/sources/acquisition-probes-2026-12-02-followup.json), and [earlier log](research/sources/independent-source-probes.json) retain exact request URLs, status, UTC receipt times and hashes. CONNECT 403 is a proxy refusal before a provider response. A 200 confirms access at receipt time. Older notes without a retained exact route cannot establish one.
+
+| Source | Observed blocker or coverage | Required fields and action |
+| --- | --- | --- |
+| fantasy.premierleague.com/api/bootstrap-static/, /api/fixtures/, /api/event/{gw}/live/ | 200 in retained receipts. Current API provides no archived predeadline bootstrap versions. | Collect official future versions of ID, club, price, position, status, availability, deadline and fixture schedule. Keep checked outcomes separate. |
+| github.com/oladeeayo/pl-catalogue | 200. Candidate commit 34243e11a6037bb8d4c84f52fdbc8995a8852d1e lacks independently corroborated release time. | Require evidence binding exact revision or bytes to publication before each deadline. [Manifest](experiments/migration/pl-catalogue-candidate.json) |
+| archive.softwareheritage.org origin visits, index.commoncrawl.org index and web.archive.org CDX | Previously CONNECT 403. Follow-up origin visits returned 404, Common Crawl catalogue 200 but both target queries timed out, Wayback CDX returned 503 and archive.org availability returned CONNECT 403. No dated capture was verified. | Recheck the exact repository origin on Software Heritage, rerun specific crawl queries once service is responsive, or seek alternate independent release attestations. |
+| raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2024-25/players_raw.csv and prior fixture/team probes; openfootball/football.json/master/2025-26/en.1.json on the same host | 200. Historical coverage exists, with missing per-deadline publication evidence. One migration score disagrees with the two mirrors. | Use mapped completed-result labels and schedule cross-checks. Preserve independent receipts for historical prices, status and schedule revisions. Openfootball declares public domain. |
+| www.premierleague.com/en/managers and sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/{code}, /api/v3/matches/{code}/lineups, /api/v1/matches/{code}/events | Manager index 200. Forty retained match receipts. Earlier search route returned HTTP 404. Historical coverage and exact appointment publication dates remain incomplete. | Acquire dated appointments, team IDs, manager IDs, formations, starters and substitutions. Distinguish manager in a match from effective tenure. |
+| raw.githubusercontent.com/statsbomb/open-data/master/data/matches/2/27.json and /statsbomb/open-data/master/data/events/3754217.json | 200. Both manager lists exist for all 380 matches of 2015/16. Earlier audit found 26 reciprocal event links in one match. Modern FPL coverage and ID joins are missing. | Use older evidence for explicitly retrospective research with StatsBomb attribution. Modern duels need explicit linked events and verified player/fixture joins. Shared fixtures establish exposure only. |
+| fbref.com/en/comps/9/2025-2026/schedule/2025-2026-Premier-League-Scores-and-Fixtures, api.football-data.org/v4/competitions/PL/matches?season=2025 and data.football-data.org/competitions/PL/2025 | CONNECT 403, also recorded for ESPN and www.football-data.co.uk CSV. Football-data.org documents token-based API access and tier coverage; no provider 401, subscription denial or access entitlement was observed. Exact older ESPN/CSV URLs were not retained. | Prefer mapped public match reports and official FPL historical labels for opponent performance. Where needed, verify authorization and licensing with the provider. |
+| inside.fifa.com/international-match-calendars, club news/travel pages and official FPL status/set-piece fields | FIFA and earlier club-page probes CONNECT 403. Bootstrap 200 with current roles/status. FIFA windows alone do not identify call-ups or actual minutes. | Need date-stamped national federation rosters, international competition IDs, minutes and travel, plus dated club injury and role news. Current official receipts provide domestic rest and prospective status only. |
+| www.wikidata.org/w/api.php and /wiki/Special:EntityData/Q163995.json, www.premierleague.com/en/clubs/1/arsenal/stadium | 200. Official GW12 match 111 names Emirates Stadium and the Wikidata label and coordinates match. Only one venue joined. | Build stable venue identities and effective fixture assignments. Include alternate grounds. Wikidata statements are CC0. |
+| nominatim.openstreetmap.org/search, en.wikipedia.org/wiki/Emirates_Stadium, raw.githubusercontent.com/openfootball/stadiums/master/stadiums/england.md | First two CONNECT 403. Raw path 404. Older proposed FootballData stadium CSV also 404. | Prefer Wikidata; review attribution and usage terms before making additional geographic requests. |
+| historical-forecast-api.open-meteo.com/v1/forecast; archive-api.open-meteo.com/v1/archive; previous-runs-api.open-meteo.com/v1/forecast; geocoding-api.open-meteo.com; api.open-meteo.com/v1/forecast | Historical forecast now 200, with 24 hourly rows at Emirates and no identifiable issue time. Archive, previous-runs and geocoder probes were previously CONNECT 403. Current forecast route was reachable. | Require venue, forecast run/issue/availability time and hourly values with a known lead. Use observations and consolidated products as post-match context. Respect Open-Meteo terms. [Venue evidence](research/sources/emirates-weather-feasibility.json) |
+
+The most useful user-controlled allowlist changes, if CONNECT 403 persists, are **archive.softwareheritage.org**, **index.commoncrawl.org**, **web.archive.org** and **inside.fifa.com**. Consider **previous-runs-api.open-meteo.com** only for a documented issue/lead join. Wikidata and historical forecast worked in this session. Allowlisting cannot solve missing provenance, incorrect URLs, provider credentials or inadequate historical coverage. The 404, 503 and timeouts establish endpoint or service failures, without evidence of an account or subscription refusal.
+
+## Label admission
+
+A later official checked receipt can verify a completed match's result, start, minutes or event values. Record its true receipt time. For fitting at a later origin, allow a completed-match label or derived prior statistic if a retained receipt or verifiable public release establishes that the source version was available before that origin. It need not have existed before its own match. Kickoff and final whistle alone cannot establish public availability. Chronological proxies belong to separately labelled exploratory research.
+
+Target values enter evaluation after prediction. Deadline-sensitive prices, availability, status, injuries, fixtures, roles and weather runs need their own origin-specific publication evidence. Preserve confirmed zeros separately from unknowns.
+
+## Deployment
+
+Source-only capture and scheduled settlement have live smoke evidence. Freeze, seal and weekly review paths have unit and archive tests. Persistent deployment, checked settlement, a new guarded forecast and independent performance acceptance remain open. [Runbook](AUTONOMOUS_RUNBOOK.md)
+
+## Observed fixture-ground registry
+
+The [registry](research/sources/observed-venue-registry.json) verifies
+40 structured match payloads against retained receipt and archive
+hashes. It covers 20 home clubs and 20 ground names in 2026/27 GW9–12.
+It records actual fixture assignments and receipt times without assuming
+a club always uses the same ground. Ten candidate Wikidata IDs came
+from HTTP 200 searches. The remaining ten searches returned provider
+HTTP 429 at www.wikidata.org/w/api.php (wbsearchentities). The batch
+stopped. Only Emirates has verified coordinate evidence in this
+registry. Complete coordinates, independently effective assignment
+periods and coverage of any alternates remain open. This rate limit is
+a provider throttle, so changing the environment allowlist will not
+resolve it. Rebuild the local registry with
+PYTHONPATH=. python research/tools/venue_registry.py.
+
+## Cached coordinate expansion
+
+Three bounded Wikidata batches yielded a coordinate for every one of
+the 20 observed league grounds. The English article-title batch left
+Manchester unresolved; explicit location disambiguation identified
+Etihad Stadium Q48159 in Manchester. Raw CC0 packets are compressed and
+retained with URLs, receipt times and hashes in research/sources/venue-cache.
+Rebuild offline with PYTHONPATH=. python research/tools/merge_venue_coordinates.py.
+
+This completes coordinate coverage for the observed registry, with 40
+receipt-linked fixture assignments. It supplies no effective interval
+for unobserved fixtures and no evidence that those clubs never switch
+grounds. Coordinates are later receipts and do not backdate weather.
+Archived manager, injury return, internationals and other as-of
+publication blockers remain independent of coordinate coverage.
+
+## Injury-return coverage check
+
+A separate audit of the two digest-bound GW13 bootstrap receipts
+found eight status transitions and zero transitions from injured to
+available. The dated news field alone would still require matching
+source evidence and an appropriate historical origin. No returning
+injured group was inferred from doubtful or unrecorded statuses.
+Reproduce with PYTHONPATH=. python research/tools/audit_player_revisions.py
+--injury-evidence.
+[Receipt-backed result](research/sources/official/gw13-injury-status-audit.json)
+
+## Prospective grounds, weather and observed selection
+
+All 10 GW14 grounds were independently retrieved from official
+structured match summaries. Fixture ID/code, clubs, and exact kickoff
+were checked against retained FPL inputs. The resolved grounds were
+matched to receipt-backed coordinates. Open-Meteo current forecasts
+were received on December 2 before the GW14 deadline. The retained
+weather records have a real receipt timestamp and a null model issue
+time. The receipt is the availability bound. The already-frozen GW14
+forecasts did not use these inputs. Archived historical observations
+remain inadmissible as predeadline forecasts.
+[Weather inputs](research/sources/official/weather/gw14-evidence.json)
+
+The observed selection audit verifies 80 team lineups across 20 clubs.
+Of 60 consecutive observed pairs, 58 retained the named manager and
+two changed. Nine retained starters changed lineup rows within an
+unchanged formation under the same manager. These are provider lineup
+locations, not inferred roles or direct player matchups. Exact
+manager appointment timing, contemporary explicit duels, injury
+returns, international workload and dated set-piece changes still
+need corroborated source evidence.
+[Selection evidence](research/sources/observed-selection-transitions.json)
+
+A fresh official source-only GW14 capture (December 2 IST) retains
+nine more receipts, separate from the previously frozen GW14 forecast.
+There were 675 common players, ten status changes, ten availability
+changes and three changes to the news timestamp. No set-piece rank
+changed across the two receipts. No injured-to-available case had
+corroborating dated news. This records publication availability of the
+actual newer snapshot and does not backdate it.
+[Role revisions](research/sources/official/gw14-role-revisions.json)
+
+## Bournemouth–Luton, 2023/24
+
+The official structured match endpoint returned HTTP 200 for league
+code 2367698. Its completed fixture is dated March 13, 2024 with a 4–3
+score and retains league Matchweek 17. The pinned FPL fixtures.csv maps
+the same code and kickoff (fixture ID 162) to FPL GW28. Do not treat
+league matchweek and FPL Gameweek as interchangeable. The club's
+candidate abandonment article route returned CONNECT 403, so that
+request did not confirm the original decision. The completed replay
+does not supply missing original GW17 outcomes. No GW17 missing
+scores were assigned. [Official and probe evidence](research/sources/gw17-bournemouth-luton-probes.json)
+
+Pinned fixture CSV SHA-256 is
+d8521bdbb80edb5141bc17df71bf6026275f2e56fd6a6dc6041b3ae23a39ce6a
+at 7ca01d3821a68ced454cd1f2195be40ed697629b in the Vaastav archive.
+
+The official manager profile route returned HTTP 200 HTML without the
+named manager or dated appointment data in its server response. The
+structured manager candidate endpoint returned HTTP 400. The FA national
+squad alternative returned proxy CONNECT 403. These responses establish
+no dated tenure or verified international minutes. Retained weather and
+lineup context continue to be available at their real receipt times.
+[Context probes](research/sources/football-context-probes-2026-12-02.json)
+
+The GW14 source archive now has a reusable usage-label reader. It
+recovers 2,691 aligned starts/minutes labels for 675 players from checked
+GW9–12 event receipts. Each label carries its actual availability.
+The reader excludes current-round labels, cross-club mismatches and
+ambiguous starts. It does not manufacture earlier publication times.
+
+### Historical 2022/23 start-label recovery pilot
+
+The Premier League structured provider returned HTTP 200 for
+`https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292810/lineups`.
+Pinned season fixtures map the provider match code to FPL fixture 1.
+All 22 starting player codes joined to the pinned FPL player table. The
+source receipt and all three content digests are recorded in
+`research/sources/official/2022-lineup-coverage-pilot.json`. This is evidence
+of endpoint access and identity coverage for one fixture. Confirm terms
+for retention and downstream redistribution before broader release. Whole
+window coverage and contemporaneous publication timestamps remain unknown.
+
+The expanded cached batch covered all 50 finalized GW1–5 fixtures.
+Both provider team IDs matched the pinned FPL team identities for
+every fixture and all 1,100 starter IDs joined. All 100 team lineups
+carried one manager ID each and a formation. Per-fixture HTTP results,
+receipts, response digests, identities and formation shapes are in
+`research/sources/official/2022-23-lineups-gw1-5.json`. Reproduce with
+`research/tools/recover_official_lineups.py FIXTURES PLAYERS TEAMS CACHE`
+using the three pinned season tables. The cache is local and preserves
+the exact original response bytes. New HTTP requests are bounded and
+spaced one second apart. The collector halts on access or rate limits.
+
+### Archived official September 2022 evidence and complete lineup coverage
+
+Wayback replay for the official FPL bootstrap returned HTTP 200 at
+2022-09-13 09:16:24 UTC and 2022-09-16 07:51:51 UTC. Both gzip response
+digests match the original CDX digests and both Memento headers agree.
+They confirm GW7's 2022-09-10 10:00 UTC deadline and checked completion,
+and they were independently archived before GW8's 2022-09-16 17:30 UTC
+deadline. The 2022-09-09 replay attempt returned Internet Archive
+HTTP 503. The reference files and 2026 response times are under
+`research/sources/official/2022-23-gw7/`. These payloads prove
+bootstrap price observations before GW8. They do not establish a
+full predeadline fixture archive or the GW7 free-transfer rule. CDX
+returned empty results for the queried September official rules and
+fixtures paths.
+
+The league's September 12 statement confirms the pause after Queen
+Elizabeth II's death and seven fixtures on the resumption weekend.
+The complete pinned FPL calendar shows zero GW7 fixtures. The official
+historical lineup collector recovered 166 of 166 finalized matches
+through GW18. All 3,652 starters joined to unique FPL fixture/player
+identities and positive-minute rows. Current acquisition receipts are
+retained separately. No historical timestamp was inferred.
+[Premier League statement](https://www.premierleague.com/en/news/2788625)
+
+Three March 2024 Wayback FPL bootstrap replays returned HTTP 200 with
+exact original CDX digests and independently timestamped captures
+before GW29 or GW30. The closer March 16 replay returned HTTP 503.
+The retained GW29 observation is 2024-03-15 16:43:18 UTC and the
+chosen GW30 observation is 2024-03-30 10:03:12 UTC. Both expose 838
+registered price observations. The queried official fixtures CDX
+returned no records for this period. The admitted price reader
+checks archive bytes, source URL, original CDX digest, identity,
+next event and deadline. Exact prices at the observed capture time
+do not establish subsequent price availability or fixture revisions.
+
+All ten GW15 fixtures have a separate early source-only weather
+bundle. Official FPL fixture codes and kickoff times match the
+official league ground assignments. The existing venue receipt
+registry binds coordinates, and hourly Open-Meteo responses have
+predeadline receipt times with issue time unknown. The captures
+were made on December 2 at 14:54–14:55 UTC, about ten days before
+the GW15 deadline. Refresh near the deadline for shorter lead time.
+The concurrently captured official player availability was still
+for next-event GW14. The morning-to-afternoon comparison covered
+675 same-club records with no status or known set-piece rank changes.
+No injury return or GW15 availability was inferred.
+
+The next GW7 inquiry used the archive CDX for the official FPL help
+root and dated Premier League news wildcard. Both requests returned
+upstream connection timeouts, as did the September 2022 Scout archive
+query. The live Scout domain and the two official club announcement
+candidates for Chelsea and Brighton returned proxy CONNECT 403.
+These access failures establish no rule or appointment facts. The
+specific GW7 free-transfer treatment remains open and the replay
+still ends at GW7. Current-season rules were excluded.
+
+### International selection and explicit event coverage
+
+A pinned StatsBomb Open Data Euro 2024 final probe retained exact
+URLs, HTTP and application receipt times and source digests. The
+three endpoints returned HTTP 200. Spain and England had 15 and
+14 players with timed position stints, including 11 starting roles
+apiece, and the fixture identifies the two observed managers.
+The existing reciprocal event audit found 21 same-clock opposing
+tackle and dispossession pairs among 3,304 events. Source coverage is
+limited to this fixture. No rank, zero international workload, injury
+timeline, appointment date or FPL player mapping was inferred.
+Reproduce by downloading the three URLs from the receipt and
+running `research/tools/international_context_probe.py 3943043
+MATCHES LINEUPS EVENTS RECEIPTS`. Honor StatsBomb attribution and
+data terms. [Pinned source](research/sources/international-context-euro2024-final.json)
+
+Three additional September 2022 historical-rules probes returned
+HTTP 503. The Common Crawl September/October 2022 index request for
+`fantasy.premierleague.com/help/rules` returned an upstream connection
+failure. Wayback CDX for `fantasy.premierleague.com/a/help` in September
+and for `fantasy.premierleague.com/help/rules/` August–September
+returned upstream timeouts. These responses reveal no GW7 rule.
+The 2022/23 replay retains its strict GW7 stop. No new individually
+mapped contemporary matchup or dated manager/injury coverage was
+admitted.

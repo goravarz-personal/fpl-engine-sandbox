@@ -1,0 +1,11 @@
+{
+  "status": "prospective; official outcomes pending",
+  "budget_tenths": 1000,
+  "horizon": 1,
+  "history_weeks": 5,
+  "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+  "recommendation_spent_tenths": 814,
+  "benchmark_sha256": "1cac09ec9012d49ebb942f805164c2890fa3d35630e9211b4f863aafa7a95381",
+  "benchmark_spent_tenths": 616,
+  "capture_archive_sha256": "56608c5da3cb5ffc11a4ac37fce48ad3f1b597a93096677501df593c81ea71c6"
+}

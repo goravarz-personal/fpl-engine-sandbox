@@ -1,0 +1,145 @@
+{
+  "classification": "Continuous ownership retrospective calendar scenario; no chips",
+  "source_revision": "7ca01d3821a68ced454cd1f2195be40ed697629b",
+  "sha256": "5bbbcba6353b4c72ad273adcc8e3aa451946a826564679788f45b1cb3325b84e",
+  "initial": {
+    "squad": [
+      [
+        26,
+        42
+      ],
+      [
+        163,
+        52
+      ],
+      [
+        207,
+        75
+      ],
+      [
+        211,
+        50
+      ],
+      [
+        218,
+        51
+      ],
+      [
+        308,
+        39
+      ],
+      [
+        310,
+        56
+      ],
+      [
+        311,
+        75
+      ],
+      [
+        328,
+        138
+      ],
+      [
+        366,
+        83
+      ],
+      [
+        433,
+        65
+      ],
+      [
+        447,
+        72
+      ],
+      [
+        464,
+        39
+      ],
+      [
+        585,
+        55
+      ],
+      [
+        605,
+        44
+      ]
+    ],
+    "bank": 64,
+    "free_transfers": 1
+  },
+  "weeks": [
+    {
+      "week": 29,
+      "covered": 623,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.928624933119315,
+          "rmse": 1.9276650731408818,
+          "mean_error": 0.0053504547886570565,
+          "high_return_top_25": 4
+        },
+        "usage_blend": {
+          "mae": 0.9272966957491552,
+          "rmse": 1.9248111415947786,
+          "mean_error": 0.004227484334394596,
+          "high_return_top_25": 3
+        },
+        "midfield_opponent": {
+          "mae": 0.9274345476919424,
+          "rmse": 1.9034650160344486,
+          "mean_error": 0.00280161922123031,
+          "high_return_top_25": 4
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_outcomes": [
+              207,
+              211,
+              310,
+              311,
+              328,
+              585
+            ]
+          },
+          "usage_blend": {
+            "missing_outcomes": [
+              211,
+              310,
+              311,
+              328,
+              585
+            ]
+          },
+          "midfield_opponent": {
+            "missing_outcomes": [
+              207,
+              211,
+              310,
+              311,
+              328,
+              585
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [
+          "Aston Villa",
+          "Crystal Palace",
+          "Liverpool",
+          "Newcastle"
+        ]
+      }
+    }
+  ],
+  "net": {
+    "recent_five": 0,
+    "usage_blend": 0,
+    "midfield_opponent": 0
+  }
+}

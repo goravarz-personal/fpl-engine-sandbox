@@ -1,0 +1,29 @@
+{
+  "available_at": "2026-11-30T17:47:17.973154+00:00",
+  "context_sha256": "7e5ecac54626e930ff0add69f58797a75ef33c1af2477811895216c1d9ff939c",
+  "mapping": {
+    "fixture_id": 111,
+    "provider_match_code": 2645305,
+    "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81"
+  },
+  "receipts": {
+    "events": {
+      "http_date": "Mon, 30 Nov 2026 17:46:02 GMT",
+      "received_at": "2026-11-30T17:47:17.973154+00:00",
+      "sha256": "dd5be6ec2e10f0d78b90a7653efba1717193eb036b44a06c63bd9fcf1946a3e0",
+      "source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v1/matches/2645305/events"
+    },
+    "lineups": {
+      "http_date": "Mon, 30 Nov 2026 17:45:55 GMT",
+      "received_at": "2026-11-30T17:47:17.872132+00:00",
+      "sha256": "dc09d4b8a86bef69ed4d72d7966b3b042c403da2f44af03209c88d0d4d8f6df8",
+      "source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645305/lineups"
+    },
+    "match": {
+      "http_date": "Mon, 30 Nov 2026 17:47:17 GMT",
+      "received_at": "2026-11-30T17:47:17.770665+00:00",
+      "sha256": "72a594c892a7d47d8a1f388e8806645f070b3a8ad77d721fe9ebf01bba12b1ed",
+      "source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645305"
+    }
+  }
+}

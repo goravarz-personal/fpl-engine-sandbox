@@ -1,0 +1,50 @@
+[
+  {
+    "classification": "Receipt-dated prospective role snapshots, not historical availability",
+    "forecast_sha256": "cbafa62827a5e173c5924f1556a3e47bab44573efa2747e7e355e150d0c078eb",
+    "bootstrap_sha256": "cba29cb0ad51caf1c56da4d1695e968c1e366bedc109e90866b47b2f70cc79fd",
+    "received_at": "2026-11-30T18:03:19.244434+00:00",
+    "season": "2026-27",
+    "week": 13,
+    "availability_applies": true,
+    "coverage": {
+      "penalties_order": 66,
+      "direct_freekicks_order": 72,
+      "corners_and_indirect_freekicks_order": 92,
+      "news_added": 400,
+      "next_availability": 400
+    }
+  },
+  {
+    "classification": "Receipt-dated prospective role snapshots, not historical availability",
+    "forecast_sha256": "2ed8b85078b731b1e37bb24fa7261c041de5cc01fd998885f2e370d90ca33835",
+    "bootstrap_sha256": "0be90e687b157d15e613bedbe4166938ac782376b09b056da1ab8140c524f2bf",
+    "received_at": "2026-11-30T16:55:55.047498+00:00",
+    "season": "2026-27",
+    "week": 13,
+    "availability_applies": true,
+    "coverage": {
+      "penalties_order": 66,
+      "direct_freekicks_order": 72,
+      "corners_and_indirect_freekicks_order": 92,
+      "news_added": 400,
+      "next_availability": 400
+    }
+  },
+  {
+    "classification": "Receipt-dated prospective role snapshots, not historical availability",
+    "forecast_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+    "bootstrap_sha256": "9dd7a159a97c6f626da9029741543776d7348e01c28c8375d5b10b9146aa669a",
+    "received_at": "2026-11-30T17:04:39.641303+00:00",
+    "season": "2026-27",
+    "week": 14,
+    "availability_applies": false,
+    "coverage": {
+      "penalties_order": 66,
+      "direct_freekicks_order": 72,
+      "corners_and_indirect_freekicks_order": 92,
+      "news_added": 400,
+      "next_availability": 0
+    }
+  }
+]

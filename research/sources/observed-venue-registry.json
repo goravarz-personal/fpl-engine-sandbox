@@ -1,0 +1,548 @@
+{
+  "classification": "Observed assignments only; no inferred effective periods or alternate grounds",
+  "archives": {
+    "gw9-gw11": "d25976a2ae341eb20b03d689e9f00a6fba4674ee6e6952b098090d912aea0c5e",
+    "gw12-batch": "1dd2edddb9704a72c2a545f3192ef2ec4afe03b6b9cd1032b50b730edf37c564"
+  },
+  "venues": {
+    "American Express Stadium, Falmer": {
+      "search": "Falmer Stadium",
+      "wikidata_candidate": "Q619409",
+      "search_http": 200
+    },
+    "Anfield, Liverpool": {
+      "search": "Anfield",
+      "wikidata_candidate": "Q45671",
+      "search_http": 200
+    },
+    "Coventry Building Society Arena, Coventry": {
+      "search": "Coventry Building Society Arena",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "Craven Cottage, London": {
+      "search": "Craven Cottage",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "Elland Road, Leeds": {
+      "search": "Elland Road",
+      "wikidata_candidate": "Q619505",
+      "search_http": 200
+    },
+    "Emirates Stadium, London": {
+      "search": "Emirates Stadium",
+      "wikidata_candidate": "Q163995",
+      "search_http": 200,
+      "verified_coordinate_evidence": {
+        "entity": "Q163995",
+        "revision": 2561234265,
+        "latitude": 51.555,
+        "longitude": -0.10833333333333334,
+        "altitude": null,
+        "precision": 0.0002777777777777778,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "verified_coordinate_receipt": {
+        "url": "https://www.wikidata.org/wiki/Special:EntityData/Q163995.json",
+        "http": 200,
+        "sha256": "da58859258a9d10191908e01a97bba780e9ecdd943b3231b47f1b2bf304da973",
+        "received_at": "2026-12-02T05:01:41.401429+00:00"
+      }
+    },
+    "Etihad Stadium, Manchester": {
+      "search": "City of Manchester Stadium",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "Gtech Community Stadium, Brentford": {
+      "search": "Brentford Community Stadium",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "Hill Dickinson Stadium, Liverpool": {
+      "search": "Hill Dickinson Stadium",
+      "wikidata_candidate": "Q29347805",
+      "search_http": 200
+    },
+    "MKM Stadium, Hull": {
+      "search": "MKM Stadium",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "Old Trafford, Manchester": {
+      "search": "Old Trafford",
+      "wikidata_candidate": "Q83457",
+      "search_http": 200
+    },
+    "Portman Road, Ipswich": {
+      "search": "Portman Road",
+      "wikidata_candidate": "Q619558",
+      "search_http": 200
+    },
+    "Selhurst Park, London": {
+      "search": "Selhurst Park",
+      "wikidata_candidate": "Q1066373",
+      "search_http": 200
+    },
+    "St. James' Park, Newcastle": {
+      "search": "St James\u2019 Park",
+      "wikidata_candidate": "Q191774",
+      "search_http": 200
+    },
+    "Stadium of Light, Sunderland": {
+      "search": "Stadium of Light",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "Stamford Bridge, London": {
+      "search": "Stamford Bridge",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "The City Ground, Nottingham": {
+      "search": "City Ground",
+      "wikidata_candidate": "Q593446",
+      "search_http": 200
+    },
+    "Tottenham Hotspur Stadium, London": {
+      "search": "Tottenham Hotspur Stadium",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "Villa Park, Birmingham": {
+      "search": "Villa Park",
+      "wikidata_candidate": null,
+      "search_http": 429
+    },
+    "Vitality Stadium, Bournemouth": {
+      "search": "Dean Court",
+      "wikidata_candidate": null,
+      "search_http": 429
+    }
+  },
+  "clubs": {
+    "Arsenal": [
+      "Emirates Stadium, London"
+    ],
+    "Aston Villa": [
+      "Villa Park, Birmingham"
+    ],
+    "Bournemouth": [
+      "Vitality Stadium, Bournemouth"
+    ],
+    "Brentford": [
+      "Gtech Community Stadium, Brentford"
+    ],
+    "Brighton and Hove Albion": [
+      "American Express Stadium, Falmer"
+    ],
+    "Chelsea": [
+      "Stamford Bridge, London"
+    ],
+    "Coventry City": [
+      "Coventry Building Society Arena, Coventry"
+    ],
+    "Crystal Palace": [
+      "Selhurst Park, London"
+    ],
+    "Everton": [
+      "Hill Dickinson Stadium, Liverpool"
+    ],
+    "Fulham": [
+      "Craven Cottage, London"
+    ],
+    "Hull City": [
+      "MKM Stadium, Hull"
+    ],
+    "Ipswich Town": [
+      "Portman Road, Ipswich"
+    ],
+    "Leeds United": [
+      "Elland Road, Leeds"
+    ],
+    "Liverpool": [
+      "Anfield, Liverpool"
+    ],
+    "Manchester City": [
+      "Etihad Stadium, Manchester"
+    ],
+    "Manchester United": [
+      "Old Trafford, Manchester"
+    ],
+    "Newcastle United": [
+      "St. James' Park, Newcastle"
+    ],
+    "Nottingham Forest": [
+      "The City Ground, Nottingham"
+    ],
+    "Sunderland": [
+      "Stadium of Light, Sunderland"
+    ],
+    "Tottenham Hotspur": [
+      "Tottenham Hotspur Stadium, London"
+    ]
+  },
+  "fixtures": [
+    {
+      "fixture": 81,
+      "ground": "Villa Park, Birmingham",
+      "kickoff": "2026-10-31 20:00:00",
+      "timezone": "Europe/London",
+      "home": "Aston Villa",
+      "received_at": "2026-12-01T05:00:30.765840+00:00",
+      "sha256": "b896854f8a5b64a1f43fb28e4bea5e350014faf2cf842c508bbcbb1170a349d4"
+    },
+    {
+      "fixture": 82,
+      "ground": "Vitality Stadium, Bournemouth",
+      "kickoff": "2026-10-31 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Bournemouth",
+      "received_at": "2026-12-01T05:00:27.164408+00:00",
+      "sha256": "868a1c17d0d490953c7528581dc4527a92ac7f864949227ac70a756790d1800e"
+    },
+    {
+      "fixture": 83,
+      "ground": "Gtech Community Stadium, Brentford",
+      "kickoff": "2026-10-31 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Brentford",
+      "received_at": "2026-12-01T05:00:28.045545+00:00",
+      "sha256": "7446e24c55de0bc2b36ac754fff1f47cb35b61e9c9e782ba4ba08b695dad68e9"
+    },
+    {
+      "fixture": 84,
+      "ground": "Stamford Bridge, London",
+      "kickoff": "2026-10-31 12:30:00",
+      "timezone": "Europe/London",
+      "home": "Chelsea",
+      "received_at": "2026-12-01T05:00:26.318760+00:00",
+      "sha256": "8bc6c9f481ddc777cfb64cb26ed5116a123a58cc1dd69e2e0075f2e103594761"
+    },
+    {
+      "fixture": 85,
+      "ground": "Coventry Building Society Arena, Coventry",
+      "kickoff": "2026-10-31 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Coventry City",
+      "received_at": "2026-12-01T05:00:28.641943+00:00",
+      "sha256": "a59cb3e4d959eed56c294075305dd1f79a605e3d45d6bca7503d3d72e753fa7a"
+    },
+    {
+      "fixture": 86,
+      "ground": "MKM Stadium, Hull",
+      "kickoff": "2026-10-31 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Hull City",
+      "received_at": "2026-12-01T05:00:29.229294+00:00",
+      "sha256": "d464aecbb99a625301a24f2a5f143d25b8f7ce19da7e6de131062c7ead18f068"
+    },
+    {
+      "fixture": 87,
+      "ground": "Anfield, Liverpool",
+      "kickoff": "2026-11-01 16:30:00",
+      "timezone": "Europe/London",
+      "home": "Liverpool",
+      "received_at": "2026-12-01T05:00:31.267807+00:00",
+      "sha256": "e593b4ffe2bc9c181397a97204d6968976b3dc74c73ba26f19a9202245f5cf15"
+    },
+    {
+      "fixture": 88,
+      "ground": "Etihad Stadium, Manchester",
+      "kickoff": "2026-10-31 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Manchester City",
+      "received_at": "2026-12-01T05:00:29.828760+00:00",
+      "sha256": "a64193412ca0342d7bc11ea84aa47f698e93267a757d74940927152d1b231bb4"
+    },
+    {
+      "fixture": 89,
+      "ground": "St. James' Park, Newcastle",
+      "kickoff": "2026-11-02 20:00:00",
+      "timezone": "Europe/London",
+      "home": "Newcastle United",
+      "received_at": "2026-12-01T05:00:31.751446+00:00",
+      "sha256": "cfbe5d2dec2018ee355c755e75706d7551156e822a85afb8edf1cbabcb09146d"
+    },
+    {
+      "fixture": 90,
+      "ground": "Tottenham Hotspur Stadium, London",
+      "kickoff": "2026-10-31 17:30:00",
+      "timezone": "Europe/London",
+      "home": "Tottenham Hotspur",
+      "received_at": "2026-12-01T05:00:30.306009+00:00",
+      "sha256": "968cd5ed1b523ba0b80fdfccee04a4c10390d57f0adaf51776675966ecae4bf3"
+    },
+    {
+      "fixture": 91,
+      "ground": "Emirates Stadium, London",
+      "kickoff": "2026-11-07 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Arsenal",
+      "received_at": "2026-12-01T05:00:33.296765+00:00",
+      "sha256": "d5925c50d3be2ca644b90a82d8a0e78bf26cd3cdf895109e746e610753ff2099"
+    },
+    {
+      "fixture": 92,
+      "ground": "American Express Stadium, Falmer",
+      "kickoff": "2026-11-08 14:00:00",
+      "timezone": "Europe/London",
+      "home": "Brighton and Hove Albion",
+      "received_at": "2026-12-01T05:00:34.787255+00:00",
+      "sha256": "bbdcc6d92340272a195dbe072cfba065d44cb9045d9951ef10b120559424d64c"
+    },
+    {
+      "fixture": 93,
+      "ground": "Selhurst Park, London",
+      "kickoff": "2026-11-08 14:00:00",
+      "timezone": "Europe/London",
+      "home": "Crystal Palace",
+      "received_at": "2026-12-01T05:00:35.264823+00:00",
+      "sha256": "066e27dbbf5d4b5dd2753670222bfbde5b9ccd7df087c7e3a5887eec711fb2e2"
+    },
+    {
+      "fixture": 94,
+      "ground": "Hill Dickinson Stadium, Liverpool",
+      "kickoff": "2026-11-06 20:00:00",
+      "timezone": "Europe/London",
+      "home": "Everton",
+      "received_at": "2026-12-01T05:00:32.237291+00:00",
+      "sha256": "93016ea781889a5f0e947d311d53d3a110fd94ea487d9d8f05771486c9105aab"
+    },
+    {
+      "fixture": 95,
+      "ground": "Craven Cottage, London",
+      "kickoff": "2026-11-07 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Fulham",
+      "received_at": "2026-12-01T05:00:33.777599+00:00",
+      "sha256": "f560f9b9eaf9d2549e30b3b9554b2ac9e652183dabc359239c4c5b12e1c061e8"
+    },
+    {
+      "fixture": 96,
+      "ground": "Portman Road, Ipswich",
+      "kickoff": "2026-11-08 14:00:00",
+      "timezone": "Europe/London",
+      "home": "Ipswich Town",
+      "received_at": "2026-12-01T05:00:35.714296+00:00",
+      "sha256": "56b29c81cf0de40da980d99c7d26c6f58d8e063403af7f42d41f64849586850b"
+    },
+    {
+      "fixture": 97,
+      "ground": "Elland Road, Leeds",
+      "kickoff": "2026-11-07 12:30:00",
+      "timezone": "Europe/London",
+      "home": "Leeds United",
+      "received_at": "2026-12-01T05:00:32.787916+00:00",
+      "sha256": "ba0fd784aa9095fab60d38cbf8ef1810b3723aed6a2d24b350152da30be6123d"
+    },
+    {
+      "fixture": 98,
+      "ground": "Old Trafford, Manchester",
+      "kickoff": "2026-11-08 16:30:00",
+      "timezone": "Europe/London",
+      "home": "Manchester United",
+      "received_at": "2026-12-01T05:00:36.679113+00:00",
+      "sha256": "e2cc15a6d804729f258b79b4d4387782f574cd9dc8fc922c12abdbe43ba719c9"
+    },
+    {
+      "fixture": 99,
+      "ground": "The City Ground, Nottingham",
+      "kickoff": "2026-11-07 17:30:00",
+      "timezone": "Europe/London",
+      "home": "Nottingham Forest",
+      "received_at": "2026-12-01T05:00:34.275474+00:00",
+      "sha256": "d0bb1b45c921de38420392e7cd310537452d26310167db3d473846ebb417983a"
+    },
+    {
+      "fixture": 100,
+      "ground": "Stadium of Light, Sunderland",
+      "kickoff": "2026-11-08 14:00:00",
+      "timezone": "Europe/London",
+      "home": "Sunderland",
+      "received_at": "2026-12-01T05:00:36.205896+00:00",
+      "sha256": "945fbc409333c78ed42aadee530ddb7940f88e145ed79d04d2cc712e7041a89b"
+    },
+    {
+      "fixture": 101,
+      "ground": "Villa Park, Birmingham",
+      "kickoff": "2026-11-21 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Aston Villa",
+      "received_at": "2026-12-01T05:00:37.603928+00:00",
+      "sha256": "ee8eaa82aeb9fae6a8bffb29574ca3e9951f7a2170f303891571d04e106e55ef"
+    },
+    {
+      "fixture": 102,
+      "ground": "Vitality Stadium, Bournemouth",
+      "kickoff": "2026-11-21 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Bournemouth",
+      "received_at": "2026-12-01T05:00:38.125079+00:00",
+      "sha256": "203439e28b07e61330518a63e69d17ddb6e338f57a0c166f05cb425228153e30"
+    },
+    {
+      "fixture": 103,
+      "ground": "Gtech Community Stadium, Brentford",
+      "kickoff": "2026-11-23 20:00:00",
+      "timezone": "Europe/London",
+      "home": "Brentford",
+      "received_at": "2026-12-01T05:00:41.634426+00:00",
+      "sha256": "855b7791efeed92fea7d1f207004732c2fff0474d278640c699ef998aab95fd9"
+    },
+    {
+      "fixture": 104,
+      "ground": "Stamford Bridge, London",
+      "kickoff": "2026-11-21 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Chelsea",
+      "received_at": "2026-12-01T05:00:38.593474+00:00",
+      "sha256": "9a6398ebe07e9467b2f62741f32b7c39e91576f2134a23784d152bc67767fc99"
+    },
+    {
+      "fixture": 105,
+      "ground": "Coventry Building Society Arena, Coventry",
+      "kickoff": "2026-11-21 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Coventry City",
+      "received_at": "2026-12-01T05:00:39.103292+00:00",
+      "sha256": "f943f20e76459314143a2a4f644df7bf0bc09ac46b7e8c30d15015f51d8c9891"
+    },
+    {
+      "fixture": 106,
+      "ground": "MKM Stadium, Hull",
+      "kickoff": "2026-11-22 14:00:00",
+      "timezone": "Europe/London",
+      "home": "Hull City",
+      "received_at": "2026-12-01T05:00:40.601323+00:00",
+      "sha256": "6cc08c7a3c979ead4ee59985797531d471b9f952227a86709745216149c4bf3f"
+    },
+    {
+      "fixture": 107,
+      "ground": "Anfield, Liverpool",
+      "kickoff": "2026-11-22 16:30:00",
+      "timezone": "Europe/London",
+      "home": "Liverpool",
+      "received_at": "2026-12-01T05:00:41.143371+00:00",
+      "sha256": "489a286b2427ff6a35bb450fedabd85604305b25d683e842e9394dcf2ade7811"
+    },
+    {
+      "fixture": 108,
+      "ground": "Etihad Stadium, Manchester",
+      "kickoff": "2026-11-21 12:30:00",
+      "timezone": "Europe/London",
+      "home": "Manchester City",
+      "received_at": "2026-12-01T05:00:37.153642+00:00",
+      "sha256": "3406b3a5b26ed29f8668d331f0001e60263a7c6ca0b1e627151403c049040776"
+    },
+    {
+      "fixture": 109,
+      "ground": "St. James' Park, Newcastle",
+      "kickoff": "2026-11-21 17:30:00",
+      "timezone": "Europe/London",
+      "home": "Newcastle United",
+      "received_at": "2026-12-01T05:00:40.108361+00:00",
+      "sha256": "9c7b8bd9bc36cf4ea42dfca1d748b6b3c95c4d82b194af5e603014c019eed602"
+    },
+    {
+      "fixture": 110,
+      "ground": "Tottenham Hotspur Stadium, London",
+      "kickoff": "2026-11-21 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Tottenham Hotspur",
+      "received_at": "2026-12-01T05:00:39.612300+00:00",
+      "sha256": "6090eeadb0f6048c0e0945e18784b1aa6897d2b017b6aae66cc12b4dbe84adaa"
+    },
+    {
+      "fixture": 111,
+      "ground": "Emirates Stadium, London",
+      "kickoff": "2026-11-29 16:30:00",
+      "timezone": "Europe/London",
+      "home": "Arsenal",
+      "received_at": "2026-11-30T18:03:38.890512+00:00",
+      "sha256": "72a594c892a7d47d8a1f388e8806645f070b3a8ad77d721fe9ebf01bba12b1ed"
+    },
+    {
+      "fixture": 112,
+      "ground": "American Express Stadium, Falmer",
+      "kickoff": "2026-11-29 14:05:00",
+      "timezone": "Europe/London",
+      "home": "Brighton and Hove Albion",
+      "received_at": "2026-11-30T18:03:36.644184+00:00",
+      "sha256": "13dc57767057c9910c8fd9368874dc13d7915184fa63f99bfdd7f61c8398b671"
+    },
+    {
+      "fixture": 113,
+      "ground": "Selhurst Park, London",
+      "kickoff": "2026-11-29 14:05:00",
+      "timezone": "Europe/London",
+      "home": "Crystal Palace",
+      "received_at": "2026-11-30T18:03:37.171743+00:00",
+      "sha256": "09de347c89a17fb1daa0f2e8520faef30b865cfbf9663c5136d5b4f856ea6f42"
+    },
+    {
+      "fixture": 114,
+      "ground": "Hill Dickinson Stadium, Liverpool",
+      "kickoff": "2026-11-29 12:00:00",
+      "timezone": "Europe/London",
+      "home": "Everton",
+      "received_at": "2026-11-30T18:03:36.124042+00:00",
+      "sha256": "36e8c7343b43efd8d5468d956dcfd16db8b08995d06ae6ff52cd3bca65680a47"
+    },
+    {
+      "fixture": 115,
+      "ground": "Craven Cottage, London",
+      "kickoff": "2026-11-29 14:05:00",
+      "timezone": "Europe/London",
+      "home": "Fulham",
+      "received_at": "2026-11-30T18:03:37.864538+00:00",
+      "sha256": "98ecb9044334c0d51ce05466da3e8d01a5cb958f5f07b9e72d78059a2b20e370"
+    },
+    {
+      "fixture": 116,
+      "ground": "Portman Road, Ipswich",
+      "kickoff": "2026-11-28 17:30:00",
+      "timezone": "Europe/London",
+      "home": "Ipswich Town",
+      "received_at": "2026-11-30T18:03:35.438614+00:00",
+      "sha256": "f6b0e7bf850d7c677e78244bdfb2a56f809b7999c2a03ddcadec85c34191b452"
+    },
+    {
+      "fixture": 117,
+      "ground": "Elland Road, Leeds",
+      "kickoff": "2026-11-28 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Leeds United",
+      "received_at": "2026-11-30T18:03:34.149525+00:00",
+      "sha256": "ac63ed76e1983028ad7dad3885d645167fe20813f2393e46304f555ae2aaaf76"
+    },
+    {
+      "fixture": 118,
+      "ground": "Old Trafford, Manchester",
+      "kickoff": "2026-11-28 15:00:00",
+      "timezone": "Europe/London",
+      "home": "Manchester United",
+      "received_at": "2026-11-30T18:03:34.801048+00:00",
+      "sha256": "174b7583d823bf2d4dc73a4a369a31dc20874f90495e0a31c747b174223a6357"
+    },
+    {
+      "fixture": 119,
+      "ground": "The City Ground, Nottingham",
+      "kickoff": "2026-11-27 20:00:00",
+      "timezone": "Europe/London",
+      "home": "Nottingham Forest",
+      "received_at": "2026-11-30T18:03:33.226066+00:00",
+      "sha256": "d1ba89a40661738a10cc3a6cff934063b963efaa2981fa14ed633b1b2911da27"
+    },
+    {
+      "fixture": 120,
+      "ground": "Stadium of Light, Sunderland",
+      "kickoff": "2026-11-29 14:05:00",
+      "timezone": "Europe/London",
+      "home": "Sunderland",
+      "received_at": "2026-11-30T18:03:38.346418+00:00",
+      "sha256": "7e01c1a578092f52f750fa1f9dfe474eb1fa7d6b425d90c9cbf049e2129aa238"
+    }
+  ]
+}

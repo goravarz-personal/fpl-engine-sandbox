@@ -1,0 +1,23 @@
+{
+  "classification": "Observed official metadata revisions, not confirmed recovery or causal roles",
+  "original_bootstrap_sha256": "9dd7a159a97c6f626da9029741543776d7348e01c28c8375d5b10b9146aa669a",
+  "new_source_archive_sha256": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c",
+  "received_at": "2026-12-02T07:07:25.595783+00:00",
+  "common_players": 675,
+  "changed_fields": {
+    "status": 10,
+    "chance_of_playing_next_round": 10,
+    "news_added": 3,
+    "penalties_order": 0,
+    "direct_freekicks_order": 0,
+    "corners_and_indirect_freekicks_order": 0
+  },
+  "status_transitions": {
+    "a->d": 1,
+    "a->i": 2,
+    "d->a": 1,
+    "d->i": 5,
+    "i->d": 1
+  },
+  "injured_to_available_with_new_dated_news_candidates": []
+}

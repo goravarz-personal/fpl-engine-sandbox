@@ -1,0 +1,212 @@
+{
+  "classification": "retrospective exploratory; unverified archive publication times",
+  "past_outcome_gate": "archived finished/checked and last kickoff + three hours",
+  "rules": "season-specific position/scoring labels, four-point hits and five-free-transfer cap; chips disabled in both seasons",
+  "evaluation_overlap": "2025/26 appeared as training in v1; 2026/27 GW9\u201311 were already scored; neither is independent",
+  "horizon": "fixed-origin flat points carried forward; receding decisions, no future results or schedule used",
+  "bootstrap": "paired weeks resampled 4000 times; descriptive, ignores serial dependence",
+  "seed": 42,
+  "seasons": {
+    "2025-2026": {
+      "validation": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "evaluation": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "actual_rounds": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "top_tail_cutoff": 3.2813169606397525,
+      "initial_purchase_prices": [
+        [
+          77,
+          40
+        ],
+        [
+          235,
+          106
+        ],
+        [
+          249,
+          77
+        ],
+        [
+          119,
+          86
+        ],
+        [
+          449,
+          98
+        ],
+        [
+          468,
+          45
+        ],
+        [
+          510,
+          42
+        ],
+        [
+          373,
+          59
+        ],
+        [
+          615,
+          56
+        ],
+        [
+          624,
+          76
+        ],
+        [
+          789,
+          40
+        ],
+        [
+          32,
+          50
+        ],
+        [
+          697,
+          54
+        ],
+        [
+          5,
+          71
+        ],
+        [
+          194,
+          39
+        ]
+      ],
+      "initial_bank_tenths": 61,
+      "initial_free_transfers": 1,
+      "unavailable_labels": 0
+    },
+    "2026-2027": {
+      "validation": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "evaluation": [
+        9,
+        10,
+        11
+      ],
+      "actual_rounds": [
+        9,
+        10,
+        11
+      ],
+      "top_tail_cutoff": 3.4684194825335215,
+      "initial_purchase_prices": [
+        [
+          52,
+          49
+        ],
+        [
+          53,
+          61
+        ],
+        [
+          68,
+          65
+        ],
+        [
+          79,
+          63
+        ],
+        [
+          1,
+          62
+        ],
+        [
+          573,
+          44
+        ],
+        [
+          4,
+          80
+        ],
+        [
+          138,
+          58
+        ],
+        [
+          560,
+          44
+        ],
+        [
+          257,
+          45
+        ],
+        [
+          407,
+          49
+        ],
+        [
+          411,
+          158
+        ],
+        [
+          115,
+          53
+        ],
+        [
+          124,
+          62
+        ],
+        [
+          31,
+          47
+        ]
+      ],
+      "initial_bank_tenths": 60,
+      "initial_free_transfers": 1,
+      "unavailable_labels": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=City+of+Manchester+Stadium%7CCraven+Cottage%7CStadium+of+Light%7CTottenham+Hotspur+Stadium%7CVilla+Park%7CStamford+Bridge+%28stadium%29%7CMKM+Stadium%7CCoventry+Building+Society+Arena%7CDean+Court%7CBrentford+Community+Stadium&redirects=yes&props=info%7Cclaims%7Clabels%7Csitelinks&languages=en&format=json",
+  "http": 200,
+  "sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188",
+  "received_at": "2026-12-02T05:43:59.957433+00:00"
+}

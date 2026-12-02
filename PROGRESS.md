@@ -1,0 +1,1696 @@
+# Progress
+
+Development branch: `dev/fpl-migration-audit`. GitHub `main` at `1d2a95f`
+contains the three original parts. The prior migration tooling commit
+`5a03c0f` is preserved. The checkpoint commit can be located with
+`git log -1 --oneline -- PROGRESS.md`.
+
+## Completed and verified
+
+- Concatenated parts 00, 01 and 02. The 45,559,159-byte ZIP has SHA-256
+  `47bdf58b35133217ebd8fd57445c023b7013c6cdb296c4fb3ad85bb516999614`.
+  Both archives passed `unzip -t`. The extracted originals are kept under
+  `artifacts/migration/legacy`. The [inventory](experiments/migration/inventory.json)
+  records the original files and hashes.
+- Ran the five legacy scripts in isolated output directories. The runner
+  relocates `/mnt/data/` in staged copies and leaves originals intact.
+  The four regenerated CSVs were byte-identical. Both optimizers also
+  reproduced their archived results when fed the original predictions.
+  See the [hash comparison](experiments/migration/comparison.json),
+  [runtime versions](experiments/migration/runtime.json) and
+  [metrics](experiments/migration/metrics.json).
+- Audited 50 gameweeks and 500 Premier League fixtures across 2025/26 and
+  2026/27. There were no duplicate per-week player IDs or league fixture IDs,
+  missing league kickoffs, or league kickoffs ahead of their gameweek deadline
+  in these exports. These tests check integrity of realized records. The
+  [audit output](experiments/migration/deadline-audit.json) records the
+  per-week evidence.
+
+## Deadline findings
+
+- The legacy model creates the prediction universe by joining target-week
+  rows with previous-week rows. In 2025/26, the target-week identity/stat
+  intersection added 89 candidates and removed 7 relative to the preceding
+  week, summed over transitions. In 2026/27 it added 65 and removed zero.
+  New candidates are excluded by the inner join even when they could have
+  been available at the deadline. A target-week export is insufficient
+  evidence of eligibility.
+- The legacy fixture features use the target round's realized fixture
+  grouping and home/away assignments. They have no versioned publication
+  timestamps. The summary `snapshot_time` repeats across rounds and
+  describes the summary file. It does not timestamp the separate fixture or
+  player files. The archive cannot certify player availability, team, price,
+  FPL projections, or fixture allocation at historical deadlines.
+- Prior-GW outcomes feed rolling player and team features. The exported
+  kickoff order is consistent with the windows in the legacy audit, but
+  results, corrections and features still need availability timestamps
+  before entering a point-in-time backtest.
+- The workbook contains reported manager scores, proposed picks and a
+  transfer ledger. The archive lacks authenticated team history and
+  deadline captures to verify them independently.
+
+## Partial next milestone
+
+The point-in-time fixture-count baseline supports 3, 5, 6 and 8 gameweeks
+with strict timestamp gating for data declared by the caller, a verified
+schedule coverage requirement, and explicit unknown scores. It uses
+historical mean points per fixture with an empirical position fallback.
+It does not reconstruct provenance or ingest the legacy archive as a live
+forecast input.
+
+The rolling MILP selects today's transfers and models legal XIs over a
+fixed post-transfer squad. It tracks integer prices, sale proceeds, bank,
+purchase basis, hits and free transfers. It assumes current prices and a
+fixed squad over each evaluation horizon, reoptimizing at the next deadline
+when called with updated inputs. It needs complete prices for owned players.
+It still needs an input adapter, full-season behavior, future transfer
+planning and meaningful historical validation. Captaincy, autosubs, chips
+and subsequent roadmap stages remain open.
+
+## Resume here
+
+1. Obtain source-verified predeadline snapshots of the eligible player list,
+   clubs, positions, buy prices and availability, plus fixture schedules as
+   published at each deadline. For each raw capture retain its UTC
+   availability, provenance and digest. Obtain point-in-time prior results
+   for training and separately source manager history if used for comparison.
+   Keep the archived replay as a diagnostic.
+2. Map those captures to `fpl_engine.forecast` and add tests that verify
+   publication timestamps and full fixture coverage from the raw artifacts.
+   Verify data availability before emitting historical forecasts.
+3. Evaluate the baseline and rolling optimizer against simple policies on
+   a verified chronological dataset. Extend the solver for future transfers,
+   end-of-season horizons, and owned players missing from the buy pool.
+   Then continue in roadmap order through scoring rules, feature modeling,
+   independent holdouts and a production dry run that freezes forecasts
+   before deadlines. Live validation requires subsequent match results.
+
+Reproduction commands are in the [README](README.md). Forecast and solver
+tests use synthetic cases. No independently validated historical
+performance, untouched holdout, or prospective predictions exist yet.
+
+## Candidate source for resuming
+
+The workbook's PL Catalogue links are reachable as of this checkpoint.
+The current `players.csv`, `fixtures.csv` and `gws/merged_gw.csv`
+had no explicit capture timestamp columns. The read-only checkout at
+`/workspace/scratch/fpl-catalogue-source` contains versioned 2026/27
+exports and manifests. Commit `34243e11a6037bb8d4c84f52fdbc8995a8852d1e`
+has a Git committer timestamp of 25 November 2026 at 09:10:48 UTC,
+and its manifest lists 380 fixtures and completed data through GW11.
+The manifest's export timestamp has no UTC offset and the commit is
+unsigned. The GitHub commits API request was denied by the network
+proxy. Resolve the source clock, upstream collection semantics and
+version availability before adopting it. Treat older refresh coverage
+and full-week eligibility as open checks.
+
+## Multi-deadline planning checkpoint
+
+The planner calls the timestamp-gated forecaster and uses the resulting
+player snapshot as the complete buy universe. A target-week result cannot add
+a player or affect a projected score. For each simulated deadline, the search
+carries the previous squad, bank, paid prices, and free transfers forward.
+It considers hold, free-only and paid alternatives and prunes with a
+configurable beam. Market prices and eligibility are frozen at the planning
+origin. The search does not certify global optimality or model future market
+changes. The first move can be replanned with the next real capture.
+
+`python -m unittest discover -s tests -v` passed 12 tests. On one
+controlled schedule the planner waits, buys a defender in step two, then
+rebuys the original defender in step three. The test exercises planning
+windows of 1, 3, 5, 6 and 8 on identical inputs; no historical comparison
+was run. Locate the implementation commit with
+`git log -1 --oneline -- fpl_engine/planning.py`.
+
+The Git push succeeded. GitHub API calls for draft PR creation and Actions
+listing returned Forbidden. Repository PR and Actions pages returned HTTP
+404 in the workspace. Hosted CI and draft PR creation remain unverified.
+
+## Scoring and chip-state checkpoint
+
+Added gameweek-wide scoring with ordered outfield autosubs, goalkeeper
+replacement, formation limits, captain and vice fallback, hits, bench boost,
+and triple captain. Dedicated captain selection maximizes expected captain
+bonus from caller-supplied joint player scenarios. No production scenario
+generator feeds it yet. Added configurable chip availability windows,
+wildcard persistence, and Free Hit squad and bank restoration. Season-specific
+rule sourcing, special transfer allowances, and choosing chips inside the
+planner remain open.
+
+The pinned virtual environment passed 18 tests, including double and blank
+fixture counting, a legal autosub formation, the zero-point appearance rule,
+captain scenario selection and chip persistence. These are controlled cases.
+Production rule acceptance and historical evaluation remain pending. Find the
+implementation commit with `git log -1 --oneline -- fpl_engine/scoring.py`.
+
+Next exact task is to obtain a trustworthy first-availability record for the
+PL Catalogue export commits (or another timestamped source), archive the raw
+player/fixture captures with digests, and admit only verified snapshots to a
+chronological horizon comparison. In parallel, extend chip policy using
+official rules for each scored season and integrate selection into planning.
+
+## Horizon comparison harness checkpoint
+
+The chronological comparison uses one initial state and common deadlines,
+rules and realized points for 1, 3, 5, 6 and 8 GW policies. It computes every
+week's decisions from the eligible snapshot before accessing that week's
+scoring labels. It commits only the first move in each proposed sequence
+and replans at the next capture. It currently settles starting-XI points
+minus hits only. Captaincy, autosubs and chips have standalone tests and
+are pending integration into this comparison.
+
+The pinned environment passed 19 tests. Controlled horizon inputs produced
+22 net XI points for each horizon. An unselected player's counterfactual
+target score did not change the choices or scores. No historical policies
+were ranked. Find the implementation commit with
+`git log -1 --oneline -- fpl_engine/evaluation.py`.
+
+The [PL Catalogue candidate manifest](experiments/migration/pl-catalogue-candidate.json)
+records hashes for the exact version of the source files. Its first verified
+availability remains unknown. Next, corroborate publication with an
+independent timestamp, acquire additional deadline coverage and verify the
+input adapter against raw captures before running the historical harness.
+
+GitHub's public page for the candidate PL Catalogue commit returned HTTP
+200 and embedded the same committer date with `pushedDate: null`. The public
+Actions page returned HTTP 200 but exposed no workflow run link to corroborate
+the revision. Official FPL and Premier League rule-page requests returned a
+proxy 403, so no season constants were inferred from those requests.
+
+The current branch's local workflow equivalents passed in the pinned
+environment. The reconstructed archive passed `unzip -t`, the regenerated
+inventory and audit were byte-identical to the committed evidence, and
+`pip check` passed. The hosted Actions API remains inaccessible from this
+workspace. Publish the prepared draft PR through an authenticated GitHub
+session when available, then inspect its hosted check results.
+
+## Phase 2 branch and data admission
+
+PR #1 merged at `d6b7513`. Its tree matched `47100ca` exactly. Work
+continues on `dev/fpl-engine-phase2`.
+
+The snapshot adapter checks normalized payload digests against external
+evidence, requires a source and revision, enforces collection and first
+availability strictly before the deadline, and rejects target-round labels
+and fixtures outside the declared coverage. Caller-supplied attestations
+still require independent trust review. The extant PL Catalogue evidence
+does not establish that trust. The Vaastav archive serves historical
+fixture and GW CSVs, but its README says the scraper runs after each GW.
+The current export does not establish predeadline player eligibility,
+prices or fixture versions. The Internet Archive CDX endpoint was denied
+by the network proxy. No historical snapshots were admitted.
+
+The forecast and planner now shorten the horizon at season end. The
+22-test suite passed, including integrity and leakage rejection tests.
+Implementation: `git log -1 --oneline -- fpl_engine/snapshots.py`.
+Next: integrate substitutions and captaincy into evaluation without
+using settled labels to choose the lineup.
+
+## Evaluation scoring milestone
+
+Horizon evaluation freezes the starting XI, bench ordering, captain and vice
+using forecasts before reading realized labels. Finalized appearances enable
+autosubs, vice fallback and net scored points. Points-only diagnostics remain
+available. Captaincy predicts nonappearance from strictly prior observed
+appearance labels and scheduled fixture count. The baseline approximates
+appearance independence and assigns no learned fallback credit when labels
+are unavailable. It requires calibration with verified historical data.
+
+The 24-test suite passed. A controlled final-GW round covered every horizon,
+replaced the absent starting goalkeeper, and awarded vice captaincy using
+the frozen choices. A separate test rejected a deadline-time observation
+from the captaincy estimate. Implementation: `git log -1 --oneline --
+fpl_engine/captaincy.py`. Next: make rule settings explicit, optimize chip
+choices and carry the chip ledger through evaluation.
+
+## Chip planning checkpoint
+
+The evaluation can compare available wildcard, Free Hit, Bench Boost and
+Triple Captain options alongside normal transfers. Per-policy ledgers enforce
+caller-supplied allowance windows. Wildcard plans retain ownership and Free
+Hit plans restore permanent state. The policy chooses chips at the current
+deadline using a fixed-squad estimate, then settles bonuses on finalized
+appearances. Full-season chip timing, effective season rule configuration
+from authoritative sources and joint lineup/chip optimisation remain open.
+
+The 26-test suite passed, including all four chip alternatives, Free Hit
+restoration and a controlled GW38 Bench Boost scoring 32 net points.
+Implementation: `git log -1 --oneline -- fpl_engine/chips.py`. GitHub
+denied the new draft PR API call and hosted Actions queries. The prepared
+PR body is at `/workspace/scratch/fpl-engine-phase2-pr.md`.
+
+## Football feature contracts
+
+Added an as-of feature builder for manager announcements and tenure,
+manager head-to-head results, last known formation, player starts and
+substitution minutes, club and individual opponent exposure, player rest,
+seven-day workloads, and archived weather forecasts. It filters late reports
+and chooses the latest admissible version. Individual opponent exposure
+counts shared fixtures from the supplied reports, without claiming direct
+duels or overlapping minutes. Appointment, lineup and weather histories
+still need verified population. The features are not yet fitted or scored.
+
+The 27-test suite passed. The football test exercises exclusion of
+deadline-time announcements, reports and weather, plus target-fixture
+exclusion and a known 74-hour rest case. Implementation:
+`git log -1 --oneline -- fpl_engine/football.py`.
+Next: verify external appointment/report archives and immutable fixture
+and price availability, then connect the tested feature contracts to
+chronological model comparisons. Chip timing and full-season validation
+remain open pending the earlier checkpoints.
+
+## Empirical simulation checkpoint
+
+Added seeded point and appearance resampling from admissible historical
+fixture rows. It preserves point/appearance dependence within one draw and
+aggregates doubles and blanks; player and fixture draws are independent.
+Position-level sampling is an explicit fallback. This is a simulation
+baseline, with no fitted event models, LightGBM or CatBoost comparisons.
+The 28-test suite passed, including deterministic reruns and exclusion
+of deadline-time result labels. Implementation:
+`git log -1 --oneline -- fpl_engine/simulation.py`.
+
+## Model and weekly artifact checkpoint
+
+Position-specific estimation now gates training features and label
+availability by deadline and compares a historical mean with histogram
+gradient boosting, LightGBM and CatBoost. The optional estimator versions
+are pinned in `requirements-models.txt`. Chronological ensemble calibration
+uses previously frozen, settled predictions and nonnegative weights
+summing to one. All four estimators executed on controlled data. This is
+a smoke test, with no historical fit, measured superiority or feature
+ablation result. The implementation commit is
+`git log -1 --oneline -- fpl_engine/models.py`.
+
+The weekly artifact interface writes recommendations without overwriting
+prior records, refuses a late freeze, and verifies the independently held
+digest before settling postdeadline scoring. Scheduling, authenticated
+time/storage, automated ingestion and monitoring remain open.
+
+The pinned environment with optional estimators passed 32 tests and
+`pip check`. Run `python -m unittest discover -s tests -v` after installing
+`requirements-models.txt` to exercise the complete suite.
+
+### Resume from here
+
+1. Independently timestamp historical source revisions for player eligibility,
+   prices, fixture versions and prior outcome availability. Independently
+   authenticate those records before building normalized captures. Keep
+   incomplete weeks out of comparative results.
+2. Source season-specific transfer and chip rules and wire them through the
+   planner. Extend current-deadline chip selection to allocate inventory
+   across the season. Add tests for eligibility gaps and season rule changes.
+3. Populate manager/report and weather tables with publication evidence and
+   connect those features to verified event targets. Calibrate and ablate on
+   a chronological validation set, then freeze choices for an untouched
+   holdout. Compare against simple policy baselines and authenticated actual
+   manager history if available.
+4. Schedule read-only ingestion and writing of recommendation artifacts to
+   authenticated, independently timestamped storage. Run a prospective dry
+   run and wait for subsequent finalized match results before live evaluation.
+5. Submit the new draft PR from the pushed branch through an authenticated
+   GitHub session and inspect hosted workflows. GitHub denied the PR and
+   hosted CI API calls from this environment. PR #1 was left merged.
+
+## Season chip allocation prototype
+
+An assignment solver now allocates chip inventory across season weeks
+given origin-forecast incremental values. It respects allowance windows,
+prior usage and one chip per gameweek. The 33-test suite passed. In the
+controlled overlapping-window case, the selected schedule had 25 units of
+synthetic uplift versus 21 for the alternative peak-week allocation.
+These are test values, with no historical points claim.
+
+The allocator assumes independent week-and-chip uplift estimates. It does
+not yet generate those estimates from authenticated season forecasts or
+jointly update transfer and squad state across chip weeks. Next, connect
+origin-forecast chip values to the allocator and evaluate the first
+committed action against the no-chip baseline. Implementation:
+`git log -1 --oneline -- fpl_engine/chips.py`.
+
+## Deadline chip allocation and eligibility
+
+PR #2 was created as a draft and the user confirmed hosted Actions passed
+for `fe25736`. Work remains on `dev/fpl-engine-phase2`.
+
+Evaluation now values future chip opportunities using the same origin
+forecast and successive no-chip transfer states. The allocator can reserve
+a chip for a later week and only executes the first action. Eight weeks is
+the default lookahead. A full-season allocation requires explicit fixture
+coverage and a longer origin forecast. Future chip gains are independent
+proxies along the baseline trajectory; they do not model interactions
+between future chip plays.
+
+A source-labelled season profile configures transfer deductions, banking,
+chip windows, saved transfers and Free Hit spacing. Evaluation validates
+the season and final gameweek against the profile. Official FPL rule pages
+returned proxy 403, so no unverified season profile is bundled. Added
+coverage for overlapping windows, cross-window Free Hit gaps, season
+mismatch, and deferring a chip without consuming inventory. The 36-test
+suite passed with the optional estimators.
+
+The GitHub Events API and GH Archive endpoint for the PL Catalogue
+candidate were both denied by network policy. No historical snapshot was
+admitted. The official live bootstrap endpoint and Open-Meteo historical
+forecast documentation were also denied. Next: connect validated
+football-feature records to controlled chronological feature ablation
+and prepare opt-in ingestion against a configured authenticated source.
+
+## Football modelling and prospective feed
+
+Numeric football context now has a stable model input order, including
+explicit unknowns. Chronological feature ablation uses one settled holdout
+and admits only labels settled before the holdout began to training. The
+controlled fixture has one scored row and MAE 2 for the full and ablated
+mean model. This does not estimate historical feature value. The manager,
+matchup and weather tables remain unpopulated pending verified source
+records.
+
+The prospective path makes three HTTPS GETs with a caller-supplied bearer
+credential against a normalized, configured feed. Redirects are refused.
+It records first receipt, plans from that snapshot and freezes incoming
+and outgoing recommendations plus chip and lineup choices. The 39-test
+suite passed, including a mocked feed-to-freeze test. The official live
+endpoint is blocked and an authenticated normalized feed has not been
+configured. No production feed, scheduler or prospective result is claimed.
+Next: retain raw receipts and add audit monitoring over verified outcomes.
+
+## Independent evidence and monitoring checkpoint
+
+The migration ZIP contains 38 gameweek lineup, incident, fixture and player
+match-stat CSVs of each kind for 2025/26. For 2026/27 it contains 38 fixture
+and player match-stat CSVs, and no gameweek lineup or incident CSVs. These
+are file counts, not verified coverage or publication dates. Neither
+season has manager- or weather-named gameweek files. No retrospective
+records were admitted as timed features.
+
+Optional prospective capture storage now retains the three response
+payloads and their first-receipt manifest. The weekly artifact binds
+those digests, a model revision, the transfer and chip decision, and an
+expected net score. Monitoring verifies each independently retained
+recommendation digest, rejects duplicate gameweeks, excludes outcomes
+unsettled at the cutoff, and reports cumulative net points, error and
+coverage. In the controlled monitoring test, 24 actual points versus 21
+projected produced MAE 3. No live result was observed. Forecast net
+points currently approximate captain bonus from the starter estimate,
+while settlement includes autosubs and vice fallback.
+
+The 40-test suite passed with optional models installed. `pip check`
+passed. New tests include chip window opening and expiry, same-week
+exclusion, zero-hit requirements and the configured saved-transfer
+reset. The hosted Actions API still returned Forbidden. The confirmed
+hosted success applies to `fe25736`.
+
+### Next exact tasks
+
+1. Provide a trusted historical publication record for the PL Catalogue
+   revision or another complete source. Independently authenticate
+   coverage, season rules and publication metadata for fixture, price,
+   manager and weather records before populating the model tables.
+2. Configure a read-only HTTPS snapshot provider and a secret binding.
+   Capture a real predeadline round, archive the payload and independently
+   retain its digest, then audit only after results finalize. Deploy
+   scheduled ingestion and monitoring only after this dry run succeeds.
+3. Run full-sample and ablated models on common settled weeks, followed
+   by an untouched holdout. Compare against simple squad policies and
+   independently verified actual-manager history. No historical or
+   prospective ranking is available yet.
+
+## Operational command checkpoint
+
+Added `python -m fpl_engine plan` for authenticated read-only planning
+from a deadline config and `python -m fpl_engine report` for independent
+label auditing. The reporting command verifies the outcome digest and
+season/gameweek association before settling the frozen recommendation.
+The subprocess tests cover a controlled 24-point result, 2-point absolute
+error, altered labels, cross-week labels, and missing credentials. No actual
+historical or prospective score is represented by those numbers.
+
+PR #2's comments are currently inaccessible in the GitHub API (Forbidden)
+and repository web page (404). Requested an authenticated read connection
+or the comment text. A provider and independent settled labels remain
+required for real prospective operation and validation.
+
+Run `python -m unittest discover -s tests -v` in the pinned optional-model
+environment. The 42-test suite passed.
+
+## Public FPL API planning adapter
+
+Supervisor instructions are taken from the remote branch's
+`SUPERVISOR.md`. Fetched and integrated handoff `8f305e7` without force
+pushing. The supervisor reported hosted checks passed for `fa794f6`.
+
+The official adapter reads public bootstrap, fixtures and recent settled
+event resources over HTTPS GET, without credentials. It verifies the
+official deadline, complete home/away fixture pairing and gameweek
+assignment before normalizing inputs. It retains raw response receipts
+alongside normalized inputs. Player purchase eligibility is conservative
+for unavailable and unknown status codes. Historical outcome features
+are limited to earlier events marked finished and checked, and receipt
+times only establish prospective availability.
+
+The 45-test suite passed, including official payload fixtures, deadline
+mismatch, unassigned fixture rejection, and ineligible purchase rejection.
+The live bootstrap probe returned a proxy 403. To run prospectively,
+allow `fantasy.premierleague.com` in the execution environment, retain
+receipts independently and supply the verified deadline, season rule
+profile and squad. No API credential is required for the public adapter.
+
+## Official finalized outcomes
+
+The `collect-outcomes` command reads the public event only after its
+official deadline and after FPL marks the round finished and checked.
+It binds positions to the retained predeadline snapshot, verifies all
+recommended players are present, and records raw postdeadline responses
+alongside normalized outcomes. A controlled test verifies that a red
+card at zero minutes still counts as an appearance and that unfinalized
+and altered inputs are refused. All 46 tests passed.
+
+Next real run requires outbound HTTPS to `fantasy.premierleague.com`
+or an approved external read-only provider, verified season rules and
+a legal initial squad. After forecasting, independently retain the
+recommendation digest and wait for the official event to finalize.
+
+## Common-window hold baseline
+
+The horizon evaluator can now include a hold-squad baseline with the
+same deadline forecasts, lineup selection, autosubs and captaincy as
+the active policies. It makes zero transfers and plays no chips. In the
+controlled final-round fixture, it scores 24 points versus 32 with
+Bench Boost. This validates the comparison path but supplies no evidence
+about historical or prospective relative performance. All 46 tests and
+`pip check` passed.
+
+The supervisor file was fetched and reread at each checkpoint. The next
+external prerequisite is network access to the public FPL API or a
+verified approved feed. The next executable live check is to freeze one
+genuinely predeadline recommendation with a verified season profile and
+initial squad, retain the source receipts and digest independently,
+collect the finalized outcomes, and compare against the hold baseline.
+
+## First live predeadline freeze
+
+The updated allowlist took effect in the current session. Official bootstrap,
+fixtures, and GW8–GW12 live endpoint probes returned HTTP 200. The live
+adapter read 675 player entries and a complete 380-fixture assigned schedule.
+On 30 November 2026 at 16:55:57 UTC it froze a hypothetical GW13 squad ahead
+of the verified 1 December 2026 18:30 UTC deadline. The squad spends £87.1m
+against the official £100.0m budget and uses no chip or transfers. The
+one-week policy projected 90.8 net points, which remain uncalibrated and
+unverified against results. This trial has no linkage to a user account.
+
+The [prospective artifact](experiments/prospective/2026-27-gw13/) preserves
+both raw and normalized inputs, first-receipt metadata, the recommendation,
+frozen model revision, and integrity digests. The bootstrap captured eight
+official chip windows. A full season profile still needs verification of
+chip interactions and transfer rules. Forty-eight local tests passed,
+including the archive digest, deadline, squad position and budget checks.
+
+After GW13 is officially finished and checked, extract the captures and run
+`python -m fpl_engine collect-outcomes` against the frozen recommendation
+and its evidence digest. Then record and audit the finalized labels without
+changing the forecast. Additional independently scored trials and a
+prestated benchmark comparison are required to validate predictive value.
+
+## Opt-in official settlement
+
+Implemented `settle-archive` with digest-bound inputs and outputs,
+bounded retry/backoff for transient network failures, and repeatable reuse
+of finalized receipts. An unfinalized round returns pending. The command
+keeps the original forecast separate from settlement writes. A persistent
+runner can use the example crontab after deployment review. The local
+receipt clock must be corroborated by the runner or timestamped storage.
+
+The official GW13 command returned pending. The 50-test suite passed,
+including pending-to-settled transitions, retry, idempotency and altered
+receipt rejection. No GW13 result was scored.
+
+## Manual manager input, season profile and paired benchmarks
+
+The planning CLI accepts explicit manual manager state, either inline or in
+a local file. It requires purchase prices, bank, available free transfers
+and chip usage and validates the ledger against the supplied season rules.
+Private account data are neither fetched nor inferred.
+
+The verified 2026/27 profile uses the chip windows and transfer cap in
+official bootstrap config and the official Rules route's assets for the
+four-point hit, retention of saved transfers and Free Hit spacing. The
+config records the source URLs and SHA-256 values. Live planning rejects
+a profile whose windows or cap diverge from the current official feed.
+
+A hypothetical draft can now freeze projected-points and cheapest-legal
+hold policies from the same captures. The hold policy never plays chips
+or transfers. Budget and club restrictions apply to both drafts.
+The 54-test suite passed. The original GW13 artifacts are unchanged.
+
+## Paired GW14 freeze and chip-aware lineup optimization
+
+Before either match round had settled, a separate hypothetical GW14
+recommendation and cheapest-legal hold benchmark were frozen against one
+official capture. Both cost under £100m. The projected policy spent
+£81.4m, selected Triple Captain, and projected 101.0 net points. The
+benchmark spent £61.6m and projected 6.25 with no transfers or chips.
+These early, uncalibrated forecasts are pending outcomes. Their source
+receipts and model revision are archived in
+`experiments/prospective/2026-27-gw14`. The GW13 freeze is unchanged.
+
+The current optimizer can now transfer for a scoring Bench Boost slot
+and optimize the extra captain objective jointly with transfer and XI
+selection. The Bench Boost tie-break prefers a higher-scoring starting
+XI after fixing the full-squad objective and transfer count. The 55-test
+suite passed, including the scoring-bench transfer case. The two freezes
+retain their original model revisions and do not use later changes.
+
+## Paired scoring, uncertainty and official fixture context
+
+Paired settlement checks that the two policies bind identical captures
+and compares points only when the finalized official event hashes match.
+Both reports retain their separate digest-addressed receipts. GW14
+returned pending. No outcome or points difference has been observed.
+
+The archive simulation rechecks frozen hashes, uses a common seed and
+applies autosubs, captaincy, chips and hits to each sampled lineup. For
+the frozen GW14 policies, 1,000 draws with seed 42 gave a projected
+10th–90th percentile range of 76–122 for the candidate and 7–14 for the
+cheapest-legal hold. These are uncalibrated independent-player model
+ranges. The benchmark is deliberately weak and the simulation does not
+establish predictive advantage. The result is archived separately at
+`experiments/diagnostics/gw14-empirical-simulation.json`.
+
+The official adapter now retains fixture kickoff and completion flags
+and observed per-fixture event values. League rest uses only confirmed
+prior kickoffs, while scheduled congestion uses the captured calendar
+and preserves missing values. Manager, weather and individual matchup
+source provenance and fitted effects remain open. Fifty-eight tests
+passed, including same-event paired scoring, confirmed rest, and
+uncertainty settlement.
+
+## Context admission and event-training join
+
+The official capture-to-model join now binds an eventual fixture label to
+one eligible player and scheduled fixture in the retained deadline
+snapshot. It uses the position, home/away, verified league rest, scheduled
+fourth-week-independent congestion window and admissible prior results
+from that deadline. Labels must arrive after the deadline and kickoff.
+Optional external manager, lineup and weather captures require digest-bound
+publication evidence before their features can enter rows. Missing values
+remain explicit. The tests confirm late-history exclusion, correct as-of
+position, target binding and rejection of weather issued after its capture.
+
+The Premier League match and club pages returned 200. The official GW12
+lineups route recognized the match code but served a client-rendered
+shell. Its configured structured-data host
+`sdp-prem-prod.premier-league-prod.pulselive.com` and the Open-Meteo API host
+`api.open-meteo.com` were blocked by the proxy. No manager, direct matchup
+or weather records were admitted. Source hosts require approved egress or
+independently verified captures. Historical same-deadline snapshot
+coverage is still unverified and no historical ranking has been run.
+
+The 60-test suite passed. The checkpoint includes an opt-in GW13 and
+paired GW14 settlement schedule example. To repeat the full checks:
+
+```sh
+python -m unittest discover -s tests -v
+python -m fpl_engine settle-archive experiments/prospective/2026-27-gw13 artifacts/settlements
+python -m fpl_engine settle-archive experiments/prospective/2026-27-gw14 artifacts/settlements --paired
+```
+
+Next sequence: admit verified football context captures, extract settled
+per-fixture labels for retained prospective snapshots, train only from
+rows available before each prediction deadline, and compare model and
+holdout results under matched policy evaluation. Enable scheduled
+production settlement only after deployment review.
+
+## Offline event export
+
+The `export-event-rows` command verifies the forecast's full capture
+chain, the completed settlement binding, official source URLs and
+finalized receipts before exporting position-specific rows. It
+reports exclusions for player–fixture combinations outside the
+original deadline universe and rejects duplicates. A pending GW is
+refused. Sixty-one tests passed, including a controlled event export.
+No GW13 or GW14 labels have been exported as results.
+
+## Chronological model evaluation entry point
+
+The `evaluate-events` command takes separately retained export digests,
+a named target and explicit holdout and audit cutoffs. It uses the same
+holdout for all requested models and feature ablations, excludes labels
+unavailable at the training cutoff, and rejects duplicate weeks and
+mismatched feature schemas. It defaults to a position mean and histogram
+gradient boosting and can select LightGBM and CatBoost when installed.
+The 62-test suite passed. The only evaluation scores here are controlled
+test values.
+
+The frozen GW13 bytes still match `f1518bb`. Resume with
+`python -m fpl_engine settle-archive experiments/prospective/2026-27-gw13 artifacts/settlements`
+and the paired equivalent for GW14. Once the resulting artifacts are
+independently retained, run `export-event-rows` for each and prepare a
+manifest before invoking `evaluate-events`. Additional rounds or verified
+historical captures are needed for robust holdouts. Structured Premier
+League lineup and weather egress remain unavailable.
+
+## Structured providers, forecast inflation and matched hold
+
+The allowlist retry reached both providers. Premier League match 2645305
+returned official FullTime match, lineups and events JSON. The intake
+joins provider match, team and player codes to the retained FPL capture,
+checks kickoff and score, and preserves two formations, manager IDs,
+starters, substitutions, minutes and shared-opponent exposure. The first
+real GW12 context capture is in `experiments/context/2026-27-gw12-ars-mci`.
+Observed availability is the 30 November receipt and cannot establish
+historical availability at earlier deadlines or an appointment date. The
+Open-Meteo endpoint returned 200. Its adapter accepts a validated venue
+source, joins the exact UTC kickoff hour, and records receipt time because
+the response does not expose an issue time. No venue mapping was inferred.
+
+The old GW14 forecast used four settled rounds. All four event payloads
+included nonappearances, so the evidence points to selecting extreme
+short-window means rather than dropping zero-minute rows. With the same
+frozen XI, captain and chip, six position-mean pseudo-fixtures reduce the
+GW13 projection from 90.8 to 50.19 and GW14 from 101.0 to 51.11. Replay
+uses no outcomes, and the new live default is an explicit, uncalibrated
+regularizer. No frozen bytes changed.
+
+New matched-hold benchmarks share one exact initial squad, bank, free
+transfers, chip inventory, allowance rules and capture. The benchmark
+holds transfers at zero and may use the same scoring chips. Each artifact
+binds the initial-state digest. The earlier budget-only GW14 comparison
+is preserved as originally declared.
+
+## Exploratory predictive and squad replay
+
+The supervisor prioritized predictive research at remote commit
+`1645549`. Reproduced the archived output hash comparison and metrics
+byte for byte. Added a lagged-eligibility reconstruction and an automated
+target-mutation leakage test. GW12 archive summary was not finalized, so
+the planned holdout contains three scorable rounds (GW9–11). See the
+research report and CSVs in `experiments/research/chronological-v1`.
+
+The lagged-points policy had 168 net points and the validation-weighted
+ensemble 156 on equal resources. The hold squad had 154. Ensemble player
+RMSE improved from 2.153 to 2.025, without improving the net points goal.
+The weight-3 shrinkage setting selected on validation reduced holdout
+RMSE to 2.116 with worse MAE. No historical superiority or forecast
+calibration is established. No changes were made to frozen forecasts.
+The next test is a predeclared comparison of lagged points, weight-3
+shrinkage and an event/minutes model on common, verified prospective
+origins and an equal-state decision benchmark.
+
+## Matched predictive benchmark and season rollout
+
+The live paired freeze accepts `benchmark_policy: matched_lag`. This
+benchmark uses an unshrunk recent-points forecast while sharing the
+candidate's exact starting resources, capture, transfer horizon, optimizer
+and chip rules. The existing matched-hold option instead tests the effect
+of transferring. Both bind the same starting-state digest and the paired
+audit requires that match. The older GW14 cheap benchmark remains
+unchanged. The next prospective test is to predeclare prior 3 versus
+matched lag on these terms, with a near-deadline capture and separately
+retained digests.
+
+The fixed-origin season preview carried squad, bank, free transfers and
+chip use from GW14 through GW38. With the same initial £81.4m roster,
+£18.6m bank and chip allowances, horizon 1 and weight 3 gave 1,522.39
+projected points for the active policy and 1,501.25 for hold, with no
+projected hits. These are model outputs under frozen prices, calendar
+and rates, not measured performance or a claim of global optimality.
+The reproducible diagnostic is in
+`experiments/diagnostics/gw14-fixed-origin-season-preview.json`.
+
+The 67-test suite passed. Verified per-match weather remains pending a
+venue-coordinate source, and the first structured lineup receipt is
+insufficient to fit or validate M6–M8. Actual advisory planning still
+requires a manually supplied private squad state. Scheduled deployment
+remains opt-in. No operational deployment change was made.
+
+Next executable preview and prospective entry point:
+
+```sh
+python -m fpl_engine.season_preview experiments/prospective/2026-27-gw14 configs/official-2026-27.json --horizon 1 --prior 3
+python -m fpl_engine plan deadline.json recommendation.json captures --benchmark benchmark.json
+```
+
+## Matched GW13 prospective trial and club context coverage
+
+Created a separate GW13 matched-prior trial, retaining the original
+hypothetical roster, bank and purchase prices with one free transfer.
+The predeclared weight-3 challenger and unshrunk recent-points champion
+shared one fresh capture, optimizer, one-week horizon and 2026/27 chip
+allowances. Neither made a recommended transfer or chip play and both
+chose the same lineup and captain. Their forecast estimates were 62.88
+and 90.80 respectively. That will test forecast calibration in this
+round, with no policy decision difference. Original GW13 and GW14
+forecasts remain unchanged.
+
+All ten GW12 structured match captures succeeded. The separate GW13
+context diagnostic uses a later, still predeadline cutoff and covers all
+20 clubs with last-observed manager and formation. Shared fixture exposure
+is available in the receipts. Direct duels, manager tenure and causal
+formation effects cannot be inferred. Context was not used in the
+already-frozen matched trial. Wikidata, OpenStreetMap and Open-Meteo's
+geocoding host returned proxy 403, leaving verified venue coordinates
+pending. The forecast weather endpoint remains available.
+
+## Expanded chronological challenger results
+
+Completed the two-season batch in `experiments/research/challengers-v2`.
+Recent-five scored 642 and 168 net points. Minutes adjustment scored 652
+and 156, and event top-tail calibration scored 622 and 152. The one-match
+window paid 348 and 56 points in hits. Free-capped horizons were close
+to the champion; longer hit-aware flat-score extrapolation lost points.
+The periods are retrospective, overlap earlier research, and do not
+establish independent predictive superiority. Next: evaluate genuine
+fixture-limited 3–5 game forecasts and short-horizon decisions separately.
+
+## Next-gameweek and club-game accuracy
+
+The fixture-count replay now scores the immediate GW separately from the
+next three or five club matches. It distinguishes blanks and doubles,
+and excludes changed teams, partial doubles and unavailable future labels.
+In 2025/26, immediate RMSE moved from 2.078 for recent-five to 2.003 for
+the per-match model. At three and five games, decay reduced RMSE from
+4.288 to 4.092 and from 6.403 to 5.886, while worsening MAE. The short
+2026/27 evaluation supports only 669 three-game rows and no five-game
+rows. These results use retrospective fixture assignments and are not
+time-verified predictions. See `experiments/research/rolling-v1`.
+
+All 72 local tests passed. Official settlement commands for original
+GW13, matched GW13 and paired GW14 returned pending. Development
+continued through the transfer replay instead of waiting for them.
+
+## Rolling decisions, captain objective and live availability
+
+The matched-resource three- and five-club-game free-only variants
+scored 674 and 689 versus 642 in 2025/26, and all three scored 168 in
+2026/27. Allowing hits cut five-game net to 611 and 162. The samples
+are retrospective, fixture assignments are unverified at deadlines,
+and paired intervals do not establish superiority. Results and cases
+are in the rolling-v1 report. Recent-five remains champion.
+
+Joint captain objective did not improve free-only decisions. The
+predeclared 25% minutes blend scored 670 and 160. Retain as a challenger
+hypothesis only. Actual results are in the joint-captain report.
+
+An opt-in immediate-GW availability cap reads the official
+chance-of-playing field only for the explicitly next gameweek. It
+scales down positive single-fixture forecasts only when the published
+chance is lower than historical appearance frequency, and leaves
+future weeks and doubles alone. A live GW13 probe adjusted 34 forecasts
+and zero starters from the frozen matched trial. The source receipt and
+diagnostic archive are separate from the frozen forecasts. Seventy-three
+local tests passed.
+
+The next verified data task is to settle frozen policies after official
+checks, and to predeclare a free-only schedule-aware challenger versus
+recent-five on a genuinely new prospective origin. Historical venue,
+tenure, direct duel and forecast publication evidence remain unavailable.
+
+## Prospective short-horizon challenger path
+
+The live plan accepts `club_games: 3` or `5` and `free_only: true`.
+The experiment keeps the immediate GW score intact, counts the entire
+immediate double, skips blank weeks, and discounts later game forecasts
+toward the position mean. The no-hit restriction follows each branch's
+banked free transfers. Wildcard and Free Hit remain governed by their
+own allowance rules.
+
+For a future matched trial, use the same legal starting state and rules
+for both policies, select `benchmark_policy: matched_lag` and set
+`prior_fixtures: 0` for the candidate to isolate calendar truncation and
+decay. Set a short transfer horizon, ordinarily five GWs, with the
+fixture cap interpreted as club games rather than GWs. Keep the existing
+GW13 and GW14 artifacts. In a smoke run using the original matched GW13
+capture, both short-window versions proposed no immediate moves or
+hits, with XI-only expected points of 81.4. This was a replay, not a
+new freeze or scored outcome. All 75 tests passed.
+
+Remaining research dependencies: GW13 and GW14 labels still need the
+official checked state for prospective scoring; new near-deadline
+captures are required for future independent trials; no verified
+venue-coordinate source is available for weather; and timestamped
+appointments and direct-duel labels across comparable historical
+rounds are missing. Shared exposure and last-observed formations
+cannot substitute for those sources. Historical publication timing
+still prevents an independently verified backtest. Actual-manager
+trials require a manually provided private starting state, so current
+comparisons remain hypothetical.
+
+## Immediate events and selected-tail audit
+
+Appearance-conditioned points lowered aggregate MAE/RMSE in both
+migration seasons. On actual 7+ scorers, however, it increased absolute
+error in both periods. It returned weaker top captain candidates in
+2026/27, so recent-five remains the decision baseline. Position results
+for minutes and six event families, actual score bands, forecast-selected
+calibration, and official set-piece/injury receipt coverage are in
+`experiments/research/position-v1`. This is an observed-sample diagnosis,
+not tuning or prospective superiority.
+
+## Additional seasons and verified structured coverage
+
+Added pinned 2023/24 and 2024/25 Vaastav sources as exploratory
+retrospective comparisons. Using common label coverage, the two
+Recent Five policies scored 720/349 with hits allowed and 737/369
+when free-only. Shrinkage-3 free scored 737/372. Chips were excluded
+for all models. The separate publication and cutoff limitations,
+missing labels, season caps and source hashes are recorded in
+`experiments/research/additional-v1`.
+
+Thirty newly retained official GW9–11 receipts joined the ten GW12
+captures. The new observational study covers 40 matches, 20 clubs
+and 22 manager IDs, with two observed changes between match reports
+and no repeated manager pairing. This supports subsequent prospective
+feature capture and lineup/formation availability checks. It cannot
+establish appointment dates, head-to-head effects, or direct player
+duels. Missing weather venue coordinates were not inferred.
+
+## Adaptive horizons and hit buffers
+
+One-to-five-game, adaptive, and buffered-hit policies ran on the same
+observed periods. Five-match free-only scored 689 and 168; adaptive
+free scored 688 and 162. Five-match +2/+4 optimization buffers cut paid
+hits, but neither improved on free-only. Realized deductions were still
+four points. The diagnostics explain the MAE/RMSE trade-off: numerous
+small-error regressions outweighed absolute-error gains, while fewer
+large errors dominated the squared loss. Results and paired downside
+statistics are in `experiments/research/rolling-v2`. Next, audit paid
+moves against a same-state free-transfer counterfactual.
+
+## Decision mechanism and fresh-capture protocol
+
+The appearance-conditioned model's player-error advantage failed the
+equal-resource decision replay. Free-only Recent Five scored 641/168,
+the direct model 574/147, and the conditioned model 544/145. The change
+in captain points explains only part of the loss. The combined
+accuracy, high-score and decision evidence keeps Recent Five champion.
+See `experiments/research/position-decisions-v1`.
+
+The GW15 prospective protocol is fixed in `experiments/protocols/GW15.md`
+before outcomes. It uses a six-hour near-deadline window, the official
+next-event flag, free-only matched resources and frozen raw receipts.
+No GW15 forecast was created outside the window. Official GW13 and GW14
+settlement checks still returned pending.
+
+Calendar audit found no changes between the two retained GW13 fixture
+receipts. This checks two real versions, not historical absence of
+rescheduling. The two migration seasons showed no FPL position-category
+changes among 36,366 adjacent same-player comparisons. They did show
+2,816 status and 269 observed set-piece-order changes. These archived
+changes have no verified publication time or tactical role inference.
+The official stadium page and club-profile asset expose the venue name
+without coordinates. No timestamped historical weather or player
+international duty feed was established.
+
+## Same-state paid-transfer audit
+
+Added immediate and fixed three-week paid-versus-free counterfactuals.
+Standard paid five-match policy won once in seven same-week cases in
+2025/26, but lost 62 points overall and won none over the following
+three-week hold path. The +2 buffer won twice in seven three-week cases
+but lost 33 overall. 2026/27 has no complete three-week paid pairs.
+These are retrospective fixed hold paths rather than a causal claim or
+a model of subsequent transfer opportunity cost. See
+`experiments/research/hit-audit-v1`.
+
+## Selection calibration, joint chips and serial risk
+
+Validation-weighted top-tail calibration scored 559/156 versus Recent
+Five's 641/168. Uniform role calibration scored 564/156. Neither
+calibrator is promoted. The joint chip experiment scored 188 versus
+177 for separate scoring chips and 168 without chips. The 11-point
+difference is one Bench Boost with hypothetical inventory and no
+future chip opportunity cost. Counts, captaincy and weekly results are in
+`experiments/research/selection-v1` and `experiments/research/chip-v1`.
+The serial-risk diagnostic leaves the five-game free challenger promising
+but unproven (paired block interval −0.17 to +7.83 points per week).
+
+Completed all independently defined fixed-input comparisons in this
+batch. Next provenance/operation gates:
+
+- The official checked states for GW13/GW14 are required to score their
+  frozen recommendations. No predeadline forecast was overwritten.
+- The guarded GW15 protocol becomes eligible inside its declared real
+  six-hour window. Before that cutoff, an execution would fail closed.
+- Historical availability, tenure, direct matchup, international travel
+  and per-ground weather need independent timestamped sources and verified
+  venue coordinates. Receipt-dated observations here are usable only
+  prospectively. The official stadium asset has names but no coordinates.
+- A manager-specific plan requires a verified private squad state. The
+  independent comparison uses the predeclared hypothetical state and
+  does not require or infer user data.
+
+The latest full suite passed 86 tests. PR #2 remains draft and the
+branch contains only read-only advisory planning and research.
+
+## New batch A — Recent Five attribution
+
+Ordered backlog: A diagnostic complete, B incremental form running,
+C replanning counterfactual running, D chip scenarios running, E source
+audit active, F prospective eligibility pending. The attribution assigns
+73/15 lost points to the challenger roster path, 5/6 to XI, 19/2 to
+captain and vice, and zero to bench priority or hits. It is a controlled
+order-dependent diagnostic from the observed periods. Full player and
+decision outputs are in `experiments/research/mechanism-v1`.
+
+## New batch B — recency and club dependence
+
+The fixed role-window challenger scored 659/178 versus Recent Five
+641/168; EWMA scored 653/168. The minutes-regime blend and shallow
+EWMA adjustment had mixed results. No retuning or prospective
+promotion. Same-club centered residual covariance is positive in both
+observed seasons and exceeds the within-role/week shuffled reference.
+See `experiments/research/recency-v1`. It supports a future correlated
+scenario candidate but does not calibrate joint outcomes.
+
+## New batch D/E — chip opportunity and observed tenure
+
+Executed 36 matched chip scenarios for all four chips, immediate
+versus deferred versus no chip. Triple Captain averaged 102 deferred
+versus 100.33 now; Bench Boost averaged 109.33 now versus 106.67
+deferred. These are synthetic assumptions and do not supply predictive
+evidence. See `experiments/research/chip-opportunity-v1`.
+
+The retained official context supports two observed club manager changes.
+For club 8 the outgoing manager was last observed 8 November and the
+incoming was first observed 21 November. For club 16 the bounds are
+8 November and 22 November. This is match observation, with exact
+appointment dates, continuity and causal tactics unknown. The output
+uses the existing forty official receipt-backed match records. The
+Premier League search route returned 404 and Wikidata/Open-Meteo
+geocoding remained blocked by 403. No weather venue, international duty,
+historical timing or direct player duel was inferred.
+
+Batch C remains active. F settlement and guarded GW15 eligibility
+remain pending the official calendar. Existing forecasts are untouched.
+
+## New batch C/F — transfer counterfactual and prospective checkpoint
+
+Implemented a common-state paid/free/hold replay with the same free-only
+optimizer at every subsequent deadline and an empty chip inventory. The
+synthetic regression passes. Historical fixture assignment is a shared
+retrospective scenario with unverified as-of versions. The planning
+horizons are club games and the settlement windows are complete FPL
+Gameweeks. See `experiments/research/replan-v1/REPORT.md` for the command.
+
+Official settlement returned pending for the original GW13, matched GW13
+and paired GW14 archives. A byte comparison to `d10a02a` passed for the
+prospective archives and protocol directory. GW15 can only be captured
+from 1 p.m. IST on December 12 if the official event and deadline still
+match the predeclared protocol.
+
+Weather follow-up reached the official Arsenal stadium page (HTTP 200).
+The historical weather and historical forecast Open-Meteo subdomains
+both returned proxy CONNECT 403. No coordinate or forecast-issued
+weather observation was accepted. An independently timestamped historical
+gameweek universe and schedule, independently sourced injury/role,
+international duty, direct duel and venue/weather data remain missing.
+
+The 2026/27 replay completed from checkpoint `eb0b849`: one matched
+paid origin (GW10), 76 paid/80 free/66 hold immediately, then 110/110/96
+over the available two Gameweeks. The three- and five-club-game
+configuration produced identical decisions at that origin. Three- and
+five-Gameweek evaluation windows are unavailable for this season.
+All 92 local tests passed and `pip check` reported no broken requirements.
+The exact next replay step is to collect and check the 2025/26 output or
+run the same command with `--season 2025-2026` and an empty output path.
+
+### Batch status after the 2025/26 replay and club sensitivity
+
+The complete replay finished. With five-game planning, paid versus free
+averaged −18.33 immediate (n=9), −23.38 after three weeks (n=8), and
+−20.67 after five weeks (n=6). The GW30 origin was +2 versus free
+after five weeks and −3 versus hold. The windows overlap, the calendar
+is retrospective and no hit threshold has been promoted.
+
+The opt-in club-rank sensitivity uses archived receipt-bound scenarios.
+Under full rank dependence, the matched GW13 p10–p90 widened from
+71–111 to 65–118. Identical archived decisions gave identical return
+draws. Simulation is uncalibrated and is separate from settlement.
+The full suite passed 93 local tests and `pip check` passed.
+
+- A complete for the observed periods. Repeat attribution on new observed
+  or independent results only after verified settlement.
+- B fixed recency candidates and dependence sensitivity complete. Future
+  candidate calibration needs an untouched eligible origin, including
+  independent minutes and events evidence for any feature claims.
+- C complete for the fixed retrospective sample. Verified replay requires
+  predeadline versioned universes/fixtures. Do not turn the results into
+  a prospective rule without that evidence or matched prospective data.
+- D synthetic timing mechanisms complete. Replace hypothetical schedules
+  and availability with archived as-of scenarios before ranking live chips.
+- E official match evidence and follow-up source checks complete for this
+  batch. Exact manager appointment, injury, direct duel, player travel and
+  venue/weather sources remain unresolved.
+- F official settlement pending. Retry `python -m fpl_engine settle-archive
+  experiments/prospective/2026-27-gw14 artifacts/settlements --paired`
+  and the two GW13 equivalents after results are checked. Run the existing
+  GW15 command in `experiments/protocols/GW15.md` only when its guard admits
+  capture. Broader independent and production acceptance remain open.
+
+## Persistent autonomous research
+
+Read supervisor successor `80549d4` and added the separate post-GW15
+role-window trial specified in that review. It shares captured outcomes,
+starting squad, official season rules and a free-only immediate
+optimizer with Recent Five. The all-position Recent Five benchmark and
+the fixed role windows differ only in the length of the observed
+Gameweek scoring window. This remains a predeclared trial, with no
+new forecast or prospective result. See `research/role-window-trial.md`,
+`AUTONOMOUS_RUNBOOK.md` and `research/task-queue.json`. Next investigate
+distinct historical archive and context sources.
+
+Checkpoint `5609eb1` passed 95 tests and dependency checks. The
+follow-on source audit cross-checked 380/380 final fixture identities and
+kickoff times and uncovered one disputed migration score, 0–1 versus a
+1–2 corroboration in both external sources. Prior availability remains
+unverified. The paired settlement path now reports common-player MAE,
+RMSE, signed error and coverage by position and for realized 7+ scorers.
+No prospective trial metrics exist yet. All three official archive
+settlement calls returned pending again. Reproduction and source blockers
+are in `research/sources/README.md`; the queue identifies the exact
+remaining acceptance tests.
+
+Checkpoint `d752c71` passed 97 local tests and reproduced the independent
+fixture comparison exactly. The follow-on migration field inventory
+covered all 380 league matches with lineup/incident rows, but only 48
+with numeric weather and travel fields and 36 with weather descriptions.
+No receipt or forecast issue timestamp was identified. The audit
+retains coverage and rejects use as verified as-of inputs.
+
+## Matched prospective settlement receipt
+
+Starting from `24b7261`, fixed paired settlement so both frozen squads
+are scored from the same checked official event receipt. Previously
+each policy called the public API separately, leaving a valid pair
+unreportable if finalized response bytes differed between calls.
+The second policy now verifies and reuses the first policy's event
+receipt, deriving its own labels from the shared deadline player
+universe. Receipt integrity checks and the failure for mismatched
+existing caches remain in place. An end-to-end mocked HTTP test settles
+different archived GW14 squads with one event fetch and verifies cached
+reruns. All three real archives returned pending on December 1 IST.
+
+Checkpoint `3eccfef` passed 99 tests and `pip check`. The interim
+[validation report](research/VALIDATION_REPORT.md) now consolidates
+observed immediate decisions, rolling decisions, paid counterfactuals
+and the prospectively predeclared acceptance criteria. Its linked
+artifacts were checked. In the queue R03/R04/R07 require eligible
+prospective events and checked settlement. R05 requires trustworthy
+historical publication evidence. R06 requires timestamped football
+context and venue joins. Final independent acceptance remains open.
+
+## Archived trial handoff
+
+From `d8305be`, added `seal-archive` to bridge the guarded plan command
+and shared-receipt settlement. It verifies independently retained
+recommendation digests, initial-state binding for matched pairs,
+predeadline freeze, and normalized/raw capture digests before publishing
+a fresh destination. Tested it offline with the existing matched GW13
+archive. Both frozen recommendation files were reproduced byte-for-byte.
+A tampered history receipt failed and left no new output. This is a
+packaging check only. Results, release provenance and context source
+dependencies retain their existing statuses.
+
+## Capability audit and execution reset
+
+Audited the implementation at `ccd6989` across all fourteen requested
+workstreams. Independent predictive validation remains required for
+production acceptance and challenger promotion. The new queue exposes
+engineering, source research and software validation while prospective and
+historical evidence gates stay intact. Next task E01 is deduplication of
+identical beam optimizer calls after applying transfer caps.
+
+Checkpoint `2881f47` passed 100 tests and dependency checks. E01 removes
+duplicate optimizer calls after transfer limits are applied, keeping the
+original first-seen order for tied choices. The one-week capped fixture
+now calls the solver once (three equivalent raw options previously) and
+returns exactly the direct solver decision. The existing multiweek
+transfer regression covers horizons 1, 3, 5, 6 and 8. Next is E02,
+formation interactions and observation coverage.
+
+Checkpoint `20c5047` passed 101 tests and dependency checks. E02 adds
+two-sided formation interactions and a latest-known report version gate.
+Unpaired or mismatched context remains missing. The retained official
+GW9–12 context yielded 80 ordered manager pairs with 80 paired formation
+observations and zero repeat observations within a pair. This supports
+software and coverage validation only. No causal effects or predictive
+features were inferred from a single observation per pair. Reproduce:
+
+```sh
+python -m fpl_engine.tactical_interactions experiments/context/gw9-gw11 experiments/context/gw12-batch --as-of 2026-12-01T15:00:00+00:00
+```
+
+Next is E03, an independently trusted release manifest binding historical
+player, fixture and prior-result bytes to one origin.
+
+Checkpoint `f0ccc75` passed 102 tests and dependency checks. E03 adds an
+atomic historical-origin manifest loader with independent receipt,
+revision, deadline and all three payload bindings. The synthetic test
+rejects a wrong revision, wrong origin, changed fixture bytes and
+deadline-time availability. Real historical admission remains open.
+Queue dependencies now link historical and operational acceptance to
+their concrete engineering and acquisition prerequisites. Next is E04,
+appointment correction ordering.
+
+Checkpoint `1193fe0` passed 103 tests and dependency checks. E04 and E06
+add tested football-context primitives. Appointment corrections resolve
+by publication before effective-date filtering, including withdrawals
+and delayed effective dates. Usage reports distinguish starts among
+observed appearances and report the achieved appearance and substitution
+coverage. Full squad eligibility is still unknown for incomplete
+lineups. These primitives do not alter the stable live model feature
+vector. Tests were synthetic. Next is E05, explicit direct-event links.
+
+Checkpoint `6e0ac0f` passed 105 tests and dependency checks. E05/E07 add
+a timestamp-gated normalized receipt for explicitly linked opposing
+player events and covered competition workload. The synthetic coverage
+test distinguishes zero minutes in a fully covered interval from
+unknown minutes and rejects events outside coverage. Coappearance
+cannot supply the explicit opposing event IDs. No real direct-duel
+or international player workload records have been admitted. Next is
+E08, verified venue and weather linkage.
+
+Checkpoint `65c8f3d` passed 107 tests and dependency checks. E08 links
+weather coordinates to a trusted fixture/venue receipt with an effective
+interval and rejects ambiguous joins. E09 joins predeadline FPL
+set-piece ranks to the frozen universe and preserves missing ranks.
+GW13/GW14 retained receipts were roughly nine minutes apart. Among 675
+same-club players, 66 penalty, 72 direct free-kick and 92 corner/indirect
+free-kick ranks were paired, with zero changes in each group. That
+interval does not establish longer-term role stability. E10 reports
+scoring-target coverage per position and distinguishes explicit zero
+from an absent label. The diagnostic uses earlier fixtures from the
+GW14 receipt, without GW14 results. Next is E11, distribution scoring.
+
+Checkpoint `b300b1b` passed 110 tests and dependency checks. Its GW14
+legacy normalized history receipt contains 2,691 fixture observations
+and no event breakdown fields. Missing counts in that diagnostic refer
+to the normalized history. Raw event explanations are distinct and
+contain scoring entries for a subset of observations.
+
+E11 adds paired empirical CRPS and joint energy score. A two-player
+oracle with equal marginals gives both models mean CRPS 0.5 and
+different joint energy scores. E12 exhaustively enumerates lineups and
+both affordable squads over a two-week fixture and finds 37 points,
+matching the beam. This restricted free-only optimum does not imply a
+global bound for full FPL. E13 adds gross points, hits, captain bonus,
+autosub effects and Bench Boost contribution to weekly and matched
+settlement reports. The archived GW14 synthetic settlement attributes
+the two-point delta to Triple Captain. Next is E14 source acquisition.
+
+Checkpoint `2c171ec` passed 112 tests and dependency checks. E14
+executed 11 fresh source probes. Independent archive visit access
+returned CONNECT 403. The StatsBomb event schema and one old match
+file were accessible. The runnable source-format audit found 26 valid
+reciprocal player links in 3,732 events. Current FPL IDs and historical
+public availability remain unverified, so these events are exploratory
+and not admitted for historical forecasting. The queue preserves all
+acceptance blockers and engineering evidence separately.
+
+Checkpoint `b9a1ce4` passed 113 tests and dependency checks. A fresh
+inspection found that official fixture explanations omit some explicitly
+reported totals even for single-fixture players. E15 now recovers totals
+when the retained schedule shows exactly one club fixture and the
+official event has one matching explanation. A conflicting total fails.
+Double-Gameweek gaps remain unknown. The retained GW9–12 audit matched
+2,691 observations and recovered 2,545 defensive contribution and 2,647
+save labels, among other fields, from explicit totals. GW14 outcomes were
+not used. Reproduce with `PYTHONPATH=. python research/tools/audit_event_recovery.py`.
+
+Checkpoint `58e54b4` passed 114 tests and dependency checks. E16
+batches chronological ablation fitting by position and feature set.
+Training remains locked to labels available before the holdout begins.
+A three-row, two-feature-set regression now uses two prediction batches
+rather than six and returns the same MAE of 4/3, ignoring an explicit
+missing training target. The optional LightGBM and CatBoost checks pass.
+Next E17 is opt-in captain-aware squad planning with exact reduced
+verification and no change to the existing prospective protocols.
+
+Checkpoint `75b2a70` passed 115 tests and dependency checks. E17
+adds opt-in highest-expected-starter captain points to the beam and
+single-deadline solver. Its reduced two-week oracle returns 54, matching
+the planner. Regular and Triple Captain copies are counted explicitly,
+with existing defaults untouched. On one archived GW13-input replay,
+both modes held the same hypothetical squad over three weeks. The
+projected 9.4 points per week came entirely from including the captain
+in the objective, with no demonstrated decision improvement. Reproduce
+with `PYTHONPATH=. python research/tools/audit_captain_objective.py`.
+Next is E18, no-forecast capture of additional first-party inputs.
+
+Checkpoint `77ea8d0` passed 116 tests and dependency checks. E18 adds an
+atomic input-only official capture, a digest-verified reader, and an
+actual new GW13 bundle received before the deadline. It contains 10
+receipts, 675 players and 380 scheduled fixtures. Match assignment
+and kickoff times were unchanged from the prior day's receipt.
+No forecast or result was produced. The receipt is in
+`research/sources/official`, outside the frozen trial directories.
+
+The expanded engineering/source batch E01–E18 is complete at its
+specified software, coverage or exploratory evidence level. The
+capability audit still lists production gaps including real feature
+source acquisition, calibration, and prospective operations. Next
+external triggers are verified as-of publications for R05/R06 and
+official checked outcomes or eligible guarded trial windows for
+R03/R04/R07. Use the runbook's recursive dependency review at the next
+checkpoint. Recent Five remains provisional.
+
+## Source-only scheduling
+
+E19 adds official next-event discovery and idempotent acquisition within
+a configurable window, independently of forecasting or settlement.
+The live smoke check returned `outside_window` for a one-hour window and
+`already_captured` for a six-hour window against the retained GW13
+bundle. No second GW13 capture was created. A published deadline change
+uses a separate path and the official capture rechecks event identity
+before collecting bytes. See `ops/input-capture.cron.example` for a
+persistent runner example. Deployment, independent archival attestations
+and prospective acceptance remain open.
+
+Checkpoint `3aad940` passed 118 tests and dependency checks. E20 compares
+the two genuine GW13 predeadline bootstrap receipts. The same 675 players
+were present. Twelve prices, eight status values and nine availability
+values changed. Team, position and set-piece ranks were stable in this
+interval. Counts can overlap by player. The later metadata is unsuitable
+as input to the earlier frozen forecast. Reproduce with
+`PYTHONPATH=. python research/tools/audit_player_revisions.py`.
+
+## Weekly settlement discovery
+
+From `d90e5a6`, E21 replaced hard-coded cron targets with sealed archive
+discovery, including the previously omitted matched GW13 archive. A
+malformed archive is reported without suppressing other outcomes, and
+the CLI signals errors through its exit status. A live read-only smoke
+run discovered all three forecasts and reported three pending, zero
+errors. No forecast or protocol was modified.
+
+## Starting labels and paired decisions
+
+Resumed at `16f0770`. E22 adds official start labels to the event training
+export. Auditing GW9–12 receipts recovered 2,691 explicit labels from
+single-fixture totals. Double-Gameweek totals remain unallocated, and a
+reported nonstart is distinct from missing data. Reproduce with
+`PYTHONPATH=. python research/tools/audit_event_recovery.py`.
+
+E23 records frozen decision differences and shared-state status
+separately from points and player errors. The prior-three GW13 pair
+is identical on all audited decisions and binds the same initial
+state. Real batch settlement reports three pending, zero errors.
+No prospective outcomes were used. Remaining triggers are checked
+GW13/GW14 outcomes, the guarded GW15 and post-GW15 windows, and
+independently timestamped historical and context receipts.
+
+## December 2 acquisition and starting labels
+
+From 9db72b6, E24 checked eight alternatives and consolidated blocker
+categories in DATA_ACQUISITION.md. The StatsBomb 2015/16 payload has
+both manager lists in 380 matches. Emirates match 111 linked to
+Wikidata Q163995 and yielded 24 archived hourly weather rows.
+The archive response did not expose its forecast issue timestamp.
+No weather feature, historical origin or modern duel was admitted.
+Proxy allowlist priorities are recorded separately from provenance
+and provider requirements.
+
+E25 ran expanding GW11–12 starts/minutes comparisons on 2,691 official
+labels. Relative to trailing three, regularization improved Brier
+(.1243 to .0995 and .1114 to .0884), worsened minutes MAE, and tied the
+27/52 unconstrained points ranker. These periods were already observed
+and receipt availability at earlier origins is unverified. Manager,
+verified substitution/rotation effects and cross-competition congestion
+remain dependent on eligible sources or future origins. Reproduction
+commands and evidence are in research/STARTING_MINUTES.md.
+
+Archive follow-up after d0305a3 separated changed connectivity from
+content coverage. Software Heritage origin visits now return 404.
+Common Crawl's index list returned 200 but both target queries timed
+out. Wayback CDX returned 503 and archive.org's alternate availability
+endpoint still returned CONNECT 403. No historical origin was admitted.
+The updated audit limits proposed allowlist changes to still-blocked
+relevant hosts. Retry release evidence only when the service responds,
+or use independently dated exact publisher releases.
+
+## Conditional minutes and opponent sensitivity
+
+E26 adds a coherent empirical distribution and evaluates five origins on
+the separate 2024/25 archive. Pooled conditional minutes MAE was 21.21
+versus 12.79/13.47 for trailing-three/five. Constrained paired weekly
+resets produced 198 points versus Recent Five's 235 and regularized
+244. No challenger was promoted.
+
+E27 tests a fixed shrinkage sequence on 2,254 fixture-player rows from
+2023/24. Prior player-opponent samples met the two-match minimum on 14
+rows. The full adjustment raised MAE from .904 to 1.021. The archive
+calendar and outcome-publication proxies prevent independent claims.
+See the research reports for reproduction and the guardrails.
+
+## Observed grounds and runner deployment preparation
+
+From 21b9056, E28 binds 40 official match ground records across 20 clubs
+to the retained receipt hashes. Ten Wikidata searches produced candidate
+IDs, then ten returned provider HTTP 429. Stopped acquisition without
+retrying around the limit. Emirates is the only verified coordinate
+record. No effective periods or alternate assignments were invented.
+
+E29 adds a persistent runner wrapper for official guarded plan/seal
+with config and dependency digests, immutable publication and validated
+reuse. The archive-based regression verified single execution and
+refusal of changed settings. A real outside-window GW15 dry run
+returned the existing guard error and left no archive. Read-only
+GitHub Actions and persistent runner examples are staged outside
+activation paths. No external runner was installed or activated.
+
+Continue on new checked or otherwise admissible origins. The next
+source milestone is to confirm remaining coordinates within provider
+limits and collect dated effective fixture assignments and alternates.
+Manager appointment, injury, workload and historical release data still
+need independent attestations. Independent outcomes and the existing
+prospective guard remain open.
+
+Checkpoint 0963c31 passed 126 tests and dependency checks. The E26
+post-hoc error diagnostic on its unchanged sample attributes pooled
+shrinkage's overall minutes loss to starter underprediction (-30.30
+minutes) and unused overprediction (+16.61), despite better substitute
+MAE (15.50). Predictions and decision rules were untouched. See
+research/STARTING_MINUTES.md for cohort counts and comparisons.
+
+## Persistent deployment and separate research origins
+
+From 4ebcd52, prepared the inactive self-hosted GitHub Actions example
+with durable local state, an explicit guarded forecast invocation,
+independent settlement, and a unique filesystem lock per trial.
+Four archived/synthetic runner tests cover idempotent reuse, changed
+configuration rejection, guard enforcement, interrupted capture and
+cross-process lock contention. Approval, settings, storage, egress
+and billing decisions are documented in ops/weekly-runner.md. No
+external service or schedule was activated.
+
+The new usage/opponent protocol predeclares 2024/25 GW15–19 usage and
+both 2023/24 and 2024/25 GW20–24 event opportunities before fitting.
+
+Checkpoint 4fb7382 passed 128 tests. E31 used the predeclared 2024/25
+GW15–19 regime sample. Regime minutes MAE 15.86 improved on pooled
+21.76 but trailed trailing-three 13.61. Four matched decision rounds
+scored 295 versus Recent Five 292, with fewer 7+ top-25 hits. GW15
+was excluded from all decision totals for missing selected labels.
+
+E32 evaluated 7,603 matched fixture-player observations at the distinct
+2023/24 and 2024/25 GW20–24 origins. Midfielder goal/assist MAE improved
+slightly in both seasons; other outcomes mixed or worsened. No
+promotion. E33 acquired all 20 observed ground coordinates with three
+bounded cached data batches; the result rebuilds without networking.
+Effective assignments for unobserved fixtures and verified alternate
+grounds remain open. No deployment or real FPL action occurred.
+
+Checkpoint 576b6a0 passed 129 tests and dependency checks. The
+receipt-backed GW13 injury evidence follow-up found eight status
+changes but no injured-to-available transition. The returning-injured
+regime lacks the timed coverage needed for evaluation. The deployment
+guide records measured artifact sizes and the scope of the estimate.
+
+## Hosted deployment decision and new incremental hypotheses
+
+From aa18e83, documented two concrete paths, recommending hosted
+Actions with a protected evidence ref at the measured volume and
+persistent Linux where precision scheduling is required. Direct
+GitHub/AWS/Cloudflare documentation probes returned CONNECT 403.
+Provider entitlements and billing require confirmation before activation.
+Predeclared 2023/24 GW13–17 with fixed usage blend and midfield-only
+opponent arm before running either experiment.
+
+From 902f922, exercised local conditional ref collisions and restore
+against a bare Git repository. The stale writer failed and accepted
+evidence restored byte-for-byte. No production ledger was created.
+
+The predeclared incremental replay found 176 Recent Five, 180 usage
+blend and 164 midfield-opponent points over four comparable rounds.
+Across five forecast rounds the 7+ counts were 21, 21 and 22.
+GW17 was omitted from all decision totals for missing required labels.
+No model was promoted. Integrated comparison and hypotheses are in
+research/INTEGRATED_COMPARISON.md.
+
+Verified and retained all 10 GW14 official ground assignments and
+prospective Open-Meteo receipts separately from frozen forecasts.
+Issue time is explicitly unknown. Temporal admission uses receipt
+time. Then audited 80 official team lineups for named managers,
+formation changes and observed lineup row changes. Appointment,
+injury, workload, set-piece change and direct-duel gaps persist.
+
+Continue when official GW13/GW14 results are checked or a fresh
+independent source is available. Keep the GW15 six-hour guard.
+Hosted activation requires the repository, retention, protected
+evidence writer and billing approvals in ops/DEPLOYMENT_DECISION.md.
+
+Checkpoint 1be7743 passed 132 tests. Follow-up retrieved the public
+Cloudflare/GitHub documentation source. It confirms R2 Standard free
+allowances, atomic conditional create and separate bucket-lock
+retention. Recorded quota/cost estimates and the exact sandbox
+contract, including both 412 and 409 duplicate responses. No resource
+creation or billing activation.
+
+## Hosted workflow staging and independent anchor
+
+From 26b2e69, staged an inactive hosted cycle and an append-only public
+ledger path. Archived fixture tests exercise exact packet binding,
+deadline timestamp rejection, absent forecast after a missed window,
+immutable reuse and conflict detection. The timestamp contract requires
+authenticated GitHub artifact metadata and a matching outer ZIP digest.
+Hosted acceptance and activation are not authorized or verified.
+Repository and retention steps and minute estimates are documented in
+ops/DEPLOYMENT_DECISION.md. Distinct trial sequencing is recorded in
+research/NEXT_TRIALS.md without changing the locked protocols.
+
+Checkpoint 0b3d67f passed 134 tests. Tightened independent evidence
+timestamp verification with the actual GitHub metadata response Date
+and an archived late-response regression. Hosted activation remains
+unverified and unapproved. Checkpoint cc08af5 predeclared the continuous
+replay. It scored 158/175/189 Recent Five/usage/midfielder net over
+four common rounds; all paid zero hits. GW17 stopped the whole
+comparison for missing selected outcomes. No chip opportunity cost
+was inferred. The new GW14 source-only capture retained nine receipts.
+Role revisions show no observed set-piece changes or verified injury
+returns. Continue with independently dated contexts and checked
+prospective trials. No frozen evidence or guard changed.
+
+## Lower-cost hosted schedule and predeclared ownership origins
+
+From d2c43e2, staged daily source/settlement and reviewed per-window
+UTC scheduling. The six GW15 example slots fit the immutable guard.
+Added exact owner configuration and acceptance steps. Predeclared
+2022/23 GW6–18 and 2024/25 GW29–38 before running longer ownership.
+
+## Ownership attribution and official calendar semantics
+
+From 5385e86, traced the prior midfielder +31 to +22 autosubs and +9
+captain extras, with tied 135-point pre-autosub XIs and zero hits.
+Retained earlier acquisitions contributed 32 compared with four
+under Recent Five. The ledger records timing, bench, vice, bank and
+squad. No fixed formulas changed. Official Bournemouth–Luton replay
+code 2367698 is Matchweek 17 in the league provider and GW28 in the
+pinned FPL table. Never count it as an observed GW17 outcome.
+
+2022/23 stopped at GW6. Prior rows had positive minutes but all
+starts zero and could not fit both classes. The strict 2024/25 run
+stopped at GW29 for missing outcomes. A separately predeclared,
+validated-calendar variant handled four structural blanks and settled
+GW29, then stopped at missing retained player 40 in GW30.
+A further stale-price carry variant is versioned separately.
+
+The official usage reader recovered 2,691 checked, identity-aligned
+labels for 675 players, with actual receipt times. It does not
+backdate the labels or activate an independent trial.
+
+## Long ownership, bench and captain diagnostics
+
+Following 3a6c907, the predeclared 2024/25 stale-price sensitivity
+settled GW29–38 at 409/408/464 net with 12/12/24 hit points, 31/30/57
+captain extras and 8/8/16 autosub points. Closing values, bench forecast
+and realized points, absence Brier, invariant bench reversals and
+captain pairs, and a synthetic budget stress test are recorded in
+research/INTEGRATED_COMPARISON.md. This is exploratory.
+The complete replay still depends on archive prices through blanks.
+
+Official match code 2292810 yielded 22/22 joined starters for the
+2022/23 fixture-one pilot. Next recover coverage for completed fixtures
+needed by GW6–18, record receipts with explicit publication boundaries,
+and track GW7 as a distinct calendar case. Add a predeclared replacement
+start-label version only when coverage and identity are checked. For
+bench and captain decisions, predeclare a genuinely distinct origin and
+separate fixed-lineup from budget tradeoffs under a binding budget. Keep
+the prior experiments, forecasts and independent protocols unchanged.
+
+Local verification passed 141 tests and 13 subtests. Pip check passed.
+
+## Cached official lineup expansion
+
+From f1b89d9, expanded the 2022/23 pilot to all 50 GW1–5 fixtures.
+All returned HTTP 200, matched both FPL team codes and produced 1,100
+joined starter IDs. Observed 100 team-level manager assignments and
+formation shapes. The deadline for a historical appearance model is
+not proved by present-day recovery receipts. The validated final
+calendar has 20 blank clubs at GW7, six at GW8 and two at GW12.
+The pinned GW7 player CSV contains a header only. Recover GW6 onward
+with the cached command, verify an official GW7 deadline and free
+transfer treatment, then predeclare any replay using recovered labels.
+The strict original 2022/23 result remains at its GW6 stop. Local
+verification passed 143 tests and 13 subtests, and pip check passed.
+
+Checkpoint 96ad7bf pushed the 50-fixture acquisition. The next bounded
+batch covered all 87 finalized GW1–10 fixtures with both clubs and all
+starter identities joined. A fail-closed overlay and predeclared GW6
+recovery protocol now stage a separate replay. GW7 remains the next
+calendar and transfer-rule dependency after the recovered GW6 test.
+
+Checkpoint a8576ca predeclared the repaired scenario. The recovered
+archive bound 1,914 starts across 87 fixtures to positive-minute FPL
+rows. The replay settled GW6 at 39 net for each policy, with no hits,
+nine captain extras and one autosub point each. Free transfers ended
+at 2/1/2 and banks £3.1m/£2.5m/£3.1m. It then stopped at the league-wide
+GW7 blank where the player archive has no records. Preserve the stop,
+verify historical transfer accrual and the deadline, and recover dated
+official lineup receipts for the remaining coverage through GW18.
+The recovered bench/captain sample also shows that reversing the
+original midfielder bench costs three points, and all captain pairs
+remain unchanged. Full suite passed 144 tests and 13 subtests.
+
+## Hosted CI recovery
+
+For 9ec21ae, Actions runs 46881625156 and 46881634218 failed in
+`python -m unittest discover -s tests -v`. Both model jobs passed.
+The raw log download redirected to
+`results-receiver.actions.githubusercontent.com` and the proxy declined
+it. GitHub job metadata and check annotations confirmed the failing
+step. The exact CI command reproduced two `No module named 'pytest'`
+imports locally. The runner also skipped two module-level bench tests.
+Converted all three modules to unittest without removing assertions.
+The exact discovery command passed all 144 tests. The migration ZIP,
+inventory, and deadline audit checks also matched and pip check passed.
+
+## September 2022 official evidence and binding bench costs
+
+After 04a1fb4, hosted push 46905594794 and draft PR run 46905612027
+both passed. The predeclaration commit 6bec58a passed both runs too.
+Recovered original Wayback bytes for two official FPL bootstrap
+snapshots. The confirmed GW7 deadline is September 10 at 10:00 UTC.
+The league-wide blank and complete 166-match official lineup coverage
+through GW18 are documented in DATA_ACQUISITION.md. The current
+receipts yielded 3,652 positive-minute player/fixture joins. Dated
+before GW8, the two bootstrap archives also provide captured player
+prices. Still require FPL's specific GW7 transfer treatment and
+predeadline fixture evidence for a strict continuous replay.
+
+The binding bench scenario exhausted all six budgets exactly. The
+full-squad objective changed mean net by −0.0525, +0.15 and −4.04 at
+the three caps. The existing retrospective versus prospective boundary
+remains. Descriptive 2022/23 coverage found eight observed
+manager-to-manager transitions between club fixtures. Within the same
+manager, starting lineup changed by 2.11 players on 62 shorter gaps
+and 1.95 on 242 longer gaps. This does not establish appointment dates
+or a causal congestion effect.
+
+The exact hosted unittest discovery command passed 146 local tests
+with the deadline evidence and budget regression. The binding budget
+artifact reproduced byte-for-byte on a second execution.
+
+## Midfielder ownership sensitivity and price-admission gate
+
+From 3888e68, the 16-cell 2023/24 grid settled GW29 and stopped on
+retained player prices in GW30 in every cell. The differences were
+10 ties, four −1s and two +1s. Subsequence evidence is unavailable.
+The verified-price sensitivity was separately predeclared at 9d096d0
+and settled both rounds at 82 Recent Five and 91 midfielder opponent,
+including three extra captain points for the challenger and no hits
+or autosub points. These planned squads used verified predeadline
+price snapshots and the finalized FPL fixture grid as an exploratory
+proxy. Fixture availability at the origin is still unverified.
+
+Reproduce with the three research/tools/midfielder_* commands and
+the pinned 2023/24 CSV, fixture and team archives. The summary retains
+per-policy stop, net, gross, transfer costs, captain, vice, autosubs,
+retention, banks and values. The full local suite passed 147 tests.
+Exact next steps are to verify the special GW7 transfer rule and
+recover contemporaneous official fixture evidence; extend verified
+price coverage only under a distinct predeclaration. Independent
+midfielder decision validation needs a future guarded four-origin
+block after the prior locked trials and a frozen trial manifest.
+
+Checkpoint eac1818 passed both hosted workflows, 46907919131 and
+46907930388. The source-only GW15 weather batch then retained
+official assignments and predeadline weather receipts for all ten
+fixtures, tested against the exact zipped bytes and coordinate
+registry. It did not run forecasting or change the guard. The
+paired GW14 official role records showed no status or set-piece
+rank changes. The afternoon availability still belongs to GW14.
+Next separate early weather receipt from the eligible near-deadline
+capture and await the explicit owner hosted acceptance. Manager
+appointment dates, injury and international duty chronology,
+and genuine contemporary direct-duel evidence are still unverified.
+
+## Locked GW15 execution and manual acceptance
+
+From 661eaa9, the hosted and manual launchers now restore the exact
+reviewed forecast source, configuration, official rules, Python and
+dependency pins from that Git revision. The subprocess is isolated
+from the current checkout. Retained forecasts must match the pinned
+configuration seal, model revision and origin. The original files,
+deadline and six-hour guard were preserved. A real early invocation
+failed at the original window guard with no recommendation. All 149
+local tests passed. The offline two-writer evidence rehearsal again
+rejected a stale publication and restored the accepted bytes.
+Owner setup is documented in ops/DEPLOYMENT_DECISION.md.
+
+119c5f3 passed hosted runs 46910593250 and 46910612992. Separately
+prepared the prospective midfielder input and planning components.
+They require all three earlier reserved origins, a consecutive
+four-round block and matching official price and calendar receipts.
+The two policies share a £100m Recent Five opening draft with one
+free transfer, then plan from independent purchase basis, bank
+and free-transfer state. Tests use synthetic fixtures only. Trial
+registration, trusted provenance for opponent-rate inputs, complete
+chain sealing and the future official receipts are still required.
+No forecast or future trial manifest was created. September 2022
+GW7 archive probes provided no new transfer rule evidence. Keep
+the incomplete replay and record exact source failures in
+DATA_ACQUISITION.md.
+
+Checkpoint f5dadba passed hosted runs 46911042489 and 46911058129.
+The separate pinned StatsBomb Open Data final has receipt-backed
+international selection, position stints and 21 genuine linked
+opponent events. It remains provider-level evidence and has no
+verified FPL identity join or historical publication timestamp.
+Next, seek independent dated identity bridges and complete
+competition-window coverage before deriving workload predictors.
+Do not admit present-day discovery as historical availability.
+
+## GW15 evidence recovery and usage-blend preparation
+
+From 8fd1689, exercised hosted UTC dispatch just before and exactly
+at 07:30 UTC, just before and exactly at 13:30 UTC, and just after
+closure. No live forecast was called. Offline recovery revalidates
+the provider timestamp, outer delivery, packet and all ledger bytes,
+and rejects altered recommendations. The exact P0 manual checklist
+distinguishes synthetic checks from owner-authorized GitHub acceptance.
+
+The distinct usage-blend template is staged without an assigned
+origin. It requires a sealed matched role-window predecessor, one
+common hypothetical squad and checked predeadline usage labels.
+The conservative 80/20 path ran on the previously retained GW14
+source archive as a software regression only. The locked GW15
+revision and both original trial files remain byte-identical.
+
+Checkpoint 8c3ce42 passed hosted PR tests and models in run
+46927929493. The midfielder continuation adds exact FPL endpoint
+checks, historical deadline identity and checked fixture joins,
+verified minimum group coverage and a new independent registration
+and round chain. It retains both purchase bases and checks previous
+official outcome coverage before any subsequent round. Tests cover
+unidentified sources, early or late publication, coverage, links
+and tampering. Real registration and trusted, sufficient input
+coverage remain pending the reserved trial sequence and owner
+approval. Distinct archived rules probes returned HTTP 503.
+
+The usage pair additionally passed a complete offline freeze rehearsal
+in temporary storage from the digest-pinned GW14 receipts. Both
+outputs shared the input and opening-state digests, paid zero hits
+and selected no chips. The extracted forecasts visibly differ as
+expected from the feature path. This did not register or capture
+any prospective trial.

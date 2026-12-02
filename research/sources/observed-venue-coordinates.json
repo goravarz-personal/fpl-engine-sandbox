@@ -1,0 +1,287 @@
+{
+  "classification": "Coordinates for every observed venue; assignments only for receipt-linked fixtures",
+  "coordinate_licence": "Wikidata structured data CC0",
+  "sources": [
+    {
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1066373%7CQ163995%7CQ191774%7CQ29347805%7CQ45671%7CQ593446%7CQ619409%7CQ619505%7CQ619558%7CQ83457&props=info%7Cclaims%7Clabels&languages=en&format=json",
+      "http": 200,
+      "sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802",
+      "received_at": "2026-12-02T05:43:37.389476+00:00"
+    },
+    {
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=City+of+Manchester+Stadium%7CCraven+Cottage%7CStadium+of+Light%7CTottenham+Hotspur+Stadium%7CVilla+Park%7CStamford+Bridge+%28stadium%29%7CMKM+Stadium%7CCoventry+Building+Society+Arena%7CDean+Court%7CBrentford+Community+Stadium&redirects=yes&props=info%7Cclaims%7Clabels%7Csitelinks&languages=en&format=json",
+      "http": 200,
+      "sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188",
+      "received_at": "2026-12-02T05:43:59.957433+00:00"
+    },
+    {
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q48159&props=info%7Cclaims%7Clabels&languages=en&format=json",
+      "http": 200,
+      "sha256": "9bb8ff525dfaa2ae55202678bcab92d153092d0e4fb2cf70d4e3ab455d72d9f3",
+      "received_at": "2026-12-02T05:44:23.215953+00:00"
+    }
+  ],
+  "fixture_count": 40,
+  "venues": {
+    "American Express Stadium, Falmer": {
+      "entity": "Q619409",
+      "label": "Brighton Community Stadium",
+      "revision": 2561441932,
+      "coordinate": {
+        "latitude": 50.861822222222,
+        "longitude": -0.083277777777778,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "Anfield, Liverpool": {
+      "entity": "Q45671",
+      "label": "Anfield",
+      "revision": 2572234753,
+      "coordinate": {
+        "latitude": 53.43083333333333,
+        "longitude": -2.9608333333333334,
+        "altitude": null,
+        "precision": 0.0002777777777777778,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "Coventry Building Society Arena, Coventry": {
+      "entity": "Q842077",
+      "label": "Coventry Building Society Arena",
+      "revision": 2541477555,
+      "coordinate": {
+        "latitude": 52.448056,
+        "longitude": -1.495556,
+        "altitude": null,
+        "precision": 1e-05,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    },
+    "Craven Cottage, London": {
+      "entity": "Q318043",
+      "label": "Craven Cottage",
+      "revision": 2561108331,
+      "coordinate": {
+        "latitude": 51.475,
+        "longitude": -0.22166666666667,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    },
+    "Elland Road, Leeds": {
+      "entity": "Q619505",
+      "label": "Elland Road",
+      "revision": 2527786319,
+      "coordinate": {
+        "latitude": 53.777777777778,
+        "longitude": -1.5722222222222,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "Emirates Stadium, London": {
+      "entity": "Q163995",
+      "label": "Emirates Stadium",
+      "revision": 2561234265,
+      "coordinate": {
+        "latitude": 51.555,
+        "longitude": -0.10833333333333334,
+        "altitude": null,
+        "precision": 0.0002777777777777778,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "Etihad Stadium, Manchester": {
+      "entity": "Q48159",
+      "label": "Etihad Stadium",
+      "revision": 2530586476,
+      "coordinate": {
+        "latitude": 53.483055555556,
+        "longitude": -2.2002777777778,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "9bb8ff525dfaa2ae55202678bcab92d153092d0e4fb2cf70d4e3ab455d72d9f3"
+    },
+    "Gtech Community Stadium, Brentford": {
+      "entity": "Q4961609",
+      "label": "Brentford Community Stadium",
+      "revision": 2484983559,
+      "coordinate": {
+        "latitude": 51.490825,
+        "longitude": -0.2887,
+        "altitude": null,
+        "precision": 0.0001,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    },
+    "Hill Dickinson Stadium, Liverpool": {
+      "entity": "Q29347805",
+      "label": "Hill Dickinson Stadium",
+      "revision": 2568277853,
+      "coordinate": {
+        "latitude": 53.425,
+        "longitude": -3.0027777777777778,
+        "altitude": null,
+        "precision": 0.0002777777777777778,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "MKM Stadium, Hull": {
+      "entity": "Q630160",
+      "label": "MKM Stadium",
+      "revision": 2561102008,
+      "coordinate": {
+        "latitude": 53.746111111111,
+        "longitude": -0.36777777777778,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    },
+    "Old Trafford, Manchester": {
+      "entity": "Q83457",
+      "label": "Old Trafford",
+      "revision": 2561302689,
+      "coordinate": {
+        "latitude": 53.463055555556,
+        "longitude": -2.2913888888889,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "Portman Road, Ipswich": {
+      "entity": "Q619558",
+      "label": "Portman Road",
+      "revision": 2530586851,
+      "coordinate": {
+        "latitude": 52.055,
+        "longitude": 1.1452777777777778,
+        "altitude": null,
+        "precision": 0.0002777777777777778,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "Selhurst Park, London": {
+      "entity": "Q1066373",
+      "label": "Selhurst Park",
+      "revision": 2557638896,
+      "coordinate": {
+        "latitude": 51.398333333333,
+        "longitude": -0.085555555555556,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "St. James' Park, Newcastle": {
+      "entity": "Q191774",
+      "label": "St James\u2019 Park",
+      "revision": 2540079709,
+      "coordinate": {
+        "latitude": 54.975555555556,
+        "longitude": -1.6216666666667,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "Stadium of Light, Sunderland": {
+      "entity": "Q31969",
+      "label": "Stadium of Light",
+      "revision": 2575158819,
+      "coordinate": {
+        "latitude": 54.91442906893247,
+        "longitude": -1.388172971350196,
+        "altitude": null,
+        "precision": 1e-08,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    },
+    "Stamford Bridge, London": {
+      "entity": "Q171458",
+      "label": "Stamford Bridge",
+      "revision": 2553904464,
+      "coordinate": {
+        "latitude": 51.481666666667,
+        "longitude": -0.19111111111111,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    },
+    "The City Ground, Nottingham": {
+      "entity": "Q593446",
+      "label": "City Ground",
+      "revision": 2549145613,
+      "coordinate": {
+        "latitude": 52.94,
+        "longitude": -1.132778,
+        "altitude": null,
+        "precision": 1e-05,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "d96ba0d9fe09afd794e7cfbe8c18261e6cc68a9f333e527b5944cb57e801d802"
+    },
+    "Tottenham Hotspur Stadium, London": {
+      "entity": "Q55074091",
+      "label": "Tottenham Hotspur Stadium",
+      "revision": 2573999824,
+      "coordinate": {
+        "latitude": 51.604444444444,
+        "longitude": -0.066388888888889,
+        "altitude": null,
+        "precision": 0.00027777777777778,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    },
+    "Villa Park, Birmingham": {
+      "entity": "Q175339",
+      "label": "Villa Park",
+      "revision": 2504219260,
+      "coordinate": {
+        "latitude": 52.509166666667,
+        "longitude": -1.8847222222222,
+        "altitude": null,
+        "precision": null,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    },
+    "Vitality Stadium, Bournemouth": {
+      "entity": "Q619094",
+      "label": "Dean Court",
+      "revision": 2575085827,
+      "coordinate": {
+        "latitude": 50.735278,
+        "longitude": -1.838333,
+        "altitude": null,
+        "precision": 0.0001,
+        "globe": "http://www.wikidata.org/entity/Q2"
+      },
+      "source_sha256": "74f9055fcde074050723b49fbbfdc9935a1ffebe875e30c51c3e4699ccb0d188"
+    }
+  }
+}

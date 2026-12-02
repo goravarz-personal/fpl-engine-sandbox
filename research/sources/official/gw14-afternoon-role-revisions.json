@@ -1,0 +1,38 @@
+{
+  "same_club_players": 675,
+  "fields": {
+    "penalties_order": {
+      "paired_known": 66,
+      "changed": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "direct_freekicks_order": {
+      "paired_known": 72,
+      "changed": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "corners_and_indirect_freekicks_order": {
+      "paired_known": 92,
+      "changed": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "bootstrap_sha256": [
+    "34138bd8b6ccf2d6704726de2bd0e008cb4e696cff99ab67704a3a89056afbcd",
+    "5108c02254a03c645741b8f7da0a75ce6645c85b9ecf2ecded84c59e3d015aa0"
+  ],
+  "received_at": [
+    "2026-12-02T07:07:25.595783+00:00",
+    "2026-12-02T14:54:50.905513+00:00"
+  ],
+  "availability_week": 14,
+  "source_archive_sha256": [
+    "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c",
+    "3d30e2a557900b39dab85ef519e1c33d78e8f6cda95bb3828e59222e27678c4d"
+  ],
+  "status_transitions": {},
+  "classification": "Official receipt-dated GW14 player metadata revisions"
+}

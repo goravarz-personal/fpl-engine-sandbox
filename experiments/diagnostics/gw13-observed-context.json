@@ -1,0 +1,190 @@
+{
+  "classification": "prospective context diagnostic; not fitted or used in frozen predictions",
+  "recommendation_sha256": "cbafa62827a5e173c5924f1556a3e47bab44573efa2747e7e355e150d0c078eb",
+  "context_archive_sha256": "1dd2edddb9704a72c2a545f3192ef2ec4afe03b6b9cd1032b50b730edf37c564",
+  "week": 13,
+  "as_of": "2026-11-30T18:03:40+00:00",
+  "confirmed_prior_team_reports": 20,
+  "fixtures": [
+    {
+      "fixture": 125,
+      "club": 7,
+      "opponent": 12,
+      "last_observed_manager": "50167",
+      "last_observed_formation": "3-4-2-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 125,
+      "club": 12,
+      "opponent": 7,
+      "last_observed_manager": "58884",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 124,
+      "club": 6,
+      "opponent": 8,
+      "last_observed_manager": "48314",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 124,
+      "club": 8,
+      "opponent": 6,
+      "last_observed_manager": "42831",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 126,
+      "club": 11,
+      "opponent": 18,
+      "last_observed_manager": "50432",
+      "last_observed_formation": "5-4-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 126,
+      "club": 18,
+      "opponent": 11,
+      "last_observed_manager": "44410",
+      "last_observed_formation": "3-4-2-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 127,
+      "club": 14,
+      "opponent": 20,
+      "last_observed_manager": "50428",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 127,
+      "club": 20,
+      "opponent": 14,
+      "last_observed_manager": "58318",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 128,
+      "club": 15,
+      "opponent": 13,
+      "last_observed_manager": "48549",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 128,
+      "club": 13,
+      "opponent": 15,
+      "last_observed_manager": "42856",
+      "last_observed_formation": "3-4-2-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 121,
+      "club": 2,
+      "opponent": 9,
+      "last_observed_manager": "37569",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 121,
+      "club": 9,
+      "opponent": 2,
+      "last_observed_manager": "85",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 122,
+      "club": 3,
+      "opponent": 5,
+      "last_observed_manager": "48664",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 122,
+      "club": 5,
+      "opponent": 3,
+      "last_observed_manager": "53902",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 123,
+      "club": 4,
+      "opponent": 1,
+      "last_observed_manager": "66206",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 123,
+      "club": 1,
+      "opponent": 4,
+      "last_observed_manager": "51018",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 129,
+      "club": 17,
+      "opponent": 16,
+      "last_observed_manager": "53959",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 129,
+      "club": 16,
+      "opponent": 17,
+      "last_observed_manager": "38223",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 130,
+      "club": 19,
+      "opponent": 10,
+      "last_observed_manager": "47376",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    },
+    {
+      "fixture": 130,
+      "club": 10,
+      "opponent": 19,
+      "last_observed_manager": "58906",
+      "last_observed_formation": "4-2-3-1",
+      "observed_match_count": 1,
+      "observed_h2h_matches": 0
+    }
+  ]
+}

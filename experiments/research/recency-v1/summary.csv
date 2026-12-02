@@ -1,0 +1,11 @@
+season,policy,gross,hits,net,captain_bonus
+2025-2026,ewma,653,0,653,59
+2025-2026,incremental,643,0,643,43
+2025-2026,recent5,641,0,641,43
+2025-2026,regime_blend,631,0,631,47
+2025-2026,role_window,659,0,659,43
+2026-2027,ewma,168,0,168,11
+2026-2027,incremental,165,0,165,11
+2026-2027,recent5,168,0,168,14
+2026-2027,regime_blend,170,0,170,14
+2026-2027,role_window,178,0,178,13

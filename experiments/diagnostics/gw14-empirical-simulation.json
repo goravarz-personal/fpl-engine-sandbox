@@ -1,0 +1,18 @@
+{
+  "benchmark": {
+    "draws": 1000,
+    "mean_net_points": 10.553,
+    "p10": 7,
+    "p50": 10,
+    "p90": 14,
+    "seed": 42
+  },
+  "recommendation": {
+    "draws": 1000,
+    "mean_net_points": 100.567,
+    "p10": 76,
+    "p50": 102,
+    "p90": 122,
+    "seed": 42
+  }
+}

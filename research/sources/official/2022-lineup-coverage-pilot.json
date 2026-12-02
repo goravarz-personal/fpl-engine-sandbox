@@ -1,0 +1,20 @@
+{
+  "fixtures.csv": {
+    "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2022-23/fixtures.csv",
+    "sha256": "e783060da73700d4ec6fd12acec4568524eac8bb3ba3ccd8ce68a374dadba8f8"
+  },
+  "players_raw.csv": {
+    "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2022-23/players_raw.csv",
+    "sha256": "a874c12817bbf4d454e60a5765629742b528d4ad0c2f39f56e4fc89640605f7f"
+  },
+  "official_lineups": {
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2292810/lineups",
+    "http": 200,
+    "sha256": "c547b064dad1abbb75fd14d602278bc4bd32c087cac4ef858a22f40ff59b3313",
+    "captured_at": "2026-12-02T12:21:26.457342+00:00",
+    "fixture": 1,
+    "first_round": 1,
+    "kit_starters": 22,
+    "joined_starters": 22
+  }
+}

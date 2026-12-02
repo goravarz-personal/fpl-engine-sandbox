@@ -1,0 +1,10 @@
+week,policy,chip,planned_chips,gross,hits,net,transfers,captain_bonus
+9,free_no_chips,,[],58,0,58,0,2
+9,separate_scoring_chips,triple_captain,"[[9, ""triple_captain""], [10, ""bench_boost""]]",60,0,60,0,4
+9,joint_scoring_chips,triple_captain,"[[9, ""triple_captain""], [11, ""bench_boost""]]",60,0,60,0,4
+10,free_no_chips,,[],80,0,80,2,11
+10,separate_scoring_chips,wildcard,"[[10, ""wildcard""], [11, ""bench_boost""]]",81,0,81,5,11
+10,joint_scoring_chips,wildcard,"[[10, ""wildcard""], [11, ""bench_boost""]]",81,0,81,5,11
+11,free_no_chips,,[],30,0,30,1,1
+11,separate_scoring_chips,bench_boost,"[[11, ""bench_boost""]]",36,0,36,2,1
+11,joint_scoring_chips,bench_boost,"[[11, ""bench_boost""]]",47,0,47,2,1

@@ -1,0 +1,4 @@
+# Optional source-only ingestion on a persistent runner.
+# Create the output directory, then retain the reported digest independently.
+# The command reads public official data and never generates a recommendation.
+17 * * * * cd /srv/fpl-selection-engine && /srv/fpl-selection-engine/.venv/bin/python -m fpl_engine capture-next-inputs /srv/fpl-inputs --window-hours 6

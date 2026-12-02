@@ -1,0 +1,72 @@
+[
+  {
+    "name": "statsbomb-pl-managers",
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/2/27.json",
+    "checked_at": "2026-12-02T05:00:48.320368+00:00",
+    "http": 200,
+    "final_url": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/2/27.json",
+    "bytes": 698179,
+    "sha256": "e07d6d360b30e0cd17f9aeea0db1502d2a5666d298f1b44b83a2d2f21ba3d21b",
+    "coverage": {
+      "matches": 380,
+      "both_manager_lists": 380
+    }
+  },
+  {
+    "name": "vaastav-historical-players",
+    "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2024-25/players_raw.csv",
+    "checked_at": "2026-12-02T05:00:48.321396+00:00",
+    "http": 200,
+    "final_url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2024-25/players_raw.csv",
+    "bytes": 342122,
+    "sha256": "75686051b265cbe7755ac71213ecaad21b26ee1cc46a8bafbba19c39ce894b05"
+  },
+  {
+    "name": "pl-manager-index",
+    "url": "https://www.premierleague.com/en/managers",
+    "checked_at": "2026-12-02T05:00:48.322174+00:00",
+    "http": 200,
+    "final_url": "https://www.premierleague.com/en/managers",
+    "bytes": 86629,
+    "sha256": "a0248e4a8eb4722b4ae124054c315f9eee5ef83c49e90a2ed590b5bd33b01467"
+  },
+  {
+    "name": "fifa-international-calendar",
+    "url": "https://inside.fifa.com/international-match-calendars",
+    "checked_at": "2026-12-02T05:00:48.322732+00:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "name": "open-meteo-historical-forecast",
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-0.1&start_date=2025-08-15&end_date=2025-08-15&hourly=temperature_2m",
+    "checked_at": "2026-12-02T05:00:48.323254+00:00",
+    "http": 200,
+    "final_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-0.1&start_date=2025-08-15&end_date=2025-08-15&hourly=temperature_2m",
+    "bytes": 845,
+    "sha256": "2173139e3cb34dc873fe18fe501d46115e6abfbab51ea07c37a97b64b7d50eed"
+  },
+  {
+    "name": "football-data-service",
+    "url": "https://api.football-data.org/v4/competitions/PL/matches?season=2025",
+    "checked_at": "2026-12-02T05:00:48.323578+00:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "name": "wikidata-venue-search",
+    "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Emirates%20Stadium&language=en&format=json",
+    "checked_at": "2026-12-02T05:00:48.324196+00:00",
+    "http": 200,
+    "final_url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Emirates%20Stadium&language=en&format=json",
+    "bytes": 1357,
+    "sha256": "df77be5bd2f9f28b5ca6d13f5aae708b96d0cd599e5a54813a087b7f4591110e"
+  },
+  {
+    "name": "github-catalogue",
+    "url": "https://github.com/oladeeayo/pl-catalogue",
+    "checked_at": "2026-12-02T05:00:48.325062+00:00",
+    "http": 200,
+    "final_url": "https://github.com/oladeeayo/pl-catalogue",
+    "bytes": 277877,
+    "sha256": "8b1e3debeedfcbc1e66a0af125474470ccc5525bf2b240de5beeed3c06fbbb8e"
+  }
+]

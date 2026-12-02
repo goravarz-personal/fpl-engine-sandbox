@@ -1,0 +1,10 @@
+{
+  "provider": "official",
+  "season": "2026-27",
+  "week": 14,
+  "deadline": "2026-12-05T11:00:00+00:00",
+  "draft_budget_tenths": 1000,
+  "horizon": 1,
+  "rules_file": "../../../configs/official-2026-27.json",
+  "model_revision": "857da2249c06a8e272dbd4511fa757bd6693a688"
+}

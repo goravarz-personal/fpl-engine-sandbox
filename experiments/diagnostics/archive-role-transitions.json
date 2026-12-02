@@ -1,0 +1,37 @@
+{
+  "classification": "Retrospective archive field changes; publication and tactical roles unverified",
+  "seasons": {
+    "2025-2026": {
+      "comparable_pairs": {
+        "position": 29130,
+        "status": 29130,
+        "penalties_order": 1531,
+        "direct_freekicks_order": 1577,
+        "corners_and_indirect_freekicks_order": 2014
+      },
+      "changed_pairs": {
+        "status": 2231,
+        "corners_and_indirect_freekicks_order": 73,
+        "penalties_order": 14,
+        "direct_freekicks_order": 43
+      },
+      "position_changes": []
+    },
+    "2026-2027": {
+      "comparable_pairs": {
+        "position": 7236,
+        "status": 7236,
+        "penalties_order": 684,
+        "corners_and_indirect_freekicks_order": 952,
+        "direct_freekicks_order": 705
+      },
+      "changed_pairs": {
+        "status": 585,
+        "corners_and_indirect_freekicks_order": 82,
+        "penalties_order": 32,
+        "direct_freekicks_order": 25
+      },
+      "position_changes": []
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "classification": "Exploratory weekly-reset decision replay and final calendar scenario",
+  "source_revision": "7ca01d3821a68ced454cd1f2195be40ed697629b",
+  "sha256": "e9c09c8856f1c86b4f920f46ddd5033af83409439dfda53be925df2a3e7c8a9e",
+  "weeks": [
+    {
+      "week": 13,
+      "covered": 743,
+      "metrics": {
+        "recent_five": {
+          "mae": 1.0246971736204575,
+          "rmse": 2.0391961641691845,
+          "mean_error": 0.0430013458950202,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 1.0256930098223602,
+          "rmse": 2.031806703685502,
+          "mean_error": 0.04779152363319743,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 1.018206638672496,
+          "rmse": 2.020879611825941,
+          "mean_error": 0.025790273873778462,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "recent_five": {
+          "net": 37,
+          "hits": 0,
+          "captain_bonus": 5,
+          "incoming": []
+        },
+        "usage_blend": {
+          "net": 45,
+          "hits": 0,
+          "captain_bonus": 5,
+          "incoming": [
+            31
+          ]
+        },
+        "midfield_opponent": {
+          "net": 33,
+          "hits": 0,
+          "captain_bonus": 5,
+          "incoming": [
+            516
+          ]
+        }
+      }
+    },
+    {
+      "week": 14,
+      "covered": 747,
+      "metrics": {
+        "recent_five": {
+          "mae": 1.0187416331994645,
+          "rmse": 2.0470045376047814,
+          "mean_error": -0.013654618473895595,
+          "high_return_top_25": 6
+        },
+        "usage_blend": {
+          "mae": 1.0200636343668286,
+          "rmse": 2.0377565244211464,
+          "mean_error": -0.0016403704445853175,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 1.0196116244740085,
+          "rmse": 2.0549325832876266,
+          "mean_error": -0.025887519261947812,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "recent_five": {
+          "net": 54,
+          "hits": 0,
+          "captain_bonus": 7,
+          "incoming": []
+        },
+        "usage_blend": {
+          "net": 54,
+          "hits": 0,
+          "captain_bonus": 7,
+          "incoming": []
+        },
+        "midfield_opponent": {
+          "net": 45,
+          "hits": 0,
+          "captain_bonus": 7,
+          "incoming": [
+            362
+          ]
+        }
+      }
+    },
+    {
+      "week": 15,
+      "covered": 753,
+      "metrics": {
+        "recent_five": {
+          "mae": 1.0981407702523243,
+          "rmse": 2.222139330016637,
+          "mean_error": -0.10061974324922533,
+          "high_return_top_25": 1
+        },
+        "usage_blend": {
+          "mae": 1.0987647287194582,
+          "rmse": 2.214258448037296,
+          "mean_error": -0.09093583749740636,
+          "high_return_top_25": 1
+        },
+        "midfield_opponent": {
+          "mae": 1.093918248830329,
+          "rmse": 2.2136351755685237,
+          "mean_error": -0.10411566860118912,
+          "high_return_top_25": 2
+        }
+      },
+      "decision": {
+        "recent_five": {
+          "net": 38,
+          "hits": 0,
+          "captain_bonus": 2,
+          "incoming": []
+        },
+        "usage_blend": {
+          "net": 38,
+          "hits": 0,
+          "captain_bonus": 2,
+          "incoming": []
+        },
+        "midfield_opponent": {
+          "net": 41,
+          "hits": 0,
+          "captain_bonus": 2,
+          "incoming": [
+            19
+          ]
+        }
+      }
+    },
+    {
+      "week": 16,
+      "covered": 757,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.978643769264641,
+          "rmse": 1.9838636066832334,
+          "mean_error": -0.010523998238661398,
+          "high_return_top_25": 6
+        },
+        "usage_blend": {
+          "mae": 0.97584024766971,
+          "rmse": 1.9717635221673404,
+          "mean_error": -0.0018172404056041452,
+          "high_return_top_25": 7
+        },
+        "midfield_opponent": {
+          "mae": 0.972396389045213,
+          "rmse": 1.981252998542486,
+          "mean_error": -0.01786331964945706,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "recent_five": {
+          "net": 47,
+          "hits": 0,
+          "captain_bonus": 4,
+          "incoming": []
+        },
+        "usage_blend": {
+          "net": 43,
+          "hits": 0,
+          "captain_bonus": 4,
+          "incoming": [
+            19
+          ]
+        },
+        "midfield_opponent": {
+          "net": 45,
+          "hits": 0,
+          "captain_bonus": 4,
+          "incoming": [
+            678
+          ]
+        }
+      }
+    },
+    {
+      "week": 17,
+      "covered": 679,
+      "metrics": {
+        "recent_five": {
+          "mae": 1.1084683357879235,
+          "rmse": 2.247873319928143,
+          "mean_error": -0.0779823269513991,
+          "high_return_top_25": 3
+        },
+        "usage_blend": {
+          "mae": 1.0967714024041473,
+          "rmse": 2.2214175349562537,
+          "mean_error": -0.07413794706311266,
+          "high_return_top_25": 3
+        },
+        "midfield_opponent": {
+          "mae": 1.096141321042325,
+          "rmse": 2.236877513405354,
+          "mean_error": -0.09465222319322428,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "missing_realized_squad_labels"
+      }
+    }
+  ]
+}

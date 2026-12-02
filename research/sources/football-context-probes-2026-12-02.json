@@ -1,0 +1,33 @@
+[
+  {
+    "name": "official-manager-record",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/managers/51018",
+    "checked_at": "2026-12-02T07:40:01.575497+00:00",
+    "http": 400,
+    "final_url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/managers/51018"
+  },
+  {
+    "name": "official-manager-profile",
+    "url": "https://www.premierleague.com/en/managers/51018/mikel-arteta",
+    "checked_at": "2026-12-02T07:40:01.576504+00:00",
+    "http": 200,
+    "final_url": "https://www.premierleague.com/en/managers/51018/mikel-arteta",
+    "bytes": 83962,
+    "sha256": "2cbe39fda651ed48472ac09da6f2ce19e4a4e36349ea426c69cda01020f0ebbf"
+  },
+  {
+    "name": "international-roster-alternative",
+    "url": "https://www.thefa.com/england/mens-senior-team/squad",
+    "checked_at": "2026-12-02T07:40:02.320841+00:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "name": "fixture-official-postponement-replay",
+    "url": "https://www.premierleague.com/en/match/2367698",
+    "checked_at": "2026-12-02T07:40:02.332980+00:00",
+    "http": 200,
+    "final_url": "https://www.premierleague.com/en/match/2367698",
+    "bytes": 86482,
+    "sha256": "231680dfd18091503898b0b4b4049967a53712de065e15ae17a53131e0955ec0"
+  }
+]

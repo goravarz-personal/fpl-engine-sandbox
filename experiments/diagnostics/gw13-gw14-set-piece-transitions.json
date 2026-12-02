@@ -1,0 +1,31 @@
+{
+  "same_club_players": 675,
+  "fields": {
+    "penalties_order": {
+      "paired_known": 66,
+      "changed": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "direct_freekicks_order": {
+      "paired_known": 72,
+      "changed": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "corners_and_indirect_freekicks_order": {
+      "paired_known": 92,
+      "changed": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "bootstrap_sha256": [
+    "0be90e687b157d15e613bedbe4166938ac782376b09b056da1ab8140c524f2bf",
+    "9dd7a159a97c6f626da9029741543776d7348e01c28c8375d5b10b9146aa669a"
+  ],
+  "received_at": [
+    "2026-11-30T16:55:55.047498+00:00",
+    "2026-11-30T17:04:39.641303+00:00"
+  ]
+}
