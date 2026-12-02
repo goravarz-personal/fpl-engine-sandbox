@@ -62,3 +62,17 @@ class RecommendTests(unittest.TestCase):
     def test_missing_history_has_no_invented_scores(self):
         with self.assertRaisesRegex(ValueError, "No checked"):
             advise(replace(self.snapshot, history=()), self.captures, self.squad, self.rules)
+
+    def test_sequential_and_chip_scenarios_keep_resources_and_remain_advice(self):
+        owned = dict(self.squad["purchase_prices"])
+        players = tuple(p for p in self.snapshot.players if p.player_id in owned)
+        report = advise(replace(self.snapshot, players=players), self.captures, self.squad,
+                        self.rules, club_games=3, rolling_sequence=True, compare_chips=True)
+        path = report["alternatives"]["rolling_free"]["hypothetical_replans"]
+        self.assertEqual(path[0]["week"], 14)
+        self.assertTrue(all(step["next_free_transfers"] <= 5 for step in path))
+        self.assertEqual(report["alternatives"][report["recommendation"]]["chip"], "hold")
+        free_hit = report["chip_scenarios"]["free_hit"]
+        self.assertEqual(free_hit["hits"], 0)
+        self.assertEqual(free_hit["carried_bank_tenths"], self.squad["bank_tenths"])
+        self.assertEqual(free_hit["next_free_transfers"], self.squad["free_transfers"])

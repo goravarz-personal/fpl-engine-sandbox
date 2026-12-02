@@ -19,7 +19,12 @@ Use `--format json` for automation. Choose a three- or five-match
 rolling view. Add `--allow-hit` to compare at most one paid move beyond
 the supplied free transfers. It earns a recommendation only if the
 immediate projected net justifies the deduction. A tie favors fewer
-moves. No transfer is mandatory.
+moves. No transfer is mandatory. Add `--rolling-sequence` for a slower
+free-only path that carries hypothetical ownership and bank between
+deadlines. Add `--compare-chips` for separate immediate alternatives,
+using the same resources and season rules. These alternatives preserve
+Free Hit carry rules. They do not drive the recommendation because
+future chip opportunity cost is unmeasured.
 
 Supply the official **target** Gameweek as `current_gameweek`. Use
 the canonical fields in `examples/hypothetical-gw14-squad.json`:
@@ -47,11 +52,11 @@ against the loaded bootstrap and official season rules. A prior round
 with unfinished or unchecked data remains provisional. It contributes
 no history to the forecast. Unavailable advanced features leave the
 baseline path usable. Current selection uses the same public price and
-fixture snapshots for all alternatives. The rolling scenario holds the
-post-transfer squad, counts club matches rather than Gameweeks and
-discounts later matches. It is a comparison of fixed states, not a
-multi-deadline transfer or chip optimization. Chips are held and
-eligibility is shown in JSON. Descriptive usage ignores unverified
+fixture snapshots for all alternatives. The default rolling scenario holds the post-transfer squad, counts club
+matches rather than Gameweeks and discounts later matches. The optional
+sequential path carries states at fixed market prices and eligibility.
+Full-season chip timing is outside this command. Chip eligibility is
+shown in JSON. Descriptive usage ignores unverified
 starts or minutes. For doubles, trailing completed fixture form provides
 per-fixture points across all assigned fixtures. No injury effect is
 inferred from official news, which is included for review.
@@ -82,7 +87,7 @@ python -m fpl_engine.recommend examples/hypothetical-gw14-squad.json \
 | Official player, price and fixture refresh with checked results only | Software tested; archived full-pool demonstration |
 | Recent Five immediate points, availability flags, descriptive usage | Recent Five provisional champion; usage feed descriptive only |
 | Budgeted hold, free moves, optional limited hits, XI, captain, ordered bench | Operates on the same resources; software tested |
-| Three or five club-match advice | Fixed-squad comparison only; no new prospective validation |
-| Current chip eligibility | Rule checked; all recommendations hold chips |
+| Three or five club-match advice | Default fixed squad and optional free-only sequence; no new prospective validation |
+| Current chip eligibility | Rule checked; immediate chip comparisons optional, recommended action holds |
 | Existing genuine forecast settlement | Existing checked-result integration; no forecast reconstructed |
 | Tactical, opponent-event, all-chip and conditional ownership planning | Research paths only; no operational promotion |

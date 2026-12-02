@@ -1782,3 +1782,15 @@ not a genuine forecast or realized point improvement. No cumulative
 performance claim follows. The existing provisional champion and
 all frozen protocols are unchanged. Full command, validation
 examples and the capability matrix are in ops/ON_DEMAND.md.
+
+The next increment adds optional free-only multi-deadline replans
+and separate immediate chip comparisons. Both share the same
+starting resources. The actual archived GW14 demonstration found
+no improvement from permitting one paid transfer. Free Hit carried
+its original £12.9m bank and one free transfer. Optional Bench
+Boost, Free Hit, Triple Captain and Wildcard are scored as immediate
+projections with unknown value of saving each chip, so the champion
+still holds them. A read-only live smoke test with the public
+hypothetical example also returned 675 player forecasts, the GW14
+target, GW12 checked and GW13 provisional. Neither run froze a trial
+or measured realized points.

@@ -7,12 +7,13 @@ from pathlib import Path
 from urllib.request import build_opener
 
 from fpl_engine.captaincy import select_captains
-from fpl_engine.chips import Allowance, Chip, ChipRules, SeasonRules, violates_free_hit_gap
+from fpl_engine.chips import Allowance, Chip, ChipRules, SeasonRules, chip_options, violates_free_hit_gap
 from fpl_engine.forecast import Forecast, forecast, limit_to_club_games
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.live import NoRedirect
 from fpl_engine.manager import manual_state
 from fpl_engine.official import OfficialFeed, read_public
+from fpl_engine.planning import plan_sequence
 from fpl_engine.settlement import settle_archives
 from fpl_engine.snapshots import load_deadline
 from fpl_engine.transfers import NoLegalPlan, SQUAD_COUNTS, optimize, sale_price
@@ -63,7 +64,8 @@ def inputs(archive, digest):
                          **{key: captured[key] for key in ("players", "fixtures", "history")}), captured
 
 
-def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False):
+def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
+           compare_chips=False, rolling_sequence=False):
     bootstrap = json.loads(captures["raw_bootstrap"][0])
     event = next_event(bootstrap)
     if (snapshot.season != profile["season"] or event["id"] != snapshot.week
@@ -84,7 +86,17 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False)
     if not snapshot.history:
         raise ValueError("No checked historical results for a points forecast")
     counts = Counter(club for f in snapshot.fixtures if f.week == snapshot.week for club in (f.home, f.away))
-    days = min(8, rules.final_week - snapshot.week + 1)
+    max_days = min(8, rules.final_week - snapshot.week + 1)
+    elapsed = Counter()
+    days = 1
+    events = defaultdict(list)
+    for fixture in snapshot.fixtures:
+        events[fixture.week].extend((fixture.home, fixture.away))
+    for offset in range(max_days):
+        for club in events[snapshot.week + offset]:
+            if elapsed[club] < club_games:
+                days = offset + 1
+            elapsed[club] += 1
     args = dict(start_week=snapshot.week, deadline=snapshot.deadline, players_captured_at=snapshot.players_captured_at,
                 fixtures_captured_at=snapshot.fixtures_captured_at, players=snapshot.players, fixtures=snapshot.fixtures,
                 covered_weeks=snapshot.covered_weeks, final_week=rules.final_week,
@@ -107,28 +119,49 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False)
         availability[player].update(observed_start_fraction=sum(r[0] for r in prior)/len(prior),
                                     observed_minutes_per_week=sum(r[1] for r in prior)/len(prior),
                                     checked_usage_weeks=len(prior))
+    def describe(move, chip=None, carried=None):
+        xi = move.weekly_lineups[0]
+        captain, vice = select_captains(xi, rolling, snapshot)
+        bench = sorted(dict(move.state.purchase_prices).keys() - set(xi),
+                       key=lambda p: (points[p] is None, -(points[p] or 0), p))
+        extra = points[captain] if chip == Chip.TRIPLE_CAPTAIN else 0
+        if chip == Chip.BENCH_BOOST:
+            extra += sum(points[p] for p in bench)
+        gross = sum(points[p] for p in xi) + points[captain] + extra
+        next_state = carried or move.state
+        return dict(status="feasible",
+                    incoming=[{"id": p, "cost": market[p].price_tenths} for p in move.incoming],
+                    outgoing=[{"id": p, "sale": sale_price(paid[p], market[p].price_tenths)} for p in move.outgoing],
+                    bank_tenths=move.state.bank_tenths, carried_bank_tenths=next_state.bank_tenths,
+                    next_free_transfers=next_state.free_transfers,
+                    xi=xi, formation=dict(Counter(market[p].position for p in xi)), bench=bench,
+                    captain=captain, vice=vice, chip=chip or "hold", expected_gross=gross,
+                    expected_net=gross-move.hit_points, hits=move.hit_points)
+
     alternatives = {}
     for name, horizon, limit in (("hold", 1, 0), ("immediate_free", 1, state.free_transfers),
                                  ("rolling_free", days, state.free_transfers),
                                  *([("immediate_paid_cap", 1, state.free_transfers + 1)] if allow_hit else [])):
         try:
-            move = optimize(rolling, state, horizon, free_transfer_cap=rules.free_transfer_cap,
-                            hit_cost=rules.hit_cost, max_transfers=limit, include_captain=True)
+            if name == "rolling_free" and rolling_sequence:
+                path = plan_sequence(rolling, state, days, free_transfer_cap=rules.free_transfer_cap,
+                                     hit_cost=rules.hit_cost, free_only=True, include_captain=True)
+                row = describe(path.weeks[0])
+                row["rolling_objective"] = path.net_expected_points
+                row["hypothetical_replans"] = [
+                    {"week": snapshot.week + index, "incoming": step.incoming,
+                     "outgoing": step.outgoing, "projected_net": step.net_expected_points,
+                     "bank_tenths": step.state.bank_tenths, "next_free_transfers": step.state.free_transfers}
+                    for index, step in enumerate(path.weeks)
+                ]
+            else:
+                move = optimize(rolling, state, horizon, free_transfer_cap=rules.free_transfer_cap,
+                                hit_cost=rules.hit_cost, max_transfers=limit, include_captain=True)
+                row = describe(move)
+                row["rolling_objective"] = move.net_expected_points if horizon > 1 else None
+            alternatives[name] = row
         except NoLegalPlan:
             alternatives[name] = {"status": "infeasible"}
-            continue
-        xi = move.weekly_lineups[0]
-        captain, vice = select_captains(xi, rolling, snapshot)
-        bench = sorted(dict(move.state.purchase_prices).keys() - set(xi),
-                       key=lambda p: (points[p] is None, -(points[p] or 0), p))
-        gross = sum(points[p] for p in xi) + points[captain]
-        alternatives[name] = dict(status="feasible", incoming=[{"id": p, "cost": market[p].price_tenths} for p in move.incoming],
-                                  outgoing=[{"id": p, "sale": sale_price(paid[p], market[p].price_tenths)} for p in move.outgoing],
-                                  bank_tenths=move.state.bank_tenths, next_free_transfers=move.state.free_transfers,
-                                  xi=xi, formation=dict(Counter(market[p].position for p in xi)), bench=bench,
-                                  captain=captain, vice=vice, chip="hold", expected_gross=gross,
-                                  expected_net=gross-move.hit_points, hits=move.hit_points,
-                                  rolling_objective=move.net_expected_points if horizon > 1 else None)
     feasible = [name for name, row in alternatives.items() if row["status"] == "feasible"]
     if not feasible:
         raise ValueError("No legal squad recommendation with the supplied state and official coverage")
@@ -144,18 +177,32 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False)
                                       for w, c in inventory.played) < a.count
                               and not (a.chip == Chip.FREE_HIT and
                                        violates_free_hit_gap(rules.chips, inventory, snapshot.week))})
+    chip_scenarios = {}
+    if compare_chips and available_chips and alternatives["immediate_free"]["status"] == "feasible":
+        for option in chip_options(rolling, state, inventory, rules.chips, snapshot.week, 1,
+                                   free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost,
+                                   free_only=True):
+            if option.chip is not None:
+                row = describe(option.transfer, option.chip, option.carried)
+                row["net_delta_vs_free_no_chip"] = row["expected_net"] - alternatives["immediate_free"]["expected_net"]
+                chip_scenarios[option.chip.value] = row
     finalized = [e["id"] for e in bootstrap["events"] if e["id"] < snapshot.week and e["finished"] and e["data_checked"]]
     pending = [e["id"] for e in bootstrap["events"] if e.get("is_current") and e["id"] < snapshot.week and e["id"] not in finalized]
     return dict(week=snapshot.week, deadline=snapshot.deadline.isoformat(), champion="Recent Five", model_version="recent-five/operations-v1",
                 latest_checked_week=max(finalized, default=None), provisional_weeks=pending,
                 freshness={key: evidence.available_at.isoformat() for key, (_, evidence) in captures.items()},
-                club_games=club_games, blanks=sorted(set(r["id"] for r in bootstrap["teams"]) - counts.keys()),
+                club_games=club_games, horizon_gameweeks=days,
+                clubs_with_shorter_horizon=sorted(club for club in {p.club for p in snapshot.players}
+                                                 if elapsed[club] < club_games),
+                blanks=sorted(set(r["id"] for r in bootstrap["teams"]) - counts.keys()),
                 doubles={club: n for club,n in counts.items() if n > 1},
                 rules_source=rules.source, recorded_played_chips=inventory.played, eligible_chips=available_chips,
                 forecast_method="trailing completed fixture average for double Gameweek" if double else "Recent Five Gameweeks",
                 player_forecasts=[{"id": p, "points": score, **availability[p]} for p, score in points.items()],
-                alternatives=alternatives, recommendation=recommended,
-                limitations=["Chips held in all alternatives", "Rolling scenarios hold the post-transfer squad and cap each club at three or five matches",
+                alternatives=alternatives, recommendation=recommended, chip_scenarios=chip_scenarios,
+                rolling_type="sequential free-only" if rolling_sequence else "fixed post-transfer squad",
+                limitations=["Chips held in recommendations. Separate chip comparisons omit future opportunity cost",
+                             "Rolling uses current prices and eligibility and caps each club at three or five matches",
                              "Checked trailing minutes and starts are descriptive. Predictive event models are unavailable", "Advanced manager, injury and tactical effects not modeled",
                              "Gross adds the captain forecast. Autosubs and vice fallback are excluded"])
 
@@ -171,7 +218,7 @@ def render(report):
              f'XI {row["xi"]} | formation {row["formation"]} | bench {row["bench"]}',
              f'Captain {row["captain"]} | vice {row["vice"]} | chips held',
              f'Expected gross {row["expected_gross"]:.2f} | net {row["expected_net"]:.2f} ({row["hits"]} hit points)',
-             f'Rolling comparison over {report["club_games"]} club matches at fixed squad and prices',
+             f'Rolling comparison over {report["club_games"]} club matches | {report["rolling_type"]}',
              "Alternative expected net: " + ", ".join(f'{name} {alt["expected_net"]:.2f}'
                 for name, alt in report["alternatives"].items() if alt["status"] == "feasible")]
     people = {p["id"]: p for p in report["player_forecasts"]}
@@ -182,6 +229,8 @@ def render(report):
             notes += f' | {info["news"]}'
         display = info["name"] or player
         lines.append(f'{display} ({player}) | projected {info["points"]}{notes}')
+    for chip, scenario in report["chip_scenarios"].items():
+        lines.append(f'{chip} immediate net {scenario["expected_net"]:.2f} | future opportunity cost unknown')
     return "\n".join(lines + report["limitations"])
 
 
@@ -193,6 +242,8 @@ def main():
     parser.add_argument("--sha256")
     parser.add_argument("--club-games", type=int, choices=(3, 5), default=5)
     parser.add_argument("--allow-hit", action="store_true")
+    parser.add_argument("--compare-chips", action="store_true")
+    parser.add_argument("--rolling-sequence", action="store_true")
     parser.add_argument("--format", choices=("json", "text"), default="text")
     parser.add_argument("--prior-archives", type=Path)
     parser.add_argument("--settlements", type=Path)
@@ -201,7 +252,8 @@ def main():
         parser.error("Live settlement requires both prior archive and separate output directories")
     snapshot, captured = inputs(opts.archive, opts.sha256)
     result = advise(snapshot, captured, read(opts.squad), read(opts.rules),
-                    club_games=opts.club_games, allow_hit=opts.allow_hit)
+                    club_games=opts.club_games, allow_hit=opts.allow_hit,
+                    compare_chips=opts.compare_chips, rolling_sequence=opts.rolling_sequence)
     result["mode"] = "historical input demonstration" if opts.archive else "private on-demand advice"
     if opts.prior_archives:
         repository = Path(__file__).resolve().parents[1]

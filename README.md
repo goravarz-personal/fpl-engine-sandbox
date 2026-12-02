@@ -1,5 +1,7 @@
 # FPL Selection Engine
 
+For private next-Gameweek advice with the stable champion, use the [on-demand command](ops/ON_DEMAND.md). The [master charter](CHARTER.md) defines the development and promotion criteria.
+
 ## Development
 
 Use the Python version in `.python-version`.

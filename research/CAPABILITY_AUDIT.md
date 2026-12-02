@@ -27,3 +27,16 @@ or production ready.
 
 The archive source and timing limitations are in [the source audit](sources/README.md).
 Independent gates and comparative results are in [the validation report](VALIDATION_REPORT.md).
+
+### Master charter operational checkpoint
+
+The on-demand Recent Five entry point is software tested on a
+675-player archived source and has completed a read-only public
+refresh with the hypothetical example. Recommendation scenarios,
+budget and current chip eligibility are available. Optional
+free-only rolling state and immediate chip comparisons are
+implemented and software exercised. These additions carry no new
+historical outcome or independent prospective performance evidence.
+Starts and minutes are descriptive, and advanced predictive
+intelligence remains outside the operational champion. Practical
+input, limitations and exact reproduction are in ops/ON_DEMAND.md.
