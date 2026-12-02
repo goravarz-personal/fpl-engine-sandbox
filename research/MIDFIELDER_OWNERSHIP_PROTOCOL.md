@@ -58,3 +58,18 @@ replacement and captain contributions, starter absences, net
 distribution, closing bank and the number of affordable legal
 one-transfer upgrades at the same archived prices. The latter is a
 static flexibility proxy. No thresholds will be tuned against results.
+
+## Verified-price sensitivity for 2023/24 GW29–30
+
+The original grid remains unchanged. In a separate, exploratory
+scenario, use the latest retrieved digest-bound official bootstrap
+before each deadline for the registered player pool, club, role and
+price. A player still needs prior completed-match feature coverage.
+Retain the finalized FPL schedules and outcome proxy as explicitly
+retrospective inputs. Fixture revisions remain unverified at the
+planning origin. Use £100m, one initial free transfer, the projected
+Recent Five opening squad, free-only limits and no chips for both
+policies. End the run after GW30 or on the first common support stop.
+Do not replace unknown outcomes or prices. This scope tests whether
+captured prices can resolve the previous-round candidate loss.
+Treat outcomes as observed sensitivity, with no model changes.
