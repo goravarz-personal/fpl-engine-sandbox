@@ -1694,3 +1694,14 @@ outputs shared the input and opening-state digests, paid zero hits
 and selected no chips. The extracted forecasts visibly differ as
 expected from the feature path. This did not register or capture
 any prospective trial.
+
+## Sandbox acceptance staged
+
+From 8371fc5, prepared the sandbox merge at 4db4986 and retained
+inactive workflow and capture copies in this repository. Verified
+the new evidence default-branch rules and the named sandbox
+environment without accessing secrets. Sandbox push returned HTTP
+403 and the Codex installation omits the repository. Exact staged
+revision, hosted preflight steps and the current no-run status are
+recorded in ops/HOSTED_ACCEPTANCE_REPORT.md. No owner settings,
+evidence ref, production scheduling, locked trial or forecast changed.
