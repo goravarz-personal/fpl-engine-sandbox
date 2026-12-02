@@ -1319,3 +1319,12 @@ and receipt availability at earlier origins is unverified. Manager,
 verified substitution/rotation effects and cross-competition congestion
 remain dependent on eligible sources or future origins. Reproduction
 commands and evidence are in research/STARTING_MINUTES.md.
+
+Archive follow-up after d0305a3 separated changed connectivity from
+content coverage. Software Heritage origin visits now return 404.
+Common Crawl's index list returned 200 but both target queries timed
+out. Wayback CDX returned 503 and archive.org's alternate availability
+endpoint still returned CONNECT 403. No historical origin was admitted.
+The updated audit limits proposed allowlist changes to still-blocked
+relevant hosts. Retry release evidence only when the service responds,
+or use independently dated exact publisher releases.

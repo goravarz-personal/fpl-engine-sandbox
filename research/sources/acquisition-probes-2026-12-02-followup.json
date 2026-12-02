@@ -1,0 +1,110 @@
+[
+  {
+    "name": "statsbomb-pl-managers",
+    "url": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/2/27.json",
+    "checked_at": "2026-12-02T05:05:32.075288+00:00",
+    "http": 200,
+    "final_url": "https://raw.githubusercontent.com/statsbomb/open-data/master/data/matches/2/27.json",
+    "bytes": 698179,
+    "sha256": "e07d6d360b30e0cd17f9aeea0db1502d2a5666d298f1b44b83a2d2f21ba3d21b",
+    "coverage": {
+      "matches": 380,
+      "both_manager_lists": 380
+    }
+  },
+  {
+    "name": "vaastav-historical-players",
+    "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2024-25/players_raw.csv",
+    "checked_at": "2026-12-02T05:05:32.076078+00:00",
+    "http": 200,
+    "final_url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/2024-25/players_raw.csv",
+    "bytes": 342122,
+    "sha256": "75686051b265cbe7755ac71213ecaad21b26ee1cc46a8bafbba19c39ce894b05"
+  },
+  {
+    "name": "pl-manager-index",
+    "url": "https://www.premierleague.com/en/managers",
+    "checked_at": "2026-12-02T05:05:32.076830+00:00",
+    "http": 200,
+    "final_url": "https://www.premierleague.com/en/managers",
+    "bytes": 86629,
+    "sha256": "a0248e4a8eb4722b4ae124054c315f9eee5ef83c49e90a2ed590b5bd33b01467"
+  },
+  {
+    "name": "fifa-international-calendar",
+    "url": "https://inside.fifa.com/international-match-calendars",
+    "checked_at": "2026-12-02T05:05:32.077445+00:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "name": "open-meteo-historical-forecast",
+    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-0.1&start_date=2025-08-15&end_date=2025-08-15&hourly=temperature_2m",
+    "checked_at": "2026-12-02T05:05:32.077855+00:00",
+    "http": 200,
+    "final_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-0.1&start_date=2025-08-15&end_date=2025-08-15&hourly=temperature_2m",
+    "bytes": 846,
+    "sha256": "f2ac13cf9800d0ed1343bcacdb68e401cf2da66bed8468e992b74f8e8513ef72"
+  },
+  {
+    "name": "football-data-service",
+    "url": "https://api.football-data.org/v4/competitions/PL/matches?season=2025",
+    "checked_at": "2026-12-02T05:05:32.078996+00:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "name": "wikidata-venue-search",
+    "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Emirates%20Stadium&language=en&format=json",
+    "checked_at": "2026-12-02T05:05:32.082387+00:00",
+    "http": 200,
+    "final_url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Emirates%20Stadium&language=en&format=json",
+    "bytes": 1357,
+    "sha256": "df77be5bd2f9f28b5ca6d13f5aae708b96d0cd599e5a54813a087b7f4591110e"
+  },
+  {
+    "name": "github-catalogue",
+    "url": "https://github.com/oladeeayo/pl-catalogue",
+    "checked_at": "2026-12-02T05:05:32.086679+00:00",
+    "http": 200,
+    "final_url": "https://github.com/oladeeayo/pl-catalogue",
+    "bytes": 277879,
+    "sha256": "fde549e9e9254e9d5d91eb6c2bfb1c1fe1080465a1048937535d8f61acac9fb7"
+  },
+  {
+    "name": "software-heritage-catalogue-visits",
+    "url": "https://archive.softwareheritage.org/api/1/origin/https://github.com/oladeeayo/pl-catalogue/visits/",
+    "checked_at": "2026-12-02T05:05:32.090830+00:00",
+    "http": 404,
+    "final_url": "https://archive.softwareheritage.org/api/1/origin/https://github.com/oladeeayo/pl-catalogue/visits/"
+  },
+  {
+    "name": "common-crawl-catalogue",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=github.com%2Foladeeayo%2Fpl-catalogue&matchType=prefix&output=json",
+    "checked_at": "2026-12-02T05:05:32.103646+00:00",
+    "error": "The read operation timed out"
+  },
+  {
+    "name": "common-crawl-bootstrap",
+    "url": "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=fantasy.premierleague.com%2Fapi%2Fbootstrap-static%2F&output=json",
+    "checked_at": "2026-12-02T05:05:32.117134+00:00",
+    "error": "The read operation timed out"
+  },
+  {
+    "name": "internet-archive-cdx",
+    "url": "https://web.archive.org/cdx/search/cdx?url=fantasy.premierleague.com/api/bootstrap-static/&output=json&limit=5",
+    "checked_at": "2026-12-02T05:05:32.251687+00:00",
+    "http": 503,
+    "final_url": "https://web.archive.org/cdx/search/cdx?url=fantasy.premierleague.com/api/bootstrap-static/&output=json&limit=5"
+  },
+  {
+    "name": "internet-archive-availability",
+    "url": "https://archive.org/wayback/available?url=fantasy.premierleague.com%2Fapi%2Fbootstrap-static%2F&timestamp=20261124",
+    "checked_at": "2026-12-02T05:05:32.289623+00:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  },
+  {
+    "name": "weather-prior-runs",
+    "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=51.555&longitude=-0.1083&hourly=temperature_2m_previous_day1",
+    "checked_at": "2026-12-02T05:05:32.294025+00:00",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+  }
+]

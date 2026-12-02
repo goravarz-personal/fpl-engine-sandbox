@@ -15,6 +15,12 @@ SOURCES = (
     ("football-data-service", "https://api.football-data.org/v4/competitions/PL/matches?season=2025"),
     ("wikidata-venue-search", "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Emirates%20Stadium&language=en&format=json"),
     ("github-catalogue", "https://github.com/oladeeayo/pl-catalogue"),
+    ("software-heritage-catalogue-visits", "https://archive.softwareheritage.org/api/1/origin/https://github.com/oladeeayo/pl-catalogue/visits/"),
+    ("common-crawl-catalogue", "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=github.com%2Foladeeayo%2Fpl-catalogue&matchType=prefix&output=json"),
+    ("common-crawl-bootstrap", "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=fantasy.premierleague.com%2Fapi%2Fbootstrap-static%2F&output=json"),
+    ("internet-archive-cdx", "https://web.archive.org/cdx/search/cdx?url=fantasy.premierleague.com/api/bootstrap-static/&output=json&limit=5"),
+    ("internet-archive-availability", "https://archive.org/wayback/available?url=fantasy.premierleague.com%2Fapi%2Fbootstrap-static%2F&timestamp=20261124"),
+    ("weather-prior-runs", "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=51.555&longitude=-0.1083&hourly=temperature_2m_previous_day1"),
 )
 
 
@@ -28,6 +34,13 @@ def probe(record):
             result.update(http=response.status, final_url=response.geturl())
             if len(raw) <= 5_000_000:
                 result.update(bytes=len(raw), sha256=sha256(raw).hexdigest())
+            if name == "internet-archive-availability":
+                result["closest"] = json.loads(raw).get("archived_snapshots", {}).get("closest")
+            if name.startswith("common-crawl-"):
+                records = [json.loads(line) for line in raw.splitlines() if line.strip()]
+                result["index_matches"] = len(records)
+                result["sample"] = [{key: row.get(key) for key in ("url", "timestamp", "status", "digest")}
+                                    for row in records[:3]]
             if name == "statsbomb-pl-managers":
                 matches = json.loads(raw)
                 result["coverage"] = {"matches": len(matches), "both_manager_lists": sum(
