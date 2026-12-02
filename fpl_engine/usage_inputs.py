@@ -7,6 +7,7 @@ import json
 from fpl_engine.event_training import fixture_event_values
 from fpl_engine.forecast import before_deadline
 from fpl_engine.input_archive import read_input_archive
+from fpl_engine.official import API
 
 
 @dataclass(frozen=True)
@@ -27,7 +28,10 @@ def official_usage_labels(path, digest):
 
 
 def usage_labels(snapshot, captures):
-    bootstrap = json.loads(captures["raw_bootstrap"][0])
+    bootstrap_blob, origin = captures["raw_bootstrap"]
+    if origin.source != API + "bootstrap-static/" or not before_deadline(origin.available_at, snapshot.deadline):
+        raise ValueError("Usage history requires the official predeadline bootstrap")
+    bootstrap = json.loads(bootstrap_blob)
     events = {row["id"]: row for row in bootstrap["events"]}
     fixtures = {match.fixture_id: match for match in snapshot.fixtures}
     current = {player.player_id: player.club for player in snapshot.players}
@@ -38,7 +42,8 @@ def usage_labels(snapshot, captures):
             continue
         week = int(name.removeprefix("raw_event_"))
         event = events[week]
-        if (week >= snapshot.week or not event["finished"] or not event["data_checked"]
+        if (receipt.source != API + f"event/{week}/live/"
+                or week >= snapshot.week or not event["finished"] or not event["data_checked"]
                 or not before_deadline(receipt.available_at, snapshot.deadline)):
             raise ValueError("Usage history must be checked and available at the archived deadline")
         for row in json.loads(body)["elements"]:

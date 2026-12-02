@@ -1687,3 +1687,10 @@ unidentified sources, early or late publication, coverage, links
 and tampering. Real registration and trusted, sufficient input
 coverage remain pending the reserved trial sequence and owner
 approval. Distinct archived rules probes returned HTTP 503.
+
+The usage pair additionally passed a complete offline freeze rehearsal
+in temporary storage from the digest-pinned GW14 receipts. Both
+outputs shared the input and opening-state digests, paid zero hits
+and selected no chips. The extracted forecasts visibly differ as
+expected from the feature path. This did not register or capture
+any prospective trial.
