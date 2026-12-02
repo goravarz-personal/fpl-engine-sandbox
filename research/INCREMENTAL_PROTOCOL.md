@@ -23,3 +23,19 @@ venue, shrunk by ten fixtures, minimum five. Clamp the ratio to
 
 Report immediate MAE/RMSE, 7+ point hits among the top 25, captain
 points and common net decision totals. No model promotion or tuning.
+
+## Continuous ownership extension
+
+Before executing the ownership extension, fix the original GW13–17
+origins and the three previously frozen retrospective formulas.
+Draft one common £100m squad from Recent Five at GW13. Each policy
+carries its own squad and bank. Use the 2023/24 two-free-transfer cap,
+allow at most one paid transfer per round, charge four points per
+hit, and use identical captaincy, bench and autosub settlement.
+All policies hold chips, so this comparison measures no chip
+opportunity value. Keep calendar and label proxies unchanged. At
+the first missing selected outcome or unsupported carried player,
+stop the common run instead of resetting, imputing or skipping a
+week. Record blank and double team counts according to the final
+calendar. This experiment changes continuity and transfer policy,
+not forecast coefficients, and tests no promotion hypothesis.
