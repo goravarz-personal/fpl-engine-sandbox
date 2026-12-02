@@ -1551,3 +1551,16 @@ official lineup receipts for the remaining coverage through GW18.
 The recovered bench/captain sample also shows that reversing the
 original midfielder bench costs three points, and all captain pairs
 remain unchanged. Full suite passed 144 tests and 13 subtests.
+
+## Hosted CI recovery
+
+For 9ec21ae, Actions runs 46881625156 and 46881634218 failed in
+`python -m unittest discover -s tests -v`. Both model jobs passed.
+The raw log download redirected to
+`results-receiver.actions.githubusercontent.com` and the proxy declined
+it. GitHub job metadata and check annotations confirmed the failing
+step. The exact CI command reproduced two `No module named 'pytest'`
+imports locally. The runner also skipped two module-level bench tests.
+Converted all three modules to unittest without removing assertions.
+The exact discovery command passed all 144 tests. The migration ZIP,
+inventory, and deadline audit checks also matched and pip check passed.
