@@ -10,8 +10,7 @@ from research.tools.continuous_ownership import load_calendar, retained_candidat
 from research.tools.incremental_decisions import historical
 
 
-def run(csv, evidence_path, fixtures, teams):
-    evidence = json.loads(evidence_path.read_bytes())
+def valued_decisions(csv, evidence, fixtures, teams):
     if sha256(csv.read_bytes()).hexdigest() != evidence["sha256"] or [
         sha256(file.read_bytes()).hexdigest() for file in (fixtures, teams)
     ] != evidence["calendar_sha256"]:
@@ -37,7 +36,11 @@ def run(csv, evidence_path, fixtures, teams):
             for policy, decision in item["decision"].items()
         }})
     return {"classification": "Archive price scenario, currency in tenths of a million pounds",
-            "initial_total": 1000, "weeks": result}
+            "initial_total": evidence.get("ownership_options", {}).get("budget", 1000), "weeks": result}
+
+
+def run(csv, evidence_path, fixtures, teams):
+    return valued_decisions(csv, json.loads(evidence_path.read_bytes()), fixtures, teams)
 
 
 if __name__ == "__main__":

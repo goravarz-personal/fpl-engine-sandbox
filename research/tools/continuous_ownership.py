@@ -12,21 +12,27 @@ from fpl_engine.additional_seasons import SOURCE_COMMIT, archive_rows
 from fpl_engine.calendar_semantics import complete_final_calendar
 from fpl_engine.forecast import Forecast, Player
 from fpl_engine.scoring import Outcome, settle
-from fpl_engine.transfers import NoLegalPlan, draft_squad, optimize
+from fpl_engine.transfers import NoLegalPlan, SquadState, draft_squad, optimize
 from research.tools.incremental_decisions import InsufficientUsageLabels, evaluate
 
 
 class Ownership:
-    def __init__(self, free_cap=2, calendar=None):
+    def __init__(self, free_cap=2, calendar=None, *, budget=1000, opening_free=1,
+                 opening_policy="projected", paid_allowance=1, requested_policies=None):
         self.free_cap = free_cap
         self.calendar = calendar
+        self.budget = budget
+        self.opening_free = opening_free
+        self.opening_policy = opening_policy
+        self.paid_allowance = paid_allowance
+        self.requested_policies = requested_policies or ("recent_five", "usage_blend", "midfield_opponent")
         self.acquired = {}
         self.states = {}
         self.initial = None
         self.week = None
 
     def __call__(self, contenders, actual, policies):
-        policies = {key: value for key, value in policies.items() if key != "recent_points"}
+        policies = {key: value for key, value in policies.items() if key in self.requested_policies}
         structural_blanks = set()
         if self.calendar is not None:
             week = self.week
@@ -43,7 +49,8 @@ class Ownership:
             return tuple(Forecast(player, (points[player.player_id],)) for player in players)
 
         if self.initial is None:
-            self.initial = draft_squad(forecasts(policies["recent_five"]), 1000)
+            draft = draft_squad(forecasts(policies["recent_five"]), self.budget, policy=self.opening_policy)
+            self.initial = SquadState(draft.purchase_prices, draft.bank_tenths, self.opening_free)
             self.states = dict.fromkeys(policies, self.initial)
             self.acquired = {name: {} for name in policies}
         candidate_states, reports, failures, acquisitions = {}, {}, {}, {}
@@ -55,7 +62,7 @@ class Ownership:
                 continue
             try:
                 choice = optimize(forecasts(points), state, 1, free_transfer_cap=self.free_cap, hit_cost=4,
-                                  max_transfers=state.free_transfers + 1)
+                                  max_transfers=state.free_transfers + self.paid_allowance)
             except NoLegalPlan:
                 failures[name] = {"reason": "no_legal_plan"}
                 continue
@@ -116,14 +123,15 @@ def retained_candidates(previous, history, week, calendar):
     return pd.concat([previous, retained], ignore_index=True)
 
 
-def run(path, *, first=13, last=17, free_cap=2, calendar_files=None, stale_price=False):
+def run(path, *, first=13, last=17, free_cap=2, calendar_files=None, stale_price=False,
+        ownership_options=None):
     raw = pd.read_csv(path)
     raw = raw[raw.position.isin(("GK", "DEF", "MID", "FWD"))]
     participants = set(raw.team)
     calendar = load_calendar(*calendar_files) if calendar_files else None
     if stale_price and calendar is None:
         raise ValueError("Stale-price carry requires a verified final calendar")
-    manager = Ownership(free_cap, calendar)
+    manager = Ownership(free_cap, calendar, **(ownership_options or {}))
     result = []
     with threadpool_limits(limits=1):
         rows = archive_rows(path)
@@ -157,6 +165,7 @@ def run(path, *, first=13, last=17, free_cap=2, calendar_files=None, stale_price
             "calendar_sha256": [sha256(file.read_bytes()).hexdigest() for file in calendar_files] if calendar_files else [],
             "initial": {"squad": manager.initial.purchase_prices, "bank": manager.initial.bank_tenths,
                         "free_transfers": manager.initial.free_transfers} if manager.initial is not None else None,
+            **({"ownership_options": ownership_options} if ownership_options else {}),
             "stale_price_after_blank": stale_price, "settled_rounds": len(settled), "weeks": result, "net": {name: sum(week[name]["net"] for week in settled)
                                      for name in manager.states}}
 

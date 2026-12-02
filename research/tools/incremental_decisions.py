@@ -27,9 +27,11 @@ def midfielder_ratios(past):
         .85, 1.15).where(groups["size"] >= 5, 1)
 
 
-def evaluate(summary, raw, week, *, decision_rule=decisions, candidate_rule=None):
+def evaluate(summary, raw, week, *, decision_rule=decisions, candidate_rule=None, prediction_origin=None):
     actual = summary[summary.week == week].set_index("id")
     earlier = historical(summary, actual.iloc[0])
+    if prediction_origin is not None:
+        earlier = earlier[earlier.label_proxy < prediction_origin]
     candidates = earlier[earlier.week == week - 1]
     if candidate_rule is not None:
         candidates = candidate_rule(candidates, earlier, week)

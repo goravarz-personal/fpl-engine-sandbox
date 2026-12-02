@@ -1,0 +1,1580 @@
+[
+  {
+    "ownership_options": {
+      "budget": 950,
+      "opening_free": 1,
+      "opening_policy": "projected",
+      "paid_allowance": 0,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 2,
+        "bank": 135,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 163
+      },
+      "midfield_opponent": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 135,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 214
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 950,
+      "opening_free": 1,
+      "opening_policy": "projected",
+      "paid_allowance": 1,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 2,
+        "bank": 135,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 163
+      },
+      "midfield_opponent": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 186,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 163
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 950,
+      "opening_free": 1,
+      "opening_policy": "budget_hold",
+      "paid_allowance": 0,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 5,
+        "gross": 5,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 300,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 155
+      },
+      "midfield_opponent": {
+        "net": 5,
+        "gross": 5,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 300,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 155
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 950,
+      "opening_free": 1,
+      "opening_policy": "budget_hold",
+      "paid_allowance": 1,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 3,
+        "gross": 7,
+        "hits": 4,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 290,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 155
+      },
+      "midfield_opponent": {
+        "net": 3,
+        "gross": 7,
+        "hits": 4,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 290,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 155
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 950,
+      "opening_free": 2,
+      "opening_policy": "projected",
+      "paid_allowance": 0,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": -1,
+    "policies": {
+      "recent_five": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 2,
+        "bank": 135,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 163
+      },
+      "midfield_opponent": {
+        "net": 27,
+        "gross": 27,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 218,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 163
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 950,
+      "opening_free": 2,
+      "opening_policy": "projected",
+      "paid_allowance": 1,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": -1,
+    "policies": {
+      "recent_five": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 2,
+        "bank": 135,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 163
+      },
+      "midfield_opponent": {
+        "net": 27,
+        "gross": 27,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 218,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 163
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 950,
+      "opening_free": 2,
+      "opening_policy": "budget_hold",
+      "paid_allowance": 0,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 7,
+        "gross": 7,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 290,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 155
+      },
+      "midfield_opponent": {
+        "net": 7,
+        "gross": 7,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 290,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 155
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 950,
+      "opening_free": 2,
+      "opening_policy": "budget_hold",
+      "paid_allowance": 1,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 1,
+    "policies": {
+      "recent_five": {
+        "net": 4,
+        "gross": 8,
+        "hits": 4,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 275,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 155
+      },
+      "midfield_opponent": {
+        "net": 5,
+        "gross": 9,
+        "hits": 4,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 282,
+        "market_with_bank": 950,
+        "liquidation_with_bank": 950,
+        "bench_price": 155
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 1000,
+      "opening_free": 1,
+      "opening_policy": "projected",
+      "paid_allowance": 0,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 2,
+        "bank": 185,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 163
+      },
+      "midfield_opponent": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 185,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 214
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 1000,
+      "opening_free": 1,
+      "opening_policy": "projected",
+      "paid_allowance": 1,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 2,
+        "bank": 185,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 163
+      },
+      "midfield_opponent": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 236,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 163
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 1000,
+      "opening_free": 1,
+      "opening_policy": "budget_hold",
+      "paid_allowance": 0,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 5,
+        "gross": 5,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 350,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 155
+      },
+      "midfield_opponent": {
+        "net": 5,
+        "gross": 5,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 350,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 155
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 1000,
+      "opening_free": 1,
+      "opening_policy": "budget_hold",
+      "paid_allowance": 1,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 3,
+        "gross": 7,
+        "hits": 4,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 340,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 155
+      },
+      "midfield_opponent": {
+        "net": 3,
+        "gross": 7,
+        "hits": 4,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 340,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 155
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 1000,
+      "opening_free": 2,
+      "opening_policy": "projected",
+      "paid_allowance": 0,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": -1,
+    "policies": {
+      "recent_five": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 2,
+        "bank": 185,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 163
+      },
+      "midfield_opponent": {
+        "net": 27,
+        "gross": 27,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 268,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 163
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 1000,
+      "opening_free": 2,
+      "opening_policy": "projected",
+      "paid_allowance": 1,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              400
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": -1,
+    "policies": {
+      "recent_five": {
+        "net": 28,
+        "gross": 28,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 2,
+        "bank": 185,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 163
+      },
+      "midfield_opponent": {
+        "net": 27,
+        "gross": 27,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 268,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 163
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 1000,
+      "opening_free": 2,
+      "opening_policy": "budget_hold",
+      "paid_allowance": 0,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              186,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 0,
+    "policies": {
+      "recent_five": {
+        "net": 7,
+        "gross": 7,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 340,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 155
+      },
+      "midfield_opponent": {
+        "net": 7,
+        "gross": 7,
+        "hits": 0,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 340,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 155
+      }
+    }
+  },
+  {
+    "ownership_options": {
+      "budget": 1000,
+      "opening_free": 2,
+      "opening_policy": "budget_hold",
+      "paid_allowance": 1,
+      "requested_policies": [
+        "recent_five",
+        "midfield_opponent"
+      ]
+    },
+    "settled_rounds": 1,
+    "stop": {
+      "week": 30,
+      "covered": 344,
+      "metrics": {
+        "recent_five": {
+          "mae": 0.9290697674418605,
+          "rmse": 2.0357273998528456,
+          "mean_error": -0.06511627906976745,
+          "high_return_top_25": 5
+        },
+        "usage_blend": {
+          "mae": 0.9228135019666208,
+          "rmse": 2.0140979481042516,
+          "mean_error": -0.06484342952058814,
+          "high_return_top_25": 5
+        },
+        "midfield_opponent": {
+          "mae": 0.9404048360615106,
+          "rmse": 2.054106462748928,
+          "mean_error": -0.05251196051946039,
+          "high_return_top_25": 5
+        }
+      },
+      "decision": {
+        "status": "common_stop",
+        "failures": {
+          "recent_five": {
+            "missing_owned": [
+              2,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          },
+          "midfield_opponent": {
+            "missing_owned": [
+              2,
+              196,
+              361,
+              366,
+              394,
+              403,
+              473
+            ]
+          }
+        }
+      },
+      "calendar": {
+        "double_clubs": [],
+        "clubs_without_retained_match_rows": [],
+        "confirmed_blank_clubs": [],
+        "confirmed_double_clubs": []
+      }
+    },
+    "midfielder_minus_recent_five": 1,
+    "policies": {
+      "recent_five": {
+        "net": 4,
+        "gross": 8,
+        "hits": 4,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 325,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 155
+      },
+      "midfield_opponent": {
+        "net": 5,
+        "gross": 9,
+        "hits": 4,
+        "captain_extras": 2,
+        "autosub_points": 0,
+        "retained_acquisition_points": 0,
+        "vice_fallbacks": 0,
+        "bench_changes": [],
+        "free_transfers": 1,
+        "bank": 332,
+        "market_with_bank": 1000,
+        "liquidation_with_bank": 1000,
+        "bench_price": 155
+      }
+    }
+  }
+]

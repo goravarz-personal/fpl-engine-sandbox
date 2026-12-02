@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import unittest
 
+from fpl_engine.archived_bootstrap import archived_prices
+
 
 class HistoricalGameweekSevenTests(unittest.TestCase):
     def test_wayback_bytes_match_cdx_and_both_api_events_agree(self):
@@ -24,4 +26,10 @@ class HistoricalGameweekSevenTests(unittest.TestCase):
                 self.assertEqual(events[7]["deadline_time"], "2022-09-10T10:00:00Z")
                 self.assertTrue(events[7]["finished"] and events[7]["data_checked"])
                 self.assertEqual(events[8]["deadline_time"], "2022-09-16T17:30:00Z")
-                self.assertLess(receipt["memento"], events[8]["deadline_time"])
+                captured, deadline, prices = archived_prices(raw, receipt, cdx, 8)
+                self.assertLess(captured, deadline)
+                self.assertEqual(len(prices), receipt["players"])
+                with self.assertRaisesRegex(ValueError, "next event"):
+                    archived_prices(raw, receipt, cdx, 7)
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    archived_prices(raw + b"changed", receipt, cdx, 8)

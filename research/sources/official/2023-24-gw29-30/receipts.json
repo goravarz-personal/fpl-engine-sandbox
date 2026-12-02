@@ -1,0 +1,32 @@
+[
+  {
+    "memento": "2024-03-15T16:43:18+00:00",
+    "http_response_date": "2026-12-02T14:50:21+00:00",
+    "http": 200,
+    "source_url": "https://web.archive.org/web/20240315164318id_/https://fantasy.premierleague.com/api/bootstrap-static/",
+    "cdx_digest": "LUDQ45JUSJ5W2PCOLWR6TTZ6V3RJ6JDK",
+    "sha256": "0bbd592e9f0c569ef70964c3f83dbb0655f95df8433e98e2699c95938a504a72",
+    "week": 29,
+    "players": 838
+  },
+  {
+    "memento": "2024-03-29T23:53:28+00:00",
+    "http_response_date": "2026-12-02T14:50:29+00:00",
+    "http": 200,
+    "source_url": "https://web.archive.org/web/20240329235328id_/https://fantasy.premierleague.com/api/bootstrap-static/",
+    "cdx_digest": "L3SPQJD4J3KBLDEI2PP6KRZL2Z3P3H6Y",
+    "sha256": "01464bd9705f5ab719cbb925beef7311d0daa8d605fe6c7fb49df3173d2a0d33",
+    "week": 30,
+    "players": 838
+  },
+  {
+    "memento": "2024-03-30T10:03:12+00:00",
+    "http_response_date": "2026-12-02T14:50:07+00:00",
+    "http": 200,
+    "source_url": "https://web.archive.org/web/20240330100312id_/https://fantasy.premierleague.com/api/bootstrap-static/",
+    "cdx_digest": "Q2KV2O5Q7O5QNPWS75XJYEYO2MQ2TS7E",
+    "sha256": "0e37e5b9c560657d5e7daa011f867c6a2b511cc4a107cdd0a51b11d8c740133c",
+    "week": 30,
+    "players": 838
+  }
+]

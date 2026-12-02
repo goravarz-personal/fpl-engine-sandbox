@@ -97,3 +97,10 @@ Recovered and tested archived official GW7 deadline evidence and all
 still gates the continuous replay. A binding synthetic bench-budget
 experiment was completed. The separate midfielder ownership trial has
 predeclared resources and chronology and leaves the frozen trials intact.
+
+The midfielder challenger has a separate prospective protocol and a
+completed preregistered grid. All original grid paths stop at historical
+price coverage after one Gameweek. A separately preregistered two-round
+verified-price sensitivity settles both deadlines. Historical fixture
+availability, a longer supported continuous path, and independent
+prospective outcomes remain open.

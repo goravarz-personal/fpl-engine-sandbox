@@ -1590,3 +1590,25 @@ or a causal congestion effect.
 The exact hosted unittest discovery command passed 146 local tests
 with the deadline evidence and budget regression. The binding budget
 artifact reproduced byte-for-byte on a second execution.
+
+## Midfielder ownership sensitivity and price-admission gate
+
+From 3888e68, the 16-cell 2023/24 grid settled GW29 and stopped on
+retained player prices in GW30 in every cell. The differences were
+10 ties, four −1s and two +1s. Subsequence evidence is unavailable.
+The verified-price sensitivity was separately predeclared at 9d096d0
+and settled both rounds at 82 Recent Five and 91 midfielder opponent,
+including three extra captain points for the challenger and no hits
+or autosub points. These planned squads used verified predeadline
+price snapshots and the finalized FPL fixture grid as an exploratory
+proxy. Fixture availability at the origin is still unverified.
+
+Reproduce with the three research/tools/midfielder_* commands and
+the pinned 2023/24 CSV, fixture and team archives. The summary retains
+per-policy stop, net, gross, transfer costs, captain, vice, autosubs,
+retention, banks and values. The full local suite passed 147 tests.
+Exact next steps are to verify the special GW7 transfer rule and
+recover contemporaneous official fixture evidence; extend verified
+price coverage only under a distinct predeclaration. Independent
+midfielder decision validation needs a future guarded four-origin
+block after the prior locked trials and a frozen trial manifest.

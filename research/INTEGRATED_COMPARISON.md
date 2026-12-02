@@ -210,3 +210,27 @@ far below the ordinary opening budget. This stress test establishes
 a mechanical trade-off, with no general bench spend rule.
 
 [Reproducible results](../experiments/diagnostics/binding-bench-gw14.json)
+
+### New 2023/24 midfielder ownership comparisons
+
+The 16 preregistered GW29–38 sensitivity cells all settled GW29 and
+stopped at GW30 because blank clubs' retained players lacked prior-round
+price rows. The midfielder policy tied in 10 cells, lost a point in
+four and gained a point in two. The wins came from the minimum-cost
+opening sensitivity with two free transfers and permission for a hit.
+The two opening budgets happened to produce identical points per
+otherwise matched cell. These are 16 settings for one realized round,
+so they do not test long ownership or establish statistical confidence.
+
+In the separately preregistered two-round scenario, official archived
+predeadline player prices resolved the GW30 missing-price stop. Both
+policies used the same projected initial squad, £100m opening
+resources, one opening free transfer, free-only planning and no chips.
+Recent Five scored 28 and 54 while the midfielder policy scored 28
+and 63. Captain extras were 5 versus 8 overall, with zero hit and
+autosub points for both. The closing banks were £14.6m and £16.3m
+and both carried one free transfer. Captures supplied verified price
+observations. The feature history and fixture calendar retain
+retrospective assumptions and this remains a two-round sensitivity.
+No promotion is supported. See the ownership grid JSONL, summary and
+verified prices ledgers in `experiments/diagnostics/`.

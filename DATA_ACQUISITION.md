@@ -179,3 +179,14 @@ through GW18. All 3,652 starters joined to unique FPL fixture/player
 identities and positive-minute rows. Current acquisition receipts are
 retained separately. No historical timestamp was inferred.
 [Premier League statement](https://www.premierleague.com/en/news/2788625)
+
+Three March 2024 Wayback FPL bootstrap replays returned HTTP 200 with
+exact original CDX digests and independently timestamped captures
+before GW29 or GW30. The closer March 16 replay returned HTTP 503.
+The retained GW29 observation is 2024-03-15 16:43:18 UTC and the
+chosen GW30 observation is 2024-03-30 10:03:12 UTC. Both expose 838
+registered price observations. The queried official fixtures CDX
+returned no records for this period. The admitted price reader
+checks archive bytes, source URL, original CDX digest, identity,
+next event and deadline. Exact prices at the observed capture time
+do not establish subsequent price availability or fixture revisions.
