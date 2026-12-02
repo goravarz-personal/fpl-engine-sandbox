@@ -1,0 +1,94 @@
+name: Locked GW15 manual capture
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: locked-gw15
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.repository == 'goravarz-personal/fpl-engine-sandbox' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: fpl-evidence-publication
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: goravarz-personal/fpl-engine-evidence
+          ref: main
+          token: ${{ secrets.FPL_EVIDENCE_TOKEN }}
+          path: evidence-ledger
+      - name: Read pinned Python version
+        id: pinned
+        run: |
+          set -euo pipefail
+          python_version="$(git show 661eaa9e5f5a5f412a868a6b78c7b9e3cd553ea7:.python-version)"
+          echo "python-version=$python_version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ steps.pinned.outputs.python-version }}
+      - name: Prepare locked pair
+        id: prepare
+        run: |
+          set -euo pipefail
+          git show 661eaa9:requirements.txt > "$RUNNER_TEMP/gw15-requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/gw15-requirements.txt"
+          result="$(python ops/gw15_manual.py prepare evidence-ledger "$RUNNER_TEMP/gw15-stage")"
+          echo "$result"
+          echo "status=$result" >> "$GITHUB_OUTPUT"
+          if [[ "$result" == ready_to_anchor ]]; then
+            python ops/evidence_packet.py pack "$RUNNER_TEMP/gw15-stage" "$RUNNER_TEMP/evidence-packet.zip"
+          fi
+      - uses: actions/upload-artifact@v4
+        id: provider
+        if: steps.prepare.outputs.status == 'ready_to_anchor'
+        with:
+          name: fpl-public-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence-packet.zip
+          retention-days: 30
+          if-no-files-found: error
+      - name: Verify independent timestamp and retain provider proof
+        id: attest
+        if: steps.prepare.outputs.status == 'ready_to_anchor'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.provider.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
+          gh api --include "$api" > "$RUNNER_TEMP/anchor.http"
+          gh api "$api/zip" > "$RUNNER_TEMP/delivery.zip"
+          python ops/evidence_packet.py attest "$RUNNER_TEMP/evidence-packet.zip" "$RUNNER_TEMP/delivery.zip" "$RUNNER_TEMP/anchor.http" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/gw15-stage"
+          python ops/evidence_packet.py verify-recovery "$RUNNER_TEMP/gw15-stage" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_REPOSITORY_ID"
+      - uses: actions/upload-artifact@v4
+        if: steps.attest.outcome == 'success'
+        with:
+          name: gw15-verified-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gw15-stage/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Append to protected evidence branch
+        if: ${{ !cancelled() && steps.attest.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          git -C evidence-ledger config user.name github-actions
+          git -C evidence-ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git -C evidence-ledger fetch origin main
+            git -C evidence-ledger reset --hard FETCH_HEAD
+            python ops/evidence_packet.py append "$RUNNER_TEMP/gw15-stage" evidence-ledger
+            git -C evidence-ledger add --all
+            if git -C evidence-ledger diff --cached --quiet; then exit 0; fi
+            git -C evidence-ledger diff --cached --quiet --diff-filter=CDMRTUXB
+            git -C evidence-ledger commit -m "Append locked GW15 evidence $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            if git -C evidence-ledger push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1
