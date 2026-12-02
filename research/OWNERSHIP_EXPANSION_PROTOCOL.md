@@ -26,3 +26,12 @@ the first still-unexplained missing owned or realized label.
 Do not use this rule to repair the disputed 2023/24 GW17 archive.
 Record final-calendar doubles separately; no double-specific or
 chip coefficients are fitted.
+
+If the calendar-aware run stops solely because the previous verified
+blank removed a carried player from the immediately prior archive,
+run a separately identified stale-price scenario. Retain the latest
+earlier observed identity, club, role and price only for absent players
+whose last known club had a verified blank in the prior Gameweek.
+Use the same stale-price universe for all policies. This is an explicit
+assumption about the archive, not proof of current eligibility or price.
+Continue to stop on missing labels for a club with a fixture.
