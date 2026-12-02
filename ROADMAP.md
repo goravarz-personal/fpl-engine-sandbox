@@ -56,3 +56,7 @@ Added predeclared incremental usage and midfielder decision results,
 the integrated model comparison and 10 receipt-dated GW14 weather
 inputs. Hosted-versus-persistent deployment is decided for design
 purposes. Activation and independent evaluation remain open.
+
+Hosted publication is staged with exact artifact timestamp binding,
+append-only ref and a read-only acquisition/settlement cycle. Actual
+service acceptance and activation require owner-approved configuration.

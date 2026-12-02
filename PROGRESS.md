@@ -1446,3 +1446,15 @@ allowances, atomic conditional create and separate bucket-lock
 retention. Recorded quota/cost estimates and the exact sandbox
 contract, including both 412 and 409 duplicate responses. No resource
 creation or billing activation.
+
+## Hosted workflow staging and independent anchor
+
+From 26b2e69, staged an inactive hosted cycle and an append-only public
+ledger path. Archived fixture tests exercise exact packet binding,
+deadline timestamp rejection, absent forecast after a missed window,
+immutable reuse and conflict detection. The timestamp contract requires
+authenticated GitHub artifact metadata and a matching outer ZIP digest.
+Hosted acceptance and activation are not authorized or verified.
+Repository and retention steps and minute estimates are documented in
+ops/DEPLOYMENT_DECISION.md. Distinct trial sequencing is recorded in
+research/NEXT_TRIALS.md without changing the locked protocols.

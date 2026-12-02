@@ -1,0 +1,67 @@
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+from hashlib import sha256
+
+from ops.evidence_packet import append, attest, pack
+from ops.hosted_cycle import changes_only, run
+
+
+class HostedCycleTests(unittest.TestCase):
+    def setUp(self):
+        self.original = (Path(__file__).resolve().parents[1]
+                         / "experiments/prospective/2026-27-gw13-matched-prior3")
+
+    def test_archived_publication_timestamp_conflict_and_independent_restore(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            delta, ledger = root / "delta", root / "ledger"
+            trial = delta / "trials/gw13"
+            copytree(self.original, trial)
+            ledger.mkdir()
+            packet, delivery, meta = (root / name for name in
+                                      ("evidence-packet.zip", "delivery.zip", "meta.json"))
+            pack(delta, packet)
+            with ZipFile(delivery, "x") as archive:
+                archive.write(packet, packet.name)
+            frozen = json.loads((trial / "recommendation.json").read_bytes())
+            data = {"id": 5, "name": "fpl-public-evidence-7-1",
+                    "workflow_run": {"id": 7, "repository_id": 8},
+                    "digest": "sha256:" + sha256(delivery.read_bytes()).hexdigest(),
+                    "created_at": frozen["deadline"]}
+            meta.write_text(json.dumps(data))
+            args = (packet, delivery, meta, "7", "8", "1", delta)
+            with self.assertRaisesRegex(ValueError, "outside"):
+                attest(*args)
+            data["created_at"] = "2026-12-01T16:00:00+00:00"
+            meta.write_text(json.dumps(data))
+            attest(*args)
+            append(delta, ledger)
+            append(delta, ledger)
+            self.assertEqual((ledger / "trials/gw13/recommendation.json").read_bytes(),
+                             (self.original / "recommendation.json").read_bytes())
+            self.assertEqual((ledger / "attestations/7-1-delivery.zip").read_bytes(), delivery.read_bytes())
+            (trial / "recommendation.json").write_bytes(b"conflict")
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                append(delta, ledger)
+
+    def test_pending_and_missed_window_do_not_create_forecast_or_block_settlement(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger, staging, delta = (root / name for name in ("ledger", "staging", "delta"))
+            ledger.mkdir()
+            with patch("ops.hosted_cycle.capture_next_inputs", return_value={"status": "outside_window"}), \
+                 patch("ops.hosted_cycle.settle_archives", return_value={"archives": {}, "errors": 0}) as settle, \
+                 patch("ops.hosted_cycle.datetime") as clock, patch("ops.hosted_cycle.guarded_plan") as plan:
+                clock.now.return_value = datetime(2026, 12, 13, tzinfo=timezone.utc)
+                result = run(ledger, staging, trial="gw15")
+                self.assertIn({"trial": "gw15", "status": "missed_window"}, result["capture_and_plan"])
+                self.assertEqual(settle.call_count, 2)
+                plan.assert_not_called()
+            changes_only(staging, ledger, delta)
+            self.assertEqual(list(delta.iterdir()), [])

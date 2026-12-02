@@ -122,3 +122,59 @@ Documentation source hashes from the read-only probe:
 - R2 S3 behavior, b9895436f96f7e6236cc6a761be118688f2e45263789ca2d7c67c597396eaa51. [Source](https://raw.githubusercontent.com/cloudflare/cloudflare-docs/production/src/content/docs/r2/api/s3/api.mdx)
 - R2 bucket locks, b781315141389b48a12443548f5515fa95cfe4ec5416a3a73070295ca0440810. [Source](https://raw.githubusercontent.com/cloudflare/cloudflare-docs/production/src/content/docs/r2/buckets/bucket-locks.mdx)
 - GitHub workflow events, ba31a0fdeec576b1a431164bd855d8dc6e8d4900cfe310de6fecb8d6954a3c40. [Source](https://raw.githubusercontent.com/github/docs/main/content/actions/reference/workflows-and-actions/events-that-trigger-workflows.md)
+
+## Staged hosted implementation
+
+The inactive ops/hosted-production.workflow.example.yml is the deployable
+starting point. Copy it into the default branch's workflow directory only
+with owner approval. Create and seed the evidence repository and branch
+before enabling the workflow. Set FPL_EVIDENCE_REPOSITORY and
+FPL_EVIDENCE_BRANCH, and configure protected environment
+fpl-evidence-publication with FPL_EVIDENCE_TOKEN. The token requires
+Contents write only on the evidence repository. The workflow token needs
+Contents read and Actions read. Use owner-restricted workflow changes
+and an evidence writer with no branch protection bypass. Require
+non-force fast-forward updates and block deletion. Start with manual
+dispatch and verify the remote append and restore contract. Configure
+FPL_APPROVED_TRIAL only for an explicitly approved public trial. With
+it empty, scheduling collects source inputs and checks settlement only.
+A missed window is recorded and stays missed. GW15 and all existing
+protocols remain unchanged. The hosted allowlist currently contains the
+single already-predeclared public GW15 pair. Private squad files and
+authenticated feeds are rejected. Future public trials require code
+review and an explicit allowlist entry.
+
+Run the same guarded plan and seal operation previously tested. The cycle
+can additionally capture approved upcoming weather and completed-match
+context by explicit fixture ID. These supplemental receipts are separate
+from the already-sealed predictions. No implicit new model inputs are
+introduced. Weekly output is the settlement report with net, score
+components and changed transfers, captain, vice, starters and bench.
+
+The timestamp anchor is the GitHub artifact service. Upload the exact
+packet, read authenticated metadata and independently download the outer
+archive. Verify repository/run identity, artifact name, outer digest,
+inner bytes, and creation time before the deadline for newly sealed
+forecasts. The ledger retains metadata, delivery bytes and per-file
+digests past the provider artifact lifetime. A timestamp too late to
+certify a forecast fails closed. If upload succeeds but publication is
+interrupted, recover the original packet and provider receipt from that
+run rather than recapturing after the deadline. Compare same-key bytes
+on retry. A differing value requires human investigation. The staged
+workflow retries up to three non-force publications from the latest ref.
+Workflow artifacts use 90-day evidence and 30-day convenience review
+retention, subject to repository limits. Agree season-plus-review
+retention for the evidence ledger and an independent audit copy before
+enabling deletion or expiry policies.
+
+Hourly scheduling is about 720 invocations per 30-day month. At an assumed
+one to two runner minutes for a routine cached cycle this is about
+720–1,440 minutes/month, plus forecast, context and retry overhead.
+Those are planning estimates, not measured hosted usage. Owner billing
+limits and public/private entitlement can change the cost. Start with
+manual staging and measure before authorizing hourly operation. The
+offline tests used an archived pair, synthetic provider timestamps,
+a missed deadline and a local evidence ref race. GitHub provider metadata,
+actual workflow egress, branch rules and hosted acceptance remain
+unverified until an authorized sandbox run. No hosted scheduler, secrets
+or repository protections were changed.
