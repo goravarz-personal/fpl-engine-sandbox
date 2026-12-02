@@ -1,0 +1,696 @@
+{
+  "classification": "Descriptive observed match lineups, no appointment or selection model",
+  "fixtures": 166,
+  "manager_transitions": [
+    {
+      "club": 91,
+      "previous_manager": 49243,
+      "observed_manager": 58884,
+      "previous_fixture": 36,
+      "observed_fixture": 42,
+      "previous_kickoff": "2022-08-27T14:00:00+00:00",
+      "observed_kickoff": "2022-08-31T18:30:00+00:00"
+    },
+    {
+      "club": 8,
+      "previous_manager": 39237,
+      "observed_manager": 46436,
+      "previous_fixture": 54,
+      "observed_fixture": 83,
+      "previous_kickoff": "2022-09-03T14:00:00+00:00",
+      "observed_kickoff": "2022-10-01T14:00:00+00:00"
+    },
+    {
+      "club": 36,
+      "previous_manager": 46436,
+      "observed_manager": 47376,
+      "previous_fixture": 53,
+      "observed_fixture": 87,
+      "previous_kickoff": "2022-09-04T13:00:00+00:00",
+      "observed_kickoff": "2022-10-01T14:00:00+00:00"
+    },
+    {
+      "club": 39,
+      "previous_manager": 51070,
+      "observed_manager": 37752,
+      "previous_fixture": 90,
+      "observed_fixture": 94,
+      "previous_kickoff": "2022-10-01T16:30:00+00:00",
+      "observed_kickoff": "2022-10-08T14:00:00+00:00"
+    },
+    {
+      "club": 7,
+      "previous_manager": 48761,
+      "observed_manager": 59309,
+      "previous_fixture": 116,
+      "observed_fixture": 121,
+      "previous_kickoff": "2022-10-20T18:30:00+00:00",
+      "observed_kickoff": "2022-10-23T13:00:00+00:00"
+    },
+    {
+      "club": 7,
+      "previous_manager": 59309,
+      "observed_manager": 37569,
+      "previous_fixture": 140,
+      "observed_fixture": 141,
+      "previous_kickoff": "2022-10-29T14:00:00+00:00",
+      "observed_kickoff": "2022-11-06T14:00:00+00:00"
+    },
+    {
+      "club": 20,
+      "previous_manager": 560,
+      "observed_manager": 45026,
+      "previous_fixture": 147,
+      "observed_fixture": 154,
+      "previous_kickoff": "2022-11-06T14:00:00+00:00",
+      "observed_kickoff": "2022-11-12T15:00:00+00:00"
+    },
+    {
+      "club": 39,
+      "previous_manager": 37752,
+      "observed_manager": 42344,
+      "previous_fixture": 160,
+      "observed_fixture": 166,
+      "previous_kickoff": "2022-11-12T19:45:00+00:00",
+      "observed_kickoff": "2022-12-26T15:00:00+00:00"
+    }
+  ],
+  "formations": [
+    {
+      "provider_club": 1,
+      "manager": 41668,
+      "shape": "1-4-1-4-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 1,
+      "manager": 41668,
+      "shape": "1-4-2-3-1",
+      "matches": 14
+    },
+    {
+      "provider_club": 1,
+      "manager": 41668,
+      "shape": "1-4-3-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 2,
+      "manager": 41387,
+      "shape": "1-4-2-3-1",
+      "matches": 15
+    },
+    {
+      "provider_club": 2,
+      "manager": 41387,
+      "shape": "1-4-3-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 3,
+      "manager": 51018,
+      "shape": "1-4-3-3",
+      "matches": 16
+    },
+    {
+      "provider_club": 4,
+      "manager": 38216,
+      "shape": "1-4-3-3",
+      "matches": 17
+    },
+    {
+      "provider_club": 6,
+      "manager": 37788,
+      "shape": "1-3-4-2-1",
+      "matches": 9
+    },
+    {
+      "provider_club": 6,
+      "manager": 37788,
+      "shape": "1-3-4-3",
+      "matches": 3
+    },
+    {
+      "provider_club": 6,
+      "manager": 37788,
+      "shape": "1-3-5-2",
+      "matches": 4
+    },
+    {
+      "provider_club": 6,
+      "manager": 37788,
+      "shape": "1-5-3-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 7,
+      "manager": 37569,
+      "shape": "1-4-2-2-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 7,
+      "manager": 37569,
+      "shape": "1-4-4-2",
+      "matches": 3
+    },
+    {
+      "provider_club": 7,
+      "manager": 48761,
+      "shape": "1-4-1-2-1-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 7,
+      "manager": 48761,
+      "shape": "1-4-3-1-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 7,
+      "manager": 48761,
+      "shape": "1-4-3-2-1",
+      "matches": 3
+    },
+    {
+      "provider_club": 7,
+      "manager": 48761,
+      "shape": "1-4-3-3",
+      "matches": 6
+    },
+    {
+      "provider_club": 7,
+      "manager": 59309,
+      "shape": "1-4-2-3-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 8,
+      "manager": 39237,
+      "shape": "1-3-1-4-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 8,
+      "manager": 39237,
+      "shape": "1-3-4-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 8,
+      "manager": 39237,
+      "shape": "1-3-5-2",
+      "matches": 2
+    },
+    {
+      "provider_club": 8,
+      "manager": 39237,
+      "shape": "1-4-2-2-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 8,
+      "manager": 39237,
+      "shape": "1-4-4-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 8,
+      "manager": 46436,
+      "shape": "1-3-4-2-1",
+      "matches": 4
+    },
+    {
+      "provider_club": 8,
+      "manager": 46436,
+      "shape": "1-3-5-1-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 8,
+      "manager": 46436,
+      "shape": "1-4-2-2-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 8,
+      "manager": 46436,
+      "shape": "1-4-2-3-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 8,
+      "manager": 46436,
+      "shape": "1-4-3-3",
+      "matches": 2
+    },
+    {
+      "provider_club": 11,
+      "manager": 50167,
+      "shape": "1-3-4-3",
+      "matches": 3
+    },
+    {
+      "provider_club": 11,
+      "manager": 50167,
+      "shape": "1-4-2-3-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 11,
+      "manager": 50167,
+      "shape": "1-4-3-3",
+      "matches": 9
+    },
+    {
+      "provider_club": 11,
+      "manager": 50167,
+      "shape": "1-5-3-2",
+      "matches": 2
+    },
+    {
+      "provider_club": 11,
+      "manager": 50167,
+      "shape": "1-5-4-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 13,
+      "manager": 38197,
+      "shape": "1-3-4-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 13,
+      "manager": 38197,
+      "shape": "1-3-5-1-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 13,
+      "manager": 38197,
+      "shape": "1-4-1-4-1",
+      "matches": 11
+    },
+    {
+      "provider_club": 13,
+      "manager": 38197,
+      "shape": "1-4-2-3-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 13,
+      "manager": 38197,
+      "shape": "1-4-4-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 14,
+      "manager": 279,
+      "shape": "1-4-1-2-1-2",
+      "matches": 2
+    },
+    {
+      "provider_club": 14,
+      "manager": 279,
+      "shape": "1-4-2-3-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 14,
+      "manager": 279,
+      "shape": "1-4-3-3",
+      "matches": 10
+    },
+    {
+      "provider_club": 14,
+      "manager": 279,
+      "shape": "1-4-4-2",
+      "matches": 2
+    },
+    {
+      "provider_club": 17,
+      "manager": 46823,
+      "shape": "1-3-4-1-2",
+      "matches": 4
+    },
+    {
+      "provider_club": 17,
+      "manager": 46823,
+      "shape": "1-3-4-2-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 17,
+      "manager": 46823,
+      "shape": "1-4-2-3-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 17,
+      "manager": 46823,
+      "shape": "1-4-3-1-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 17,
+      "manager": 46823,
+      "shape": "1-4-3-3",
+      "matches": 8
+    },
+    {
+      "provider_club": 17,
+      "manager": 46823,
+      "shape": "1-5-3-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 20,
+      "manager": 560,
+      "shape": "1-3-4-2-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 20,
+      "manager": 560,
+      "shape": "1-3-5-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 20,
+      "manager": 560,
+      "shape": "1-4-2-3-1",
+      "matches": 6
+    },
+    {
+      "provider_club": 20,
+      "manager": 560,
+      "shape": "1-4-3-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 20,
+      "manager": 560,
+      "shape": "1-4-4-2",
+      "matches": 4
+    },
+    {
+      "provider_club": 20,
+      "manager": 560,
+      "shape": "1-5-3-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 20,
+      "manager": 45026,
+      "shape": "1-3-4-2-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 20,
+      "manager": 45026,
+      "shape": "1-4-2-3-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 20,
+      "manager": 45026,
+      "shape": "1-5-3-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 21,
+      "manager": 85,
+      "shape": "1-3-4-1-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 21,
+      "manager": 85,
+      "shape": "1-3-4-2-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 21,
+      "manager": 85,
+      "shape": "1-3-4-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 21,
+      "manager": 85,
+      "shape": "1-3-5-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 21,
+      "manager": 85,
+      "shape": "1-4-2-3-1",
+      "matches": 11
+    },
+    {
+      "provider_club": 21,
+      "manager": 85,
+      "shape": "1-4-3-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 21,
+      "manager": 85,
+      "shape": "1-4-4-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 31,
+      "manager": 42921,
+      "shape": "1-4-1-4-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 31,
+      "manager": 42921,
+      "shape": "1-4-2-3-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 31,
+      "manager": 42921,
+      "shape": "1-4-3-3",
+      "matches": 10
+    },
+    {
+      "provider_club": 31,
+      "manager": 42921,
+      "shape": "1-5-4-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 36,
+      "manager": 46436,
+      "shape": "1-3-3-3-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 36,
+      "manager": 46436,
+      "shape": "1-3-4-1-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 36,
+      "manager": 46436,
+      "shape": "1-3-5-1-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 36,
+      "manager": 46436,
+      "shape": "1-3-5-2",
+      "matches": 2
+    },
+    {
+      "provider_club": 36,
+      "manager": 46436,
+      "shape": "1-4-4-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 36,
+      "manager": 47376,
+      "shape": "1-3-4-1-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 36,
+      "manager": 47376,
+      "shape": "1-3-4-2-1",
+      "matches": 3
+    },
+    {
+      "provider_club": 36,
+      "manager": 47376,
+      "shape": "1-4-2-3-1",
+      "matches": 5
+    },
+    {
+      "provider_club": 36,
+      "manager": 47376,
+      "shape": "1-4-4-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 39,
+      "manager": 37752,
+      "shape": "1-4-2-3-1",
+      "matches": 5
+    },
+    {
+      "provider_club": 39,
+      "manager": 37752,
+      "shape": "1-4-3-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 39,
+      "manager": 37752,
+      "shape": "1-5-3-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 39,
+      "manager": 42344,
+      "shape": "1-4-2-3-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 39,
+      "manager": 42344,
+      "shape": "1-4-3-3",
+      "matches": 1
+    },
+    {
+      "provider_club": 39,
+      "manager": 51070,
+      "shape": "1-3-4-2-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 39,
+      "manager": 51070,
+      "shape": "1-3-5-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 39,
+      "manager": 51070,
+      "shape": "1-4-2-3-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 39,
+      "manager": 51070,
+      "shape": "1-4-3-3",
+      "matches": 4
+    },
+    {
+      "provider_club": 43,
+      "manager": 37974,
+      "shape": "1-3-4-2-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 43,
+      "manager": 37974,
+      "shape": "1-4-2-3-1",
+      "matches": 4
+    },
+    {
+      "provider_club": 43,
+      "manager": 37974,
+      "shape": "1-4-3-3",
+      "matches": 11
+    },
+    {
+      "provider_club": 54,
+      "manager": 41801,
+      "shape": "1-4-2-3-1",
+      "matches": 17
+    },
+    {
+      "provider_club": 91,
+      "manager": 49243,
+      "shape": "1-3-1-4-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 91,
+      "manager": 49243,
+      "shape": "1-3-4-2-1",
+      "matches": 2
+    },
+    {
+      "provider_club": 91,
+      "manager": 49243,
+      "shape": "1-4-2-3-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 91,
+      "manager": 58884,
+      "shape": "1-3-4-2-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 91,
+      "manager": 58884,
+      "shape": "1-3-5-1-1",
+      "matches": 1
+    },
+    {
+      "provider_club": 91,
+      "manager": 58884,
+      "shape": "1-4-2-3-1",
+      "matches": 4
+    },
+    {
+      "provider_club": 91,
+      "manager": 58884,
+      "shape": "1-4-4-2",
+      "matches": 6
+    },
+    {
+      "provider_club": 91,
+      "manager": 58884,
+      "shape": "1-5-3-2",
+      "matches": 1
+    },
+    {
+      "provider_club": 94,
+      "manager": 42831,
+      "shape": "1-3-5-2",
+      "matches": 7
+    },
+    {
+      "provider_club": 94,
+      "manager": 42831,
+      "shape": "1-4-3-3",
+      "matches": 9
+    },
+    {
+      "provider_club": 94,
+      "manager": 42831,
+      "shape": "1-5-3-2",
+      "matches": 1
+    }
+  ],
+  "same_manager_turnover": {
+    "at_most_four_days": {
+      "pairs": 62,
+      "mean_changes": 2.1129032258064515
+    },
+    "over_four_days": {
+      "pairs": 242,
+      "mean_changes": 1.9462809917355373
+    }
+  }
+}

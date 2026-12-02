@@ -188,3 +188,25 @@ autosub point and paid zero hits. The common replay stops at GW7's
 league-wide blank pending documented transfer-state treatment. The
 original unmodified archive still stops at GW6. See
 `experiments/diagnostics/ownership-expansion-2022-23-recovered-gw6.json`.
+
+### Binding bench budget stress test
+
+The predeclared GW14 synthetic test used common seed-42 scenarios and a
+£61.6m least-cost legal squad. All six optimized states spent the entire
+cap. The full-squad objective is scored with standard rules and no chip.
+
+| Cap | XI/full-15 projected XI | XI/full-15 mean autosub points | XI/full-15 mean net points |
+| --- | --- | --- | --- |
+| £64.1m | 43.5 / 43.0 | 0.1175 / 0.4125 | 51.2825 / 51.2300 |
+| £66.6m | 63.75 / 62.5 | 0.2925 / 1.3700 | 74.0100 / 74.1600 |
+| £69.1m | 71.25 / 66.5 | 0 / 1.1575 | 81.0650 / 77.0250 |
+
+At the highest cap, the full-squad objective put £1.3m more on the
+bench, gained 1.1575 simulated autosub points and lost 4.04 net.
+Captain extras were equal within each cap. The single-move upgrade
+proxy found zero ways to improve the player projection from any draft
+without breaching price, club or role constraints. All three caps are
+far below the ordinary opening budget. This stress test establishes
+a mechanical trade-off, with no general bench spend rule.
+
+[Reproducible results](../experiments/diagnostics/binding-bench-gw14.json)

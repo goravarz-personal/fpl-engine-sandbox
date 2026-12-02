@@ -89,3 +89,11 @@ The predeclared 2022/23 recovered-start variant settled GW6 at 39
 net per policy and preserved the GW7 stop. Official fixture assignments
 establish the league-wide blank. Historical deadline and transfer
 treatment remain necessary to simulate the continuous state past it.
+
+Hosted CI failure was reproduced and fixed under the existing
+unittest workflow. Both hosted runs passed for the correction.
+Recovered and tested archived official GW7 deadline evidence and all
+166 match lineups through GW18. A verified GW7 free-transfer transition
+still gates the continuous replay. A binding synthetic bench-budget
+experiment was completed. The separate midfielder ownership trial has
+predeclared resources and chronology and leaves the frozen trials intact.

@@ -1564,3 +1564,29 @@ imports locally. The runner also skipped two module-level bench tests.
 Converted all three modules to unittest without removing assertions.
 The exact discovery command passed all 144 tests. The migration ZIP,
 inventory, and deadline audit checks also matched and pip check passed.
+
+## September 2022 official evidence and binding bench costs
+
+After 04a1fb4, hosted push 46905594794 and draft PR run 46905612027
+both passed. The predeclaration commit 6bec58a passed both runs too.
+Recovered original Wayback bytes for two official FPL bootstrap
+snapshots. The confirmed GW7 deadline is September 10 at 10:00 UTC.
+The league-wide blank and complete 166-match official lineup coverage
+through GW18 are documented in DATA_ACQUISITION.md. The current
+receipts yielded 3,652 positive-minute player/fixture joins. Dated
+before GW8, the two bootstrap archives also provide captured player
+prices. Still require FPL's specific GW7 transfer treatment and
+predeadline fixture evidence for a strict continuous replay.
+
+The binding bench scenario exhausted all six budgets exactly. The
+full-squad objective changed mean net by −0.0525, +0.15 and −4.04 at
+the three caps. The existing retrospective versus prospective boundary
+remains. Descriptive 2022/23 coverage found eight observed
+manager-to-manager transitions between club fixtures. Within the same
+manager, starting lineup changed by 2.11 players on 62 shorter gaps
+and 1.95 on 242 longer gaps. This does not establish appointment dates
+or a causal congestion effect.
+
+The exact hosted unittest discovery command passed 146 local tests
+with the deadline evidence and budget regression. The binding budget
+artifact reproduced byte-for-byte on a second execution.

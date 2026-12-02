@@ -26,8 +26,8 @@ Linux host. Neither architecture depends on Codex Cloud.
    cannot prevent ordinary deletion by a permitted writer; require the
    append-only check, independent audit copies, and remove bypass roles
    that are not required.
-2. Approve the default-branch Actions workflow and hourly off-peak
-   schedule. Use a pinned Python environment, public-source capture,
+2. Approve the default-branch Actions workflow and daily off-peak
+   schedule with separate approved deadline windows. Use a pinned Python environment, public-source capture,
    guarded planner, archive sealing and batch settlement. Use explicit
    trial configs and an exact revision. Read receipts from the evidence
    ref; do not project into an origin that missed the guard.
@@ -246,3 +246,21 @@ not the existence of a runner invocation. Daily acquisition outside
 verified source windows may no-op; extra source-only triggers and
 manual retries have separate cost. Estimates are not hosted timings.
 No workflow was activated.
+
+## Owner sign-off for hosted acceptance
+
+- Confirm both hosted checks on the exact reviewed revision. Runs
+  46905594794 and 46905612027 passed for 04a1fb4. Passing code CI
+  leaves the production acceptance steps below open.
+- Review the staged workflow, protect the evidence ref from deletion
+  and rewrites, restrict its writer identity, and keep public audit
+  material free of private squad data.
+- Run a manual hosted acceptance on an explicitly approved sandbox
+  using synthetic or archived inputs. Verify immutable bytes and the
+  independent receipt time against the deadline, run competing
+  writers, and rehearse recovery after artifact expiration.
+- Confirm verified settlement, recorded missed windows, durable
+  retention and recovery documentation. Review measured runner
+  minutes, the billing budget and alerts, and the chosen retention.
+- Give separate explicit approval for production activation, schedule
+  and evidence credentials. Existing schedules remain inactive.

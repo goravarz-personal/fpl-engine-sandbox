@@ -155,3 +155,27 @@ receipts, response digests, identities and formation shapes are in
 using the three pinned season tables. The cache is local and preserves
 the exact original response bytes. New HTTP requests are bounded and
 spaced one second apart. The collector halts on access or rate limits.
+
+### Archived official September 2022 evidence and complete lineup coverage
+
+Wayback replay for the official FPL bootstrap returned HTTP 200 at
+2022-09-13 09:16:24 UTC and 2022-09-16 07:51:51 UTC. Both gzip response
+digests match the original CDX digests and both Memento headers agree.
+They confirm GW7's 2022-09-10 10:00 UTC deadline and checked completion,
+and they were independently archived before GW8's 2022-09-16 17:30 UTC
+deadline. The 2022-09-09 replay attempt returned Internet Archive
+HTTP 503. The reference files and 2026 response times are under
+`research/sources/official/2022-23-gw7/`. These payloads prove
+bootstrap price observations before GW8. They do not establish a
+full predeadline fixture archive or the GW7 free-transfer rule. CDX
+returned empty results for the queried September official rules and
+fixtures paths.
+
+The league's September 12 statement confirms the pause after Queen
+Elizabeth II's death and seven fixtures on the resumption weekend.
+The complete pinned FPL calendar shows zero GW7 fixtures. The official
+historical lineup collector recovered 166 of 166 finalized matches
+through GW18. All 3,652 starters joined to unique FPL fixture/player
+identities and positive-minute rows. Current acquisition receipts are
+retained separately. No historical timestamp was inferred.
+[Premier League statement](https://www.premierleague.com/en/news/2788625)

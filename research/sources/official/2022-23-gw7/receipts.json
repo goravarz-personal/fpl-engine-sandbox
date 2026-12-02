@@ -1,0 +1,54 @@
+[
+  {
+    "publication_origin": "Internet Archive CDX and Memento for official FPL API",
+    "http": 200,
+    "memento": "2022-09-13T09:16:24+00:00",
+    "http_response_date": "2026-12-02T14:42:33+00:00",
+    "source_url": "https://web.archive.org/web/20220913091624id_/https://fantasy.premierleague.com/api/bootstrap-static/",
+    "cdx_digest": "YWQNB5ILYB53K7V62NUVYJVVMJ2P3CKL",
+    "sha256": "0ede2bff82faf4f08a21fdc179cf9849ab48b61592c7445fa597b62fb0c23ee9",
+    "events": [
+      {
+        "id": 7,
+        "deadline_time": "2022-09-10T10:00:00Z",
+        "finished": true,
+        "data_checked": true,
+        "is_next": false
+      },
+      {
+        "id": 8,
+        "deadline_time": "2022-09-16T17:30:00Z",
+        "finished": false,
+        "data_checked": false,
+        "is_next": true
+      }
+    ],
+    "players": 625
+  },
+  {
+    "publication_origin": "Internet Archive CDX and Memento for official FPL API",
+    "http": 200,
+    "memento": "2022-09-16T07:51:51+00:00",
+    "http_response_date": "2026-12-02T14:42:48+00:00",
+    "source_url": "https://web.archive.org/web/20220916075151id_/https://fantasy.premierleague.com/api/bootstrap-static/",
+    "cdx_digest": "SXSYGTMIC73SUS4Y2W3XHHDSYPO6TY5U",
+    "sha256": "4bd80d67db6b225b2a6a505bb2d6a2a81f8e777dd0feed98493688d656b08a29",
+    "events": [
+      {
+        "id": 7,
+        "deadline_time": "2022-09-10T10:00:00Z",
+        "finished": true,
+        "data_checked": true,
+        "is_next": false
+      },
+      {
+        "id": 8,
+        "deadline_time": "2022-09-16T17:30:00Z",
+        "finished": false,
+        "data_checked": false,
+        "is_next": true
+      }
+    ],
+    "players": 627
+  }
+]
