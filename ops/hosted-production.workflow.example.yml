@@ -16,7 +16,9 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 9 * * *'
+    # Optional per-origin UTC entries, only with owner approval.
+    # - cron: '47 7-12 12 12 *' # locked GW15 window; guard still checks year/origin
 permissions:
   contents: read
   actions: read
@@ -48,7 +50,7 @@ jobs:
         id: cycle
         env:
           PYTHONPATH: .
-          TRIAL: ${{ inputs.trial || vars.FPL_APPROVED_TRIAL }}
+          TRIAL: ${{ inputs.trial || (github.event.schedule != '17 9 * * *' && vars.FPL_APPROVED_TRIAL) || '' }}
           WEATHER_FIXTURES: ${{ inputs.weather_fixtures }}
           PAST_FIXTURES: ${{ inputs.past_fixtures }}
         run: |

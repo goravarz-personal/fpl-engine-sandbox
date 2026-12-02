@@ -184,3 +184,65 @@ response's HTTP Date before the deadline. This prevents an early
 artifact creation timestamp from certifying evidence only observed
 after the deadline. Retain the status, Date and metadata body, alongside
 the exact downloaded archive, while discarding unrelated headers.
+
+## Owner approval checklist and a lower-cost schedule
+
+1. Choose private versus public evidence visibility, the repository and
+   branch, a season-plus-review minimum retention period, and a separate
+   read-only auditor. Seed the branch. In Settings → Rules → Rulesets,
+   target the evidence branch, restrict writers to an approved publisher,
+   disable deletion/force pushes, and review all bypass roles. Git
+   checks protect the append path from conventional writes, while
+   independent copies protect against later privileged edits.
+2. In Settings → Actions → General, allow only approved actions and
+   use read-only default workflow permissions. Restrict the production
+   workflow to the protected default branch. In Settings → Environments,
+   create fpl-evidence-publication and restrict its source branches.
+   Require an owner for initial manual acceptance. A mandatory human
+   approval on each scheduled run can miss deadlines; resolve that
+   explicitly before enabling unattended execution.
+3. Set Actions repository variables FPL_EVIDENCE_REPOSITORY and
+   FPL_EVIDENCE_BRANCH. Install a repository-scoped writer with Contents
+   write on the evidence repository only. Store FPL_EVIDENCE_TOKEN
+   in the protected environment, not the research checkout. The job's
+   workflow token needs Contents read and Actions read for the artifact
+   anchor. Public FPL needs no credentials. Confirm artifact settings
+   permit 90 days for evidence and 30 for convenience reviews.
+4. In the owner billing settings, confirm included Actions/retention
+   quotas and authorize a spending limit and budget alerts for this
+   repository or organization. Do not infer a plan's actual charge.
+5. Copy the staged workflow only after approval. First run no-trial
+   manual acceptance in an authorized sandbox, verify public inputs
+   and checked settlement, and save the exact artifact metadata HTTP
+   Date and outer SHA. Use an archived pair to verify early, late and
+   duplicate behavior locally. Test two writers, a denied conflicting
+   write, interrupted publication recovery, and expired-artifact
+   restore from the ledger. Independently verify the exact sealed
+   artifact digest before relying on scheduled production.
+6. Separately approve the scheduled cadence and any FPL_APPROVED_TRIAL
+   variable. Validate in-window manual dispatch, and preserve the GW15
+   guard. Keep PR #2 in draft until explicitly instructed.
+
+The staged default runs once daily, at 09:17 UTC, for source discovery
+and independent settlement retry. It does not request a forecast.
+Add only approved, date-scoped acquisition and window entries in UTC
+when the official deadline is known, plus independent settlement
+retry entries following expected finalization. These schedules are
+static and require review on reschedules. Polling within a forecast
+window cannot certify a forecast after the guard closes. The GW15
+example uses 07:47 through 12:47 UTC on December 12, six attempts
+within its unchanged six-hour guard. The original Date and timezone
+checks remain authoritative, including on the annual recurrence.
+GitHub cron can delay or drop events, so use a manual retry inside
+the guard, then report a missed window when it closes.
+
+A 30-day planning example with four six-attempt windows and eight
+extra settlement retries has 62 starts versus 720 hourly starts.
+At one to two minutes per invocation, that is 62–124 runner minutes
+versus 720–1,440, plus separately measured heavy cycles. Every job
+start can consume billable or included minutes even when source
+acquisition and settlement no-op. A cheap preflight minimizes work,
+not the existence of a runner invocation. Daily acquisition outside
+verified source windows may no-op; extra source-only triggers and
+manual retries have separate cost. Estimates are not hosted timings.
+No workflow was activated.

@@ -1470,3 +1470,10 @@ was inferred. The new GW14 source-only capture retained nine receipts.
 Role revisions show no observed set-piece changes or verified injury
 returns. Continue with independently dated contexts and checked
 prospective trials. No frozen evidence or guard changed.
+
+## Lower-cost hosted schedule and predeclared ownership origins
+
+From d2c43e2, staged daily source/settlement and reviewed per-window
+UTC scheduling. The six GW15 example slots fit the immutable guard.
+Added exact owner configuration and acceptance steps. Predeclared
+2022/23 GW6–18 and 2024/25 GW29–38 before running longer ownership.
