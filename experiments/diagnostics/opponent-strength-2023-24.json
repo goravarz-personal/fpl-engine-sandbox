@@ -1,0 +1,75 @@
+{
+  "classification": "Exploratory 2023/24 final calendar and publication proxies",
+  "source_revision": "7ca01d3821a68ced454cd1f2195be40ed697629b",
+  "sha256": "e9c09c8856f1c86b4f920f46ddd5033af83409439dfda53be925df2a3e7c8a9e",
+  "weeks": [
+    {
+      "week": 27,
+      "rows": 649,
+      "player_opponent_supported": 4,
+      "mae": {
+        "recent_five": 0.9521571648690293,
+        "venue": 0.9855426737029471,
+        "team_strength": 0.9903982875545477,
+        "full": 1.056086915044999
+      },
+      "rmse": {
+        "recent_five": 1.952560446142386,
+        "venue": 1.953564576877578,
+        "team_strength": 1.9410157074599526,
+        "full": 1.9279251161780018
+      }
+    },
+    {
+      "week": 28,
+      "rows": 917,
+      "player_opponent_supported": 3,
+      "mae": {
+        "recent_five": 0.9112322791712104,
+        "venue": 0.942015007249574,
+        "team_strength": 0.9594989832434558,
+        "full": 1.0225267598829504
+      },
+      "rmse": {
+        "recent_five": 1.8916590402695372,
+        "venue": 1.8935538777500982,
+        "team_strength": 1.8892432465641225,
+        "full": 1.8966503991244172
+      }
+    },
+    {
+      "week": 29,
+      "rows": 344,
+      "player_opponent_supported": 3,
+      "mae": {
+        "recent_five": 0.8395348837209302,
+        "venue": 0.8688233134910818,
+        "team_strength": 0.876898844974739,
+        "full": 0.9660817717758503
+      },
+      "rmse": {
+        "recent_five": 1.7867080291405613,
+        "venue": 1.7777866409678724,
+        "team_strength": 1.7831379445218718,
+        "full": 1.8100724563504667
+      }
+    },
+    {
+      "week": 30,
+      "rows": 344,
+      "player_opponent_supported": 4,
+      "mae": {
+        "recent_five": 0.913953488372093,
+        "venue": 0.9481568547861356,
+        "team_strength": 0.9699803739558553,
+        "full": 1.038760085927674
+      },
+      "rmse": {
+        "recent_five": 2.0256494795382265,
+        "venue": 2.0228047611615696,
+        "team_strength": 2.0212638540982364,
+        "full": 2.0357655073904874
+      }
+    }
+  ]
+}

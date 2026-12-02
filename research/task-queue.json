@@ -562,6 +562,40 @@
       ],
       "blocker": null,
       "next": "Test manager, substitution and congestion increments on newly admissible origins."
+    },
+    {
+      "id": "E26",
+      "priority": 47,
+      "kind": "exploratory",
+      "workstream": "conditional minutes distribution",
+      "dependencies": [
+        "E25"
+      ],
+      "acceptance": "Evaluate fixed variants on a separate retrospective sample and preserve limitations.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_minutes.py",
+        "research/STARTING_MINUTES.md"
+      ],
+      "blocker": null,
+      "next": "Test incremental value only on newly admissible comparison origins."
+    },
+    {
+      "id": "E27",
+      "priority": 48,
+      "kind": "exploratory",
+      "workstream": "opponent schedule scenario",
+      "dependencies": [
+        "E25"
+      ],
+      "acceptance": "Evaluate fixed variants on a separate retrospective sample and preserve limitations.",
+      "status": "DONE",
+      "evidence": [
+        "research/OPPONENT_STRENGTH.md",
+        "experiments/diagnostics/opponent-strength-2023-24.json"
+      ],
+      "blocker": null,
+      "next": "Test incremental value only on newly admissible comparison origins."
     }
   ]
 }

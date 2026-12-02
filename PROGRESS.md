@@ -1328,3 +1328,17 @@ endpoint still returned CONNECT 403. No historical origin was admitted.
 The updated audit limits proposed allowlist changes to still-blocked
 relevant hosts. Retry release evidence only when the service responds,
 or use independently dated exact publisher releases.
+
+## Conditional minutes and opponent sensitivity
+
+E26 adds a coherent empirical distribution and evaluates five origins on
+the separate 2024/25 archive. Pooled conditional minutes MAE was 21.21
+versus 12.79/13.47 for trailing-three/five. Constrained paired weekly
+resets produced 198 points versus Recent Five's 235 and regularized
+244. No challenger was promoted.
+
+E27 tests a fixed shrinkage sequence on 2,254 fixture-player rows from
+2023/24. Prior player-opponent samples met the two-match minimum on 14
+rows. The full adjustment raised MAE from .904 to 1.021. The archive
+calendar and outcome-publication proxies prevent independent claims.
+See the research reports for reproduction and the guardrails.

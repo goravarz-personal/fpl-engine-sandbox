@@ -30,3 +30,8 @@ coverage, identity and publication failures. A one-venue archive join
 is verified for feasibility. The [starts/minutes replay](research/STARTING_MINUTES.md)
 improved retrospective start Brier but worsened minutes MAE and tied
 an unconstrained points ranker. No feature or policy was promoted.
+
+Conditional start/substitute minutes and lagged opponent strength now
+have separate archive sensitivity results. Both full challengers
+underperformed their relevant simple baselines on at least one key error
+metric. No changes to the forecast champion or prospective protocols.

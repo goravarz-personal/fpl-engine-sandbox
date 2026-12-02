@@ -25,3 +25,43 @@ not measure net FPL value. Dated manager preferences, cross-competition
 congestion, injuries and complete substitution coverage are unavailable
 at these origins. Prior minutes and starts capture player usage only.
 Recent Five remains provisional.
+
+## Conditional minutes on a separate archive
+
+Use the pinned Vaastav 2024/25 merged_gw.csv from the additional-season
+study. Run PYTHONPATH=. python research/tools/conditional_minutes.py
+with that CSV as the argument. Source revision and digest are in the
+[results](../experiments/diagnostics/conditional-minutes-2024-25.json).
+The fixed GW8–12 replay is disjoint from the 2026/27 GW11–12 study.
+It uses only historical rows before the existing publication proxy and
+previous-round eligibility, prices, positions and clubs. The source
+does not provide verified historical release times.
+
+The model uses a joint histogram across starts, positive-minute
+nonstarts and no-minute nonstarts. A fixed three-observation population
+prior shrinks a player's last five observations. Conditional expected
+minutes, chance of a substitute appearance, 60-minute probability and
+zero-minute probability come from the same distribution on 0–90.
+The comparator fits the prior regularized start/minutes specification
+with two additional classifiers for 60 and zero minutes.
+
+| Model | Start Brier | 60 Brier | 60 accuracy | Minutes MAE | Minutes RMSE | Five-origin net points |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Recent Five points | — | — | — | — | — | 235 |
+| Trailing three | .1102 | .1104 | .8572 | 12.79 | 24.92 | 241 |
+| Trailing five | .1073 | .1071 | .8510 | 13.47 | 24.91 | 235 |
+| Conditional pooled | .1119 | .1111 | .8438 | 21.21 | 26.05 | 198 |
+| Regularized | .0880 | .0926 | .8766 | 14.19 | 23.01 | 244 |
+
+Means weight each origin equally. Each origin resets to a shared legal
+£100m hypothetical draft, permits one free transfer, and settles captain,
+vice and bench with no chips. The net sum is across paired weekly
+resets, not a continuous season. The trailing-five minutes scoring rule
+reduces to trailing-five points when the historical total minutes are
+positive. Pooling different playing-time regimes provided poor expected
+minutes for established starters and nonplayers. The regularized
+comparator again improved probability calibration at a cost in minutes
+MAE. The ranking experiment multiplies minutes by recent points per
+minute, so outcomes reflect both estimates and the conversion heuristic.
+The 9-point lead over Recent Five is exploratory and does not justify
+promotion. See JSON for zero-minute Brier and all calibration bins.
