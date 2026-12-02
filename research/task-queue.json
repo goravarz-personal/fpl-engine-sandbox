@@ -698,6 +698,22 @@
       ],
       "blocker": null,
       "next": "Collect dated official alternate-ground and effective fixture assignment receipts."
+    },
+    {
+      "id": "E34",
+      "priority": 55,
+      "kind": "acquisition",
+      "workstream": "injury return evidence",
+      "dependencies": [
+        "E20"
+      ],
+      "acceptance": "Check dated injury transitions without inferring missing return labels.",
+      "status": "DONE",
+      "evidence": [
+        "research/sources/official/gw13-injury-status-audit.json"
+      ],
+      "blocker": null,
+      "next": "Collect dated club or official source evidence for actual injured-to-available transitions."
     }
   ]
 }

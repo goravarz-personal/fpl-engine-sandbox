@@ -59,3 +59,14 @@ for unobserved fixtures and no evidence that those clubs never switch
 grounds. Coordinates are later receipts and do not backdate weather.
 Archived manager, injury return, internationals and other as-of
 publication blockers remain independent of coordinate coverage.
+
+## Injury-return coverage check
+
+A separate audit of the two digest-bound GW13 bootstrap receipts
+found eight status transitions and zero transitions from injured to
+available. The dated news field alone would still require matching
+source evidence and an appropriate historical origin. No returning
+injured group was inferred from doubtful or unrecorded statuses.
+Reproduce with PYTHONPATH=. python research/tools/audit_player_revisions.py
+--injury-evidence.
+[Receipt-backed result](research/sources/official/gw13-injury-status-audit.json)

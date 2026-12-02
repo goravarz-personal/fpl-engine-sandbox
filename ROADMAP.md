@@ -48,3 +48,6 @@ activation and hosted recovery tests remain open.
 Separate predeclared usage and opponent event experiments have been
 run. The observed 20-ground registry now has coordinates, with
 assignments verified only for the 40 retained fixtures.
+
+The two-receipt GW13 injury audit found no injured-to-available
+transition. Dated return evidence remains an acquisition dependency.

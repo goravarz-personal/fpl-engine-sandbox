@@ -1,5 +1,6 @@
 """Measure predeadline player metadata drift between two retained GW13 receipts."""
 
+import argparse
 from collections import Counter
 from datetime import datetime
 from hashlib import sha256
@@ -32,11 +33,34 @@ after = {row["id"]: row for row in json.loads(raw)["elements"]}
 common = before.keys() & after.keys()
 counts = Counter(field for player in common for field in fields
                  if before[player].get(field) != after[player].get(field))
-print(json.dumps({
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--injury-evidence", action="store_true")
+args = parser.parse_args()
+result = {
     "classification": "Receipt-dated GW13 player metadata revisions; no outcomes",
     "bootstrap_sha256": [older["bootstrap_sha256"], evidence.digest],
     "received_at": [older["received_at"], evidence.available_at.isoformat()],
     "common_players": len(common), "added_players": len(after.keys() - before.keys()),
     "removed_players": len(before.keys() - after.keys()),
     "changed_fields": {field: counts[field] for field in fields},
-}, indent=2))
+}
+if args.injury_evidence:
+    first_receipt = datetime.fromisoformat(older["received_at"])
+    transitions = Counter((before[p]["status"], after[p]["status"]) for p in common
+                          if before[p]["status"] != after[p]["status"])
+    returned = []
+    for p in sorted(common):
+        old, new = before[p], after[p]
+        if old["status"] != "i" or new["status"] != "a":
+            continue
+        stamp = datetime.fromisoformat(new["news_added"]) if new.get("news_added") else None
+        coherent = bool(stamp and stamp.utcoffset() is not None and first_receipt < stamp <= evidence.available_at
+                        and new["news_added"] != old.get("news_added") and new.get("news"))
+        returned.append({"player_id": p, "reported_news_time": stamp.isoformat() if stamp else None,
+                         "changed_news_in_receipt_interval": coherent})
+    result["injury_status_audit"] = {
+        "transitions": {f"{old}->{new}": count for (old, new), count in sorted(transitions.items())},
+        "injury_to_available_candidates": returned,
+        "classification": "Status transitions alone do not establish return from injury",
+    }
+print(json.dumps(result, indent=2))

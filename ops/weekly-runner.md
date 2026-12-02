@@ -94,3 +94,12 @@ The local tests verify retained bytes, configuration binding, subprocess
 lock contention and release, and absence of a published archive after
 interruption. Hosted scheduler execution and backup recovery require
 an approved host and storage destination. No schedule is installed.
+
+Initial size check at the deployment checkpoint found 972 KiB on disk
+for three sealed forecast directories and 360 KiB for the one public
+input bundle and its small audits. At similar sizes, 38 rounds of one
+archive plus one input bundle would be roughly 25 MiB before settlement,
+backups and staging. Use that only as a measurement-based lower starting
+point. Multiple paired trials, provider payload growth and retention
+policy can increase usage. Billing remains dependent on the approved
+storage and runner.

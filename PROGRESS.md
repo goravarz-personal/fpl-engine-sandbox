@@ -1400,3 +1400,9 @@ promotion. E33 acquired all 20 observed ground coordinates with three
 bounded cached data batches; the result rebuilds without networking.
 Effective assignments for unobserved fixtures and verified alternate
 grounds remain open. No deployment or real FPL action occurred.
+
+Checkpoint 576b6a0 passed 129 tests and dependency checks. The
+receipt-backed GW13 injury evidence follow-up found eight status
+changes but no injured-to-available transition. The returning-injured
+regime lacks the timed coverage needed for evaluation. The deployment
+guide records measured artifact sizes and the scope of the estimate.
