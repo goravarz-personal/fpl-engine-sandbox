@@ -1439,3 +1439,10 @@ Continue when official GW13/GW14 results are checked or a fresh
 independent source is available. Keep the GW15 six-hour guard.
 Hosted activation requires the repository, retention, protected
 evidence writer and billing approvals in ops/DEPLOYMENT_DECISION.md.
+
+Checkpoint 1be7743 passed 132 tests. Follow-up retrieved the public
+Cloudflare/GitHub documentation source. It confirms R2 Standard free
+allowances, atomic conditional create and separate bucket-lock
+retention. Recorded quota/cost estimates and the exact sandbox
+contract, including both 412 and 409 duplicate responses. No resource
+creation or billing activation.

@@ -48,9 +48,11 @@ suitable design. Require conditional writes in bucket policy, enable
 versioning and separately approve Object Lock/retention where needed.
 Use short-lived GitHub OIDC credentials, restrict repository/branch
 claims and bucket prefix, allow Get/List/Put for that prefix, exclude
-delete for the writer. Cloudflare R2 is a low-volume candidate; verify
-the chosen endpoint's conditional create, retention semantics and
-current price before selecting it. Other S3-compatible stores must pass
+delete for the writer. Cloudflare R2 is a verified-on-paper low-volume candidate. Its public
+S3 API documentation describes atomic If-None-Match: * writes, and its
+bucket lock feature can protect archives from overwrite/deletion.
+Verify the chosen endpoint and account using the sandbox contract before
+selecting it. Other S3-compatible stores must pass
 the same real sandbox contract. Check write conflicts (HTTP 412 or
 equivalent), verify downloaded SHA-256, and retain the storage service's
 timestamp independently. Put planning, inputs and settlement in
@@ -75,10 +77,11 @@ workflow from ops only after approval, or use the existing timer
 examples directly. Keep clocks synchronized. Use signed or independently
 retained receipts and test restore from a second copy.
 
-Fresh hosted deployment/pricing documentation requests returned
-CONNECT 403 from this environment. No specific plan entitlement,
-object-store price, retention guarantee or live scheduler SLA was
-verified. Before activation confirm current settings and pricing.
+Direct documentation sites returned CONNECT 403, but the providers'
+public GitHub documentation source was available. No account
+entitlement, retention guarantee, or live scheduler SLA was verified.
+GitHub documents default-branch-only scheduling and automatic disabling
+for public repositories after 60 days without activity.
 See [GitHub scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule),
 [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions),
 [S3 conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)
@@ -89,3 +92,33 @@ cannot replace a competing same-origin bundle and a fresh clone can
 restore the accepted bytes. Reproduce with bash ops/test-evidence-ref.sh.
 The fixture tests Git's CAS behavior, not GitHub branch rules, runtime
 SLA or independent timestamp retention.
+
+
+## R2 acceptance and indicative cost
+
+R2 Standard documentation lists a free monthly allowance of 10 GB-month,
+1 million Class A operations and 10 million Class B operations.
+Listed request rates beyond the applicable allowance are USD 4.50/million
+Class A and USD 0.36/million Class B. The observed ~25 MiB per season
+is comfortably below the documented storage allowance in isolation.
+Other account workload, Actions minutes and taxes are separate.
+This is a pricing comparison, not a verified bill or spending approval.
+
+If selected, approve an R2 Standard bucket and a retention rule scoped
+to the evidence prefix. A bucket-scoped Object Read & Write token can
+publish via the S3-compatible endpoint, with its credentials stored in
+a protected GitHub environment. A separately scoped Object Read token
+can restore bundles and verify bytes. Do not give the workflow admin
+privileges over retention. R2 requires bucket lock configuration rather
+than the S3 Object Lock headers. On a duplicate PUT, reconcile 412
+PreconditionFailed or 409 ObjectLockedByBucketPolicy by downloading the
+winning bytes and comparing digests. Reject unexpected bytes and keep
+an independent timestamp. Test retention expiry and restoration in a
+separate authorized bucket before live scheduling. No bucket was created.
+
+Documentation source hashes from the read-only probe:
+
+- Cloudflare R2 pricing, 6b4e4b98e64b6edb38e894ee699b63ebff51d87c68571eeb0d13d4c4899113aa. [Source](https://raw.githubusercontent.com/cloudflare/cloudflare-docs/production/src/content/docs/r2/pricing.mdx)
+- R2 S3 behavior, b9895436f96f7e6236cc6a761be118688f2e45263789ca2d7c67c597396eaa51. [Source](https://raw.githubusercontent.com/cloudflare/cloudflare-docs/production/src/content/docs/r2/api/s3/api.mdx)
+- R2 bucket locks, b781315141389b48a12443548f5515fa95cfe4ec5416a3a73070295ca0440810. [Source](https://raw.githubusercontent.com/cloudflare/cloudflare-docs/production/src/content/docs/r2/buckets/bucket-locks.mdx)
+- GitHub workflow events, ba31a0fdeec576b1a431164bd855d8dc6e8d4900cfe310de6fecb8d6954a3c40. [Source](https://raw.githubusercontent.com/github/docs/main/content/actions/reference/workflows-and-actions/events-that-trigger-workflows.md)
