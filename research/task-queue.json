@@ -714,6 +714,57 @@
       ],
       "blocker": null,
       "next": "Collect dated club or official source evidence for actual injured-to-available transitions."
+    },
+    {
+      "id": "E35",
+      "priority": 56,
+      "kind": "engineering",
+      "workstream": "durable hosted deployment design",
+      "dependencies": [
+        "E30"
+      ],
+      "acceptance": "Retain executable and receipt-bound evidence with limitations.",
+      "status": "DONE",
+      "evidence": [
+        "ops/DEPLOYMENT_DECISION.md",
+        "ops/test-evidence-ref.sh"
+      ],
+      "blocker": null,
+      "next": "Obtain approvals and run an authorized hosted restore rehearsal."
+    },
+    {
+      "id": "E36",
+      "priority": 57,
+      "kind": "exploratory",
+      "workstream": "incremental decisions",
+      "dependencies": [
+        "E31"
+      ],
+      "acceptance": "Retain executable and receipt-bound evidence with limitations.",
+      "status": "DONE",
+      "evidence": [
+        "research/INCREMENTAL_PROTOCOL.md",
+        "research/INTEGRATED_COMPARISON.md"
+      ],
+      "blocker": null,
+      "next": "Use fresh matched prospective origins before promotion."
+    },
+    {
+      "id": "E37",
+      "priority": 58,
+      "kind": "engineering",
+      "workstream": "prospective weather and selection receipts",
+      "dependencies": [
+        "E33"
+      ],
+      "acceptance": "Retain executable and receipt-bound evidence with limitations.",
+      "status": "DONE",
+      "evidence": [
+        "tests/test_fixture_weather.py",
+        "research/sources/observed-selection-transitions.json"
+      ],
+      "blocker": null,
+      "next": "Extend dated tactical, alternate ground and forecast evidence when admissible."
     }
   ]
 }

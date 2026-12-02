@@ -83,3 +83,9 @@ See [GitHub scheduling](https://docs.github.com/en/actions/reference/workflows-a
 [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions),
 [S3 conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html)
 and [R2 pricing](https://developers.cloudflare.com/r2/pricing/).
+
+An offline two-writer test confirmed that a stale non-force Git push
+cannot replace a competing same-origin bundle and a fresh clone can
+restore the accepted bytes. Reproduce with bash ops/test-evidence-ref.sh.
+The fixture tests Git's CAS behavior, not GitHub branch rules, runtime
+SLA or independent timestamp retention.

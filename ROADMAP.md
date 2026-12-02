@@ -51,3 +51,8 @@ assignments verified only for the 40 retained fixtures.
 
 The two-receipt GW13 injury audit found no injured-to-available
 transition. Dated return evidence remains an acquisition dependency.
+
+Added predeclared incremental usage and midfielder decision results,
+the integrated model comparison and 10 receipt-dated GW14 weather
+inputs. Hosted-versus-persistent deployment is decided for design
+purposes. Activation and independent evaluation remain open.

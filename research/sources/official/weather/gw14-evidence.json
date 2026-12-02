@@ -1,0 +1,206 @@
+{
+  "classification": "Prospective receipt-dated context; no frozen forecast used it",
+  "sha256": "4764b1b4c920478621a0b0a03755c5a6298d2e186d0f200998b354f0eb031db6",
+  "fixtures": [
+    {
+      "fixture_id": 131,
+      "mapping": {
+        "fixture_id": 131,
+        "latitude": 52.509166666667,
+        "longitude": -1.8847222222222,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q175339",
+        "venue_receipt_sha256": "67a195bc384980962678947eb33dde78bf3998a3a22e74be98c577fef33cd879",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645326"
+      },
+      "weather": {
+        "fixture_id": 131,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:00.341811+00:00",
+        "temperature_c": 9.1,
+        "wind_kph": 10.1
+      },
+      "available_at": "2026-12-02T06:46:00.341811+00:00"
+    },
+    {
+      "fixture_id": 132,
+      "mapping": {
+        "fixture_id": 132,
+        "latitude": 50.735278,
+        "longitude": -1.838333,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q619094",
+        "venue_receipt_sha256": "fa2cf443119a069171e2eee628739b7a455420643262d602b6abcb1d343d8d56",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645325"
+      },
+      "weather": {
+        "fixture_id": 132,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:45:43.935185+00:00",
+        "temperature_c": 9.9,
+        "wind_kph": 7.6
+      },
+      "available_at": "2026-12-02T06:45:43.935185+00:00"
+    },
+    {
+      "fixture_id": 133,
+      "mapping": {
+        "fixture_id": 133,
+        "latitude": 51.490825,
+        "longitude": -0.2887,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q4961609",
+        "venue_receipt_sha256": "ccc5e0e3c3f5d95bdbe1d2759310a585ec8ff3240bac5bfe11f8f29d882cb295",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645327"
+      },
+      "weather": {
+        "fixture_id": 133,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:02.213811+00:00",
+        "temperature_c": 9.3,
+        "wind_kph": 4.7
+      },
+      "available_at": "2026-12-02T06:46:02.213811+00:00"
+    },
+    {
+      "fixture_id": 134,
+      "mapping": {
+        "fixture_id": 134,
+        "latitude": 51.481666666667,
+        "longitude": -0.19111111111111,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q171458",
+        "venue_receipt_sha256": "4a3d323d722de9794ada02d7b925766fd27f05681b14556af92055523ad67c7e",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645328"
+      },
+      "weather": {
+        "fixture_id": 134,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:03.943519+00:00",
+        "temperature_c": 8.1,
+        "wind_kph": 4.7
+      },
+      "available_at": "2026-12-02T06:46:03.943519+00:00"
+    },
+    {
+      "fixture_id": 135,
+      "mapping": {
+        "fixture_id": 135,
+        "latitude": 53.425,
+        "longitude": -3.0027777777777778,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q29347805",
+        "venue_receipt_sha256": "92f9be27f98b6d4dc1f53534ec73226368093c7436f8e9d4b7cd5cdefd75df2e",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645329"
+      },
+      "weather": {
+        "fixture_id": 135,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:05.947775+00:00",
+        "temperature_c": 8.1,
+        "wind_kph": 9.0
+      },
+      "available_at": "2026-12-02T06:46:05.947775+00:00"
+    },
+    {
+      "fixture_id": 136,
+      "mapping": {
+        "fixture_id": 136,
+        "latitude": 53.777777777778,
+        "longitude": -1.5722222222222,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q619505",
+        "venue_receipt_sha256": "3842ef3d84350e0e02f598d555d8bc24d59e13a906047524a800a76a5a10c1a7",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645330"
+      },
+      "weather": {
+        "fixture_id": 136,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:07.310681+00:00",
+        "temperature_c": 9.3,
+        "wind_kph": 8.3
+      },
+      "available_at": "2026-12-02T06:46:07.310681+00:00"
+    },
+    {
+      "fixture_id": 137,
+      "mapping": {
+        "fixture_id": 137,
+        "latitude": 53.463055555556,
+        "longitude": -2.2913888888889,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q83457",
+        "venue_receipt_sha256": "7acaed43c373d00d5d98631508e06b395bebe1590a16d809befe9425f4370555",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645331"
+      },
+      "weather": {
+        "fixture_id": 137,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:08.613836+00:00",
+        "temperature_c": 9.5,
+        "wind_kph": 8.3
+      },
+      "available_at": "2026-12-02T06:46:08.613836+00:00"
+    },
+    {
+      "fixture_id": 138,
+      "mapping": {
+        "fixture_id": 138,
+        "latitude": 54.975555555556,
+        "longitude": -1.6216666666667,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q191774",
+        "venue_receipt_sha256": "b111d3632d0e150864c8f12e47ad6e2001130ebbef9c7d4b5130c0dbea7f18a4",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645332"
+      },
+      "weather": {
+        "fixture_id": 138,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:10.378194+00:00",
+        "temperature_c": 7.7,
+        "wind_kph": 8.3
+      },
+      "available_at": "2026-12-02T06:46:10.378194+00:00"
+    },
+    {
+      "fixture_id": 139,
+      "mapping": {
+        "fixture_id": 139,
+        "latitude": 52.94,
+        "longitude": -1.132778,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q593446",
+        "venue_receipt_sha256": "8ec9ab620197f20158c438f7205a483da9558aa77268e6df46a9c810a25ab7bf",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645333"
+      },
+      "weather": {
+        "fixture_id": 139,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:12.185371+00:00",
+        "temperature_c": 9.3,
+        "wind_kph": 9.7
+      },
+      "available_at": "2026-12-02T06:46:12.185371+00:00"
+    },
+    {
+      "fixture_id": 140,
+      "mapping": {
+        "fixture_id": 140,
+        "latitude": 51.604444444444,
+        "longitude": -0.066388888888889,
+        "recommendation_sha256": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+        "venue_id": "Q55074091",
+        "venue_receipt_sha256": "1ec55d23c7ee3c2dbb06093bffa3bce7c3fb66e4bfe46f42bd09f3c5b46f3ddd",
+        "venue_source": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v2/matches/2645334"
+      },
+      "weather": {
+        "fixture_id": 140,
+        "issued_at": null,
+        "received_at": "2026-12-02T06:46:14.285426+00:00",
+        "temperature_c": 9.8,
+        "wind_kph": 5.0
+      },
+      "available_at": "2026-12-02T06:46:14.285426+00:00"
+    }
+  ]
+}

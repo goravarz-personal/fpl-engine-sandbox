@@ -70,3 +70,26 @@ injured group was inferred from doubtful or unrecorded statuses.
 Reproduce with PYTHONPATH=. python research/tools/audit_player_revisions.py
 --injury-evidence.
 [Receipt-backed result](research/sources/official/gw13-injury-status-audit.json)
+
+## Prospective grounds, weather and observed selection
+
+All 10 GW14 grounds were independently retrieved from official
+structured match summaries. Fixture ID/code, clubs, and exact kickoff
+were checked against retained FPL inputs. The resolved grounds were
+matched to receipt-backed coordinates. Open-Meteo current forecasts
+were received on December 2 before the GW14 deadline. The retained
+weather records have a real receipt timestamp and a null model issue
+time. The receipt is the availability bound. The already-frozen GW14
+forecasts did not use these inputs. Archived historical observations
+remain inadmissible as predeadline forecasts.
+[Weather inputs](research/sources/official/weather/gw14-evidence.json)
+
+The observed selection audit verifies 80 team lineups across 20 clubs.
+Of 60 consecutive observed pairs, 58 retained the named manager and
+two changed. Nine retained starters changed lineup rows within an
+unchanged formation under the same manager. These are provider lineup
+locations, not inferred roles or direct player matchups. Exact
+manager appointment timing, contemporary explicit duels, injury
+returns, international workload and dated set-piece changes still
+need corroborated source evidence.
+[Selection evidence](research/sources/observed-selection-transitions.json)

@@ -38,9 +38,14 @@ class TeamReport:
 @dataclass(frozen=True)
 class WeatherForecast:
     fixture_id: int
-    issued_at: datetime
+    issued_at: datetime | None
     temperature_c: float
     wind_kph: float
+    received_at: datetime | None = None
+
+    @property
+    def available_at(self):
+        return self.received_at or self.issued_at
 
 
 @dataclass(frozen=True)
@@ -132,7 +137,7 @@ def build_features(
     ]
     forecasts = [
         item for item in weather if item.fixture_id == fixture_id
-        and before_deadline(item.issued_at, deadline)
+        and item.available_at is not None and before_deadline(item.available_at, deadline)
     ]
     return FootballFeatures(
         manager, other, len(tenure), len(head_to_head),
@@ -146,7 +151,7 @@ def build_features(
         if opposing_player is not None else None,
         (kickoff - latest).total_seconds() / 3600 if latest else None,
         sum(minutes for report, minutes in played if kickoff - report.kickoff <= timedelta(days=7)),
-        max(forecasts, key=lambda item: item.issued_at, default=None),
+        max(forecasts, key=lambda item: item.available_at, default=None),
         len(observed),
         mean(player in row.starters for row in observed) if observed else None,
         len(substitutions),

@@ -1416,3 +1416,26 @@ GitHub/AWS/Cloudflare documentation probes returned CONNECT 403.
 Provider entitlements and billing require confirmation before activation.
 Predeclared 2023/24 GW13–17 with fixed usage blend and midfield-only
 opponent arm before running either experiment.
+
+From 902f922, exercised local conditional ref collisions and restore
+against a bare Git repository. The stale writer failed and accepted
+evidence restored byte-for-byte. No production ledger was created.
+
+The predeclared incremental replay found 176 Recent Five, 180 usage
+blend and 164 midfield-opponent points over four comparable rounds.
+Across five forecast rounds the 7+ counts were 21, 21 and 22.
+GW17 was omitted from all decision totals for missing required labels.
+No model was promoted. Integrated comparison and hypotheses are in
+research/INTEGRATED_COMPARISON.md.
+
+Verified and retained all 10 GW14 official ground assignments and
+prospective Open-Meteo receipts separately from frozen forecasts.
+Issue time is explicitly unknown. Temporal admission uses receipt
+time. Then audited 80 official team lineups for named managers,
+formation changes and observed lineup row changes. Appointment,
+injury, workload, set-piece change and direct-duel gaps persist.
+
+Continue when official GW13/GW14 results are checked or a fresh
+independent source is available. Keep the GW15 six-hour guard.
+Hosted activation requires the repository, retention, protected
+evidence writer and billing approvals in ops/DEPLOYMENT_DECISION.md.

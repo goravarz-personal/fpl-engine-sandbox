@@ -193,5 +193,5 @@ def weather_row(data, fixture_id, kickoff, received_at):
     if temperature is None or wind is None or not isfinite(temperature) or not isfinite(wind) or wind < 0:
         raise ValueError("Missing or invalid kickoff weather")
     # The endpoint does not expose a run issue time. Receipt bounds availability conservatively.
-    return {"fixture_id": fixture_id, "issued_at": received_at,
+    return {"fixture_id": fixture_id, "issued_at": None, "received_at": received_at,
             "temperature_c": temperature, "wind_kph": wind}

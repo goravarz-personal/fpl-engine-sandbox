@@ -46,8 +46,15 @@ def load_context(payload: bytes, evidence: CaptureEvidence, *, season: str, dead
         "opposition_players": frozenset(row["opposition_players"]),
         "player_minutes": tuple(map(tuple, row["player_minutes"])),
     }) for row in data.get("reports", ()))
-    weather = tuple(WeatherForecast(**{**row, "issued_at": known(row["issued_at"])})
-                    for row in data.get("weather", ()))
+    def weather_forecast(row):
+        issue = known(row["issued_at"]) if row.get("issued_at") else None
+        received = known(row["received_at"]) if row.get("received_at") else None
+        if (issue is None and received is None
+                or issue is not None and received is not None and before_deadline(received, issue)):
+            raise ValueError("Weather requires a coherent issuance or receipt timestamp")
+        return WeatherForecast(**(row | {"issued_at": issue, "received_at": received}))
+
+    weather = tuple(weather_forecast(row) for row in data.get("weather", ()))
     if any(not isfinite(item.temperature_c) or not isfinite(item.wind_kph) or item.wind_kph < 0
            for item in weather):
         raise ValueError("Weather values must be finite with nonnegative wind")

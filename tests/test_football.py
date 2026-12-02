@@ -86,3 +86,15 @@ class FootballFeatureTests(unittest.TestCase):
         self.assertEqual((feature.observed_appearances, feature.observed_substitution_times), (2, 1))
         self.assertEqual(feature.observed_start_fraction, 0.5)
         self.assertIsNone(build_features(**args, player=99).observed_start_fraction)
+
+    def test_weather_selection_uses_receipt_when_issue_time_is_unknown(self):
+        deadline = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        early = deadline - timedelta(hours=1)
+        lagged = WeatherForecast(1, early - timedelta(hours=1), 2, 4)
+        current = WeatherForecast(1, None, 6, 10, received_at=early)
+        too_late = WeatherForecast(1, early, 9, 5, received_at=deadline)
+        features = build_features(deadline=deadline, kickoff=deadline + timedelta(hours=1),
+                                  club=1, opponent=2, player=1, fixture_id=1, opposing_player=None,
+                                  appointments=(), reports=(), weather=(lagged, current, too_late))
+        self.assertEqual(features.weather, current)
+        self.assertIsNone(features.weather.issued_at)
