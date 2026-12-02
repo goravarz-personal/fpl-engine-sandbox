@@ -24,3 +24,9 @@
 The [capability audit](research/CAPABILITY_AUDIT.md) and
 [dependency-aware backlog](research/task-queue.json) track implementation
 and validation separately across all fourteen workstreams.
+
+The [acquisition audit](DATA_ACQUISITION.md) separates proxy, access,
+coverage, identity and publication failures. A one-venue archive join
+is verified for feasibility. The [starts/minutes replay](research/STARTING_MINUTES.md)
+improved retrospective start Brier but worsened minutes MAE and tied
+an unconstrained points ranker. No feature or policy was promoted.

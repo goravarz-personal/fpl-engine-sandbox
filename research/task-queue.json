@@ -526,6 +526,42 @@
       ],
       "blocker": null,
       "next": "Use classifications from the shared official settlement when outcomes are checked."
+    },
+    {
+      "id": "E24",
+      "priority": 45,
+      "kind": "exploratory",
+      "workstream": "source blocker classification",
+      "dependencies": [
+        "E22"
+      ],
+      "acceptance": "Record reproducible source or retrospective evaluation evidence and explicit admission limits.",
+      "status": "DONE",
+      "evidence": [
+        "DATA_ACQUISITION.md",
+        "research/sources/acquisition-probes-2026-12-02.json",
+        "research/sources/emirates-weather-feasibility.json"
+      ],
+      "blocker": null,
+      "next": "Obtain historical release attestations and verified venue/forecast run joins."
+    },
+    {
+      "id": "E25",
+      "priority": 46,
+      "kind": "exploratory",
+      "workstream": "chronological starts and minutes",
+      "dependencies": [
+        "E22"
+      ],
+      "acceptance": "Record reproducible source or retrospective evaluation evidence and explicit admission limits.",
+      "status": "DONE",
+      "evidence": [
+        "research/STARTING_MINUTES.md",
+        "experiments/diagnostics/starting-minutes.json",
+        "tests/test_starting_minutes.py"
+      ],
+      "blocker": null,
+      "next": "Test manager, substitution and congestion increments on newly admissible origins."
     }
   ]
 }

@@ -1299,3 +1299,23 @@ state. Real batch settlement reports three pending, zero errors.
 No prospective outcomes were used. Remaining triggers are checked
 GW13/GW14 outcomes, the guarded GW15 and post-GW15 windows, and
 independently timestamped historical and context receipts.
+
+## December 2 acquisition and starting labels
+
+From 9db72b6, E24 checked eight alternatives and consolidated blocker
+categories in DATA_ACQUISITION.md. The StatsBomb 2015/16 payload has
+both manager lists in 380 matches. Emirates match 111 linked to
+Wikidata Q163995 and yielded 24 archived hourly weather rows.
+The archive response did not expose its forecast issue timestamp.
+No weather feature, historical origin or modern duel was admitted.
+Proxy allowlist priorities are recorded separately from provenance
+and provider requirements.
+
+E25 ran expanding GW11–12 starts/minutes comparisons on 2,691 official
+labels. Relative to trailing three, regularization improved Brier
+(.1243 to .0995 and .1114 to .0884), worsened minutes MAE, and tied the
+27/52 unconstrained points ranker. These periods were already observed
+and receipt availability at earlier origins is unverified. Manager,
+verified substitution/rotation effects and cross-competition congestion
+remain dependent on eligible sources or future origins. Reproduction
+commands and evidence are in research/STARTING_MINUTES.md.
