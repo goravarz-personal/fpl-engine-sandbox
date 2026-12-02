@@ -85,6 +85,16 @@ def scores(prediction, actual):
     result.update(minutes_mae=float(np.mean(abs(minutes - actual.minutes))),
                   minutes_rmse=float(np.sqrt(np.mean((minutes - actual.minutes) ** 2))),
                   sixty_accuracy=float(np.mean((sixty >= .5) == targets[1])))
+    # Realized branches are diagnostic strata only, never training inputs at this origin.
+    error = minutes - actual.minutes
+    branches = {"starter": actual.starts == 1,
+                "substitute": (actual.starts == 0) & (actual.minutes > 0),
+                "unused": (actual.starts == 0) & (actual.minutes == 0)}
+    result["minutes_by_realized_branch"] = {
+        key: {"rows": int(mask.sum()), "mae": float(np.mean(np.abs(error[mask]))),
+              "signed_error": float(np.mean(error[mask]))}
+        for key, mask in branches.items() if mask.any()
+    }
     result["calibration"] = {}
     for name, p, y in zip(("start", "sixty", "zero"), (start, sixty, zero), targets):
         bins = np.minimum(4, (p * 5).astype(int))

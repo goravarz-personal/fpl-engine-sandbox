@@ -1365,3 +1365,10 @@ limits and collect dated effective fixture assignments and alternates.
 Manager appointment, injury, workload and historical release data still
 need independent attestations. Independent outcomes and the existing
 prospective guard remain open.
+
+Checkpoint 0963c31 passed 126 tests and dependency checks. The E26
+post-hoc error diagnostic on its unchanged sample attributes pooled
+shrinkage's overall minutes loss to starter underprediction (-30.30
+minutes) and unused overprediction (+16.61), despite better substitute
+MAE (15.50). Predictions and decision rules were untouched. See
+research/STARTING_MINUTES.md for cohort counts and comparisons.

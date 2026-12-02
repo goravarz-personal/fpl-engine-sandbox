@@ -65,3 +65,23 @@ MAE. The ranking experiment multiplies minutes by recent points per
 minute, so outcomes reflect both estimates and the conversion heuristic.
 The 9-point lead over Recent Five is exploratory and does not justify
 promotion. See JSON for zero-minute Brier and all calibration bins.
+
+### Where the minutes error came from
+
+This post-hoc diagnostic stratifies the same held-out predictions by
+realized selection state. It adds no features and changes no choices.
+
+| Model | Starter signed error (1,100) | Substitute MAE (410) | Unused signed error (1,845) |
+| --- | ---: | ---: | ---: |
+| Trailing three | -15.01 | 19.68 | +7.32 |
+| Trailing five | -16.86 | 19.12 | +8.23 |
+| Conditional pooled | -30.30 | 15.50 | +16.61 |
+| Regularized | -18.47 | 17.00 | +9.32 |
+
+The pooled forecast regressed both high- and low-usage players toward
+the middle. Its lower substitute MAE was outweighed by underestimating
+starters and overestimating the larger unused group. Regularization
+improved start and 60-minute Brier and overall minutes RMSE, while
+increasing MAE versus trailing three. The probability and minutes
+objectives penalize different errors. Calibrated hurdle components on
+future origins remain a better test than tuning the pool weight here.
