@@ -1651,3 +1651,12 @@ No forecast or future trial manifest was created. September 2022
 GW7 archive probes provided no new transfer rule evidence. Keep
 the incomplete replay and record exact source failures in
 DATA_ACQUISITION.md.
+
+Checkpoint f5dadba passed hosted runs 46911042489 and 46911058129.
+The separate pinned StatsBomb Open Data final has receipt-backed
+international selection, position stints and 21 genuine linked
+opponent events. It remains provider-level evidence and has no
+verified FPL identity join or historical publication timestamp.
+Next, seek independent dated identity bridges and complete
+competition-window coverage before deriving workload predictors.
+Do not admit present-day discovery as historical availability.

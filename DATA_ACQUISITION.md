@@ -211,3 +211,19 @@ candidates for Chelsea and Brighton returned proxy CONNECT 403.
 These access failures establish no rule or appointment facts. The
 specific GW7 free-transfer treatment remains open and the replay
 still ends at GW7. Current-season rules were excluded.
+
+### International selection and explicit event coverage
+
+A pinned StatsBomb Open Data Euro 2024 final probe retained exact
+URLs, HTTP and application receipt times and source digests. The
+three endpoints returned HTTP 200. Spain and England had 15 and
+14 players with timed position stints, including 11 starting roles
+apiece, and the fixture identifies the two observed managers.
+The existing reciprocal event audit found 21 same-clock opposing
+tackle and dispossession pairs among 3,304 events. Source coverage is
+limited to this fixture. No rank, zero international workload, injury
+timeline, appointment date or FPL player mapping was inferred.
+Reproduce by downloading the three URLs from the receipt and
+running `research/tools/international_context_probe.py 3943043
+MATCHES LINEUPS EVENTS RECEIPTS`. Honor StatsBomb attribution and
+data terms. [Pinned source](research/sources/international-context-euro2024-final.json)

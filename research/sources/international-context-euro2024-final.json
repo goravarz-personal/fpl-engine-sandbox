@@ -1,0 +1,163 @@
+{
+  "classification": "StatsBomb Open Data source coverage, provider identities only",
+  "match_id": 3943043,
+  "match_date": "2024-07-14",
+  "teams": [
+    "England",
+    "Spain"
+  ],
+  "match_managers": [
+    {
+      "id": 5588,
+      "name": "Luis de la Fuente Castillo",
+      "nickname": "Luis de la Fuente",
+      "dob": "1961-06-21",
+      "country": {
+        "id": 214,
+        "name": "Spain"
+      }
+    },
+    {
+      "id": 277,
+      "name": "Gareth Southgate",
+      "nickname": null,
+      "dob": "1970-09-03",
+      "country": {
+        "id": 68,
+        "name": "England"
+      }
+    }
+  ],
+  "events": 3304,
+  "verified_provider_event_pairs": 21,
+  "linked_event_ids": [
+    [
+      "c9b94c76-7dd8-4a61-944b-37f06950f954",
+      "1af24d4a-2404-4389-b727-42f30142b485"
+    ],
+    [
+      "715defd8-00af-4c29-bc45-673ee4262eeb",
+      "69ac9e0c-6f4a-4151-95a8-3ce4ea788b84"
+    ],
+    [
+      "846edd14-8c8e-480e-8eb7-9426d899ebad",
+      "476b065b-b330-4cf5-a9bf-b261d6731bef"
+    ],
+    [
+      "b6bec0da-3c9a-4714-ac31-92500f6af250",
+      "c50a1e02-c025-46a7-84ca-740fcc36e14a"
+    ],
+    [
+      "e4818735-2bb5-432d-821c-c7f566c0b161",
+      "baa4266e-a985-40f4-be42-c1af89e7344c"
+    ],
+    [
+      "8973154a-879b-49e3-a604-99b948abcd8e",
+      "121cd618-f5eb-49ea-80fd-d022e756193d"
+    ],
+    [
+      "bd0b2ea0-e02a-4fbc-8f41-4ea2883c483b",
+      "c1e6a29c-d1c9-4bcf-8455-3d453cdb7d96"
+    ],
+    [
+      "35624e3f-7356-44f8-956c-77bf387d9264",
+      "b8e623af-155c-4df5-bf8d-4ff60aa2b703"
+    ],
+    [
+      "577dd51e-5839-473c-84c2-1a1cc54f3c6f",
+      "c06169cb-091e-4bab-aa85-ee6f4294e45a"
+    ],
+    [
+      "85025f29-c7fd-4309-9147-c5e9e3e540c0",
+      "9a15c3c0-a4d5-4701-a5ab-b112c3741fd7"
+    ],
+    [
+      "5bf3e474-112a-4987-8423-b5bcb8114dd5",
+      "ddb33472-bda2-431d-b758-c1db5fa1518a"
+    ],
+    [
+      "0b9555a4-776e-46f3-8507-4fa173862d8b",
+      "aa417774-158a-4a98-b59a-302a49a7c200"
+    ],
+    [
+      "987a433b-8517-4708-bef5-257150881b17",
+      "a6bd08e4-dca4-49e8-b792-1623311ec288"
+    ],
+    [
+      "8cc4fced-b4b8-4e88-8e64-58243f28e630",
+      "e5f1205c-848c-458b-9ad9-b284db9cf69f"
+    ],
+    [
+      "bb524217-2a18-404f-ade4-0d995f5f0295",
+      "53424948-f0d0-439e-ac31-f4463d326195"
+    ],
+    [
+      "16f1f80c-91da-4945-8cc0-f2649f814572",
+      "885d3c17-18c7-4cbd-a65b-5c1cfddc9df3"
+    ],
+    [
+      "e10c6f7a-51e9-41e8-8f11-d4001d5082b8",
+      "e55441e1-4dd1-45fb-a180-9a03e076359b"
+    ],
+    [
+      "2f272650-c1f8-4f9e-bd67-11a861737d50",
+      "3de3214a-8174-443a-9849-80fa15977a63"
+    ],
+    [
+      "83eb27e6-eccf-4581-97eb-7269b29d855e",
+      "b1b3ba02-d53a-475a-a019-c5190dcb3f20"
+    ],
+    [
+      "3764976c-986d-4723-b6e5-100c966bce7e",
+      "85c44841-d132-4572-8742-8c290828c7df"
+    ],
+    [
+      "61408750-204c-4688-b9f7-3e4ce449b5da",
+      "c74ebd57-49e5-4900-979c-d7a423aeb567"
+    ]
+  ],
+  "selection_coverage": {
+    "Spain": {
+      "roster": 24,
+      "players_with_timed_positions": 15,
+      "first_stint_start_reason": {
+        "Substitution - On (Tactical)": 3,
+        "Starting XI": 11,
+        "Substitution - On (Injury)": 1
+      },
+      "timed_position_stints": 17
+    },
+    "England": {
+      "roster": 26,
+      "players_with_timed_positions": 14,
+      "first_stint_start_reason": {
+        "Starting XI": 11,
+        "Substitution - On (Tactical)": 3
+      },
+      "timed_position_stints": 22
+    }
+  },
+  "receipts": {
+    "matches": {
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/55/282.json",
+      "http": 200,
+      "received_at": "2026-12-02T15:09:22.334221+00:00",
+      "http_date": "Wed, 02 Dec 2026 15:09:22 GMT",
+      "sha256": "70aa07d8a73e899d501c3edcd39b4bea0d4ae1d48bce7b59c4619869a13adc1b"
+    },
+    "lineups": {
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/lineups/3943043.json",
+      "http": 200,
+      "received_at": "2026-12-02T15:09:22.775550+00:00",
+      "http_date": "Wed, 02 Dec 2026 15:09:22 GMT",
+      "sha256": "87c60cf6326b718cc419b18620980d1df88ee8499c2301e7124dbc86ec610603"
+    },
+    "events": {
+      "url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3943043.json",
+      "http": 200,
+      "received_at": "2026-12-02T15:09:23.993535+00:00",
+      "http_date": "Wed, 02 Dec 2026 15:09:23 GMT",
+      "sha256": "cd6ab2cf6c129cdc35d43242006582f69f6419d9041dd417405171f91ab26989"
+    }
+  }
+}
