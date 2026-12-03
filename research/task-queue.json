@@ -936,6 +936,40 @@
       ],
       "blocker": null,
       "next": "Capture shots faced and checked outcome evidence to evaluate keeper rotation."
+    },
+    {
+      "id": "E48",
+      "priority": 68,
+      "kind": "exploratory",
+      "dependencies": [
+        "E46"
+      ],
+      "workstream": "fixed-squad EWMA decision replay",
+      "status": "DONE",
+      "acceptance": "Verify common prior-only squad and settled decision decomposition across three seasons.",
+      "evidence": [
+        "research/tools/form_decisions.py",
+        "experiments/diagnostics/form-decisions-three-seasons.json"
+      ],
+      "blocker": null,
+      "next": "Predeclare a fresh eligible EWMA trial after the existing reservations."
+    },
+    {
+      "id": "E49",
+      "priority": 69,
+      "kind": "acquisition",
+      "dependencies": [
+        "E47"
+      ],
+      "workstream": "shots faced and keeper save benchmark",
+      "status": "DONE",
+      "acceptance": "Join completed team shot, on-target and goalkeeper fields, retaining direct-link and provenance distinctions.",
+      "evidence": [
+        "research/tools/keeper_shot_evidence.py",
+        "experiments/diagnostics/keeper-shot-evidence.json"
+      ],
+      "blocker": null,
+      "next": "Verify deadline fixture, keeper eligibility and forecast receipt before evaluating fixture-specific rotation."
     }
   ]
 }

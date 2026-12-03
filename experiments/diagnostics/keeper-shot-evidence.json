@@ -1,0 +1,109 @@
+{
+  "classification": "Exploratory completed-match sources; no independently eligible forecast outcomes",
+  "modern_team_shots": {
+    "conditional_save_evaluation_rows": 627,
+    "keeper_field_coverage": {
+      "conceded_matches_team_score": 737,
+      "expected_goals_conceded": 737
+    },
+    "keeper_full_match_rows": 737,
+    "matched_fixtures": 378,
+    "metrics": {
+      "opponent_adjusted_saves": {
+        "save_points_mae": 0.5534162861270167,
+        "saves_mae": 1.4659236200252976
+      },
+      "recent_keeper_saves": {
+        "save_points_mae": 0.5499839600652132,
+        "saves_mae": 1.4548834206728944
+      }
+    },
+    "rejected": {
+      "fixture_time_or_score_mismatch": 2,
+      "saves_exceed_team_shots_on_target": 12
+    },
+    "source_team_matches": 380
+  },
+  "source_sha256": {
+    "E0-2526.csv": "3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62",
+    "events-3754217.json": "f909d746de044db2d61de61c3e4585769bd7cf430b2c30cf4c3bf097a9c2aeee",
+    "fixtures.csv": "2d7e3950d346df14ca486cb09e9b9ba406d37d943775244eed06cdc021ffb3a9",
+    "lineups-3754217.json": "f8e1da1befe392def2e2c3dbaf1b82e9ffea58c4701b4c2910de7ac28c3cfb73",
+    "matches-2-27.json": "e07d6d360b30e0cd17f9aeea0db1502d2a5666d298f1b44b83a2d2f21ba3d21b",
+    "teams.csv": "b29df099cb0ad25413e284e53116099b0e0496874f99743dbc0870d8241b46c5"
+  },
+  "statsbomb_direct_shots": {
+    "counts": {
+      "all_shots": 33,
+      "on_target_shot_outcomes": 8
+    },
+    "date": "2015-09-19",
+    "fixture": 3754217,
+    "links": [
+      {
+        "goalkeeper": 3461,
+        "goalkeeper_event": "4313e9ba-4301-4b07-bc26-dbe3aeefd572",
+        "minute": 5,
+        "outcome": "Saved",
+        "period": 1,
+        "shot": "94c49d0f-5fa9-4160-8449-1127b6370f33"
+      },
+      {
+        "goalkeeper": 3461,
+        "goalkeeper_event": "844edb95-5e0d-4a95-9a3c-e6974bfb36ff",
+        "minute": 23,
+        "outcome": "Saved",
+        "period": 1,
+        "shot": "e8880b3f-7fc1-4305-b2d9-f115804b9f5c"
+      },
+      {
+        "goalkeeper": 3339,
+        "goalkeeper_event": "6fd46cbf-06b5-46b3-b2e7-dc2219b67ca8",
+        "minute": 28,
+        "outcome": "Saved",
+        "period": 1,
+        "shot": "d83997d0-db73-4178-932e-3c311182bf81"
+      },
+      {
+        "goalkeeper": 3461,
+        "goalkeeper_event": "e231742d-9fcb-4414-8b90-4de469b8cfc7",
+        "minute": 31,
+        "outcome": "Saved",
+        "period": 1,
+        "shot": "5ae6cf10-8742-428c-be02-6a2ea2079436"
+      },
+      {
+        "goalkeeper": 3461,
+        "goalkeeper_event": "af0009fe-c63e-4fff-a62f-c2f36792a531",
+        "minute": 42,
+        "outcome": "Saved",
+        "period": 1,
+        "shot": "2413d15a-59ce-41be-a453-ed8586e000fd"
+      },
+      {
+        "goalkeeper": 3461,
+        "goalkeeper_event": "9465297d-e6cb-42fa-9320-2dd16b3c9ce7",
+        "minute": 52,
+        "outcome": "Goal",
+        "period": 2,
+        "shot": "a9494c8c-9355-42c5-a020-dcc392b465f0"
+      },
+      {
+        "goalkeeper": 3461,
+        "goalkeeper_event": "1401bab1-1c2e-4033-a735-306f761d96a9",
+        "minute": 57,
+        "outcome": "Saved",
+        "period": 2,
+        "shot": "d331ebf3-b481-4ae5-8066-f57116315477"
+      },
+      {
+        "goalkeeper": 3339,
+        "goalkeeper_event": "10da4fd4-00e9-40a8-a5c1-2be5d8c0ea64",
+        "minute": 92,
+        "outcome": "Saved",
+        "period": 2,
+        "shot": "7e0f74a8-55d8-49e2-824e-16de12da75d6"
+      }
+    ]
+  }
+}

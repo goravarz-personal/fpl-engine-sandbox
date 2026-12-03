@@ -2061,3 +2061,32 @@ Recent Five and neither research method is deployed.
 All 200 local tests and pip check passed. Both new artifacts and the
 unchanged predecessor event artifact reproduced byte-for-byte. Hosted
 checks for base `d71b842` passed (47141368902 and 47141385715).
+
+### Recovered form decisions and goalkeeper shooting data
+
+Base `7bf888f`, with both hosted checks passed. Recovered the
+interrupted replay code, JSON and StatsBomb match metadata. Extended
+the replay with leakage regression and actual scoring attribution.
+EWMA accumulated +23 points over Recent Five across 70 common
+weekly squads, with seasonal differences −12/+18/+17 and all
+three block intervals spanning zero. Details are reproducible in
+`research/FORM_DECISION_REPLAY.md`. No historical affordability
+or continuous ownership evidence.
+
+A new accessible Football-Data path matched 378 team shot rows,
+yielding 737 joined keeper full-match observations. Opponent
+adjustment slightly worsened the simple save benchmark. A distinct
+historical StatsBomb fixture yielded eight direct on-target links.
+Neither source establishes predeadline availability on its own.
+
+Official snapshot at 23:22:54 IST on 3 December 2026 (SHA-256
+`20242b8e88dac100429a526e33487923d16e4eb5aac0ccc1af7449eb64edfaa5`)
+still marked GW13 and GW14 unfinished and unchecked. No settlement
+or promotion. Next: sealed same-pair goalkeeper rotation and
+EWMA comparisons after existing reservations, with authentic
+deadline and checked outcome evidence.
+
+All 202 local tests passed, pip check passed, and both new artifacts
+reproduced byte-for-byte. The official-input hypothetical smoke run
+returned three Recent Five recommendations. Base CI passed on push
+and PR (47160676097 and 47160696427).

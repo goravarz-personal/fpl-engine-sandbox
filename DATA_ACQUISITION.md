@@ -282,3 +282,24 @@ season-local and checked for duplicates, without asserted cross-season
 identity or independent publication timestamps. This is exploratory
 completed-match data only. See [ability and fixture results](research/ABILITY_FORM_FIXTURES.md)
 for evaluation and exact reproduction.
+
+### Team shooting and goalkeeper event evidence
+
+Football-Data 2025/26 `https://www.football-data.co.uk/mmz4281/2526/E0.csv`
+returned HTTP 200 at 17:50 UTC on 3 December 2026, a new working path.
+The digest is pinned in `research/tools/keeper_shot_evidence.py`; raw
+files are not redistributed. Read the provider's source attribution
+and usage terms before reuse. Join to the same pinned Vaastav
+2025/26 `fixtures.csv`, `teams.csv` and player CSV, matching club,
+London kickoff and score. This establishes completed-match agreement
+only. No historical release assurance, opponent lineup forecast or
+live ingestion is implied. xGC, starts and minutes are separate
+player archive fields. Substitution timing and defensive regime
+changes remain unverified.
+
+StatsBomb Open Data revision `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`
+provided `matches/2/27.json`, `events/3754217.json` and
+`lineups/3754217.json` at 17:44–17:50 UTC. Attribute the data to
+StatsBomb and apply its Open Data terms. The pinned match, event and
+lineup digests and direct links are retained in the derived report.
+This is a single 2015/16 fixture with provider-specific identities.

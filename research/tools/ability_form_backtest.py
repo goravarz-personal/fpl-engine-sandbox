@@ -86,7 +86,7 @@ def eligible_training(round_id, origin, kickoff, cutoff):
     return round_id < origin and kickoff + timedelta(hours=4) < cutoff
 
 
-def evaluate(rows):
+def evaluate(rows, *, compare_decisions=None):
     table, seen = defaultdict(list), {}
     coverage = defaultdict(int)
     for row in rows:
@@ -123,6 +123,8 @@ def evaluate(rows):
                     previous[pid][round_id].append(row)
                 elif round_id == week:
                     target[pid].append(row)
+        if compare_decisions is not None:
+            compare_decisions(week, previous, target)
         pairs = []
         for pid, actual in sorted(target.items()):
             hist = previous[pid]

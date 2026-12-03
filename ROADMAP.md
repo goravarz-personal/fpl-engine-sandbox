@@ -185,3 +185,6 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Reproduce a pinned three-season ability/form comparison and quantify high-return tradeoffs.
 - [x] Emit interpretable five-fixture keeper components and quantify hypothetical rotation switches.
 - [ ] Validate fixture-level probabilities and goalkeeper rotation on fresh checked outcomes, including verified shots faced where available.
+- [x] Recover and validate EWMA versus Recent Five fixed-squad decisions, including captain, autosub and nonappearance attribution.
+- [x] Join dated archived team shots and on-target counts to FPL keeper outcomes, and verify a separate direct shot-link case.
+- [ ] Evaluate fixture-specific goalkeeper rotation and EWMA on independent sealed outcomes with complete same-resource ownership.

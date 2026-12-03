@@ -65,3 +65,14 @@ input, limitations and exact reproduction are in ops/ON_DEMAND.md.
   components and rotation disagreement using retained official inputs.
   Future minutes and saves stay fixed per keeper. Rotation calibration
   and point gains require checked independent outcomes.
+
+## Fixed-squad decisions and shots evidence
+
+- **Retrospectively evaluated** Common 15-player hypothetical selection
+  compares Recent Five and EWMA with actual mirror scoring, captain
+  fallback and substitutions. It has no historical affordability or
+  independent prediction evidence.
+- **Retrospectively evaluated** Goalkeeper save rate with and without
+  venue-specific opponent shot volumes. Team on-target counts are
+  separate from direct player event links. Neither model is validated
+  prospectively or supports a promotion.
