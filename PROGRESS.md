@@ -1816,3 +1816,18 @@ No promotion, prospective dispatch, forecast rewrite or trial
 order change. See research/DECISION_POLICY_AUDIT.md and
 experiments/diagnostics/decision-policy-gw13-14.json for the runnable
 audit, explicit gaps and next experiment.
+
+## Receipt-gated appearance comparison
+
+From d6ff0a5, verified both official target rounds are unfinished
+and unchecked. Eligible prior labels number 3,360 for GW13 and
+2,691 for GW14, with overlap, and there are zero checked target
+labels. Implemented separate position-only and recent-player
+shrinkage distributions and a receipt/identity-gated chronological
+scorer. Calibration and minutes errors remain unmeasured. The
+GW14 archive produced 675 player-fixture estimates, captain and
+vice zero-minute probabilities of .235 and .227, and no gain
+from the separately scripted captain/bench scenario choices.
+The diagnostics do not change Recent Five or the private
+recommendation path. Research and source constraints are in
+research/APPEARANCE_RECEIPT_CHECKPOINT.md.

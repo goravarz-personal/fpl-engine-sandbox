@@ -150,3 +150,8 @@ and shared-draw risk diagnostics. The baseline and default advice
 remain immediate Recent Five. Next settle checked genuine forecasts
 and predeclare a new outcome comparison after the reserved trials.
 Appearance and downside calibration still need eligible outcomes.
+
+Appearance research now has a checked-label distribution model and
+chronological scorer. The two available input origins have no eligible
+checked target outcomes. Next score them when finalized and test
+selection and scoring separately on a fresh independent holdout.

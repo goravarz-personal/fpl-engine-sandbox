@@ -1,0 +1,222 @@
+{
+  "classification": "Predeadline archived-input forecasting diagnostics, no settled comparison",
+  "source_sha256": {
+    "13": "0201c0dd799121b4d7ca5658e10756180118de3bf979739578a25e602d93863e",
+    "14": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c"
+  },
+  "eligible_training_13": 3360,
+  "eligible_training_14": 2691,
+  "gw14_forecast_fixture_rows": 675,
+  "chronological_evaluation": {
+    "origin_week": 13,
+    "later_receipt_week": 14,
+    "training_fixture_labels": 3360,
+    "forecast_fixture_rows": 675,
+    "later_checked_target_labels": 0,
+    "observations": 0,
+    "status": "no_eligible_outcomes"
+  },
+  "fixed_stable_roles": {
+    "captain": [
+      295
+    ],
+    "vice": [
+      31
+    ],
+    "bench": [
+      161,
+      184,
+      422,
+      497
+    ]
+  },
+  "stable_expected_net": 87.0,
+  "selected_usage_predictions": [
+    {
+      "player_id": 31,
+      "fixture": 140,
+      "policies": {
+        "position_only": {
+          "probability_start": 0.37828571428571434,
+          "start_minutes": 84.80664652567975,
+          "probability_substitute_given_not_start": 0.14705882352941177,
+          "substitute_minutes": 19.7,
+          "probability_sixty": 0.35657142857142865,
+          "probability_zero": 0.5302857142857142,
+          "expected_minutes": 33.882285714285715
+        },
+        "last_five_shrunk": {
+          "probability_start": 0.7335510204081632,
+          "start_minutes": 88.85221455597596,
+          "probability_substitute_given_not_start": 0.14705882352941177,
+          "substitute_minutes": 19.7,
+          "probability_sixty": 0.7242448979591837,
+          "probability_zero": 0.22726530612244897,
+          "expected_minutes": 65.94955102040817
+        }
+      }
+    },
+    {
+      "player_id": 161,
+      "fixture": 134,
+      "policies": {
+        "position_only": {
+          "probability_start": 0.32360300250208507,
+          "start_minutes": 78.21649484536084,
+          "probability_substitute_given_not_start": 0.27496917385943276,
+          "substitute_minutes": 17.829596412556057,
+          "probability_sixty": 0.29190992493744783,
+          "probability_zero": 0.49040867389491244,
+          "expected_minutes": 28.627189324437033
+        },
+        "last_five_shrunk": {
+          "probability_start": 0.7101155725008937,
+          "start_minutes": 87.6986577181208,
+          "probability_substitute_given_not_start": 0.27496917385943276,
+          "substitute_minutes": 17.829596412556054,
+          "probability_sixty": 0.696532824973192,
+          "probability_zero": 0.2101751459549625,
+          "expected_minutes": 63.697366853330166
+        }
+      }
+    },
+    {
+      "player_id": 184,
+      "fixture": 137,
+      "policies": {
+        "position_only": {
+          "probability_start": 0.32360300250208507,
+          "start_minutes": 78.21649484536084,
+          "probability_substitute_given_not_start": 0.27496917385943276,
+          "substitute_minutes": 17.829596412556057,
+          "probability_sixty": 0.29190992493744783,
+          "probability_zero": 0.49040867389491244,
+          "expected_minutes": 28.627189324437033
+        },
+        "last_five_shrunk": {
+          "probability_start": 0.28154414392946503,
+          "start_minutes": 74.04739737621668,
+          "probability_substitute_given_not_start": 0.7074626865671642,
+          "substitute_minutes": 13.476324425691516,
+          "probability_sixty": 0.26796139640176336,
+          "probability_zero": 0.21017514595496248,
+          "expected_minutes": 27.697366853330156
+        }
+      }
+    },
+    {
+      "player_id": 295,
+      "fixture": 132,
+      "policies": {
+        "position_only": {
+          "probability_start": 0.25632911392405067,
+          "start_minutes": 76.86419753086419,
+          "probability_substitute_given_not_start": 0.26382978723404255,
+          "substitute_minutes": 18.080645161290324,
+          "probability_sixty": 0.23417721518987344,
+          "probability_zero": 0.5474683544303798,
+          "expected_minutes": 23.25
+        },
+        "last_five_shrunk": {
+          "probability_start": 0.6812839059674503,
+          "start_minutes": 86.41406768414066,
+          "probability_substitute_given_not_start": 0.26382978723404255,
+          "substitute_minutes": 18.080645161290324,
+          "probability_sixty": 0.6717902350813743,
+          "probability_zero": 0.23462929475587702,
+          "expected_minutes": 60.39285714285713
+        }
+      }
+    },
+    {
+      "player_id": 422,
+      "fixture": 137,
+      "policies": {
+        "position_only": {
+          "probability_start": 0.37828571428571434,
+          "start_minutes": 84.80664652567975,
+          "probability_substitute_given_not_start": 0.14705882352941177,
+          "substitute_minutes": 19.7,
+          "probability_sixty": 0.35657142857142865,
+          "probability_zero": 0.5302857142857142,
+          "expected_minutes": 33.882285714285715
+        },
+        "last_five_shrunk": {
+          "probability_start": 0.3049795918367347,
+          "start_minutes": 87.23929336188436,
+          "probability_substitute_given_not_start": 0.26192154099130843,
+          "substitute_minutes": 23.859192825112103,
+          "probability_sixty": 0.29567346938775513,
+          "probability_zero": 0.5129795918367347,
+          "expected_minutes": 30.949551020408162
+        }
+      }
+    },
+    {
+      "player_id": 497,
+      "fixture": 140,
+      "policies": {
+        "position_only": {
+          "probability_start": 0.26578073089701,
+          "start_minutes": 89.7375,
+          "probability_substitute_given_not_start": 0.004524886877828054,
+          "substitute_minutes": 20.0,
+          "probability_sixty": 0.26578073089701,
+          "probability_zero": 0.7308970099667774,
+          "expected_minutes": 23.916943521594686
+        },
+        "last_five_shrunk": {
+          "probability_start": 0.11390602752728997,
+          "start_minutes": 89.73750000000001,
+          "probability_substitute_given_not_start": 0.0016068559185859665,
+          "substitute_minutes": 20.0,
+          "probability_sixty": 0.11390602752728997,
+          "probability_zero": 0.8846701471286189,
+          "expected_minutes": 10.250118652112008
+        }
+      }
+    }
+  ],
+  "selection_scoring_sensitivity": {
+    "status": "exploratory",
+    "draws_per_split": 200,
+    "selection_seed": 42,
+    "evaluation_seed": 43,
+    "alternatives": {
+      "hold": {
+        "mean_net": 83.05,
+        "p10_net": 61,
+        "average_paired_delta": -3.805,
+        "paired_delta_mc_standard_error": 0.38980071573811886,
+        "fraction_below_baseline": 0.72
+      },
+      "immediate_free": {
+        "mean_net": 86.855,
+        "p10_net": 66,
+        "average_paired_delta": 0,
+        "paired_delta_mc_standard_error": 0.0,
+        "fraction_below_baseline": 0.0
+      },
+      "rolling_free": {
+        "mean_net": 86.855,
+        "p10_net": 66,
+        "average_paired_delta": 0,
+        "paired_delta_mc_standard_error": 0.0,
+        "fraction_below_baseline": 0.0
+      }
+    },
+    "baseline_squad_challenger": {
+      "captain": 295,
+      "vice": 31,
+      "bench": [
+        497,
+        161,
+        184,
+        422
+      ],
+      "captain_mean_delta": 0.0,
+      "bench_increment": 0.0
+    },
+    "limitation": "Uncalibrated independent empirical draws; separate seeds share the same historical pool"
+  }
+}
