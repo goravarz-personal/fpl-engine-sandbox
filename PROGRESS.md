@@ -1982,3 +1982,33 @@ minutes within 72 hours of a league fixture, retaining both source
 receipt and subsequent checked labels.
 
 All 192 local tests passed. The workload diagnostic reproduced byte-for-byte.
+
+### Availability correction and underlying-event checkpoint
+
+Base `ac7b139`. The private path now masks fixture eligibility before
+optimization. A confirmed absence cannot start or get either armband;
+the latest public smoke run excluded 179 players, including the
+suspension that triggered the audit. Missing and nonzero percentages
+remain uncertain. Dated future injury returns are planning estimates.
+A double split by suspension end prorates the aggregate forecast.
+Private ownership and the pinned GW15 code/protocol were preserved.
+
+Run `python -m research.tools.underlying_event_coverage` to reproduce the
+event evidence and goal-component sensitivity. GW13/GW14 supply
+1,549/1,246 checked positive-minute single-fixture event rows, with
+387 fully joined players at GW14. Replacing realized goal-point
+components with source xG moved individual GW14 forecasts by up
+to 2.55 points, without touching other point components. This is
+an exploratory finishing sensitivity. The origins overlap and no
+held-out performance gain is claimed. Official GW13/GW14 were still
+unfinished and unchecked at the fresh bootstrap check.
+
+Next: predeclare simple position-specific event forecasts on an
+independent origin. Use expected minutes with verified rest evidence,
+and compare a shrunk xG goal component and goalkeeper clean-sheet/save
+forecast against the champion before accounting for captain and
+bench contributions. Workload remains gated on dated competitive
+appearances with verified identity.
+
+All 194 local tests passed, pip check passed and the event artifact
+reproduced byte-for-byte. Hosted checks for base `ac7b139` passed.

@@ -248,3 +248,15 @@ these requests. No upstream provider response was observed. The
 retained FPL and PL sources cover league only. The pinned international
 sample has no season-linked workload identity join. See
 [workload coverage](research/WORKLOAD_USAGE.md) for admission and fallback.
+
+### Checked underlying event fields
+
+At retained GW13 and GW14 origins, 1,549 and 1,246 positive-minute
+single-fixture rows carry explicit official xG, xA, goals, assists,
+saves, clean sheets, minutes and defensive contributions. These overlap.
+The goal-component diagnostic further requires independently matched
+player/club lineups, leaving 98 and 387 players with full recent
+support. Public output contains aggregate counts and no ownership.
+Still missing are fixture-resolved shot quality against, live opposition
+lineups and all-competition workload. An event total cannot be assigned
+to one fixture when its source only identifies a double Gameweek.

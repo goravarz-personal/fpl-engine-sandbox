@@ -76,3 +76,20 @@ class RecommendTests(unittest.TestCase):
         self.assertEqual(free_hit["hits"], 0)
         self.assertEqual(free_hit["carried_bank_tenths"], self.squad["bank_tenths"])
         self.assertEqual(free_hit["next_free_transfers"], self.squad["free_transfers"])
+
+    def test_confirmed_absence_cannot_start_or_receive_either_armband(self):
+        bootstrap_raw, receipt = self.captures["raw_bootstrap"]
+        bootstrap = json.loads(bootstrap_raw)
+        original = advise(self.snapshot, self.captures, self.squad, self.rules)
+        available = original["alternatives"]["hold"]
+        captain = available["captain"]
+        player = next(row for row in bootstrap["elements"] if row["id"] == captain)
+        player.update(status="s", chance_of_playing_next_round=0, news="Suspended",
+                      news_added=receipt.available_at.isoformat())
+        captures = self.captures | {"raw_bootstrap": (json.dumps(bootstrap).encode(), receipt)}
+        updated = advise(self.snapshot, captures, self.squad, self.rules)
+        for row in updated["alternatives"].values():
+            if row["status"] == "feasible":
+                self.assertNotIn(captain, row["xi"])
+                self.assertNotIn(captain, (row["captain"], row["vice"]))
+        self.assertIn(captain, updated["alternatives"]["hold"]["bench"])

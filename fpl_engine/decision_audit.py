@@ -61,13 +61,21 @@ def common_continuation(alternatives, moves, baseline, forecasts, snapshot, rule
             "classification": "Uncalibrated point projections at one deadline; no promotion"}
 
 
-def scenario_audit(snapshot, alternatives, baseline, *, draws=200, seed=42):
+def scenario_audit(snapshot, alternatives, baseline, *, draws=200, seed=42, unavailable=frozenset()):
     """Explore scoring sensitivity under common prior-only empirical outcomes."""
     try:
         selection = simulate_gameweek(snapshot, draws=draws, seed=seed)
         scenarios = simulate_gameweek(snapshot, draws=draws, seed=seed + 1)
     except ValueError as error:
         return {"status": "unavailable", "reason": str(error)}
+
+    if unavailable:
+        def enforce(sample):
+            return tuple((weight, {p: replace(outcome, points=0, appeared=False)
+                                   if p in unavailable else outcome for p, outcome in outcomes.items()})
+                         for weight, outcomes in sample)
+
+        selection, scenarios = enforce(selection), enforce(scenarios)
 
     def scores(row, captain, vice, bench, sample=scenarios):
         return [settle(tuple(row["xi"]), bench, captain, vice, outcomes,

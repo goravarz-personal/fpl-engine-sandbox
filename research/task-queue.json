@@ -852,6 +852,37 @@
       ],
       "blocker": null,
       "next": "Before crossing GW7, seek specific official free-transfer treatment evidence and verify complete archived predeadline fixture and price coverage separately."
+    },
+    {
+      "id": "E43",
+      "priority": 1,
+      "kind": "engineering",
+      "workstream": "operational confirmed availability",
+      "dependencies": [],
+      "acceptance": "Private recommendation excludes confirmed unavailable starts and armbands while preserving legal ownership. Regression covers return dates, blanks and doubles.",
+      "status": "DONE",
+      "evidence": [
+        "fpl_engine/availability.py",
+        "tests/test_availability.py",
+        "tests/test_recommend.py"
+      ],
+      "blocker": null,
+      "next": "Keep prospective revision pinned and recheck arrival support when additional fixture information is available."
+    },
+    {
+      "id": "E44",
+      "priority": 64,
+      "kind": "exploratory",
+      "workstream": "checked underlying event coverage",
+      "dependencies": [],
+      "acceptance": "Report fixture-level coverage and goal component sensitivity on prior-only receipts, separately from outcome validation.",
+      "status": "DONE",
+      "evidence": [
+        "research/tools/underlying_event_coverage.py",
+        "experiments/diagnostics/underlying-event-coverage-gw13-14.json"
+      ],
+      "blocker": null,
+      "next": "Predeclare ability shrinkage and expected clean sheets/saves comparisons on a fresh origin when admissible."
     }
   ]
 }

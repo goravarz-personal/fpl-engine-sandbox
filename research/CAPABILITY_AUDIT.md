@@ -40,3 +40,17 @@ historical outcome or independent prospective performance evidence.
 Starts and minutes are descriptive, and advanced predictive
 intelligence remains outside the operational champion. Practical
 input, limitations and exact reproduction are in ops/ON_DEMAND.md.
+
+## GW14 operational follow-up
+
+- **Software validated** Private recommendation applies a receipt-gated
+  availability mask before optimizing transfers and lineups. Uncertain
+  availability is descriptive. Dates affect temporary ownership plans
+  through per-round eligibility. Partial double forecasts approximate
+  aggregate points by prorating for the eligible fixtures.
+- **Exploratory** Checked single-fixture underlying event coverage and a
+  goal-component replacement diagnostic. No held-out predictive or
+  decision evidence. The underlying xG label is a provider estimate.
+- **Partially implemented** Cross-competition workload gates and sparse
+  minutes challengers. Verified cross-competition workload and short
+  turnaround outcomes are still unavailable.

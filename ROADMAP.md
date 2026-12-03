@@ -174,3 +174,9 @@ selection and scoring separately on a fresh independent holdout.
 - [ ] Acquire timestamped short-turnaround availability and all-competition workload for a fresh starts, minutes and bench evaluation.
 - [x] Compare position, last-selection and recent-selection minute baselines and add a guarded workload challenger with sparse-data fallback.
 - [ ] Validate workload on independent checked short-turnaround samples with trusted cross-competition player identity and minutes.
+
+### GW14 operational follow-up
+
+- [x] Enforce confirmed absences in private recommendation XI and captaincy. Keep dated returns distinct from saved ownership and regress blanks and doubles.
+- [x] Measure checked xG/xA and scoring-event coverage and isolate a goal-component finishing sensitivity with verified lineup identities.
+- [ ] Evaluate finishing, event calibration and decision value on independently eligible new origins. Compare ability/form shrinkage and fixture-specific clean-sheet/save probabilities.

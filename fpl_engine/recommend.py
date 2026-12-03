@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from urllib.request import build_opener
 
+from fpl_engine.availability import operational_availability
 from fpl_engine.captaincy import select_captains
 from fpl_engine.chips import Allowance, Chip, ChipRules, SeasonRules, chip_options, violates_free_hit_gap
 from fpl_engine.decision_audit import common_continuation, scenario_audit
@@ -108,9 +109,15 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
         current = forecast(**args, forecast_weeks=1, gameweek_form="recent_five")
         rolling = tuple(Forecast(p.player, (a.weekly_points[0], *p.weekly_points[1:]))
                         for p, a in zip(rolling, current))
+    rolling, unavailable, returns = operational_availability(
+        rolling, snapshot, bootstrap, captures["raw_bootstrap"][1].available_at, club_games
+    )
     points = {r.player.player_id: r.weekly_points[0] for r in rolling}
     availability = {r["id"]: {"name": r.get("web_name"), "status": r.get("status"), "news": r.get("news") or None}
                     for r in bootstrap["elements"]}
+    for p, details in availability.items():
+        details["excluded_from_current_xi"] = p in unavailable
+        details["reported_return_date"] = returns.get(p)
     usage = defaultdict(dict)
     for label in usage_labels(snapshot, captures):
         starts, minutes = usage[label.player_id].get(label.week, (0, 0))
@@ -194,7 +201,7 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
     audit = None
     if decision_audit:
         audit = common_continuation(alternatives, moves, recommended, rolling, snapshot, rules)
-        audit["immediate_risk"] = scenario_audit(snapshot, alternatives, recommended)
+        audit["immediate_risk"] = scenario_audit(snapshot, alternatives, recommended, unavailable=unavailable)
     return dict(week=snapshot.week, deadline=snapshot.deadline.isoformat(), champion="Recent Five", model_version="recent-five/operations-v1",
                 latest_checked_week=max(finalized, default=None), provisional_weeks=pending,
                 freshness={key: evidence.available_at.isoformat() for key, (_, evidence) in captures.items()},
@@ -210,7 +217,8 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
                 decision_audit=audit,
                 rolling_type="sequential free-only" if rolling_sequence else "fixed post-transfer squad",
                 limitations=["Chips held in recommendations. Separate chip comparisons omit future opportunity cost",
-                             "Rolling uses current prices and eligibility and caps each club at three or five matches",
+                             "Rolling uses current prices and caps each club at three or five matches",
+                             "Known absences block selection. Dated injury returns are estimates and partial rounds prorate points",
                              "Checked trailing minutes and starts are descriptive. Predictive event models are unavailable", "Advanced manager, injury and tactical effects not modeled",
                              "Gross adds the captain forecast. Autosubs and vice fallback are excluded"])
 
