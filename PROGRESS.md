@@ -1844,3 +1844,36 @@ observations respectively give insufficient evidence for
 nonappearance or bench policy promotion. The source failures,
 arrays, receipt windows and next holdout are in
 research/APPEARANCE_FIRST_AVAILABILITY.md.
+
+### Archived opponent-component comparisons and appearance trial preparation
+
+Base revision `916b034`. Loaded both retained official input archives by
+their recorded SHA-256. Verified 120 checked scores per origin and 40
+structured matches (80 team lineups, 120 raw source receipts). Kept the
+previous first-availability finding: 3,360 unique usage labels at GW13,
+2,691 overlapping at GW14, zero independently eligible GW8–12 targets.
+No repeat Wayback or Common Crawl probes.
+
+Reproduce with `python -m research.tools.opponent_components`. Recent Five
+versus venue/opponent components changed 235 of 675 GW13 projections and
+211 of 675 GW14 projections, with maximum absolute differences of 1.03
+and 1.54 points. Results and negative findings are recorded in
+`research/OPPONENT_COMPONENTS.md`. The archive supplied zero individually
+supported prior appearances against either origin's upcoming opponents.
+No calibrated gain or realized decision advantage has been established.
+
+Official bootstrap received 2026-12-03 10:05:17 IST (SHA-256
+`e3226d12c80cfb3333b750dfc2a192e14d2245cfc55ee75693345d5cc0273fd0`).
+GW13 and GW14 both had `finished=false` and `data_checked=false`.
+GW14 was next. No settlement or freeze regeneration. The private
+recommendation CLI completed a read-only official-input smoke using the
+hypothetical GW14 squad, returning Recent Five and three alternatives.
+Local checks: 184 unit tests and pip check passed.
+
+`research/FUTURE_APPEARANCE_PROTOCOL.md` specifies evidence for a future
+trial without registering an origin. Next: settle the unchanged freezes
+when officially eligible. The next independent predictive comparison is
+a newly eligible, preregistered paired opponent-component origin, with
+the same legal resources and continued chronological separation from the
+reserved trials. Historical continuous ownership still needs verified
+as-of prices and fixture states where absent.

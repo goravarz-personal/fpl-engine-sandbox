@@ -155,3 +155,10 @@ Appearance research now has a checked-label distribution model and
 chronological scorer. The two available input origins have no eligible
 checked target outcomes. Next score them when finalized and test
 selection and scoring separately on a fresh independent holdout.
+
+### Opponent components and future appearance evaluation
+
+- [x] Reproduce archived GW13/GW14 venue/club opponent scoring and structured lineup coverage with official receipt checks and target-result leakage tests.
+- [ ] Independently evaluate opponent components against Recent Five at a fresh eligible origin. GW13/GW14 provide sensitivity and coverage only.
+- [x] Draft the appearance evidence and settlement procedure after the existing reserved trial sequence.
+- [ ] Register and capture that future appearance trial after the reservations. Require an eligible fresh origin and independent receipt before the deadline.

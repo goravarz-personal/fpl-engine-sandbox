@@ -1,0 +1,104 @@
+"""Produce a coverage and projected-ranking audit without opening outcome data."""
+from collections import Counter, defaultdict
+from datetime import datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+from fpl_engine.context_inputs import load_context
+from fpl_engine.football import official_fixture_load
+from fpl_engine.forecast import before_deadline
+from fpl_engine.input_archive import read_input_archive
+from fpl_engine.opponent_components import component_forecasts
+from fpl_engine.snapshots import CaptureEvidence
+from research.tools.appearance_checkpoint import GW13, GW14, SHA13, SHA14
+
+
+def context_coverage(snapshot):
+    fixtures = {row.fixture_id: row for row in snapshot.fixtures}
+    records = defaultdict(list)
+    digests = {}
+    for group in ("gw9-gw11", "gw12-batch"):
+        path = Path("experiments/context") / group / "captures.zip"
+        digests[group] = sha256(path.read_bytes()).hexdigest()
+        with ZipFile(path) as archive:
+            for member in sorted(name for name in archive.namelist() if name.endswith("/evidence.json")):
+                prefix = member.removesuffix("evidence.json")
+                item = json.loads(archive.read(member))
+                received = datetime.fromisoformat(item["available_at"])
+                if not before_deadline(received, snapshot.deadline):
+                    continue
+                fixture_id = item["mapping"]["fixture_id"]
+                fixture = fixtures[fixture_id]
+                if fixture.week >= snapshot.week or fixture.finished is not True:
+                    raise ValueError("Expected context for a completed prior fixture")
+                code = item["mapping"]["provider_match_code"]
+                host = "https://sdp-prem-prod.premier-league-prod.pulselive.com/api"
+                endpoints = {"match": f"v2/matches/{code}", "events": f"v1/matches/{code}/events",
+                             "lineups": f"v3/matches/{code}/lineups"}
+                for key, endpoint in endpoints.items():
+                    receipt = item["receipts"][key]
+                    if (receipt["source"] != f"{host}/{endpoint}"
+                            or datetime.fromisoformat(receipt["received_at"]) > received
+                            or sha256(archive.read(f"{prefix}{key}.json")).hexdigest() != receipt["sha256"]):
+                        raise ValueError("Structured source receipt did not match")
+                evidence = CaptureEvidence(item["receipts"]["match"]["source"], str(code),
+                                           item["context_sha256"], received, received,
+                                           "Retained structured provider receipts")
+                context = load_context(archive.read(prefix + "context.json"), evidence,
+                                       season=snapshot.season, deadline=snapshot.deadline)
+                if {(row.fixture_id, row.club, row.opponent, row.kickoff) for row in context.reports} != {
+                    (fixture_id, fixture.home, fixture.away, fixture.kickoff_at),
+                    (fixture_id, fixture.away, fixture.home, fixture.kickoff_at),
+                } or len(context.reports) != 2:
+                    raise ValueError("Normalized reports do not match official fixture")
+                for row in context.reports:
+                    records[row.club].append(row)
+    pairs = [(a, b) for reports in records.values()
+             for a, b in zip(sorted(reports, key=lambda r: r.kickoff),
+                             sorted(reports, key=lambda r: r.kickoff)[1:])]
+    return {
+        "archive_sha256": digests, "team_reports": sum(map(len, records.values())), "clubs": len(records),
+        "reports_with_eleven_starters": sum(len(row.starters) == 11 for rs in records.values() for row in rs),
+        "observed_formations": dict(sorted(Counter(row.formation for rs in records.values() for row in rs).items())),
+        "consecutive_same_manager_reports": sum(a.manager == b.manager for a, b in pairs),
+        "same_manager_formation_changes": sum(a.manager == b.manager and a.formation != b.formation for a, b in pairs),
+        "same_manager_starter_changes": sum(a.manager == b.manager and a.starters != b.starters for a, b in pairs),
+    }
+
+
+def audit(path, digest):
+    snapshot, receipts = read_input_archive(path, digest)
+    baseline, challenger, scores, factors, history = component_forecasts(snapshot, receipts)
+    by_role = defaultdict(list)
+    for a, b in zip(baseline, challenger):
+        if a.weekly_points[0] is not None:
+            by_role[a.player.position].append((a.player.player_id, a.weekly_points[0], b.weekly_points[0]))
+    summary = {}
+    for role, values in sorted(by_role.items()):
+        def top(column):
+            return [row[0] for row in sorted(values, key=lambda row: (-row[column], row[0]))[:5]]
+        summary[role] = {"forecasts": len(values), "changed": sum(a != b for _, a, b in values),
+                         "top_five_recent": top(1), "top_five_components": top(2),
+                         "max_absolute_change": max(abs(a-b) for _, a, b in values)}
+    bootstrap = json.loads(receipts["raw_bootstrap"][0])
+    opponents = {club: other for row in snapshot.fixtures if row.week == snapshot.week
+                 for club, other in ((row.home, row.away), (row.away, row.home))}
+    rest = {club: official_fixture_load(snapshot, club) for club in opponents}
+    return {"week": snapshot.week, "source_sha256": digest, "checked_scores": len(scores),
+            "clubs_with_adjustment": len(factors), "roles": summary,
+            "venue_adjusted_team_goal_rates": {club: rates[2] for club, rates in sorted(factors.items())},
+            "players_with_prior_appearance_against_next_opponent": sum(
+                opponents.get(p.club) in history.get(p.player_id, ()) for p in snapshot.players),
+            "roles_with_official_ranked_players": {
+                role: sum(row[f"{role}_order"] is not None for row in bootstrap["elements"])
+                for role in ("penalties", "direct_freekicks", "corners_and_indirect_freekicks")},
+            "clubs_with_league_rest": sum(hours is not None for hours, _ in rest.values()),
+            "clubs_with_next_seven_day_count": sum(count is not None for _, count in rest.values()),
+            "official_context": context_coverage(snapshot)}
+
+
+if __name__ == "__main__":
+    print(json.dumps({"classification": "Archived predeadline predictor sensitivity; no outcome evaluation",
+                      "origins": [audit(GW13, SHA13), audit(GW14, SHA14)]}, indent=2))

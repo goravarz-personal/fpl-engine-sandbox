@@ -1,0 +1,52 @@
+from dataclasses import replace
+from datetime import timedelta
+from hashlib import sha256
+import json
+import unittest
+
+from fpl_engine.input_archive import read_input_archive
+from fpl_engine.opponent_components import component_forecasts
+from research.tools.appearance_checkpoint import GW14, SHA14
+
+
+class OpponentComponentsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.origin, cls.captures = read_input_archive(GW14, SHA14)
+
+    def update_fixtures(self, mutate):
+        captures = dict(self.captures)
+        payload, receipt = captures["raw_fixtures"]
+        rows = json.loads(payload)
+        mutate(rows)
+        payload = json.dumps(rows).encode()
+        captures["raw_fixtures"] = payload, replace(receipt, digest=sha256(payload).hexdigest())
+        return captures
+
+    def test_target_scores_cannot_change_forecasts(self):
+        def inject(rows):
+            for row in rows:
+                if row["event"] == self.origin.week:
+                    row.update(finished=True, team_h_score=99, team_a_score=99)
+
+        base, challenger, scores, factors, _ = component_forecasts(self.origin, self.captures)
+        self.assertNotEqual(base, challenger)
+        self.assertEqual(len(scores), 120)
+        self.assertEqual(len(factors), 20)
+        self.assertEqual(
+            (base, challenger, scores, factors),
+            component_forecasts(self.origin, self.update_fixtures(inject))[:4],
+        )
+
+    def test_late_fixture_receipt_rejected(self):
+        captures = dict(self.captures)
+        payload, receipt = captures["raw_fixtures"]
+        captures["raw_fixtures"] = payload, replace(
+            receipt, available_at=self.origin.deadline + timedelta(seconds=1))
+        with self.assertRaisesRegex(ValueError, "deadline"):
+            component_forecasts(self.origin, captures)
+
+    def test_missing_player_components_fall_back(self):
+        history = tuple(replace(row, events=None) for row in self.origin.history)
+        base, challenger, *_ = component_forecasts(replace(self.origin, history=history), self.captures)
+        self.assertEqual(base, challenger)
