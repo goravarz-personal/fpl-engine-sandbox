@@ -1831,3 +1831,16 @@ from the separately scripted captain/bench scenario choices.
 The diagnostics do not change Recent Five or the private
 recommendation path. Research and source constraints are in
 research/APPEARANCE_RECEIPT_CHECKPOINT.md.
+
+## Independent historical eligibility and captain dependence
+
+From a3d8c44 verified 2,691 overlapping player-fixture keys and
+3,360 distinct keys, with zero revisions in common starts,
+minutes or points. None of the earlier rounds GW8–12 has prior
+training labels retained by its own deadline. GW13 and GW14
+remain unfinished and unchecked. The prior-marginal captain
+fallback audit agreed with both stable pairs. Four and five
+observations respectively give insufficient evidence for
+nonappearance or bench policy promotion. The source failures,
+arrays, receipt windows and next holdout are in
+research/APPEARANCE_FIRST_AVAILABILITY.md.
