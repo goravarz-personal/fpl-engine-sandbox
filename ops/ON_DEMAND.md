@@ -91,3 +91,33 @@ python -m fpl_engine.recommend examples/hypothetical-gw14-squad.json \
 | Current chip eligibility | Rule checked; immediate chip comparisons optional, recommended action holds |
 | Existing genuine forecast settlement | Existing checked-result integration; no forecast reconstructed |
 | Tactical, opponent-event, all-chip and conditional ownership planning | Research paths only; no operational promotion |
+
+## Decision-policy audit
+
+The stable selector maximizes immediate expected net points over the
+generated legal actions. It breaks exact ties by fewer transfers.
+Captain projection and immediate hit deductions enter that score.
+Neither rolling totals nor simulated risk rank the stable actions.
+The optional rolling and fixed-squad optimization objectives
+are diagnostics and can use different continuations.
+
+Add `--decision-audit` to compare the same first actions under a
+single free-only continuation at the captured prices, playing
+eligibility and club-match horizon. Before starting the continuation,
+each action carries its own purchase basis, bank and free transfers.
+Future points use the same XI and captain scoring convention as the
+first Gameweek. An unpromoted challenger ranks expected cumulative
+net over that bounded horizon, then immediate net, terminal free
+transfers and fewer first moves. There are no conversion weights
+between current points, future points and transfer credits. No
+value is assigned beyond the horizon. Paid deductions are charged
+once. All compared paths hold chips.
+
+The audit also shows shared prior-only empirical immediate
+scenarios with a lower-tail score and fraction below the stable
+decision. The experimental captain and bench alternatives are
+chosen and scored on separate seeded draws from the same history.
+The draws include genuine FPL autosub and captain fallback rules.
+They are uncalibrated and do not rank operational actions. A fresh
+outcome dataset is required to evaluate them. The audit is optional
+and can be slower than the stable path.

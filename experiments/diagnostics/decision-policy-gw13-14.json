@@ -1,0 +1,538 @@
+{
+  "classification": "Archived as-of input projections and empirical simulation, no realized results",
+  "same_start_each_origin": "examples/hypothetical-gw14-squad.json with target week adjusted",
+  "results": [
+    {
+      "week": 13,
+      "club_matches": 3,
+      "source_sha256": "0201c0dd799121b4d7ca5658e10756180118de3bf979739578a25e602d93863e",
+      "baseline": "hold",
+      "challenger": "hold",
+      "actions": {
+        "hold": {
+          "status": "feasible",
+          "immediate_expected_net": 90.80000000000001,
+          "future_expected_net": [
+            77.7631163056175,
+            67.00768725775193
+          ],
+          "cumulative_expected_net": 235.57080356336945,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 4,
+          "terminal_bank": 129,
+          "incoming": [],
+          "outgoing": []
+        },
+        "immediate_free": {
+          "status": "feasible",
+          "immediate_expected_net": 90.80000000000001,
+          "future_expected_net": [
+            77.7631163056175,
+            67.00768725775193
+          ],
+          "cumulative_expected_net": 235.57080356336945,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 4,
+          "terminal_bank": 129,
+          "incoming": [],
+          "outgoing": []
+        },
+        "rolling_free": {
+          "status": "feasible",
+          "immediate_expected_net": 90.80000000000001,
+          "future_expected_net": [
+            77.7631163056175,
+            67.00768725775193
+          ],
+          "cumulative_expected_net": 235.57080356336945,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 4,
+          "terminal_bank": 129,
+          "incoming": [],
+          "outgoing": []
+        },
+        "immediate_paid_cap": {
+          "status": "feasible",
+          "immediate_expected_net": 90.80000000000001,
+          "future_expected_net": [
+            77.7631163056175,
+            67.00768725775193
+          ],
+          "cumulative_expected_net": 235.57080356336945,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 4,
+          "terminal_bank": 129,
+          "incoming": [],
+          "outgoing": []
+        }
+      },
+      "risk": {
+        "status": "exploratory",
+        "draws_per_split": 200,
+        "selection_seed": 42,
+        "evaluation_seed": 43,
+        "alternatives": {
+          "hold": {
+            "mean_net": 89.76,
+            "p10_net": 69,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "immediate_free": {
+            "mean_net": 89.76,
+            "p10_net": 69,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "rolling_free": {
+            "mean_net": 89.76,
+            "p10_net": 69,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "immediate_paid_cap": {
+            "mean_net": 89.76,
+            "p10_net": 69,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          }
+        },
+        "baseline_squad_challenger": {
+          "captain": 295,
+          "vice": 4,
+          "bench": [
+            497,
+            161,
+            184,
+            422
+          ],
+          "captain_mean_delta": 0.0,
+          "bench_increment": 0.0
+        },
+        "limitation": "Uncalibrated independent empirical draws; separate seeds share the same historical pool"
+      }
+    },
+    {
+      "week": 13,
+      "club_matches": 5,
+      "source_sha256": "0201c0dd799121b4d7ca5658e10756180118de3bf979739578a25e602d93863e",
+      "baseline": "hold",
+      "challenger": "hold",
+      "actions": {
+        "hold": {
+          "status": "feasible",
+          "immediate_expected_net": 90.80000000000001,
+          "future_expected_net": [
+            77.7631163056175,
+            67.00768725775193,
+            58.134458293262846,
+            50.81404439755934
+          ],
+          "cumulative_expected_net": 344.51930625419163,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 5,
+          "terminal_bank": 129,
+          "incoming": [],
+          "outgoing": []
+        },
+        "immediate_free": {
+          "status": "feasible",
+          "immediate_expected_net": 90.80000000000001,
+          "future_expected_net": [
+            77.7631163056175,
+            67.00768725775193,
+            58.134458293262846,
+            50.81404439755934
+          ],
+          "cumulative_expected_net": 344.51930625419163,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 5,
+          "terminal_bank": 129,
+          "incoming": [],
+          "outgoing": []
+        },
+        "rolling_free": {
+          "status": "feasible",
+          "immediate_expected_net": 90.80000000000001,
+          "future_expected_net": [
+            77.7631163056175,
+            67.00768725775193,
+            58.134458293262846,
+            50.81404439755934
+          ],
+          "cumulative_expected_net": 344.51930625419163,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 5,
+          "terminal_bank": 129,
+          "incoming": [],
+          "outgoing": []
+        },
+        "immediate_paid_cap": {
+          "status": "feasible",
+          "immediate_expected_net": 90.80000000000001,
+          "future_expected_net": [
+            77.7631163056175,
+            67.00768725775193,
+            58.134458293262846,
+            50.81404439755934
+          ],
+          "cumulative_expected_net": 344.51930625419163,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 5,
+          "terminal_bank": 129,
+          "incoming": [],
+          "outgoing": []
+        }
+      },
+      "risk": {
+        "status": "exploratory",
+        "draws_per_split": 200,
+        "selection_seed": 42,
+        "evaluation_seed": 43,
+        "alternatives": {
+          "hold": {
+            "mean_net": 89.76,
+            "p10_net": 69,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "immediate_free": {
+            "mean_net": 89.76,
+            "p10_net": 69,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "rolling_free": {
+            "mean_net": 89.76,
+            "p10_net": 69,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "immediate_paid_cap": {
+            "mean_net": 89.76,
+            "p10_net": 69,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          }
+        },
+        "baseline_squad_challenger": {
+          "captain": 295,
+          "vice": 4,
+          "bench": [
+            497,
+            161,
+            184,
+            422
+          ],
+          "captain_mean_delta": 0.0,
+          "bench_increment": 0.0
+        },
+        "limitation": "Uncalibrated independent empirical draws; separate seeds share the same historical pool"
+      }
+    },
+    {
+      "week": 14,
+      "club_matches": 3,
+      "source_sha256": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c",
+      "baseline": "immediate_free",
+      "challenger": "immediate_free",
+      "actions": {
+        "hold": {
+          "status": "feasible",
+          "immediate_expected_net": 83.5,
+          "future_expected_net": [
+            76.29105890918478,
+            66.65696375926223
+          ],
+          "cumulative_expected_net": 226.448022668447,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 1,
+          "terminal_bank": 182,
+          "incoming": [],
+          "outgoing": []
+        },
+        "immediate_free": {
+          "status": "feasible",
+          "immediate_expected_net": 87.0,
+          "future_expected_net": [
+            76.29105890918478,
+            66.65696375926223
+          ],
+          "cumulative_expected_net": 229.948022668447,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 1,
+          "terminal_bank": 182,
+          "incoming": [
+            {
+              "id": 87,
+              "cost": 45
+            }
+          ],
+          "outgoing": [
+            {
+              "id": 4,
+              "sale": 81
+            }
+          ]
+        },
+        "rolling_free": {
+          "status": "feasible",
+          "immediate_expected_net": 87.0,
+          "future_expected_net": [
+            76.29105890918478,
+            66.65696375926223
+          ],
+          "cumulative_expected_net": 229.948022668447,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 1,
+          "terminal_bank": 182,
+          "incoming": [
+            {
+              "id": 87,
+              "cost": 45
+            }
+          ],
+          "outgoing": [
+            {
+              "id": 4,
+              "sale": 81
+            }
+          ]
+        },
+        "immediate_paid_cap": {
+          "status": "feasible",
+          "immediate_expected_net": 87.0,
+          "future_expected_net": [
+            76.29105890918478,
+            66.65696375926223
+          ],
+          "cumulative_expected_net": 229.948022668447,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 1,
+          "terminal_bank": 182,
+          "incoming": [
+            {
+              "id": 87,
+              "cost": 45
+            }
+          ],
+          "outgoing": [
+            {
+              "id": 4,
+              "sale": 81
+            }
+          ]
+        }
+      },
+      "risk": {
+        "status": "exploratory",
+        "draws_per_split": 200,
+        "selection_seed": 42,
+        "evaluation_seed": 43,
+        "alternatives": {
+          "hold": {
+            "mean_net": 83.05,
+            "p10_net": 61,
+            "average_paired_delta": -3.805,
+            "paired_delta_mc_standard_error": 0.38980071573811886,
+            "fraction_below_baseline": 0.72
+          },
+          "immediate_free": {
+            "mean_net": 86.855,
+            "p10_net": 66,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "rolling_free": {
+            "mean_net": 86.855,
+            "p10_net": 66,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "immediate_paid_cap": {
+            "mean_net": 86.855,
+            "p10_net": 66,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          }
+        },
+        "baseline_squad_challenger": {
+          "captain": 295,
+          "vice": 31,
+          "bench": [
+            497,
+            161,
+            184,
+            422
+          ],
+          "captain_mean_delta": 0.0,
+          "bench_increment": 0.0
+        },
+        "limitation": "Uncalibrated independent empirical draws; separate seeds share the same historical pool"
+      }
+    },
+    {
+      "week": 14,
+      "club_matches": 5,
+      "source_sha256": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c",
+      "baseline": "immediate_free",
+      "challenger": "immediate_free",
+      "actions": {
+        "hold": {
+          "status": "feasible",
+          "immediate_expected_net": 83.5,
+          "future_expected_net": [
+            76.29105890918478,
+            66.65696375926223,
+            58.27919072932613,
+            51.06220385853509
+          ],
+          "cumulative_expected_net": 335.78941725630824,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 1,
+          "terminal_bank": 179,
+          "incoming": [],
+          "outgoing": []
+        },
+        "immediate_free": {
+          "status": "feasible",
+          "immediate_expected_net": 87.0,
+          "future_expected_net": [
+            76.29105890918478,
+            66.65696375926223,
+            58.27919072932613,
+            51.06220385853509
+          ],
+          "cumulative_expected_net": 339.28941725630824,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 1,
+          "terminal_bank": 179,
+          "incoming": [
+            {
+              "id": 87,
+              "cost": 45
+            }
+          ],
+          "outgoing": [
+            {
+              "id": 4,
+              "sale": 81
+            }
+          ]
+        },
+        "rolling_free": {
+          "status": "feasible",
+          "immediate_expected_net": 87.0,
+          "future_expected_net": [
+            76.29105890918478,
+            66.65696375926223,
+            58.27919072932613,
+            51.06220385853509
+          ],
+          "cumulative_expected_net": 339.28941725630824,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 1,
+          "terminal_bank": 179,
+          "incoming": [
+            {
+              "id": 87,
+              "cost": 45
+            }
+          ],
+          "outgoing": [
+            {
+              "id": 4,
+              "sale": 81
+            }
+          ]
+        },
+        "immediate_paid_cap": {
+          "status": "feasible",
+          "immediate_expected_net": 87.0,
+          "future_expected_net": [
+            76.29105890918478,
+            66.65696375926223,
+            58.27919072932613,
+            51.06220385853509
+          ],
+          "cumulative_expected_net": 339.28941725630824,
+          "immediate_hits": 0,
+          "terminal_free_transfers": 1,
+          "terminal_bank": 179,
+          "incoming": [
+            {
+              "id": 87,
+              "cost": 45
+            }
+          ],
+          "outgoing": [
+            {
+              "id": 4,
+              "sale": 81
+            }
+          ]
+        }
+      },
+      "risk": {
+        "status": "exploratory",
+        "draws_per_split": 200,
+        "selection_seed": 42,
+        "evaluation_seed": 43,
+        "alternatives": {
+          "hold": {
+            "mean_net": 83.05,
+            "p10_net": 61,
+            "average_paired_delta": -3.805,
+            "paired_delta_mc_standard_error": 0.38980071573811886,
+            "fraction_below_baseline": 0.72
+          },
+          "immediate_free": {
+            "mean_net": 86.855,
+            "p10_net": 66,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "rolling_free": {
+            "mean_net": 86.855,
+            "p10_net": 66,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          },
+          "immediate_paid_cap": {
+            "mean_net": 86.855,
+            "p10_net": 66,
+            "average_paired_delta": 0,
+            "paired_delta_mc_standard_error": 0.0,
+            "fraction_below_baseline": 0.0
+          }
+        },
+        "baseline_squad_challenger": {
+          "captain": 295,
+          "vice": 31,
+          "bench": [
+            497,
+            161,
+            184,
+            422
+          ],
+          "captain_mean_delta": 0.0,
+          "bench_increment": 0.0
+        },
+        "limitation": "Uncalibrated independent empirical draws; separate seeds share the same historical pool"
+      }
+    }
+  ]
+}

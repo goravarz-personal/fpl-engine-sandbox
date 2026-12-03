@@ -143,3 +143,10 @@ Track B and Track C remain independent. Next add equivalent-condition
 captaincy and appearance evaluation, then compare receding-horizon
 transfer options and strategic chip opportunity cost without changing
 the provisional champion or locked trials.
+
+The on-demand decision audit now compares generated actions on one
+common continuation and exposes an unpromoted cumulative selector
+and shared-draw risk diagnostics. The baseline and default advice
+remain immediate Recent Five. Next settle checked genuine forecasts
+and predeclare a new outcome comparison after the reserved trials.
+Appearance and downside calibration still need eligible outcomes.

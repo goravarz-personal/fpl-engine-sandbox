@@ -8,6 +8,7 @@ from urllib.request import build_opener
 
 from fpl_engine.captaincy import select_captains
 from fpl_engine.chips import Allowance, Chip, ChipRules, SeasonRules, chip_options, violates_free_hit_gap
+from fpl_engine.decision_audit import common_continuation, scenario_audit
 from fpl_engine.forecast import Forecast, forecast, limit_to_club_games
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.live import NoRedirect
@@ -65,7 +66,7 @@ def inputs(archive, digest):
 
 
 def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
-           compare_chips=False, rolling_sequence=False):
+           compare_chips=False, rolling_sequence=False, decision_audit=False):
     bootstrap = json.loads(captures["raw_bootstrap"][0])
     event = next_event(bootstrap)
     if (snapshot.season != profile["season"] or event["id"] != snapshot.week
@@ -138,7 +139,7 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
                     captain=captain, vice=vice, chip=chip or "hold", expected_gross=gross,
                     expected_net=gross-move.hit_points, hits=move.hit_points)
 
-    alternatives = {}
+    alternatives, moves = {}, {}
     for name, horizon, limit in (("hold", 1, 0), ("immediate_free", 1, state.free_transfers),
                                  ("rolling_free", days, state.free_transfers),
                                  *([("immediate_paid_cap", 1, state.free_transfers + 1)] if allow_hit else [])):
@@ -146,7 +147,8 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
             if name == "rolling_free" and rolling_sequence:
                 path = plan_sequence(rolling, state, days, free_transfer_cap=rules.free_transfer_cap,
                                      hit_cost=rules.hit_cost, free_only=True, include_captain=True)
-                row = describe(path.weeks[0])
+                move = path.weeks[0]
+                row = describe(move)
                 row["rolling_objective"] = path.net_expected_points
                 row["hypothetical_replans"] = [
                     {"week": snapshot.week + index, "incoming": step.incoming,
@@ -160,6 +162,7 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
                 row = describe(move)
                 row["rolling_objective"] = move.net_expected_points if horizon > 1 else None
             alternatives[name] = row
+            moves[name] = move
         except NoLegalPlan:
             alternatives[name] = {"status": "infeasible"}
     feasible = [name for name, row in alternatives.items() if row["status"] == "feasible"]
@@ -188,6 +191,10 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
                 chip_scenarios[option.chip.value] = row
     finalized = [e["id"] for e in bootstrap["events"] if e["id"] < snapshot.week and e["finished"] and e["data_checked"]]
     pending = [e["id"] for e in bootstrap["events"] if e.get("is_current") and e["id"] < snapshot.week and e["id"] not in finalized]
+    audit = None
+    if decision_audit:
+        audit = common_continuation(alternatives, moves, recommended, rolling, snapshot, rules)
+        audit["immediate_risk"] = scenario_audit(snapshot, alternatives, recommended)
     return dict(week=snapshot.week, deadline=snapshot.deadline.isoformat(), champion="Recent Five", model_version="recent-five/operations-v1",
                 latest_checked_week=max(finalized, default=None), provisional_weeks=pending,
                 freshness={key: evidence.available_at.isoformat() for key, (_, evidence) in captures.items()},
@@ -199,7 +206,8 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
                 rules_source=rules.source, recorded_played_chips=inventory.played, eligible_chips=available_chips,
                 forecast_method="trailing completed fixture average for double Gameweek" if double else "Recent Five Gameweeks",
                 player_forecasts=[{"id": p, "points": score, **availability[p]} for p, score in points.items()],
-                alternatives=alternatives, recommendation=recommended, chip_scenarios=chip_scenarios,
+                alternatives=alternatives, recommendation=recommended, chip_scenarios=chip_scenarios, decision_policy="immediate_net_then_fewer_transfers",
+                decision_audit=audit,
                 rolling_type="sequential free-only" if rolling_sequence else "fixed post-transfer squad",
                 limitations=["Chips held in recommendations. Separate chip comparisons omit future opportunity cost",
                              "Rolling uses current prices and eligibility and caps each club at three or five matches",
@@ -231,6 +239,12 @@ def render(report):
         lines.append(f'{display} ({player}) | projected {info["points"]}{notes}')
     for chip, scenario in report["chip_scenarios"].items():
         lines.append(f'{chip} immediate net {scenario["expected_net"]:.2f} | future opportunity cost unknown')
+    if report["decision_audit"]:
+        audit = report["decision_audit"]
+        lines.append(f'Unpromoted common-continuation challenger | {audit["rolling_challenger"]}')
+        for name, score in audit["alternatives"].items():
+            if score["status"] == "feasible":
+                lines.append(f'{name} | common-continuation projected net {score["cumulative_expected_net"]:.2f}')
     return "\n".join(lines + report["limitations"])
 
 
@@ -244,6 +258,7 @@ def main():
     parser.add_argument("--allow-hit", action="store_true")
     parser.add_argument("--compare-chips", action="store_true")
     parser.add_argument("--rolling-sequence", action="store_true")
+    parser.add_argument("--decision-audit", action="store_true")
     parser.add_argument("--format", choices=("json", "text"), default="text")
     parser.add_argument("--prior-archives", type=Path)
     parser.add_argument("--settlements", type=Path)
@@ -253,7 +268,7 @@ def main():
     snapshot, captured = inputs(opts.archive, opts.sha256)
     result = advise(snapshot, captured, read(opts.squad), read(opts.rules),
                     club_games=opts.club_games, allow_hit=opts.allow_hit,
-                    compare_chips=opts.compare_chips, rolling_sequence=opts.rolling_sequence)
+                    compare_chips=opts.compare_chips, rolling_sequence=opts.rolling_sequence, decision_audit=opts.decision_audit)
     result["mode"] = "historical input demonstration" if opts.archive else "private on-demand advice"
     if opts.prior_archives:
         repository = Path(__file__).resolve().parents[1]

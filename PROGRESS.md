@@ -1794,3 +1794,25 @@ still holds them. A read-only live smoke test with the public
 hypothetical example also returned 675 player forecasts, the GW14
 target, GW12 checked and GW13 provisional. Neither run froze a trial
 or measured realized points.
+
+## Comparable immediate and rolling policy scoring
+
+From 697fcdf, audited and kept the stable immediate-net policy.
+The opt-in common-continuation audit gives hold, free, rollover
+and paid-cap first actions the same hypothetical future replanner
+and scoring. It compares timed and digest-bound GW13/GW14 inputs
+at both club horizons with the same public hypothetical resources.
+The cumulative challenger agrees with the stable recommendation
+in every comparison. GW14's one free move adds 3.5 projected net
+points, with identical continuation projections thereafter. None
+of the paid-cap cases actually took a hit.
+
+The prior-only scenario scoring exercised genuine autosubs and
+captain fallback. The experimental captain and bench alternatives
+added zero simulated mean points at both origins. The official
+bootstrap still marks GW13 and GW14 unchecked. Independent actual
+points, starts/minutes calibration and downside are unverified.
+No promotion, prospective dispatch, forecast rewrite or trial
+order change. See research/DECISION_POLICY_AUDIT.md and
+experiments/diagnostics/decision-policy-gw13-14.json for the runnable
+audit, explicit gaps and next experiment.
