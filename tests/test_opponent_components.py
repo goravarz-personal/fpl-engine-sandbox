@@ -7,6 +7,7 @@ import unittest
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.opponent_components import component_forecasts
 from research.tools.appearance_checkpoint import GW14, SHA14
+from research.tools.opponent_components import context_coverage
 
 
 class OpponentComponentsTest(unittest.TestCase):
@@ -50,3 +51,12 @@ class OpponentComponentsTest(unittest.TestCase):
         history = tuple(replace(row, events=None) for row in self.origin.history)
         base, challenger, *_ = component_forecasts(replace(self.origin, history=history), self.captures)
         self.assertEqual(base, challenger)
+
+
+    def test_provider_penalties_join_to_official_players(self):
+        bootstrap = json.loads(self.captures["raw_bootstrap"][0])
+        result = context_coverage(self.origin, bootstrap)
+        penalties = result["converted_penalties"]
+        self.assertEqual(len(penalties), 12)
+        self.assertTrue(all(row["player_id"] is not None for row in penalties))
+        self.assertEqual(sorted(row["rank_at_later_bootstrap"] for row in penalties), [1] * 11 + [2])

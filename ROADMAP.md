@@ -162,3 +162,5 @@ selection and scoring separately on a fresh independent holdout.
 - [ ] Independently evaluate opponent components against Recent Five at a fresh eligible origin. GW13/GW14 provide sensitivity and coverage only.
 - [x] Draft the appearance evidence and settlement procedure after the existing reserved trial sequence.
 - [ ] Register and capture that future appearance trial after the reservations. Require an eligible fresh origin and independent receipt before the deadline.
+- [x] Bind retained converted penalty events to FPL player and fixture identities and report coverage against later official ranks.
+- [ ] Evaluate complete penalty attempt and on-pitch denominators against prospectively retained set-piece ranks.

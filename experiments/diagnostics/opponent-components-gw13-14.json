@@ -115,6 +115,104 @@
       "clubs_with_league_rest": 20,
       "clubs_with_next_seven_day_count": 20,
       "official_context": {
+        "converted_penalties": [
+          {
+            "fixture_id": 100,
+            "club": 20,
+            "occurred_at": "2026-11-08T14:37:31+00:00",
+            "received_at": "2026-12-01T05:00:36.482164+00:00",
+            "player_id": 542,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 104,
+            "club": 13,
+            "occurred_at": "2026-11-21T16:14:17+00:00",
+            "received_at": "2026-12-01T05:00:38.875180+00:00",
+            "player_id": 346,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 84,
+            "club": 6,
+            "occurred_at": "2026-10-31T13:52:49+00:00",
+            "received_at": "2026-12-01T05:00:26.853319+00:00",
+            "player_id": 154,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 85,
+            "club": 20,
+            "occurred_at": "2026-10-31T16:23:41+00:00",
+            "received_at": "2026-12-01T05:00:28.997552+00:00",
+            "player_id": 542,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 92,
+            "club": 5,
+            "occurred_at": "2026-11-08T14:42:25+00:00",
+            "received_at": "2026-12-01T05:00:35.073103+00:00",
+            "player_id": 124,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 93,
+            "club": 8,
+            "occurred_at": "2026-11-08T15:55:18+00:00",
+            "received_at": "2026-12-01T05:00:35.528303+00:00",
+            "player_id": 224,
+            "rank_at_later_bootstrap": 2
+          },
+          {
+            "fixture_id": 96,
+            "club": 12,
+            "occurred_at": "2026-11-08T15:30:15+00:00",
+            "received_at": "2026-12-01T05:00:36.013793+00:00",
+            "player_id": 313,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 98,
+            "club": 16,
+            "occurred_at": "2026-11-08T16:47:04+00:00",
+            "received_at": "2026-12-01T05:00:36.955359+00:00",
+            "player_id": 426,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 98,
+            "club": 2,
+            "occurred_at": "2026-11-08T17:38:46+00:00",
+            "received_at": "2026-12-01T05:00:36.955359+00:00",
+            "player_id": 45,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 112,
+            "club": 17,
+            "occurred_at": "2026-11-29T14:12:48+00:00",
+            "received_at": "2026-11-30T18:03:36.910709+00:00",
+            "player_id": 453,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 115,
+            "club": 10,
+            "occurred_at": "2026-11-29T14:33:39+00:00",
+            "received_at": "2026-11-30T18:03:38.127870+00:00",
+            "player_id": 271,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 119,
+            "club": 18,
+            "occurred_at": "2026-11-27T21:09:09+00:00",
+            "received_at": "2026-11-30T18:03:33.802609+00:00",
+            "player_id": 480,
+            "rank_at_later_bootstrap": 1
+          }
+        ],
         "archive_sha256": {
           "gw9-gw11": "d25976a2ae341eb20b03d689e9f00a6fba4674ee6e6952b098090d912aea0c5e",
           "gw12-batch": "1dd2edddb9704a72c2a545f3192ef2ec4afe03b6b9cd1032b50b730edf37c564"
@@ -251,6 +349,104 @@
       "clubs_with_league_rest": 20,
       "clubs_with_next_seven_day_count": 20,
       "official_context": {
+        "converted_penalties": [
+          {
+            "fixture_id": 100,
+            "club": 20,
+            "occurred_at": "2026-11-08T14:37:31+00:00",
+            "received_at": "2026-12-01T05:00:36.482164+00:00",
+            "player_id": 542,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 104,
+            "club": 13,
+            "occurred_at": "2026-11-21T16:14:17+00:00",
+            "received_at": "2026-12-01T05:00:38.875180+00:00",
+            "player_id": 346,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 84,
+            "club": 6,
+            "occurred_at": "2026-10-31T13:52:49+00:00",
+            "received_at": "2026-12-01T05:00:26.853319+00:00",
+            "player_id": 154,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 85,
+            "club": 20,
+            "occurred_at": "2026-10-31T16:23:41+00:00",
+            "received_at": "2026-12-01T05:00:28.997552+00:00",
+            "player_id": 542,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 92,
+            "club": 5,
+            "occurred_at": "2026-11-08T14:42:25+00:00",
+            "received_at": "2026-12-01T05:00:35.073103+00:00",
+            "player_id": 124,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 93,
+            "club": 8,
+            "occurred_at": "2026-11-08T15:55:18+00:00",
+            "received_at": "2026-12-01T05:00:35.528303+00:00",
+            "player_id": 224,
+            "rank_at_later_bootstrap": 2
+          },
+          {
+            "fixture_id": 96,
+            "club": 12,
+            "occurred_at": "2026-11-08T15:30:15+00:00",
+            "received_at": "2026-12-01T05:00:36.013793+00:00",
+            "player_id": 313,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 98,
+            "club": 16,
+            "occurred_at": "2026-11-08T16:47:04+00:00",
+            "received_at": "2026-12-01T05:00:36.955359+00:00",
+            "player_id": 426,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 98,
+            "club": 2,
+            "occurred_at": "2026-11-08T17:38:46+00:00",
+            "received_at": "2026-12-01T05:00:36.955359+00:00",
+            "player_id": 45,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 112,
+            "club": 17,
+            "occurred_at": "2026-11-29T14:12:48+00:00",
+            "received_at": "2026-11-30T18:03:36.910709+00:00",
+            "player_id": 453,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 115,
+            "club": 10,
+            "occurred_at": "2026-11-29T14:33:39+00:00",
+            "received_at": "2026-11-30T18:03:38.127870+00:00",
+            "player_id": 271,
+            "rank_at_later_bootstrap": 1
+          },
+          {
+            "fixture_id": 119,
+            "club": 18,
+            "occurred_at": "2026-11-27T21:09:09+00:00",
+            "received_at": "2026-11-30T18:03:33.802609+00:00",
+            "player_id": 480,
+            "rank_at_later_bootstrap": 1
+          }
+        ],
         "archive_sha256": {
           "gw9-gw11": "d25976a2ae341eb20b03d689e9f00a6fba4674ee6e6952b098090d912aea0c5e",
           "gw12-batch": "1dd2edddb9704a72c2a545f3192ef2ec4afe03b6b9cd1032b50b730edf37c564"

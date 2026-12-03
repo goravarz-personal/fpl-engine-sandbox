@@ -81,3 +81,16 @@ difference in future bank resources, without estimating the value
 of preserving a transfer or asserting a rolling advantage. No
 matched GW13 ownership state was supplied. Actual points are
 unavailable while GW14 remains unchecked.
+
+## Observed penalty takers
+
+Twelve converted penalties in the shared 40-match cohort match a
+named FPL player and official team. The scorer IDs are provider
+player codes joined to the FPL bootstrap and scoped to the event
+team. Each event time precedes the event-source receipt
+taken from the retained public match event response. Eleven scorers
+are rank one and one is rank two in both later bootstraps. These
+are retrospective agreement counts on converted penalties only.
+The archive supplies neither a complete attempt denominator nor
+rank-at-kickoff snapshots for these shots. It cannot estimate
+penalty preference accuracy or identify corner/free-kick takers.

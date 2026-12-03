@@ -1885,3 +1885,14 @@ Recent Five rates the free paths 87.00 versus 85.75. Opponent components
 rates them 84.36 versus 88.02. Both paths incur zero hits. Hold, vice,
 XI, bench and bank are retained in the output. These are archived-input
 decision sensitivities and do not change the stable selector.
+
+After `1d526f4`, bound 12 converted penalties in the retained
+structured event receipts to official fixture teams and FPL player
+codes. Later GW13 and GW14 ranks agree on 11 rank-one takers and
+one rank-two taker in this same cohort. The evidence is conditional
+on conversion and does not date pre-match rankings. Next source task:
+capture complete prospective penalty attempts and compare with sealed
+ranks and on-pitch availability. Dated injuries, international
+workload and direct matchups still require documented releases and IDs.
+
+Final local regression for the penalty checkpoint: 185 tests passed.

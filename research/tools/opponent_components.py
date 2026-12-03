@@ -19,10 +19,35 @@ from fpl_engine.transfers import optimize
 from research.tools.appearance_checkpoint import GW13, GW14, SHA13, SHA14
 
 
-def context_coverage(snapshot):
+def observed_penalties(events, fixture, players_by_code, team_codes, received):
+    """Bind named converted penalties to official teams and eligible player IDs."""
+    for side, club in (("homeTeam", fixture.home), ("awayTeam", fixture.away)):
+        team = events[side]
+        if int(team["id"]) != team_codes[club]:
+            raise ValueError("Provider event team does not match official fixture")
+        for event in team.get("goals", ()):
+            if event["goalType"] != "Penalty":
+                continue
+            occurred = datetime.strptime(event["timestamp"], "%Y%m%dT%H%M%S%z")
+            if occurred < fixture.kickoff_at or not before_deadline(occurred, received):
+                raise ValueError("Converted penalty time is incompatible with its receipt")
+            player = players_by_code.get(int(event["playerId"]))
+            yield {
+                "fixture_id": fixture.fixture_id, "club": club, "occurred_at": occurred.isoformat(),
+                "received_at": received.isoformat(),
+                "player_id": player["id"] if player and player["team"] == club else None,
+                "rank_at_later_bootstrap": player["penalties_order"]
+                if player and player["team"] == club else None,
+            }
+
+
+def context_coverage(snapshot, bootstrap):
     fixtures = {row.fixture_id: row for row in snapshot.fixtures}
     records = defaultdict(list)
     digests = {}
+    converted_penalties = []
+    players_by_code = {row["code"]: row for row in bootstrap["elements"]}
+    team_codes = {row["id"]: row["code"] for row in bootstrap["teams"]}
     for group in ("gw9-gw11", "gw12-batch"):
         path = Path("experiments/context") / group / "captures.zip"
         digests[group] = sha256(path.read_bytes()).hexdigest()
@@ -59,10 +84,16 @@ def context_coverage(snapshot):
                     raise ValueError("Normalized reports do not match official fixture")
                 for row in context.reports:
                     records[row.club].append(row)
+                converted_penalties.extend(observed_penalties(
+                    json.loads(archive.read(prefix + "events.json")), fixture,
+                    players_by_code, team_codes,
+                    datetime.fromisoformat(item["receipts"]["events"]["received_at"]),
+                ))
     pairs = [(a, b) for reports in records.values()
              for a, b in zip(sorted(reports, key=lambda r: r.kickoff),
                              sorted(reports, key=lambda r: r.kickoff)[1:])]
     return {
+        "converted_penalties": converted_penalties,
         "archive_sha256": digests, "team_reports": sum(map(len, records.values())), "clubs": len(records),
         "reports_with_eleven_starters": sum(len(row.starters) == 11 for rs in records.values() for row in rs),
         "observed_formations": dict(sorted(Counter(row.formation for rs in records.values() for row in rs).items())),
@@ -133,7 +164,7 @@ def audit(path, digest):
                 for role in ("penalties", "direct_freekicks", "corners_and_indirect_freekicks")},
             "clubs_with_league_rest": sum(hours is not None for hours, _ in rest.values()),
             "clubs_with_next_seven_day_count": sum(count is not None for _, count in rest.values()),
-            "official_context": context_coverage(snapshot),
+            "official_context": context_coverage(snapshot, bootstrap),
             "hypothetical_same_resource_decisions": compare_decisions(snapshot, bootstrap, baseline, challenger)}
 
 
