@@ -1,0 +1,401 @@
+{
+  "origins": [
+    {
+      "week": 13,
+      "source_sha256": "0201c0dd799121b4d7ca5658e10756180118de3bf979739578a25e602d93863e",
+      "clubs_with_verified_league_spacing": 20,
+      "clubs_with_league_spacing_at_most_72h": 0,
+      "players_with_nonempty_dated_news": 199,
+      "training_labels": 3360,
+      "rows": 675,
+      "changed_B_vs_A": 675,
+      "changed_C_vs_A": 675,
+      "changed_C_vs_B": 674,
+      "workload_used": 0,
+      "position_projections": {
+        "DEF": {
+          "rows": 219,
+          "models": {
+            "A": {
+              "probability_start": 0.3782,
+              "probability_zero": 0.5339,
+              "expected_minutes": 33.8333,
+              "start_minutes": 84.7869,
+              "probability_substitute_given_not_start": 0.1414,
+              "substitute_minutes": 20.0938,
+              "probability_appearance": 0.4661
+            },
+            "B": {
+              "probability_start": 0.3773,
+              "probability_zero": 0.5363,
+              "expected_minutes": 33.7003,
+              "start_minutes": 84.7131,
+              "probability_substitute_given_not_start": 0.1392,
+              "substitute_minutes": 20.1419,
+              "probability_appearance": 0.4637
+            },
+            "C": {
+              "probability_start": 0.3779,
+              "probability_zero": 0.5343,
+              "expected_minutes": 33.803,
+              "start_minutes": 84.4812,
+              "probability_substitute_given_not_start": 0.1548,
+              "substitute_minutes": 20.4928,
+              "probability_appearance": 0.4657
+            },
+            "D": {
+              "probability_start": 0.3779,
+              "probability_zero": 0.5343,
+              "expected_minutes": 33.803,
+              "start_minutes": 84.4812,
+              "probability_substitute_given_not_start": 0.1548,
+              "substitute_minutes": 20.4928,
+              "probability_appearance": 0.4657
+            }
+          }
+        },
+        "FWD": {
+          "rows": 79,
+          "models": {
+            "A": {
+              "probability_start": 0.2532,
+              "probability_zero": 0.5494,
+              "expected_minutes": 22.8633,
+              "start_minutes": 76.84,
+              "probability_substitute_given_not_start": 0.2644,
+              "substitute_minutes": 17.2692,
+              "probability_appearance": 0.4506
+            },
+            "B": {
+              "probability_start": 0.2627,
+              "probability_zero": 0.5481,
+              "expected_minutes": 23.5082,
+              "start_minutes": 76.8089,
+              "probability_substitute_given_not_start": 0.2573,
+              "substitute_minutes": 17.4481,
+              "probability_appearance": 0.4519
+            },
+            "C": {
+              "probability_start": 0.2532,
+              "probability_zero": 0.5494,
+              "expected_minutes": 22.8633,
+              "start_minutes": 75.9483,
+              "probability_substitute_given_not_start": 0.2852,
+              "substitute_minutes": 17.4119,
+              "probability_appearance": 0.4506
+            },
+            "D": {
+              "probability_start": 0.2532,
+              "probability_zero": 0.5494,
+              "expected_minutes": 22.8633,
+              "start_minutes": 75.9483,
+              "probability_substitute_given_not_start": 0.2852,
+              "substitute_minutes": 17.4119,
+              "probability_appearance": 0.4506
+            }
+          }
+        },
+        "GK": {
+          "rows": 76,
+          "models": {
+            "A": {
+              "probability_start": 0.2667,
+              "probability_zero": 0.7307,
+              "expected_minutes": 23.9973,
+              "start_minutes": 89.79,
+              "probability_substitute_given_not_start": 0.0036,
+              "substitute_minutes": 20.0,
+              "probability_appearance": 0.2693
+            },
+            "B": {
+              "probability_start": 0.2658,
+              "probability_zero": 0.7322,
+              "expected_minutes": 23.9191,
+              "start_minutes": 89.8207,
+              "probability_substitute_given_not_start": 0.0028,
+              "substitute_minutes": 20.0,
+              "probability_appearance": 0.2678
+            },
+            "C": {
+              "probability_start": 0.2657,
+              "probability_zero": 0.7316,
+              "expected_minutes": 23.9105,
+              "start_minutes": 89.7932,
+              "probability_substitute_given_not_start": 0.0036,
+              "substitute_minutes": 20.0,
+              "probability_appearance": 0.2684
+            },
+            "D": {
+              "probability_start": 0.2657,
+              "probability_zero": 0.7316,
+              "expected_minutes": 23.9105,
+              "start_minutes": 89.7932,
+              "probability_substitute_given_not_start": 0.0036,
+              "substitute_minutes": 20.0,
+              "probability_appearance": 0.2684
+            }
+          }
+        },
+        "MID": {
+          "rows": 301,
+          "models": {
+            "A": {
+              "probability_start": 0.3251,
+              "probability_zero": 0.492,
+              "expected_minutes": 28.8758,
+              "start_minutes": 78.6858,
+              "probability_substitute_given_not_start": 0.271,
+              "substitute_minutes": 18.0146,
+              "probability_appearance": 0.508
+            },
+            "B": {
+              "probability_start": 0.3227,
+              "probability_zero": 0.4911,
+              "expected_minutes": 28.7516,
+              "start_minutes": 78.8218,
+              "probability_substitute_given_not_start": 0.2745,
+              "substitute_minutes": 17.8497,
+              "probability_appearance": 0.5089
+            },
+            "C": {
+              "probability_start": 0.3248,
+              "probability_zero": 0.4925,
+              "expected_minutes": 28.8495,
+              "start_minutes": 78.2233,
+              "probability_substitute_given_not_start": 0.2899,
+              "substitute_minutes": 18.2578,
+              "probability_appearance": 0.5075
+            },
+            "D": {
+              "probability_start": 0.3248,
+              "probability_zero": 0.4925,
+              "expected_minutes": 28.8495,
+              "start_minutes": 78.2233,
+              "probability_substitute_given_not_start": 0.2899,
+              "substitute_minutes": 18.2578,
+              "probability_appearance": 0.5075
+            }
+          }
+        }
+      },
+      "mean_minutes": {
+        "A": 29.2313,
+        "B": 29.1994,
+        "C": 29.1999,
+        "D": 29.1999
+      }
+    },
+    {
+      "week": 14,
+      "source_sha256": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c",
+      "clubs_with_verified_league_spacing": 20,
+      "clubs_with_league_spacing_at_most_72h": 0,
+      "players_with_nonempty_dated_news": 199,
+      "training_labels": 2691,
+      "rows": 675,
+      "changed_B_vs_A": 675,
+      "changed_C_vs_A": 675,
+      "changed_C_vs_B": 674,
+      "workload_used": 0,
+      "position_projections": {
+        "DEF": {
+          "rows": 219,
+          "models": {
+            "A": {
+              "probability_start": 0.3783,
+              "probability_zero": 0.5303,
+              "expected_minutes": 33.8823,
+              "start_minutes": 84.8066,
+              "probability_substitute_given_not_start": 0.1471,
+              "substitute_minutes": 19.7,
+              "probability_appearance": 0.4697
+            },
+            "B": {
+              "probability_start": 0.3773,
+              "probability_zero": 0.5336,
+              "expected_minutes": 33.7371,
+              "start_minutes": 84.7293,
+              "probability_substitute_given_not_start": 0.1436,
+              "substitute_minutes": 19.7731,
+              "probability_appearance": 0.4664
+            },
+            "C": {
+              "probability_start": 0.3782,
+              "probability_zero": 0.5304,
+              "expected_minutes": 33.8712,
+              "start_minutes": 84.6085,
+              "probability_substitute_given_not_start": 0.1574,
+              "substitute_minutes": 19.9055,
+              "probability_appearance": 0.4696
+            },
+            "D": {
+              "probability_start": 0.3782,
+              "probability_zero": 0.5304,
+              "expected_minutes": 33.8712,
+              "start_minutes": 84.6085,
+              "probability_substitute_given_not_start": 0.1574,
+              "substitute_minutes": 19.9055,
+              "probability_appearance": 0.4696
+            }
+          }
+        },
+        "FWD": {
+          "rows": 79,
+          "models": {
+            "A": {
+              "probability_start": 0.2563,
+              "probability_zero": 0.5475,
+              "expected_minutes": 23.25,
+              "start_minutes": 76.8642,
+              "probability_substitute_given_not_start": 0.2638,
+              "substitute_minutes": 18.0806,
+              "probability_appearance": 0.4525
+            },
+            "B": {
+              "probability_start": 0.265,
+              "probability_zero": 0.5467,
+              "expected_minutes": 23.7983,
+              "start_minutes": 76.8293,
+              "probability_substitute_given_not_start": 0.2569,
+              "substitute_minutes": 18.1759,
+              "probability_appearance": 0.4533
+            },
+            "C": {
+              "probability_start": 0.2563,
+              "probability_zero": 0.5475,
+              "expected_minutes": 23.25,
+              "start_minutes": 75.9695,
+              "probability_substitute_given_not_start": 0.2798,
+              "substitute_minutes": 18.1948,
+              "probability_appearance": 0.4525
+            },
+            "D": {
+              "probability_start": 0.2563,
+              "probability_zero": 0.5475,
+              "expected_minutes": 23.25,
+              "start_minutes": 75.9695,
+              "probability_substitute_given_not_start": 0.2798,
+              "substitute_minutes": 18.1948,
+              "probability_appearance": 0.4525
+            }
+          }
+        },
+        "GK": {
+          "rows": 76,
+          "models": {
+            "A": {
+              "probability_start": 0.2658,
+              "probability_zero": 0.7309,
+              "expected_minutes": 23.9169,
+              "start_minutes": 89.7375,
+              "probability_substitute_given_not_start": 0.0045,
+              "substitute_minutes": 20.0,
+              "probability_appearance": 0.2691
+            },
+            "B": {
+              "probability_start": 0.2651,
+              "probability_zero": 0.7324,
+              "expected_minutes": 23.8588,
+              "start_minutes": 89.7759,
+              "probability_substitute_given_not_start": 0.0035,
+              "substitute_minutes": 20.0,
+              "probability_appearance": 0.2676
+            },
+            "C": {
+              "probability_start": 0.2651,
+              "probability_zero": 0.7316,
+              "expected_minutes": 23.8585,
+              "start_minutes": 89.7396,
+              "probability_substitute_given_not_start": 0.0045,
+              "substitute_minutes": 20.0,
+              "probability_appearance": 0.2684
+            },
+            "D": {
+              "probability_start": 0.2651,
+              "probability_zero": 0.7316,
+              "expected_minutes": 23.8585,
+              "start_minutes": 89.7396,
+              "probability_substitute_given_not_start": 0.0045,
+              "substitute_minutes": 20.0,
+              "probability_appearance": 0.2684
+            }
+          }
+        },
+        "MID": {
+          "rows": 301,
+          "models": {
+            "A": {
+              "probability_start": 0.3236,
+              "probability_zero": 0.4904,
+              "expected_minutes": 28.6272,
+              "start_minutes": 78.2165,
+              "probability_substitute_given_not_start": 0.275,
+              "substitute_minutes": 17.8296,
+              "probability_appearance": 0.5096
+            },
+            "B": {
+              "probability_start": 0.3216,
+              "probability_zero": 0.4899,
+              "expected_minutes": 28.5651,
+              "start_minutes": 78.4279,
+              "probability_substitute_given_not_start": 0.2776,
+              "substitute_minutes": 17.689,
+              "probability_appearance": 0.5101
+            },
+            "C": {
+              "probability_start": 0.3234,
+              "probability_zero": 0.4908,
+              "expected_minutes": 28.6061,
+              "start_minutes": 77.7598,
+              "probability_substitute_given_not_start": 0.2904,
+              "substitute_minutes": 18.0823,
+              "probability_appearance": 0.5092
+            },
+            "D": {
+              "probability_start": 0.3234,
+              "probability_zero": 0.4908,
+              "expected_minutes": 28.6061,
+              "start_minutes": 77.7598,
+              "probability_substitute_given_not_start": 0.2904,
+              "substitute_minutes": 18.0823,
+              "probability_appearance": 0.5092
+            }
+          }
+        }
+      },
+      "mean_minutes": {
+        "A": 29.1725,
+        "B": 29.1553,
+        "C": 29.153,
+        "D": 29.153
+      }
+    }
+  ],
+  "evaluation_gate": {
+    "origin_week": 13,
+    "later_receipt_week": 14,
+    "training_fixture_labels": 3360,
+    "forecast_fixture_rows": 675,
+    "later_checked_target_labels": 0,
+    "observations": 0,
+    "status": "no_eligible_outcomes",
+    "by_position": {
+      "DEF": {
+        "observations": 0,
+        "status": "no_eligible_outcomes"
+      },
+      "FWD": {
+        "observations": 0,
+        "status": "no_eligible_outcomes"
+      },
+      "GK": {
+        "observations": 0,
+        "status": "no_eligible_outcomes"
+      },
+      "MID": {
+        "observations": 0,
+        "status": "no_eligible_outcomes"
+      }
+    }
+  }
+}

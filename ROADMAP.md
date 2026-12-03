@@ -172,3 +172,5 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Isolate the exposure denominator on common verified player inputs and cross-score A/B/C and the original reference.
 - [x] Audit consecutive same-manager lineup pairs and support for a short-rest rotation test.
 - [ ] Acquire timestamped short-turnaround availability and all-competition workload for a fresh starts, minutes and bench evaluation.
+- [x] Compare position, last-selection and recent-selection minute baselines and add a guarded workload challenger with sparse-data fallback.
+- [ ] Validate workload on independent checked short-turnaround samples with trusted cross-competition player identity and minutes.

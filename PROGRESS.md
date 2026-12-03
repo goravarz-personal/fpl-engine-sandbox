@@ -1961,3 +1961,24 @@ last-start baselines before measuring bench and vice decision value.
 
 All 189 local tests passed. Both diagnostics reproduced byte-for-byte.
 The recommendation smoke test returned three alternatives for GW14.
+
+### Workload and minutes baselines
+
+Base `29dc237` passed hosted push and PR CI (47039563731 and
+47039570212). UEFA, EFL, FA and club routes returned proxy CONNECT
+403. League spacing is known for all 20 clubs at both retained origins.
+No club had a league gap of 72 hours or less. No real cross-competition
+row qualified; D fell back to C for all 1,350 forecast candidate rows.
+Per-position projections and the strict evaluation gate reproduce with
+`python -m research.tools.workload_usage`.
+
+Official FPL bootstrap receipt at 2026-12-03 10:37:28 IST (SHA-256
+`d9acdfd36030e744ecd37f42742843202676322436435233444e9c9b563191b6`)
+reports both GW13 and GW14 unfinished and unchecked. Zero eligible
+checked target rows. No frozen forecast settled or regenerated.
+No rotation or FPL decision improvement claimed. Next, acquire a
+verified identity-linked cup or European appearance with positive
+minutes within 72 hours of a league fixture, retaining both source
+receipt and subsequent checked labels.
+
+All 192 local tests passed. The workload diagnostic reproduced byte-for-byte.

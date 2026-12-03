@@ -237,3 +237,14 @@ returned upstream timeouts. These responses reveal no GW7 rule.
 The 2022/23 replay retains its strict GW7 stop. No new individually
 mapped contemporary matchup or dated manager/injury coverage was
 admitted.
+
+### Competitive workload probe
+
+The Champions League fixtures/results route at www.uefa.com, Carabao
+Cup fixtures/results at www.efl.com, FA Cup fixtures at www.thefa.com and
+Arsenal fixture calendar at www.arsenal.com each returned proxy
+CONNECT 403. Those failures establish environment access limits for
+these requests. No upstream provider response was observed. The
+retained FPL and PL sources cover league only. The pinned international
+sample has no season-linked workload identity join. See
+[workload coverage](research/WORKLOAD_USAGE.md) for admission and fallback.

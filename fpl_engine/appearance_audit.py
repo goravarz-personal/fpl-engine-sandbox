@@ -42,12 +42,12 @@ def forecast_usage(snapshot, labels):
     return forecasts
 
 
-def score_usage(joined):
+def score_usage(joined, policies=("position_only", "last_five_shrunk")):
     """Compute symmetric metrics on identical player-fixture observations."""
     if not joined:
         return {"observations": 0, "status": "no_eligible_outcomes"}
     result = {}
-    for policy in ("position_only", "last_five_shrunk"):
+    for policy in policies:
         rows = [(forecast[policy], actual) for forecast, actual in joined]
         metrics = {"minutes_mae": mean(abs(r["expected_minutes"] - a.minutes) for r, a in rows),
                    "minutes_rmse": mean((r["expected_minutes"] - a.minutes)**2 for r, a in rows)**.5}
@@ -76,13 +76,15 @@ def score_usage(joined):
     return {"status": "observed", "observations": len(joined), "metrics": result}
 
 
-def chronological_audit(earlier, older_digest, later, newer_digest):
+def chronological_audit(earlier, older_digest, later, newer_digest, *,
+                        predictor=forecast_usage, policies=("position_only", "last_five_shrunk"),
+                        by_position=False):
     origin, training = official_usage_labels(earlier, older_digest)
     settlement, actual = official_usage_labels(later, newer_digest)
     if (origin.season != settlement.season or settlement.week <= origin.week
             or not before_deadline(origin.deadline, settlement.deadline)):
         raise ValueError("Usage evaluation requires a later official archive from the same season")
-    estimates = forecast_usage(origin, training)
+    estimates = predictor(origin, training)
     target = [row for row in actual if row.week == origin.week
               and not before_deadline(row.available_at, origin.deadline)]
     old_fixtures = {f.fixture_id: (f.home, f.away, f.week, f.kickoff_at) for f in origin.fixtures}
@@ -95,6 +97,14 @@ def chronological_audit(earlier, older_digest, later, newer_digest):
         if (key in estimates and old_fixtures[row.fixture_id] == new_fixtures[row.fixture_id]
                 and original_clubs[row.player_id] == updated_clubs.get(row.player_id)):
             matches.append((estimates[key], row))
+    breakdown = {}
+    if by_position:
+        positions = {p.player_id: p.position for p in origin.players}
+        breakdown["by_position"] = {
+            role: score_usage([(prediction, row) for prediction, row in matches
+                               if positions[row.player_id] == role], policies)
+            for role in sorted(set(positions.values()))
+        }
     return {"origin_week": origin.week, "later_receipt_week": settlement.week,
             "training_fixture_labels": len(training), "forecast_fixture_rows": len(estimates),
-            "later_checked_target_labels": len(target), **score_usage(matches)}
+            "later_checked_target_labels": len(target), **score_usage(matches, policies), **breakdown}
