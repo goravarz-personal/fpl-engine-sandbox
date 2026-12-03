@@ -2038,3 +2038,26 @@ All 197 tests and pip check passed. The research artifact reproduced
 byte-for-byte, and the live read-only recommendation returned three
 Recent Five alternatives. Hosted base CI passed on push and PR
 (47140052897 and 47140069797).
+
+### Multi-season ability/form and keeper rotation
+
+Base `d71b842`. Three digest-pinned completed-match mirrors yielded
+58,872 target point labels in 78 exploratory origins. The shared
+prior-only kickoff cutoff and matching are documented in
+`research/ABILITY_FORM_FIXTURES.md`. EWMA lowered MAE in all three
+seasons, while the older-xG arm's 2023/24 top-20 7+ identification
+worsened. No verified historical market or realized ownership result.
+
+The five-fixture keeper preview extends the existing event components.
+All 22 supported keepers vary by fixture and 65 of 231 eligible pairs
+switch modeled leader. This is a decision sensitivity only. The official
+receipt at 2026-12-03 22:43:59 IST
+(`fd70e957f0c88f4bc8dc6453824f12f348981b6bb3d538289ee28398d2c30e8a`)
+still marked GW13/GW14 unfinished and unchecked. No frozen outcome settled.
+Next: verified shots faced and independent sealed keeper rotation and
+EWMA tests after the existing sequence. Current recommendation remains
+Recent Five and neither research method is deployed.
+
+All 200 local tests and pip check passed. Both new artifacts and the
+unchanged predecessor event artifact reproduced byte-for-byte. Hosted
+checks for base `d71b842` passed (47141368902 and 47141385715).

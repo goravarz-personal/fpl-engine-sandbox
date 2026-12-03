@@ -902,6 +902,40 @@
       ],
       "blocker": null,
       "next": "Acquire independently eligible checked outcomes after reservations before reporting accuracy, calibration or realized decision gains."
+    },
+    {
+      "id": "E46",
+      "priority": 66,
+      "kind": "exploratory",
+      "workstream": "completed-match ability and form replay",
+      "dependencies": [
+        "E44"
+      ],
+      "acceptance": "Pin sources and compare prior-only form and older xG across three seasons with coverage and outcome caveats.",
+      "status": "DONE",
+      "evidence": [
+        "research/tools/ability_form_backtest.py",
+        "experiments/diagnostics/ability-form-three-seasons.json"
+      ],
+      "blocker": null,
+      "next": "Predeclare separate independently sealed EWMA comparison after existing reservations."
+    },
+    {
+      "id": "E47",
+      "priority": 67,
+      "kind": "exploratory",
+      "workstream": "five-fixture goalkeeper component projections",
+      "dependencies": [
+        "E45"
+      ],
+      "acceptance": "Emit opposition- and venue-specific keeper components and quantify same-calendar rotation differences.",
+      "status": "DONE",
+      "evidence": [
+        "research/tools/keeper_fixture_preview.py",
+        "experiments/diagnostics/keeper-fixtures-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Capture shots faced and checked outcome evidence to evaluate keeper rotation."
     }
   ]
 }

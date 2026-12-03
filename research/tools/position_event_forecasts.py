@@ -10,7 +10,7 @@ from statistics import mean
 from fpl_engine.appearance_audit import forecast_usage
 from fpl_engine.availability import operational_availability
 from fpl_engine.captaincy import select_captains
-from fpl_engine.forecast import forecast
+from fpl_engine.forecast import before_deadline, forecast
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.manager import manual_state
 from fpl_engine.opponent_components import checked_scores
@@ -42,7 +42,38 @@ def goalkeeper_components(minutes, probability_sixty, conceded_rate, save_rate):
             - expected_floor(conceded_rate * minutes / 90, 2)), expected_clean
 
 
-def run_origin(path, digest):
+def scheduled_keeper_components(snapshot, club, minutes, probability_sixty,
+                                save_rate, allowed, scored, league):
+    """Return distinct component estimates for the next five known club fixtures."""
+    fixtures = sorted((f for f in snapshot.fixtures if f.week >= snapshot.week
+                       and club in (f.home, f.away)),
+                      key=lambda f: (f.week, f.kickoff_at or snapshot.deadline, f.fixture_id))
+    projections = []
+    for fixture in fixtures[:5]:
+        venue, other = ("H", "A") if fixture.home == club else ("A", "H")
+        opponent = fixture.away if venue == "H" else fixture.home
+        club_sample, opponent_sample = allowed.get((club, venue)), scored.get((opponent, other))
+        result = {"fixture_id": fixture.fixture_id, "week": fixture.week, "venue": venue,
+                  "opponent": opponent, "kickoff": fixture.kickoff_at.isoformat() if fixture.kickoff_at else None}
+        if fixture.kickoff_at is None or not before_deadline(snapshot.deadline, fixture.kickoff_at):
+            projections.append(result)
+            continue
+        if club_sample and opponent_sample and league.get(other):
+            prior = mean(league[other])
+            home_rate = (sum(club_sample) + 5 * prior) / (len(club_sample) + 5)
+            opponent_rate = (sum(opponent_sample) + 5 * prior) / (len(opponent_sample) + 5)
+            conceded = (home_rate + opponent_rate) / 2
+            total, clean = goalkeeper_components(minutes, probability_sixty, conceded, save_rate)
+            expected_saves = save_rate * minutes / 90
+            result.update(expected_minutes=minutes, clean_sheet_points=4 * clean,
+                          save_points=expected_floor(expected_saves, 3), expected_saves=expected_saves,
+                          goals_conceded_deduction=-expected_floor(conceded * minutes / 90, 2),
+                          component_points=total)
+        projections.append(result)
+    return projections
+
+
+def run_origin(path, digest, *, keeper_preview=False):
     snapshot, receipts = read_input_archive(path, digest)
     labels = usage_labels(snapshot, receipts)
     bootstrap = json.loads(receipts["raw_bootstrap"][0])
@@ -161,6 +192,13 @@ def run_origin(path, digest):
                       keeper_fixture=base + conditioned - old_component,
                       clean_sheet_eligible_proxy=p_clean, saves_mean_proxy=save_rate * minutes / 90,
                       conceded_rate=conceded)
+        if keeper_preview:
+            result["next_fixtures"] = scheduled_keeper_components(
+                snapshot, player.club, minutes, usage["probability_sixty"], save_rate, allowed, scored, league
+            )
+            for item in result["next_fixtures"]:
+                if "component_points" in item:
+                    item["points_with_unchanged_residual"] = base - old_component + item["component_points"]
 
     settled = {event["id"]: (event["finished"], event["data_checked"]) for event in bootstrap["events"]}
     return {"week": snapshot.week, "sources": {"input_sha256": digest,

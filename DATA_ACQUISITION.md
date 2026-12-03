@@ -260,3 +260,25 @@ support. Public output contains aggregate counts and no ownership.
 Still missing are fixture-resolved shot quality against, live opposition
 lineups and all-competition workload. An event total cannot be assigned
 to one fixture when its source only identifies a double Gameweek.
+
+### Pinned completed-match mirror across three seasons
+
+Downloaded vaastav/Fantasy-Premier-League revision
+`7ca01d3821a68ced454cd1f2195be40ed697629b`, `data/{season}/gws/merged_gw.csv`
+and `players_raw.csv` for 2023/24 through 2025/26. Requests returned
+HTTP 200. Match file download completion times on 3 December 2026
+were 17:12:39 UTC. Digests are pinned in the replay for the three
+files it consumes. Files remain outside Git. The repository has an
+MIT license; upstream football data rights are separate.
+
+After standard position filtering and removal of ten byte-equivalent
+duplicate records, the replay admits 86,755 season-scoped FPL
+player/fixture rows. All admitted rows have xG, xA, xGC, starts and
+saves. Defensive contributions are present only in the 2025/26
+mirror sample. Event shots, shots faced, big chances, substitution
+timestamps, manager/lineup chronology, all-competition workload and
+injury publication are absent. The FPL element and fixture key is
+season-local and checked for duplicates, without asserted cross-season
+identity or independent publication timestamps. This is exploratory
+completed-match data only. See [ability and fixture results](research/ABILITY_FORM_FIXTURES.md)
+for evaluation and exact reproduction.

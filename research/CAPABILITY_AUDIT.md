@@ -54,3 +54,14 @@ input, limitations and exact reproduction are in ops/ON_DEMAND.md.
 - **Partially implemented** Cross-competition workload gates and sparse
   minutes challengers. Verified cross-competition workload and short
   turnaround outcomes are still unavailable.
+
+## Ability/form and fixture components
+
+- **Retrospectively evaluated** Three pinned completed-match seasons
+  compare Recent Five with longer, exponentially weighted and
+  event-shrunk points forecasts. No independently verified deadline
+  publications or continuous ownership score.
+- **Software validated and exploratory** Five fixture-specific keeper
+  components and rotation disagreement using retained official inputs.
+  Future minutes and saves stay fixed per keeper. Rotation calibration
+  and point gains require checked independent outcomes.

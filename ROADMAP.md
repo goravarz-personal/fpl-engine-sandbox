@@ -182,3 +182,6 @@ selection and scoring separately on a fresh independent holdout.
 - [ ] Evaluate finishing, event calibration and decision value on independently eligible new origins. Compare ability/form shrinkage and fixture-specific clean-sheet/save probabilities.
 - [x] Implement optional prior-receipt goals, xG windows and goalkeeper fixture-component diagnostics with legal cross-scoring.
 - [ ] Validate underlying-event prediction and decision scoring after reserved trials on fresh independently sealed outcomes.
+- [x] Reproduce a pinned three-season ability/form comparison and quantify high-return tradeoffs.
+- [x] Emit interpretable five-fixture keeper components and quantify hypothetical rotation switches.
+- [ ] Validate fixture-level probabilities and goalkeeper rotation on fresh checked outcomes, including verified shots faced where available.
