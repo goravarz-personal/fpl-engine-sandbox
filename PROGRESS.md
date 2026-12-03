@@ -1896,3 +1896,28 @@ ranks and on-pitch availability. Dated injuries, international
 workload and direct matchups still require documented releases and IDs.
 
 Final local regression for the penalty checkpoint: 185 tests passed.
+
+### GW14 opponent decision attribution
+
+Base `fd04107`. Hosted push and pull request checks for that revision
+passed (47036686816 and 47036693874). The official FPL receipt at
+2026-12-03 10:13:40 IST (SHA-256
+`3fa99e56ad09e4a87e27a7d096b1e7870630d2071f10cf19d457cf2ec4f497a5`)
+reports `finished=false` and `data_checked=false` for both GW13 and
+GW14. No authentic outcome settled or forecast regenerated.
+
+Run `python -m research.tools.opponent_attribution` to cross-score
+the two policies. Recent Five values the opponent free path at
+−1.25 relative points (−0.75 captain, −0.50 XI). The challenger
+values it at +3.66 (+2.17 captain, +1.49 XI). Neither values a
+future bank balance in points. See `research/OPPONENT_ATTRIBUTION.md`
+for source limitations and the opponent-exposure double-counting
+risk. `research/OPPONENT_PAIRED_PROTOCOL.md` is a draft without
+a registered origin. Next independent experiment: predeclare and
+capture the fixed paired comparison after reserved trials, then
+evaluate exposure centering separately without tuning on its outcomes.
+
+Both free paths preserve 2,380 one-for-one moves at archived prices
+under the same position, club and selling-price constraints despite
+their different banks. Both use one transfer, so they roll one
+forward versus two on hold. Final local regression: 186 tests.

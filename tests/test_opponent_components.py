@@ -60,3 +60,26 @@ class OpponentComponentsTest(unittest.TestCase):
         self.assertEqual(len(penalties), 12)
         self.assertTrue(all(row["player_id"] is not None for row in penalties))
         self.assertEqual(sorted(row["rank_at_later_bootstrap"] for row in penalties), [1] * 11 + [2])
+
+    def test_attribution_reconciles_cross_scores_and_free_transfer_rollover(self):
+        from research.tools.opponent_attribution import run
+
+        report = run()
+        policies = report["decisions"]["policies"]
+        for cell in report["comparisons"]:
+            if cell["assumed_absent"]:
+                continue
+            model = cell["scoring_model"]
+            a = policies["recent_five"]
+            b = policies["opponent_components"]
+            parts = cell["opponent_minus_recent"]
+            self.assertAlmostEqual(
+                sum(entry["total_free_policy_difference"] for entry in parts.values()),
+                b["free_allowed"]["projected_net_without_fallback"][model]
+                - a["free_allowed"]["projected_net_without_fallback"][model],
+            )
+            self.assertEqual(parts["bench"]["total_free_policy_difference"], 0)
+            self.assertEqual(parts["vice"]["total_free_policy_difference"], 0)
+            for options in (a, b):
+                self.assertEqual(options["hold"]["next_free_transfers"], 2)
+                self.assertEqual(options["free_allowed"]["next_free_transfers"], 1)

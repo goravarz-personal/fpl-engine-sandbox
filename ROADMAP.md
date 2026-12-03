@@ -164,3 +164,6 @@ selection and scoring separately on a fresh independent holdout.
 - [ ] Register and capture that future appearance trial after the reservations. Require an eligible fresh origin and independent receipt before the deadline.
 - [x] Bind retained converted penalty events to FPL player and fixture identities and report coverage against later official ranks.
 - [ ] Evaluate complete penalty attempt and on-pitch denominators against prospectively retained set-piece ranks.
+- [x] Cross-score same-resource GW14 decision policies and attribute projected XI, captain, vice, bench and banking differences.
+- [x] Draft fixed opponent-component paired evaluation and promotion gate after reserved origins.
+- [ ] Test opponent and venue exposure centering on independently eligible data. Current GW14 research is a projection sensitivity.
