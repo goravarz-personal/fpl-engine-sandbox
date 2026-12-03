@@ -41,7 +41,7 @@ def observed_penalties(events, fixture, players_by_code, team_codes, received):
             }
 
 
-def context_coverage(snapshot, bootstrap):
+def context_coverage(snapshot, bootstrap, *, appearances=None):
     fixtures = {row.fixture_id: row for row in snapshot.fixtures}
     records = defaultdict(list)
     digests = {}
@@ -84,6 +84,12 @@ def context_coverage(snapshot, bootstrap):
                     raise ValueError("Normalized reports do not match official fixture")
                 for row in context.reports:
                     records[row.club].append(row)
+                    if appearances is not None:
+                        for player_id, minutes in row.player_minutes:
+                            if minutes > 0:
+                                appearances.setdefault((player_id, fixture_id), []).append(
+                                    (row.club, context.available_at)
+                                )
                 converted_penalties.extend(observed_penalties(
                     json.loads(archive.read(prefix + "events.json")), fixture,
                     players_by_code, team_codes,

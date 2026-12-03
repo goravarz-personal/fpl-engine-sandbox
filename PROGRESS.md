@@ -1921,3 +1921,22 @@ Both free paths preserve 2,380 one-for-one moves at archived prices
 under the same position, club and selling-price constraints despite
 their different banks. Both use one transfer, so they roll one
 forward versus two on hold. Final local regression: 186 tests.
+
+### Opponent exposure normalization
+
+Base `afe179d`. The official FPL bootstrap receipt at 2026-12-03
+10:21:48 IST (SHA-256
+`5fddcd5bb4f39b8d24de58d44ee94cbc7ad6549b29a43ec8f6b0ed8df9108599`)
+reported `finished=false` and `data_checked=false` for GW13/GW14.
+No authentic forecast was settled or regenerated. Reproduce the
+three-way ablation with `python -m research.tools.opponent_exposure`.
+Verified team, opponent and venue for 1,246/1,549 GW13 appearance rows
+and 1,246/1,246 GW14 rows. C changed 36/210 forecasts across those
+origins and chose the exact same GW14 squad and captaincy as B.
+See `research/OPPONENT_EXPOSURE.md` for all nine cross-scores,
+five-club-match hold sensitivity, missingness and fit assumptions.
+No challenger promotion or new registration. Next: isolate the
+denominator at a fresh eligible origin under the existing order.
+
+Local regression passed all 188 tests. Hosted push and PR CI for
+base `afe179d` both passed (47037700024, 47037706449).

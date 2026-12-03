@@ -83,3 +83,24 @@ class OpponentComponentsTest(unittest.TestCase):
             for options in (a, b):
                 self.assertEqual(options["hold"]["next_free_transfers"], 2)
                 self.assertEqual(options["free_allowed"]["next_free_transfers"], 1)
+
+    def test_exposure_requires_verified_team_history(self):
+        from research.tools.opponent_exposure import centered, exposure_ratio
+
+        baseline, _, scores, *_ = component_forecasts(self.origin, self.captures)
+        adjusted, counts = centered(self.origin, baseline, scores, {})
+        self.assertEqual(adjusted, baseline)
+        self.assertEqual(counts.get("verified_club_opponent_venue_and_receipt_rows", 0), 0)
+        self.assertEqual(exposure_ratio(1.25, [1.25] * 5), 1)
+        self.assertGreater(exposure_ratio(1.25, [1.0] * 5), 1)
+        self.assertLess(exposure_ratio(1.25, [1.0] * 5), 1.25)
+
+    def test_three_way_uses_same_gw14_decisions_for_both_challengers(self):
+        from research.tools.opponent_exposure import audit
+
+        report = audit(GW14, SHA14)
+        self.assertEqual(report["coverage"]["verified_club_opponent_venue_and_receipt_rows"], 1246)
+        self.assertNotEqual(report["forecast_vectors"]["B"], report["forecast_vectors"]["C"])
+        policies = report["decisions"]["policies"]
+        self.assertEqual(policies["B"], policies["C"])
+        self.assertEqual(set(policies["A"]["cross_scores"]), {"A", "B", "C"})

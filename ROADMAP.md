@@ -167,3 +167,5 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Cross-score same-resource GW14 decision policies and attribute projected XI, captain, vice, bench and banking differences.
 - [x] Draft fixed opponent-component paired evaluation and promotion gate after reserved origins.
 - [ ] Test opponent and venue exposure centering on independently eligible data. Current GW14 research is a projection sensitivity.
+- [x] Join archived player appearances to verified opponent and venue exposure, and compare three research vectors and legal decisions.
+- [ ] Isolate the exposure denominator with identical fit windows and compare at fresh eligible origins after existing reservations.
