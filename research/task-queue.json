@@ -883,6 +883,25 @@
       ],
       "blocker": null,
       "next": "Predeclare ability shrinkage and expected clean sheets/saves comparisons on a fresh origin when admissible."
+    },
+    {
+      "id": "E45",
+      "priority": 65,
+      "kind": "exploratory",
+      "workstream": "position-specific goal and goalkeeper challengers",
+      "dependencies": [
+        "E43",
+        "E44"
+      ],
+      "acceptance": "Reproduce fixed, prior-only goal and goalkeeper challengers and cross-score identical legal resources. Preserve the prospective order.",
+      "status": "DONE",
+      "evidence": [
+        "research/tools/position_event_forecasts.py",
+        "research/POSITION_EVENT_PROTOCOL.md",
+        "experiments/diagnostics/position-event-forecasts-gw13-14.json"
+      ],
+      "blocker": null,
+      "next": "Acquire independently eligible checked outcomes after reservations before reporting accuracy, calibration or realized decision gains."
     }
   ]
 }

@@ -180,3 +180,5 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Enforce confirmed absences in private recommendation XI and captaincy. Keep dated returns distinct from saved ownership and regress blanks and doubles.
 - [x] Measure checked xG/xA and scoring-event coverage and isolate a goal-component finishing sensitivity with verified lineup identities.
 - [ ] Evaluate finishing, event calibration and decision value on independently eligible new origins. Compare ability/form shrinkage and fixture-specific clean-sheet/save probabilities.
+- [x] Implement optional prior-receipt goals, xG windows and goalkeeper fixture-component diagnostics with legal cross-scoring.
+- [ ] Validate underlying-event prediction and decision scoring after reserved trials on fresh independently sealed outcomes.

@@ -1,0 +1,210 @@
+"""Research-only, prior-receipt goal and goalkeeper forecasts."""
+
+from collections import defaultdict
+from dataclasses import replace
+import json
+from pathlib import Path
+from math import exp
+from statistics import mean
+
+from fpl_engine.appearance_audit import forecast_usage
+from fpl_engine.availability import operational_availability
+from fpl_engine.captaincy import select_captains
+from fpl_engine.forecast import forecast
+from fpl_engine.input_archive import read_input_archive
+from fpl_engine.manager import manual_state
+from fpl_engine.opponent_components import checked_scores
+from fpl_engine.recommend import rules_from
+from fpl_engine.transfers import optimize
+from fpl_engine.usage_inputs import usage_labels
+from research.tools.appearance_checkpoint import GW13, GW14, SHA13, SHA14
+from research.tools.opponent_components import context_coverage
+from research.tools.underlying_event_coverage import explicit_number
+
+GOAL_POINTS = {"GK": 10, "DEF": 6, "MID": 5, "FWD": 4}
+PRIOR_MINUTES = 450
+
+
+def expected_floor(rate, multiple):
+    """Expected scoring increments under a Poisson count."""
+    mass = exp(-rate)
+    total = 0.0
+    for count in range(1, 100):
+        mass *= rate / count
+        total += (count // multiple) * mass
+    return total
+
+
+def goalkeeper_components(minutes, probability_sixty, conceded_rate, save_rate):
+    # Approximate a qualifying clean sheet over a full match.
+    expected_clean = probability_sixty * exp(-conceded_rate)
+    return (4 * expected_clean + expected_floor(save_rate * minutes / 90, 3)
+            - expected_floor(conceded_rate * minutes / 90, 2)), expected_clean
+
+
+def run_origin(path, digest):
+    snapshot, receipts = read_input_archive(path, digest)
+    labels = usage_labels(snapshot, receipts)
+    bootstrap = json.loads(receipts["raw_bootstrap"][0])
+    verified = {}
+    context = context_coverage(snapshot, bootstrap, appearances=verified)
+    players = {p.player_id: p for p in snapshot.players}
+    fixtures = {f.fixture_id: f for f in snapshot.fixtures}
+    targets = {club: f for f in snapshot.fixtures if f.week == snapshot.week for club in (f.home, f.away)}
+    raw = {}
+    for name, (body, _) in receipts.items():
+        if name.startswith("raw_event_"):
+            for element in json.loads(body)["elements"]:
+                if len(element["explain"]) == 1:
+                    explanation, = element["explain"]
+                    raw[element["id"], explanation["fixture"]] = element["stats"], explanation["stats"]
+
+    inputs_by_player = defaultdict(list)
+    pooled = defaultdict(list)
+    for row in labels:
+        key = row.player_id, row.fixture_id
+        player = players[row.player_id]
+        if not row.minutes:
+            continue
+        sources = verified.get(key, ())
+        if len(sources) != 1 or sources[0][0] != player.club or key not in raw:
+            continue
+        stats, components = raw[key]
+        fields = [explicit_number(stats.get(field)) for field in ("goals_scored", "expected_goals", "saves")]
+        if any(field is None for field in fields):
+            continue
+        goals, xg, saves = map(float, fields)
+        keeper_points = sum(s["points"] for s in components
+                            if s["identifier"] in {"clean_sheets", "saves", "goals_conceded"})
+        values = row.week, row.minutes, goals, xg, saves, keeper_points
+        inputs_by_player[row.player_id].append(values)
+        pooled[player.position].append(values)
+
+    baseline = forecast(
+        start_week=snapshot.week, deadline=snapshot.deadline,
+        players_captured_at=snapshot.players_captured_at, fixtures_captured_at=snapshot.fixtures_captured_at,
+        players=snapshot.players, fixtures=snapshot.fixtures, covered_weeks=snapshot.covered_weeks,
+        history=snapshot.history, forecast_weeks=1, gameweek_form="recent_five",
+    )
+    appearance = forecast_usage(snapshot, labels)
+    scored, allowed, league = defaultdict(list), defaultdict(list), defaultdict(list)
+    scores = checked_scores(snapshot, receipts)
+    for fixture_id, (home, away) in scores.items():
+        fixture = fixtures[fixture_id]
+        for club, venue, goals, against in ((fixture.home, "H", home, away),
+                                             (fixture.away, "A", away, home)):
+            scored[club, venue].append(goals)
+            allowed[club, venue].append(against)
+            league[venue].append(goals)
+
+    history = defaultdict(list)
+    for row in labels:
+        history[row.player_id].append(row)
+    vectors = {}
+    for row in baseline:
+        player = row.player
+        pid, position = player.player_id, player.position
+        base, = row.weekly_points
+        result = {"recent_five": base, "goals_only": base, "xg_recent_three": base,
+                  "xg_recent_five": base, "keeper_player_rate": base, "keeper_fixture": base}
+        vectors[pid] = result
+        fixture = targets.get(player.club)
+        if fixture is None or base is None or (pid, fixture.fixture_id) not in appearance:
+            continue
+        records = sorted(inputs_by_player[pid])
+        available = history[pid]
+        weeks = set(sorted({r.week for r in available})[-5:])
+        recent = [r for r in available if r.week in weeks]
+        if (not weeks or len(recent) != len(weeks)
+                or not records or {r[0] for r in records} != {r.week for r in recent if r.minutes}):
+            continue
+        usage = appearance[pid, fixture.fixture_id]["last_five_shrunk"]
+        minutes = usage["expected_minutes"]
+        population = pooled[position]
+        total_minutes = sum(x[1] for x in population)
+        position_goals = sum(x[2] for x in population) / total_minutes
+        base_goals = sum(x[2] for x in records) / len(weeks)
+        for name, selected, use_xg in (
+            ("goals_only", records[-5:], False),
+            ("xg_recent_three", records[-3:], True),
+            ("xg_recent_five", records[-5:], True),
+        ):
+            goal_mass = sum((r[2] + r[3]) / 2 if use_xg else r[2] for r in selected)
+            rate = (goal_mass + PRIOR_MINUTES * position_goals) / (
+                sum(r[1] for r in selected) + PRIOR_MINUTES)
+            result[name] = base + GOAL_POINTS[position] * (rate * minutes - base_goals)
+        result.update(expected_minutes=minutes, probability_start=usage["probability_start"],
+                      probability_sixty=usage["probability_sixty"])
+
+        if position != "GK":
+            continue
+        venue, other = ("H", "A") if fixture.home == player.club else ("A", "H")
+        opponent = fixture.away if venue == "H" else fixture.home
+        club_rates, opponent_rates = allowed[player.club, venue], scored[opponent, other]
+        if not club_rates or not opponent_rates:
+            continue
+        prior = mean(league[other])
+
+        def shrink(rates):
+            return (sum(rates) + 5 * prior) / (len(rates) + 5)
+
+        conceded = (shrink(club_rates) + shrink(opponent_rates)) / 2
+        role_saves = sum(r[4] for r in population) / total_minutes
+        save_rate = 90 * (sum(r[4] for r in records) + PRIOR_MINUTES * role_saves) / (
+            sum(r[1] for r in records) + PRIOR_MINUTES)
+        old_component = sum(r[5] for r in records) / len(weeks)
+        simple, _ = goalkeeper_components(minutes, usage["probability_sixty"],
+                                          shrink(club_rates), save_rate)
+        conditioned, p_clean = goalkeeper_components(minutes, usage["probability_sixty"],
+                                                      conceded, save_rate)
+        result.update(keeper_player_rate=base + simple - old_component,
+                      keeper_fixture=base + conditioned - old_component,
+                      clean_sheet_eligible_proxy=p_clean, saves_mean_proxy=save_rate * minutes / 90,
+                      conceded_rate=conceded)
+
+    settled = {event["id"]: (event["finished"], event["data_checked"]) for event in bootstrap["events"]}
+    return {"week": snapshot.week, "sources": {"input_sha256": digest,
+                                              "context": context["archive_sha256"]},
+            "eligible_linked_appearances": sum(map(len, inputs_by_player.values())),
+            "goal_players": sum("expected_minutes" in row for row in vectors.values()),
+            "keeper_players": sum("conceded_rate" in row for row in vectors.values()),
+            "target_official_flags_at_capture": settled[snapshot.week],
+            "projected_decisions": decision_diagnostic(snapshot, receipts, bootstrap, baseline, vectors),
+            "vectors": vectors}
+
+
+def decision_diagnostic(snapshot, receipts, bootstrap, baseline, vectors):
+    settings = json.loads(Path("examples/hypothetical-gw14-squad.json").read_bytes())
+    if settings["current_gameweek"] != snapshot.week:
+        return None
+    rules = rules_from(json.loads(Path("configs/official-2026-27.json").read_bytes()), bootstrap)
+    state, _ = manual_state(settings, rules, snapshot.week)
+    policies = ("recent_five", "goals_only", "xg_recent_three", "xg_recent_five",
+                "keeper_player_rate", "keeper_fixture")
+    choices, models = {}, {}
+    for policy in policies:
+        entries = tuple(replace(row, weekly_points=(vectors[row.player.player_id][policy],))
+                        for row in baseline)
+        masked, _, _ = operational_availability(entries, snapshot, bootstrap,
+                                                receipts["raw_bootstrap"][1].available_at, 3)
+        move = optimize(masked, state, 1, max_transfers=state.free_transfers,
+                        hit_cost=rules.hit_cost, free_transfer_cap=rules.free_transfer_cap,
+                        include_captain=True)
+        xi, = move.weekly_lineups
+        captain, vice = select_captains(xi, masked, snapshot)
+        choices[policy] = {"in": move.incoming, "out": move.outgoing, "xi": xi,
+                           "captain": captain, "vice": vice, "bank_tenths": move.state.bank_tenths,
+                           "free_transfers": move.state.free_transfers, "hits": move.hit_points}
+        models[policy] = {r.player.player_id: r.weekly_points[0] for r in masked}
+    for decision in choices.values():
+        decision["cross_scores"] = {
+            policy: sum(points[p] for p in decision["xi"]) + points[decision["captain"]] - decision["hits"]
+            for policy, points in models.items()
+        }
+    return choices
+
+
+if __name__ == "__main__":
+    print(json.dumps({"classification": "Predeadline input diagnostics only; held-out evaluation pending",
+                      "origins": [run_origin(GW13, SHA13), run_origin(GW14, SHA14)]},
+                     sort_keys=True, separators=(",", ":")))

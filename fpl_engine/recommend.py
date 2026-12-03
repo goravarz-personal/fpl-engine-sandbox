@@ -131,7 +131,7 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
         xi = move.weekly_lineups[0]
         captain, vice = select_captains(xi, rolling, snapshot)
         bench = sorted(dict(move.state.purchase_prices).keys() - set(xi),
-                       key=lambda p: (points[p] is None, -(points[p] or 0), p))
+                       key=lambda p: (market[p].position != "GK", points[p] is None, -(points[p] or 0), p))
         extra = points[captain] if chip == Chip.TRIPLE_CAPTAIN else 0
         if chip == Chip.BENCH_BOOST:
             extra += sum(points[p] for p in bench)

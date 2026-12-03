@@ -93,3 +93,11 @@ class RecommendTests(unittest.TestCase):
                 self.assertNotIn(captain, row["xi"])
                 self.assertNotIn(captain, (row["captain"], row["vice"]))
         self.assertIn(captain, updated["alternatives"]["hold"]["bench"])
+
+    def test_bench_lists_reserve_keeper_before_outfield_substitutes(self):
+        report = advise(self.snapshot, self.captures, self.squad, self.rules)
+        positions = {p.player_id: p.position for p in self.snapshot.players}
+        for row in report["alternatives"].values():
+            if row["status"] == "feasible":
+                self.assertEqual(positions[row["bench"][0]], "GK")
+                self.assertTrue(all(positions[p] != "GK" for p in row["bench"][1:]))

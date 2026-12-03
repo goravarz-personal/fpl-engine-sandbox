@@ -2012,3 +2012,29 @@ appearances with verified identity.
 
 All 194 local tests passed, pip check passed and the event artifact
 reproduced byte-for-byte. Hosted checks for base `ac7b139` passed.
+
+### Position-specific goal and goalkeeper benchmarks
+
+Base `a4cae39`. Reproduce the exploratory matched forecast and
+decision vectors with `python -m research.tools.position_event_forecasts`.
+The 1,246 verified appearance rows overlap across origins. They
+yield 98/387 fully supported goal forecasts and 3/22 keepers.
+All six policies chose one identical hypothetical GW14 transfer.
+Both xG windows switched captain, with no independently realized
+evidence. The 2026-12-03 21:08:55 IST official receipt
+(`c646eee02d87a4bcc190ad4b2719a01a823c98613c0ca15124ad1f4098fe5d87`)
+still marked GW13 and GW14 unfinished and unchecked. No frozen
+forecast regenerated or settled. Draft evaluation design in
+`research/POSITION_EVENT_PROTOCOL.md` assigns no reserved origin.
+
+The availability audit clarified permanent versus current
+eligibility in the existing path. The recommendation bench now
+lists the reserve keeper separately, followed by outfield priority.
+Next: capture and cross-score independently sealed event variants
+after the existing reservations, and validate goalkeeper save and
+clean-sheet calibration with verified shots faced where available.
+
+All 197 tests and pip check passed. The research artifact reproduced
+byte-for-byte, and the live read-only recommendation returned three
+Recent Five alternatives. Hosted base CI passed on push and PR
+(47140052897 and 47140069797).
