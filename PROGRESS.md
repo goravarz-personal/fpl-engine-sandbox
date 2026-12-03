@@ -1877,3 +1877,11 @@ a newly eligible, preregistered paired opponent-component origin, with
 the same legal resources and continued chronological separation from the
 reserved trials. Historical continuous ownership still needs verified
 as-of prices and fixture states where absent.
+
+Extended `6c262b6` with a same-resource GW14 decision audit. From the
+same hypothetical squad and one free transfer, Recent Five chose 4 → 87
+and captain 295. Opponent components chose 161 → 52 and captain 366.
+Recent Five rates the free paths 87.00 versus 85.75. Opponent components
+rates them 84.36 versus 88.02. Both paths incur zero hits. Hold, vice,
+XI, bench and bank are retained in the output. These are archived-input
+decision sensitivities and do not change the stable selector.

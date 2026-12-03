@@ -134,7 +134,8 @@
         "consecutive_same_manager_reports": 58,
         "same_manager_formation_changes": 13,
         "same_manager_starter_changes": 50
-      }
+      },
+      "hypothetical_same_resource_decisions": null
     },
     {
       "week": 14,
@@ -269,6 +270,148 @@
         "consecutive_same_manager_reports": 58,
         "same_manager_formation_changes": 13,
         "same_manager_starter_changes": 50
+      },
+      "hypothetical_same_resource_decisions": {
+        "initial_bank_tenths": 129,
+        "initial_free_transfers": 1,
+        "policies": {
+          "recent_five": {
+            "hold": {
+              "in": [],
+              "out": [],
+              "xi": [
+                4,
+                31,
+                166,
+                60,
+                68,
+                79,
+                95,
+                295,
+                385,
+                366,
+                112
+              ],
+              "captain": 295,
+              "vice": 4,
+              "bench": [
+                161,
+                184,
+                422,
+                497
+              ],
+              "ending_bank_tenths": 129,
+              "hits": 0,
+              "projected_net_without_fallback": {
+                "recent_five": 83.5,
+                "opponent_components": 81.7727021446943
+              }
+            },
+            "free_allowed": {
+              "in": [
+                87
+              ],
+              "out": [
+                4
+              ],
+              "xi": [
+                31,
+                166,
+                60,
+                68,
+                79,
+                87,
+                95,
+                295,
+                385,
+                366,
+                112
+              ],
+              "captain": 295,
+              "vice": 31,
+              "bench": [
+                161,
+                184,
+                422,
+                497
+              ],
+              "ending_bank_tenths": 165,
+              "hits": 0,
+              "projected_net_without_fallback": {
+                "recent_five": 87.0,
+                "opponent_components": 84.35751161541904
+              }
+            }
+          },
+          "opponent_components": {
+            "hold": {
+              "in": [],
+              "out": [],
+              "xi": [
+                4,
+                31,
+                166,
+                60,
+                68,
+                79,
+                95,
+                295,
+                385,
+                366,
+                112
+              ],
+              "captain": 366,
+              "vice": 4,
+              "bench": [
+                161,
+                184,
+                422,
+                497
+              ],
+              "ending_bank_tenths": 129,
+              "hits": 0,
+              "projected_net_without_fallback": {
+                "recent_five": 82.75,
+                "opponent_components": 83.94474865003716
+              }
+            },
+            "free_allowed": {
+              "in": [
+                52
+              ],
+              "out": [
+                161
+              ],
+              "xi": [
+                31,
+                52,
+                166,
+                60,
+                68,
+                79,
+                95,
+                295,
+                385,
+                366,
+                112
+              ],
+              "captain": 366,
+              "vice": 31,
+              "bench": [
+                4,
+                184,
+                422,
+                497
+              ],
+              "ending_bank_tenths": 130,
+              "hits": 0,
+              "projected_net_without_fallback": {
+                "recent_five": 85.75,
+                "opponent_components": 88.01650774303567
+              }
+            }
+          }
+        }
       }
     }
   ]

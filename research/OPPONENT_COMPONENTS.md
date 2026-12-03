@@ -57,3 +57,27 @@ by paired evaluation of 7+ returns, captaincy and legal decisions.
 Reproduce from the repository root with
 `python -m research.tools.opponent_components`. The diagnostic JSON
 includes archive digests, coverage, team rates and ranking results.
+
+## Same-resource immediate decisions
+
+The GW14 comparison uses the existing hypothetical ownership file,
+£12.9m bank, one free transfer, season rules and no chip in both
+arms. It allows either holding or one free move and cross-scores
+each decision under both forecast vectors. It excludes autosub and
+vice-fallback points from projected totals.
+
+| Chosen decision | Transfer IDs | Captain | Net under Recent Five | Net under opponent components |
+| --- | --- | ---: | ---: | ---: |
+| Recent Five hold | None | 295 | 83.50 | 81.77 |
+| Recent Five free | 4 → 87 | 295 | 87.00 | 84.36 |
+| Opponent components hold | None | 366 | 82.75 | 83.94 |
+| Opponent components free | 161 → 52 | 366 | 85.75 | 88.02 |
+
+Both select the same hold XI. They differ on transfer, captain and
+free-move bench composition. Each forecast favors its own optimized
+free move. The challenger leaves only £13.0m versus £16.5m under
+Recent Five. This comparison prices today's move and exposes the
+difference in future bank resources, without estimating the value
+of preserving a transfer or asserting a rolling advantage. No
+matched GW13 ownership state was supplied. Actual points are
+unavailable while GW14 remains unchecked.

@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+from fpl_engine.captaincy import select_captains
 from fpl_engine.context_inputs import load_context
 from fpl_engine.football import official_fixture_load
 from fpl_engine.forecast import before_deadline
 from fpl_engine.input_archive import read_input_archive
+from fpl_engine.manager import manual_state
 from fpl_engine.opponent_components import component_forecasts
+from fpl_engine.recommend import rules_from
 from fpl_engine.snapshots import CaptureEvidence
+from fpl_engine.transfers import optimize
 from research.tools.appearance_checkpoint import GW13, GW14, SHA13, SHA14
 
 
@@ -68,6 +72,39 @@ def context_coverage(snapshot):
     }
 
 
+def compare_decisions(snapshot, bootstrap, baseline, challenger):
+    squad = json.loads(Path("examples/hypothetical-gw14-squad.json").read_bytes())
+    profile = json.loads(Path("configs/official-2026-27.json").read_bytes())
+    if squad["current_gameweek"] != snapshot.week:
+        return None
+    rules = rules_from(profile, bootstrap)
+    state, _ = manual_state(squad, rules, snapshot.week)
+    forecasts = {"recent_five": baseline, "opponent_components": challenger}
+    points = {name: {item.player.player_id: item.weekly_points[0] for item in values}
+              for name, values in forecasts.items()}
+    comparisons = {}
+    for name, values in forecasts.items():
+        comparisons[name] = {}
+        for limit in (0, state.free_transfers):
+            move = optimize(values, state, 1, max_transfers=limit, include_captain=True,
+                            free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost)
+            xi, = move.weekly_lineups
+            captain, vice = select_captains(xi, values, snapshot)
+            remaining = set(dict(move.state.purchase_prices)) - set(xi)
+            bench = sorted(remaining, key=lambda p: (points[name][p] is None, -(points[name][p] or 0), p))
+            comparisons[name]["hold" if limit == 0 else "free_allowed"] = {
+                "in": move.incoming, "out": move.outgoing, "xi": xi,
+                "captain": captain, "vice": vice, "bench": bench,
+                "ending_bank_tenths": move.state.bank_tenths,
+                "hits": move.hit_points,
+                "projected_net_without_fallback": {
+                    key: sum(model[p] for p in xi) + model[captain] - move.hit_points
+                    for key, model in points.items()},
+            }
+    return {"initial_bank_tenths": state.bank_tenths, "initial_free_transfers": state.free_transfers,
+            "policies": comparisons}
+
+
 def audit(path, digest):
     snapshot, receipts = read_input_archive(path, digest)
     baseline, challenger, scores, factors, history = component_forecasts(snapshot, receipts)
@@ -96,7 +133,8 @@ def audit(path, digest):
                 for role in ("penalties", "direct_freekicks", "corners_and_indirect_freekicks")},
             "clubs_with_league_rest": sum(hours is not None for hours, _ in rest.values()),
             "clubs_with_next_seven_day_count": sum(count is not None for _, count in rest.values()),
-            "official_context": context_coverage(snapshot)}
+            "official_context": context_coverage(snapshot),
+            "hypothetical_same_resource_decisions": compare_decisions(snapshot, bootstrap, baseline, challenger)}
 
 
 if __name__ == "__main__":
