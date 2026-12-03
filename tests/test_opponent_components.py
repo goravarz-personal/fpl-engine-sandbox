@@ -104,3 +104,17 @@ class OpponentComponentsTest(unittest.TestCase):
         policies = report["decisions"]["policies"]
         self.assertEqual(policies["B"], policies["C"])
         self.assertEqual(set(policies["A"]["cross_scores"]), {"A", "B", "C"})
+
+    def test_controlled_adjustments_share_fallback_and_reference(self):
+        from research.tools.opponent_exposure import audit, common_adjustments
+
+        baseline, _, scores, *_ = component_forecasts(self.origin, self.captures)
+        neutral, centered, _ = common_adjustments(self.origin, baseline, scores, {})
+        self.assertEqual(neutral, baseline)
+        self.assertEqual(centered, baseline)
+        report = audit(GW14, SHA14, controlled=True)
+        policies = report["decisions"]["policies"]
+        self.assertEqual(policies["B"]["xi"], policies["C"]["xi"])
+        self.assertNotEqual(policies["B"]["captain"], policies["C"]["captain"])
+        self.assertEqual(policies["C"], policies["D_fd04107"])
+        self.assertNotEqual(report["forecast_vectors"]["C"], report["forecast_vectors"]["D_fd04107"])

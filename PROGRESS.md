@@ -1940,3 +1940,24 @@ denominator at a fresh eligible origin under the existing order.
 
 Local regression passed all 188 tests. Hosted push and PR CI for
 base `afe179d` both passed (47037700024, 47037706449).
+
+### Controlled opponent comparison and rotation coverage
+
+Base `7492703` passed hosted push and PR CI (47038623325 and
+47038631086). The predeclared common-window and cohort comparison
+changed GW14 captain from 295 to 366 without changing transfer,
+XI, bench, vice or cash. See `research/OPPONENT_CONTROL_RESULTS.md`.
+The independent rotation coverage audit found 58 consecutive
+same-manager pairs and zero short-rest pairs (72 hours or less).
+No short-rest effect was fitted.
+
+The official FPL bootstrap receipt at 2026-12-03 10:29:52 IST
+(SHA-256 `63d50127ecd04ee603c63d40cf74187794dc4f1844126b3ca6122f8767e4e117`)
+reported GW13 and GW14 unfinished and unchecked. No frozen result
+was settled or regenerated. No new trial registration or promotion.
+Next: seek an eligible real short-turnaround cohort with dated
+all-competition availability and compare starts and minutes against
+last-start baselines before measuring bench and vice decision value.
+
+All 189 local tests passed. Both diagnostics reproduced byte-for-byte.
+The recommendation smoke test returned three alternatives for GW14.

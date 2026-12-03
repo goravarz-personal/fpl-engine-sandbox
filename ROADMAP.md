@@ -169,3 +169,6 @@ selection and scoring separately on a fresh independent holdout.
 - [ ] Test opponent and venue exposure centering on independently eligible data. Current GW14 research is a projection sensitivity.
 - [x] Join archived player appearances to verified opponent and venue exposure, and compare three research vectors and legal decisions.
 - [ ] Isolate the exposure denominator with identical fit windows and compare at fresh eligible origins after existing reservations.
+- [x] Isolate the exposure denominator on common verified player inputs and cross-score A/B/C and the original reference.
+- [x] Audit consecutive same-manager lineup pairs and support for a short-rest rotation test.
+- [ ] Acquire timestamped short-turnaround availability and all-competition workload for a fresh starts, minutes and bench evaluation.

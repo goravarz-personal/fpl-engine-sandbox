@@ -1,4 +1,5 @@
 """Compare opponent exposure models using checked, receipt-bound archives."""
+import argparse
 from collections import Counter, defaultdict
 from dataclasses import replace
 import json
@@ -25,7 +26,7 @@ def exposure_ratio(upcoming, past):
     )
 
 
-def centered(snapshot, baseline, scores, appearances):
+def common_adjustments(snapshot, baseline, scores, appearances):
     fixtures = {row.fixture_id: row for row in snapshot.fixtures}
     players = {row.player.player_id: row.player for row in baseline}
     history = defaultdict(list)
@@ -84,7 +85,7 @@ def centered(snapshot, baseline, scores, appearances):
 
         return shrink(allowed, league[venue]), exp(-shrink(scored, league[other]))
 
-    results = []
+    neutral_results, centered_results = [], []
     goal_points = {"GK": 10, "DEF": 6, "MID": 5, "FWD": 4}
     clean_points = {"GK": 4, "DEF": 4, "MID": 1, "FWD": 0}
     for original in baseline:
@@ -102,18 +103,30 @@ def centered(snapshot, baseline, scores, appearances):
         if (value is not None and forward and forward[0] > 0 and exposure
                 and all(exposure) and len({row.week for row in rows}) == len(rows)
                 and all(row.events is not None and row.appeared is not None for row in rows)):
-            attack_ratio, clean_ratio = (exposure_ratio(now, list(past))
-                                         for now, past in zip(forward, zip(*exposure)))
             attack_points = mean(row.events.get("goals_scored", 0) * goal_points[player.position]
                                  + 3 * row.events.get("assists", 0) for row in rows)
             sheet_points = mean(row.events.get("clean_sheets", 0) * clean_points[player.position]
                                 for row in rows)
-            delta = attack_points * (attack_ratio - 1) + sheet_points * (clean_ratio - 1)
+            venue, other = ("home", "away") if player.club == target.home else ("away", "home")
+            reference = mean(league[venue]), exp(-mean(league[other]))
+            neutral_exposure = [reference] * len(exposure)
             coverage["players_with_complete_centering_inputs"] += 1
-            if delta:
-                original = replace(original, weekly_points=(value + delta,))
-        results.append(original)
-    return tuple(results), dict(coverage)
+        else:
+            neutral_exposure, exposure = (), ()
+        for past_sample, results in ((neutral_exposure, neutral_results), (exposure, centered_results)):
+            if not past_sample:
+                results.append(original)
+                continue
+            attack_ratio, clean_ratio = (exposure_ratio(now, list(past))
+                                         for now, past in zip(forward, zip(*past_sample)))
+            delta = attack_points * (attack_ratio - 1) + sheet_points * (clean_ratio - 1)
+            results.append(replace(original, weekly_points=(value + delta,)) if delta else original)
+    return tuple(neutral_results), tuple(centered_results), dict(coverage)
+
+
+def centered(snapshot, baseline, scores, appearances):
+    _, forecasts, coverage = common_adjustments(snapshot, baseline, scores, appearances)
+    return forecasts, coverage
 
 
 def decision_matrix(snapshot, bootstrap, vectors):
@@ -157,20 +170,24 @@ def decision_matrix(snapshot, bootstrap, vectors):
     return {"initial_squad": squad, "policies": policies}
 
 
-def audit(path, digest):
+def audit(path, digest, *, controlled=False):
     snapshot, captures = read_input_archive(path, digest)
     bootstrap = json.loads(captures["raw_bootstrap"][0])
     baseline, original, scores, *_ = component_forecasts(snapshot, captures)
     appearances = {}
     evidence = context_coverage(snapshot, bootstrap, appearances=appearances)
-    challenger, coverage = centered(snapshot, baseline, scores, appearances)
-    vectors = {"A": baseline, "B": original, "C": challenger}
+    neutral, challenger, coverage = common_adjustments(snapshot, baseline, scores, appearances)
+    vectors = {"A": baseline, "B": neutral if controlled else original, "C": challenger}
+    if controlled:
+        vectors["D_fd04107"] = original
     tops, forecast_rows = {}, {}
     for name, vector in vectors.items():
         ranked = sorted((item for item in vector if item.player.buyable and item.weekly_points[0] is not None),
                         key=lambda item: (-item.weekly_points[0], item.player.player_id))
         tops[name] = {"top20": [item.player.player_id for item in ranked[:20]],
                       "projected_7_plus": [item.player.player_id for item in ranked if item.weekly_points[0] >= 7]}
+        if controlled:
+            tops[name]["all_buyable_ranked"] = [item.player.player_id for item in ranked]
         forecast_rows[name] = {item.player.player_id: item.weekly_points[0] for item in vector}
     return {"week": snapshot.week, "source_sha256": digest,
             "context_archive_sha256": evidence["archive_sha256"], "coverage": coverage,
@@ -184,6 +201,9 @@ def audit(path, digest):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--controlled", action="store_true")
+    args = parser.parse_args()
     print(json.dumps({"classification": "Archived projections only", "origins": [
-        audit(GW13, SHA13), audit(GW14, SHA14)
+        audit(path, digest, controlled=args.controlled) for path, digest in ((GW13, SHA13), (GW14, SHA14))
     ]}, sort_keys=True, separators=(",", ":")))
