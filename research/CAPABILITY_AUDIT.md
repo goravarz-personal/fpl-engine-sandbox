@@ -76,3 +76,15 @@ input, limitations and exact reproduction are in ops/ON_DEMAND.md.
   venue-specific opponent shot volumes. Team on-target counts are
   separate from direct player event links. Neither model is validated
   prospectively or supports a promotion.
+
+## Minutes and outfield fixture components
+
+- **Retrospectively evaluated** Earlier-round starts, appearance, 60+
+  and minutes comparison and 17 common weekly squad selections.
+  Role continuity derives from completed-match rows. No verified
+  historical affordability, predeadline publication, manager, or workload.
+- **Software validated and exploratory** Outfield per-fixture goals,
+  assists proxy, clean sheets, defensive contributions and minutes.
+  Capped aggregates preserve blanks, doubles and unknown components.
+  No independently calibrated outfield probabilities or realized
+  strategic decision improvement.

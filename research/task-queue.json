@@ -970,6 +970,41 @@
       ],
       "blocker": null,
       "next": "Verify deadline fixture, keeper eligibility and forecast receipt before evaluating fixture-specific rotation."
+    },
+    {
+      "id": "E50",
+      "priority": 70,
+      "kind": "exploratory",
+      "dependencies": [
+        "E48"
+      ],
+      "workstream": "earlier-round expected minutes and fixed-squad points",
+      "status": "DONE",
+      "acceptance": "Compare common role priors and usage length and separate start/minutes error from same-squad points on an earlier cohort.",
+      "evidence": [
+        "research/tools/minutes_decision_replay.py",
+        "experiments/diagnostics/minutes-decisions-early-rounds.json"
+      ],
+      "blocker": null,
+      "next": "Seek independently verified manager/availability/workload and a fresh sealed minutes comparison."
+    },
+    {
+      "id": "E51",
+      "priority": 71,
+      "kind": "exploratory",
+      "dependencies": [
+        "E45",
+        "E47"
+      ],
+      "workstream": "outfield fixture scoring components",
+      "status": "DONE",
+      "acceptance": "Bind outfield components to scheduled fixture identities and test capped blank and double aggregation.",
+      "evidence": [
+        "research/tools/outfield_fixture_preview.py",
+        "experiments/diagnostics/outfield-fixtures-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Evaluate calibration and complete component residuals before connecting to rolling ownership."
     }
   ]
 }

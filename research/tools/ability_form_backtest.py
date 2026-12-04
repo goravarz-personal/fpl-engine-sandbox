@@ -86,7 +86,7 @@ def eligible_training(round_id, origin, kickoff, cutoff):
     return round_id < origin and kickoff + timedelta(hours=4) < cutoff
 
 
-def evaluate(rows, *, compare_decisions=None):
+def evaluate(rows, *, compare_decisions=None, origin_weeks=None):
     table, seen = defaultdict(list), {}
     coverage = defaultdict(int)
     for row in rows:
@@ -110,9 +110,9 @@ def evaluate(rows, *, compare_decisions=None):
         for field in ("expected_goals", "expected_assists", "expected_goals_conceded",
                       "saves", "starts", "defensive_contribution"):
             coverage[field] += bool(row.get(field))
-    evaluated, tails, origin_weeks = [], defaultdict(list), []
+    evaluated, tails, origin_log = [], defaultdict(list), []
     for week in sorted(table):
-        if week < 13:
+        if (origin_weeks is None and week < 13) or (origin_weeks is not None and week not in origin_weeks):
             continue
         cutoff = min(row["time"] for row in table[week]) - timedelta(days=1)
         previous, target = defaultdict(lambda: defaultdict(list)), defaultdict(list)
@@ -134,13 +134,13 @@ def evaluate(rows, *, compare_decisions=None):
             pairs.append((role, sum(int(row["total_points"]) for row in actual), forecast))
         if not pairs:
             continue
-        origin_weeks.append(week)
+        origin_log.append(week)
         evaluated.extend(pairs)
         for method in pairs[0][2]:
             ranked = sorted(pairs, key=lambda row: -row[2][method])
             tails[method].append((sum(y >= 7 for _, y, _ in ranked[:20]),
                                   sum(y <= 2 for _, y, _ in ranked[-20:])))
-    return {"coverage": dict(coverage), "origin_weeks": origin_weeks, "evaluated": len(evaluated),
+    return {"coverage": dict(coverage), "origin_weeks": origin_log, "evaluated": len(evaluated),
             "metrics": summarize(evaluated) if evaluated else {},
             "by_position": {p: summarize(selected) for p in GOAL_VALUE
                             if (selected := [row for row in evaluated if row[0] == p])},

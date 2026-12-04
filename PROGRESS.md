@@ -2090,3 +2090,29 @@ All 202 local tests passed, pip check passed, and both new artifacts
 reproduced byte-for-byte. The official-input hypothetical smoke run
 returned three Recent Five recommendations. Base CI passed on push
 and PR (47160676097 and 47160696427).
+
+### Earlier-round minutes and outfield components
+
+Base `1ceb0fb` integrates the supervisor's completed-review successor.
+Both hosted checks passed on `591f5b0` (47167820054/47167831514)
+and on the supervisor commit (47176336673/47176348356).
+The earlier GW7–12 exploratory cohort avoids reusing the previous
+decision target weeks. Longer-role minutes MAE is 18.48/18.88/16.96,
+versus 22.54/23.37/21.31 from recent three, with better start Brier
+but mixed realized fixed-squad scoring. Longer usage beats Recent
+Five by +8/0/−4 on 5/6/6 matched weeks. See
+`research/MINUTES_OUTFIELD_CHECKPOINT.md` for reproducibility and limits.
+
+Outfield preview adds five fixture-level component types over 365
+players (1,825 fixture rows). Attacking adjustment uses prior
+opponent exposure. No cards/bonus model, independent validation,
+or change to the operational champion. The 2026-12-04 09:49:25 IST
+official receipt (`c71cf99ba216475e5eed63958e5ca89e28778c969a297c1201b19f4b4499bab8`)
+still marked GW13/GW14 unfinished and unchecked. No freeze settled
+or regenerated. Next: test fresh sealed usage and component
+forecasts before scoring rolling and chip decisions, and pursue
+dated manager, injury, workload and market evidence.
+
+All 204 local tests passed. Pip check and the private recommendation
+smoke test passed. Both new artifacts and the predecessor form and
+position-event artifacts reproduced byte-for-byte.

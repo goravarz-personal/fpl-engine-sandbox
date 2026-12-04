@@ -188,3 +188,6 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Recover and validate EWMA versus Recent Five fixed-squad decisions, including captain, autosub and nonappearance attribution.
 - [x] Join dated archived team shots and on-target counts to FPL keeper outcomes, and verify a separate direct shot-link case.
 - [ ] Evaluate fixture-specific goalkeeper rotation and EWMA on independent sealed outcomes with complete same-resource ownership.
+- [x] Compare position and longer-role minutes baselines on distinct early exploratory targets and settle common-squad decisions.
+- [x] Extend verified fixture component previews to outfield players and test capped blanks, doubles and unknowns.
+- [ ] Independently measure expected minutes and outfield components on sealed targets before testing rolling transfers or chips.

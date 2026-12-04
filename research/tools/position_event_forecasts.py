@@ -73,7 +73,58 @@ def scheduled_keeper_components(snapshot, club, minutes, probability_sixty,
     return projections
 
 
-def run_origin(path, digest, *, keeper_preview=False):
+def outfield_fixtures(snapshot, player, records, population, usage, allowed, scored, league):
+    """Forecast additive supported components only for each scheduled fixture."""
+    minutes = usage["expected_minutes"]
+    keeper_rows = scheduled_keeper_components(snapshot, player.club, minutes,
+                                              usage["probability_sixty"], 0, allowed, scored, league)
+    xg_prior = sum(row[3] for row in population) / sum(row[1] for row in population)
+    goal_rate = (sum((row[2] + row[3]) / 2 for row in records) + PRIOR_MINUTES*xg_prior) / (
+        sum(row[1] for row in records) + PRIOR_MINUTES)
+    assist_rate = None
+    role_xa = [row for row in population if row[6] is not None]
+    if role_xa and all(row[6] is not None for row in records):
+        prior = sum(float(row[6]) for row in role_xa) / sum(row[1] for row in role_xa)
+        assist_rate = (sum(float(row[6]) for row in records) + PRIOR_MINUTES * prior) / (
+            sum(row[1] for row in records) + PRIOR_MINUTES)
+    defensive = [row for row in population if row[7] is not None]
+    defensive_points = None
+    if defensive and all(row[7] is not None for row in records):
+        prior = mean(row[7] for row in defensive)
+        defensive_points = (1-usage["probability_zero"]) * (
+            sum(row[7] for row in records) + 5 * prior) / (len(records)+5)
+    from research.tools.opponent_exposure import exposure_ratio
+
+    def expected_concessions(opponent, venue):
+        other = "A" if venue == "H" else "H"
+        avg = mean(league[venue])
+        observed = allowed.get((opponent, other))
+        return (sum(observed) + 5 * avg) / (len(observed) + 5) if observed else None
+
+    fixture_map = {fixture.fixture_id: fixture for fixture in snapshot.fixtures}
+    prior_exposure = []
+    for record in records:
+        f = fixture_map[record[8]]
+        was_home = f.home == player.club
+        prior_exposure.append(expected_concessions(f.away if was_home else f.home, "H" if was_home else "A"))
+    result = []
+    for row in keeper_rows:
+        item = {key: row[key] for key in ("week", "fixture_id", "kickoff", "opponent", "venue")}
+        if "component_points" in row:
+            # Center on the verified exposure already incorporated in the
+            # observed player rates. Treat missing support as neutral.
+            upcoming = expected_concessions(row["opponent"], row["venue"])
+            ratio = exposure_ratio(upcoming, prior_exposure) if upcoming and all(prior_exposure) else 1.0
+            item.update(expected_minutes=minutes,
+                        goal_points=GOAL_POINTS[player.position]*goal_rate*minutes*ratio,
+                        assist_points_proxy=None if assist_rate is None else 3*assist_rate*minutes*ratio,
+                        clean_sheet_points=row["clean_sheet_points"] * {"DEF":1, "MID":.25, "FWD":0}[player.position],
+                        defensive_contribution_points=defensive_points)
+        result.append(item)
+    return result
+
+
+def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False):
     snapshot, receipts = read_input_archive(path, digest)
     labels = usage_labels(snapshot, receipts)
     bootstrap = json.loads(receipts["raw_bootstrap"][0])
@@ -107,7 +158,11 @@ def run_origin(path, digest, *, keeper_preview=False):
         goals, xg, saves = map(float, fields)
         keeper_points = sum(s["points"] for s in components
                             if s["identifier"] in {"clean_sheets", "saves", "goals_conceded"})
-        values = row.week, row.minutes, goals, xg, saves, keeper_points
+        xa = explicit_number(stats.get("expected_assists"))
+        defending = explicit_number(stats.get("defensive_contribution"))
+        defensive_points = (sum(s["points"] for s in components if s["identifier"] == "defensive_contribution")
+                            if defending is not None else None)
+        values = row.week, row.minutes, goals, xg, saves, keeper_points, xa, defensive_points, row.fixture_id
         inputs_by_player[row.player_id].append(values)
         pooled[player.position].append(values)
 
@@ -168,6 +223,10 @@ def run_origin(path, digest, *, keeper_preview=False):
                       probability_sixty=usage["probability_sixty"])
 
         if position != "GK":
+            if outfield_preview:
+                result["outfield_fixtures"] = outfield_fixtures(
+                    snapshot, player, records, population, usage, allowed, scored, league
+                )
             continue
         venue, other = ("H", "A") if fixture.home == player.club else ("A", "H")
         opponent = fixture.away if venue == "H" else fixture.home
