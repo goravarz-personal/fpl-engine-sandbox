@@ -131,3 +131,16 @@ lines and either `played_chips none` (when confirmed) or chronological
 purchase price from a displayed selling price. It uses the same budget,
 sale-price, season and chip checks as JSON. Keep the transcription in
 private local storage.
+
+### Public purchase history
+
+For an already published deadline squad, call
+`fpl_engine.public_ownership.reconstruct_purchase_bases` with the
+`picks` from `/api/entry/{id}/event/{event}/picks/`, the transfer
+records from `/api/entry/{id}/transfers/`, the complete `chips`
+history from `/api/entry/{id}/history/`, and the corresponding
+official deadline. Keep the inputs and results local. Known values
+are in FPL price units of £0.1m. Unknown values require a confirmed
+purchase basis before using the recommendation CLI. Use the actual
+bank, free transfers, chip inventory and squad for today's run.
+A public deadline squad is historical, and Free Hit picks are temporary.

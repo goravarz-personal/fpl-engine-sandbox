@@ -2224,3 +2224,15 @@ outstanding outside this engineering denominator.
 Accepted engineering gates: 5/5 in the fixed baseline batch. All
 213 tests passed, pip check passed, archives and research artifacts
 reproduced, and Recent Five smoke passed in both input formats.
+
+### Follow-on — public deadline purchase histories
+
+Added offline purchase-basis reconstruction for a published entry
+squad. Deadline and event bounds exclude later transfers, and the
+complete caller-provided chip history excludes temporary Free Hit
+transactions. Original and ambiguous bases remain unresolved.
+Synthetic regression covers the boundaries without retrieving or
+publishing private ownership. The provisional champion is unchanged.
+Next independent task: audit native fixture-based challengers for
+one-to-one double-GW packet export and exact round-sum reconciliation;
+retain missing splits for round-only models.
