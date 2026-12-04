@@ -73,7 +73,8 @@ def scheduled_keeper_components(snapshot, club, minutes, probability_sixty,
     return projections
 
 
-def outfield_fixtures(snapshot, player, records, population, usage, allowed, scored, league):
+def outfield_fixtures(snapshot, player, records, population, usage, allowed, scored, league,
+                      *, scored_residual=None):
     """Forecast additive supported components only for each scheduled fixture."""
     minutes = usage["expected_minutes"]
     keeper_rows = scheduled_keeper_components(snapshot, player.club, minutes,
@@ -93,6 +94,14 @@ def outfield_fixtures(snapshot, player, records, population, usage, allowed, sco
         prior = mean(row[7] for row in defensive)
         defensive_points = (1-usage["probability_zero"]) * (
             sum(row[7] for row in records) + 5 * prior) / (len(records)+5)
+    fpl_assist_rate = None
+    if scored_residual is not None:
+        role_assists = [row for row in population if row[9] is not None]
+        if role_assists and all(row[9] is not None for row in records):
+            prior = sum(row[9] for row in role_assists) / sum(row[1] for row in role_assists)
+            fpl_assist_rate = (sum(row[9] for row in records) + PRIOR_MINUTES * prior) / (
+                sum(row[1] for row in records) + PRIOR_MINUTES)
+
     from research.tools.opponent_exposure import exposure_ratio
 
     def expected_concessions(opponent, venue):
@@ -120,11 +129,22 @@ def outfield_fixtures(snapshot, player, records, population, usage, allowed, sco
                         assist_points_proxy=None if assist_rate is None else 3*assist_rate*minutes*ratio,
                         clean_sheet_points=row["clean_sheet_points"] * {"DEF":1, "MID":.25, "FWD":0}[player.position],
                         defensive_contribution_points=defensive_points)
+            if scored_residual is not None:
+                item.update(probability_start=usage["probability_start"],
+                            appearance_points=1 - usage["probability_zero"] + usage["probability_sixty"],
+                            fpl_assist_points=None if fpl_assist_rate is None else 3 * minutes * fpl_assist_rate * ratio,
+                            goals_conceded_deduction=row["goals_conceded_deduction"] if player.position == "DEF" else 0,
+                            unmodeled_points_residual=scored_residual)
+                components = ("goal_points", "clean_sheet_points", "defensive_contribution_points",
+                              "appearance_points", "fpl_assist_points", "goals_conceded_deduction",
+                              "unmodeled_points_residual")
+                item["total_points"] = sum(item[k] for k in components) if all(
+                    item[k] is not None for k in components) else None
         result.append(item)
     return result
 
 
-def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False):
+def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, score_outfield=False):
     snapshot, receipts = read_input_archive(path, digest)
     labels = usage_labels(snapshot, receipts)
     bootstrap = json.loads(receipts["raw_bootstrap"][0])
@@ -162,7 +182,12 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False):
         defending = explicit_number(stats.get("defensive_contribution"))
         defensive_points = (sum(s["points"] for s in components if s["identifier"] == "defensive_contribution")
                             if defending is not None else None)
-        values = row.week, row.minutes, goals, xg, saves, keeper_points, xa, defensive_points, row.fixture_id
+        assists = explicit_number(stats.get("assists"))
+        modeled = sum(s["points"] for s in components if s["identifier"] in {
+            "minutes", "goals_scored", "assists", "clean_sheets", "defensive_contribution", "goals_conceded"
+        })
+        values = (row.week, row.minutes, goals, xg, saves, keeper_points, xa, defensive_points,
+                  row.fixture_id, None if assists is None else float(assists), modeled)
         inputs_by_player[row.player_id].append(values)
         pooled[player.position].append(values)
 
@@ -223,9 +248,11 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False):
                       probability_sixty=usage["probability_sixty"])
 
         if position != "GK":
-            if outfield_preview:
+            if outfield_preview or score_outfield:
+                residual = base - sum(record[10] for record in records) / len(weeks) if score_outfield else None
                 result["outfield_fixtures"] = outfield_fixtures(
-                    snapshot, player, records, population, usage, allowed, scored, league
+                    snapshot, player, records, population, usage, allowed, scored, league,
+                    scored_residual=residual,
                 )
             continue
         venue, other = ("H", "A") if fixture.home == player.club else ("A", "H")

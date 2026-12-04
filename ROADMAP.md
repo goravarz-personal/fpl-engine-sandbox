@@ -191,3 +191,6 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare position and longer-role minutes baselines on distinct early exploratory targets and settle common-squad decisions.
 - [x] Extend verified fixture component previews to outfield players and test capped blanks, doubles and unknowns.
 - [ ] Independently measure expected minutes and outfield components on sealed targets before testing rolling transfers or chips.
+- [x] Score supported outfield fixtures without conflating xA with FPL assists, and cross-score fixed-path decisions and one-hit alternatives.
+- [x] Attribute observed usage-blend decisions to XI, captain and autosub points without retuning the replay.
+- [ ] Validate outfield score scale and decision value independently before using the model for carried ownership or chip timing.

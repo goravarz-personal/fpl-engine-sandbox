@@ -2116,3 +2116,32 @@ dated manager, injury, workload and market evidence.
 All 204 local tests passed. Pip check and the private recommendation
 smoke test passed. Both new artifacts and the predecessor form and
 position-event artifacts reproduced byte-for-byte.
+
+### Scored outfield fixtures and decision attribution
+
+Base `4dedfc3` incorporates supervisor review. Both hosted checks
+passed at that base (47277101039 and 47277108603). The outfield
+research arms now cross-score hold, free and optional one-hit paths
+at one, three and five fixtures, with matching legal resources.
+At five, the outfield model declines a hit while Recent Five selects
+one. Forecast levels differ materially. This is fixed ownership
+after the first action and not actual transfer or chip evidence.
+
+The frozen minutes replay decomposes longer-role deltas of +8/0/−4
+into +5/−2/−4 XI points and +3/+2/0 autosub points. No captain or
+vice changed. See `research/OUTFIELD_DECISION_SENSITIVITY.md` for
+commands and caveats. No status, schedule or role assumptions were
+promoted to the operational path.
+
+The 2026-12-04 11:56:55 IST official bootstrap receipt
+(`1241219616e7ab7add089bee84acf47334398d02cecb6446747c6efc3614809f`)
+still marked GW13/GW14 unfinished and unchecked. Next: independent
+sealed calibration before carried ownership and chip evaluation.
+Dated injury, managerial, workload and market evidence remains
+missing for the required decisions.
+
+Verified 1,825 scored fixture rows and 336 common eligible players.
+Mean GW14 points on that subset were 1.96 under outfield versus
+2.33 under Recent Five. All 205 tests passed, pip check passed,
+research artifacts reproduced byte-for-byte and the official-input
+private smoke test returned three Recent Five alternatives.

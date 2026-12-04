@@ -1005,6 +1005,40 @@
       ],
       "blocker": null,
       "next": "Evaluate calibration and complete component residuals before connecting to rolling ownership."
+    },
+    {
+      "id": "E52",
+      "priority": 72,
+      "kind": "exploratory",
+      "dependencies": [
+        "E50"
+      ],
+      "workstream": "observed minutes decision attribution",
+      "status": "DONE",
+      "acceptance": "Attribute common weekly changes to XI, captain and autosub points with frozen replay inputs.",
+      "evidence": [
+        "research/tools/minutes_attribution.py",
+        "experiments/diagnostics/minutes-decision-attribution.json"
+      ],
+      "blocker": null,
+      "next": "Acquire dated role and availability histories to test response to role changes."
+    },
+    {
+      "id": "E53",
+      "priority": 73,
+      "kind": "exploratory",
+      "dependencies": [
+        "E51"
+      ],
+      "workstream": "outfield scored fixtures and same-state transfer sensitivity",
+      "status": "DONE",
+      "acceptance": "Cross-score complete fixture-level point estimates under identical legal resources and compare first moves with and without a hit.",
+      "evidence": [
+        "research/tools/outfield_decision_sensitivity.py",
+        "experiments/diagnostics/outfield-decision-sensitivity-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Validate absolute forecast scale on independent targets before real future replanning or chip evaluation."
     }
   ]
 }

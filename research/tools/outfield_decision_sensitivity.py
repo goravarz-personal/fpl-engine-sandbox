@@ -1,0 +1,146 @@
+"""Compare outfield component decisions under one retained official market."""
+
+from collections import Counter, defaultdict
+from dataclasses import replace
+import json
+from pathlib import Path
+from statistics import mean
+
+from fpl_engine.availability import operational_availability
+from fpl_engine.captaincy import select_captains
+from fpl_engine.forecast import forecast, limit_to_club_games
+from fpl_engine.input_archive import read_input_archive
+from fpl_engine.manager import manual_state
+from fpl_engine.opponent_components import component_forecasts
+from fpl_engine.recommend import rules_from
+from fpl_engine.transfers import optimize
+from fpl_engine.usage_inputs import usage_labels
+from fpl_engine.minutes import counts
+from research.tools.appearance_checkpoint import GW14, SHA14
+from research.tools.minutes_decision_replay import estimate
+from research.tools.position_event_forecasts import run_origin
+
+
+def complete_week(fixtures, expected_ids):
+    """A short club cap cannot masquerade as a completed Gameweek forecast."""
+    if len(fixtures) != len(expected_ids) or {row["fixture_id"] for row in fixtures} != expected_ids:
+        return None
+    values = [row.get("total_points") for row in fixtures]
+    return sum(values) if all(value is not None for value in values) else None
+
+
+def minutes_projection(snapshot, receipts, baseline):
+    rows = usage_labels(snapshot, receipts)
+    players = {p.player_id: p for p in snapshot.players}
+    by_role, by_player = {}, {}
+    for row in rows:
+        pair = row.starts, row.minutes
+        by_role.setdefault(players[row.player_id].position, []).append(pair)
+        by_player.setdefault(row.player_id, []).append(row)
+    position_prior = {k: counts(v) for k, v in by_role.items()}
+    result = {}
+    for item in baseline:
+        player = item.player
+        pid, role = player.player_id, player.position
+        recent = by_player.get(pid, [])
+        moments = [(r.starts, r.minutes) for r in recent]
+        base = item.weekly_points[0]
+        minutes = sum(r.minutes for r in recent[-5:])
+        if not minutes or base is None:
+            result[pid] = base
+            continue
+        _, long = estimate(moments[-3:], moments[-10:-3], position_prior[role])
+        points = sum(r.points for r in recent[-5:])
+        result[pid] = .8 * base + .2 * long.expected_minutes * points / minutes
+    return result
+
+
+def run():
+    snapshot, receipts = read_input_archive(GW14, SHA14)
+    bootstrap = json.loads(receipts["raw_bootstrap"][0])
+    settings = json.loads(Path("examples/hypothetical-gw14-squad.json").read_bytes())
+    rules = rules_from(json.loads(Path("configs/official-2026-27.json").read_bytes()), bootstrap)
+    state, _ = manual_state(settings, rules, snapshot.week)
+    event_report = run_origin(GW14, SHA14, score_outfield=True)
+    baseline, opponent, *_ = component_forecasts(snapshot, receipts)
+    priors = minutes_projection(snapshot, receipts, baseline)
+    counts = Counter((club, f.week) for f in snapshot.fixtures for club in (f.home, f.away))
+    # This archived comparison has exactly one fixture per club per week.
+    if any(counts[p.club, week] != 1 for p in snapshot.players for week in range(snapshot.week, snapshot.week+5)):
+        raise ValueError("Archived decision comparison requires common full calendar coverage")
+    rolling = limit_to_club_games(forecast(
+        start_week=snapshot.week, deadline=snapshot.deadline,
+        players_captured_at=snapshot.players_captured_at, fixtures_captured_at=snapshot.fixtures_captured_at,
+        players=snapshot.players, fixtures=snapshot.fixtures, history=snapshot.history,
+        covered_weeks=snapshot.covered_weeks, forecast_weeks=5,
+    ), snapshot.fixtures, snapshot.week, 5)
+    # Preserve the champion rate where an experimental component is missing.
+    # The outfield-only arm keeps the same goalkeeper forecasts.
+    benchmark = {r.player.player_id:r.weekly_points[0] for r in opponent}
+    vectors = {name: [] for name in ("recent_five", "longer_minutes", "opponent", "outfield")}
+    calendar = defaultdict(set)
+    for fixture in snapshot.fixtures:
+        for club in (fixture.home, fixture.away):
+            calendar[club, fixture.week].add(fixture.fixture_id)
+    forecasts_by_player = {}
+    for item, prior in zip(rolling, baseline, strict=True):
+        player = item.player
+        pid = player.player_id
+        scores = (prior.weekly_points[0], *item.weekly_points[1:])
+        forecasts_by_player[pid] = fixture_rows = event_report["vectors"][pid].get("outfield_fixtures", [])
+        fixture_scores = []
+        for offset, score in enumerate(scores):
+            week = snapshot.week + offset
+            modeled = complete_week([r for r in fixture_rows if r["week"] == week],
+                                    calendar.get((player.club, week), set()))
+            fixture_scores.append(score if modeled is None else modeled)
+        for key, vector in (("recent_five", scores), ("longer_minutes", (priors[pid], *scores[1:])),
+                            ("opponent", (benchmark[pid], *scores[1:])), ("outfield", tuple(fixture_scores))):
+            vectors[key].append(replace(item, weekly_points=vector))
+    values = {name: operational_availability(rows, snapshot, bootstrap,
+                receipts["raw_bootstrap"][1].available_at, 5)[0] for name, rows in vectors.items()}
+    points = {name: {r.player.player_id:r.weekly_points for r in rows} for name,rows in values.items()}
+    positions = {p.player_id: p.position for p in snapshot.players}
+    decisions = {}
+    for horizon in (1, 3, 5):
+        options = {}
+        for name, rows in values.items():
+            modes = [("hold", 0), ("free", state.free_transfers)]
+            if horizon in (3, 5) and name in {"recent_five", "outfield"}:
+                modes.append(("allow_one_hit", state.free_transfers + 1))
+            for mode, limit in modes:
+                move = optimize(rows, state, horizon, max_transfers=limit, include_captain=True,
+                                free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost)
+                xi = move.weekly_lineups[0]
+                captain, vice = select_captains(xi, rows, snapshot)
+                bench = sorted(dict(move.state.purchase_prices).keys() - set(xi),
+                               key=lambda p: (positions[p] != "GK",
+                                              points[name][p][0] is None, -(points[name][p][0] or 0), p))
+                scores = {key: sum(vector[p][0] for p in xi) + vector[captain][0] - move.hit_points
+                          for key,vector in points.items()}
+                rolling_scores = {}
+                for key, vector in points.items():
+                    values_for_xi = [vector[p][week] for week, lineup in enumerate(move.weekly_lineups)
+                                     for p in lineup]
+                    rolling_scores[key] = (sum(values_for_xi) + vector[captain][0] - move.hit_points
+                                           if all(v is not None for v in values_for_xi) else None)
+                options[f"{name}_{mode}"] = {"xi":xi, "captain":captain, "vice":vice,"bench":bench,
+                    "in":move.incoming,"out":move.outgoing,"bank_tenths":move.state.bank_tenths,
+                    "free_transfers":move.state.free_transfers,"hits":move.hit_points,
+                    "cross_scores_gw14":scores, "cross_scores_horizon":rolling_scores,
+                    "weekly_xi":move.weekly_lineups,"objective":move.net_expected_points}
+        decisions[horizon] = options
+    scored = [row for items in forecasts_by_player.values() for row in items if row.get("total_points") is not None]
+    common = [pid for pid, rows in forecasts_by_player.items()
+              if any(r["week"] == snapshot.week and r.get("total_points") is not None for r in rows)
+              and all(points[name][pid][0] is not None for name in points)]
+    return {"classification":"Projection sensitivity only; fixed squad after first action",
+            "scored_fixture_rows": len(scored), "common_eligible_scored_players": len(common),
+            "common_player_mean_gw14": {name: mean(vector[pid][0] for pid in common)
+                                       for name, vector in points.items()},
+            "source_sha256":SHA14, "outfield_players":sum(bool(v) for v in forecasts_by_player.values()),
+            "decisions":decisions}
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(), sort_keys=True, separators=(",", ":")))

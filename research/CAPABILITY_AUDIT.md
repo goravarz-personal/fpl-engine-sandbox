@@ -88,3 +88,13 @@ input, limitations and exact reproduction are in ops/ON_DEMAND.md.
   Capped aggregates preserve blanks, doubles and unknown components.
   No independently calibrated outfield probabilities or realized
   strategic decision improvement.
+
+## Outfield decision scoring and usage attribution
+
+- **Software validated and exploratory** Outfield fixture-to-score
+  conversion distinguishes actual FPL assists and xA, checks full
+  double coverage and cross-scores identical hypothetical resources.
+  No independent calibration or realized transfer effects.
+- **Retrospectively evaluated** Point attribution and choice changes
+  across the prior 17 weekly usage-blend comparisons. No eligibility
+  changes, refit or independent evidence.
