@@ -1,6 +1,7 @@
 """Research-only, prior-receipt goal and goalkeeper forecasts."""
 
 from collections import defaultdict
+from dataclasses import asdict
 from dataclasses import replace
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ from fpl_engine.captaincy import select_captains
 from fpl_engine.forecast import before_deadline, forecast
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.manager import manual_state
+from fpl_engine.minutes import minutes_forecast
 from fpl_engine.opponent_components import checked_scores
 from fpl_engine.recommend import rules_from
 from fpl_engine.transfers import optimize
@@ -23,6 +25,16 @@ from research.tools.underlying_event_coverage import explicit_number
 
 GOAL_POINTS = {"GK": 10, "DEF": 6, "MID": 5, "FWD": 4}
 PRIOR_MINUTES = 450
+
+
+SCORE_COMPONENTS = {
+    "appearance_points": "minutes",
+    "goal_points": "goals_scored",
+    "fpl_assist_points": "assists",
+    "clean_sheet_points": "clean_sheets",
+    "goals_conceded_deduction": "goals_conceded",
+    "defensive_contribution_points": "defensive_contribution",
+}
 
 
 def expected_floor(rate, multiple):
@@ -144,7 +156,7 @@ def outfield_fixtures(snapshot, player, records, population, usage, allowed, sco
     return result
 
 
-def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, score_outfield=False):
+def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, score_outfield=False, diagnose_scale=False):
     snapshot, receipts = read_input_archive(path, digest)
     labels = usage_labels(snapshot, receipts)
     bootstrap = json.loads(receipts["raw_bootstrap"][0])
@@ -250,6 +262,27 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
         if position != "GK":
             if outfield_preview or score_outfield:
                 residual = base - sum(record[10] for record in records) / len(weeks) if score_outfield else None
+                if diagnose_scale and residual is not None:
+                    explained = defaultdict(float)
+                    for record in records:
+                        _, component_rows = raw[pid, record[8]]
+                        for component in component_rows:
+                            explained[component["identifier"]] += component["points"]
+                    result["observed_form_components"] = {
+                        name: explained[key] / len(weeks) for name, key in SCORE_COMPONENTS.items()
+                    } | {"unmodeled_points_residual": residual}
+                    result["observed_form_usage"] = {
+                        "minutes": mean(r.minutes for r in recent),
+                        "positive_minutes": mean(r.minutes > 0 for r in recent),
+                        "sixty_minutes": mean(r.minutes >= 60 for r in recent),
+                        "start": mean(r.starts for r in recent),
+                    }
+                    result["projected_usage"] = usage
+                    historical_usage = asdict(minutes_forecast((r.starts, r.minutes) for r in recent))
+                    result["observed_usage_counterfactual"] = outfield_fixtures(
+                        snapshot, player, records, population, historical_usage, allowed, scored, league,
+                        scored_residual=residual,
+                    )
                 result["outfield_fixtures"] = outfield_fixtures(
                     snapshot, player, records, population, usage, allowed, scored, league,
                     scored_residual=residual,

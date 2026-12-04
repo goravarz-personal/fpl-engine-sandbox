@@ -1,0 +1,41 @@
+{
+  "classification": "Receipt-dated official fields, no inferred onset or role responsibilities",
+  "field_changes": {
+    "chance": 32,
+    "latest_parseable_return": 23,
+    "new_news_timestamp": 15,
+    "price": 32,
+    "status": 31
+  },
+  "set_piece_ranks": {
+    "bootstrap_sha256": [
+      "34138bd8b6ccf2d6704726de2bd0e008cb4e696cff99ab67704a3a89056afbcd",
+      "f4e3222cd10387129fa9a1deca8b1b339ceae4171d04191fd0ea346e461900b2"
+    ],
+    "fields": {
+      "corners_and_indirect_freekicks_order": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "paired_known": 92
+      },
+      "direct_freekicks_order": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "paired_known": 72
+      },
+      "penalties_order": {
+        "changed": 0,
+        "gained": 0,
+        "lost": 0,
+        "paired_known": 66
+      }
+    },
+    "received_at": [
+      "2026-12-02T07:07:25.595783+00:00",
+      "2026-12-04T14:41:56.857542+00:00"
+    ],
+    "same_club_players": 675
+  }
+}

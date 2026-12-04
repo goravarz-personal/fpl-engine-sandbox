@@ -1039,6 +1039,38 @@
       ],
       "blocker": null,
       "next": "Validate absolute forecast scale on independent targets before real future replanning or chip evaluation."
+    },
+    {
+      "id": "E54",
+      "priority": 74,
+      "kind": "exploratory",
+      "dependencies": [
+        "E53"
+      ],
+      "workstream": "component scale and common tail",
+      "status": "DONE",
+      "acceptance": "Reconcile totals from common archived form, isolate usage, and cross-score common continuation.",
+      "evidence": [
+        "research/tools/outfield_scale_audit.py",
+        "experiments/diagnostics/outfield-common-tail-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Use high-return metrics on independently sealed and checked new origins."
+    },
+    {
+      "id": "E55",
+      "priority": 2,
+      "kind": "completed",
+      "dependencies": [],
+      "workstream": "checked GW13 official settlement",
+      "status": "DONE",
+      "acceptance": "Replay all retained GW13 recommendations from a digest-verified checked official receipt.",
+      "evidence": [
+        "experiments/settlements/2026-27-gw13-report.json",
+        "research/tools/replay_checked_gw13.py"
+      ],
+      "blocker": null,
+      "next": "Settle frozen GW14 only once officially finished and checked."
     }
   ]
 }

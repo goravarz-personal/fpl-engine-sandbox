@@ -194,3 +194,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Score supported outfield fixtures without conflating xA with FPL assists, and cross-score fixed-path decisions and one-hit alternatives.
 - [x] Attribute observed usage-blend decisions to XI, captain and autosub points without retuning the replay.
 - [ ] Validate outfield score scale and decision value independently before using the model for carried ownership or chip timing.
+- [x] Reconcile outfield forecast scale component by component and cross-score common continuation decisions.
+- [x] Settle the frozen GW13 hypothetical decisions from checked official receipts.
+- [x] Verify same-deadline changes in public availability, prices and roles without inferring historical onset.
+- [ ] Evaluate 7+/10+, scale and realized decision value on independently sealed complete forecasts after reservations.

@@ -2145,3 +2145,29 @@ Mean GW14 points on that subset were 1.96 under outfield versus
 2.33 under Recent Five. All 205 tests passed, pip check passed,
 research artifacts reproduced byte-for-byte and the official-input
 private smoke test returned three Recent Five alternatives.
+
+### Scale accounting, common continuation and checked GW13
+
+Base `be40645` incorporated supervisor review. Both hosted base
+checks passed (47289679957/47289688178). The outfield shortfall of
+−0.370 per player reconciles exactly, including −0.228 from
+appearance and −0.096 from clean sheets. Holding usage at observed
+levels produces 2.352 versus Recent Five's 2.334 but leaves
+champion top-20 scores below the original. No rescaling or fitting.
+
+With a common post-GW14 continuation, the free five-match
+first move agrees and captain differs. Both arms choose the
+same paid move if offered. The earlier hit divergence depended
+on different tails. Public GW14 follow-up found 31 status
+changes and 32 changed chances and prices each across 675 joins.
+
+GW13 is officially checked. All three authentic frozen hypothetical
+paths settled at 50 net with identical decisions and zero hits.
+The prior-three estimate was 62.88 versus 90.80 for lag. GW14
+remains pending. See `research/OUTFIELD_SCALE_VALIDATION.md`.
+Next: capture full independently sealed vectors after reservations
+for calibration, tail evaluation and decisions. No promotion.
+
+All 207 local tests passed, pip check passed, the retained artifacts
+reproduced byte-for-byte, and the private read-only smoke recognized
+GW13 as checked while keeping Recent Five and three GW14 alternatives.

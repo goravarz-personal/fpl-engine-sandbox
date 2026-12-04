@@ -1,5 +1,6 @@
 """Compare outfield component decisions under one retained official market."""
 
+import argparse
 from collections import Counter, defaultdict
 from dataclasses import replace
 import json
@@ -55,7 +56,7 @@ def minutes_projection(snapshot, receipts, baseline):
     return result
 
 
-def run():
+def run(*, common_tail=False):
     snapshot, receipts = read_input_archive(GW14, SHA14)
     bootstrap = json.loads(receipts["raw_bootstrap"][0])
     settings = json.loads(Path("examples/hypothetical-gw14-squad.json").read_bytes())
@@ -93,7 +94,7 @@ def run():
             week = snapshot.week + offset
             modeled = complete_week([r for r in fixture_rows if r["week"] == week],
                                     calendar.get((player.club, week), set()))
-            fixture_scores.append(score if modeled is None else modeled)
+            fixture_scores.append(score if modeled is None or (common_tail and offset) else modeled)
         for key, vector in (("recent_five", scores), ("longer_minutes", (priors[pid], *scores[1:])),
                             ("opponent", (benchmark[pid], *scores[1:])), ("outfield", tuple(fixture_scores))):
             vectors[key].append(replace(item, weekly_points=vector))
@@ -134,7 +135,10 @@ def run():
     common = [pid for pid, rows in forecasts_by_player.items()
               if any(r["week"] == snapshot.week and r.get("total_points") is not None for r in rows)
               and all(points[name][pid][0] is not None for name in points)]
+    comparability = {"horizon_control": "Same fixture calendar and common Recent Five tail after GW14",
+                     "held_outcome_status": "No checked result admitted"} if common_tail else {}
     return {"classification":"Projection sensitivity only; fixed squad after first action",
+            **comparability,
             "scored_fixture_rows": len(scored), "common_eligible_scored_players": len(common),
             "common_player_mean_gw14": {name: mean(vector[pid][0] for pid in common)
                                        for name, vector in points.items()},
@@ -143,4 +147,7 @@ def run():
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), sort_keys=True, separators=(",", ":")))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--common-tail", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(run(common_tail=args.common_tail), sort_keys=True, separators=(",", ":")))

@@ -98,3 +98,17 @@ input, limitations and exact reproduction are in ops/ON_DEMAND.md.
 - **Retrospectively evaluated** Point attribution and choice changes
   across the prior 17 weekly usage-blend comparisons. No eligibility
   changes, refit or independent evidence.
+
+## Forecast scale and checked settlement
+
+- **Exploratory** Exact matched outfield component accounting and an
+  observed-usage counterfactual diagnose projection compression.
+  The common-tail decision study controls future forecast scope
+  and leaves actual decision superiority unresolved.
+- **Genuine prospective settlement** Three frozen hypothetical GW13
+  plans were scored via checked official outcomes. The matched
+  arms made identical decisions. Full player forecasts were not
+  archived, so no high-return or population calibration claim.
+- **Software validated** Common-cohort high-return scoring and
+  receipt-dated public player state comparisons are available.
+  Strict independent outfield player outcomes remain pending.

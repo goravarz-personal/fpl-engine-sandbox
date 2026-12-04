@@ -303,3 +303,17 @@ provided `matches/2/27.json`, `events/3754217.json` and
 StatsBomb and apply its Open Data terms. The pinned match, event and
 lineup digests and direct links are retained in the derived report.
 This is a single 2015/16 fixture with provider-specific identities.
+
+### Official GW14 source change evidence
+
+The checked GW13 settlement retained another bootstrap before the
+same GW14 deadline. Reproduce the same-club/position comparison with
+`python -m research.tools.gw14_source_delta`. Across 675 same-club
+players, 31 status fields, 32 next-round chances and 32 prices changed.
+Fifteen provider news timestamps fall between receipts, and 23 latest
+reports include parseable future return text. None of the paired
+set-piece order fields changed in these receipts. News timestamps
+do not prove injury onset or playing availability. Role ranks are
+listed provider roles without verified execution. Both receipt
+digests and timing are retained in the report. No evidence fills
+gaps in manager, cross-competition workload or historical ownership.
