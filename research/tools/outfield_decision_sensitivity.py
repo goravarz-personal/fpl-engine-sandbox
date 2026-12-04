@@ -31,6 +31,31 @@ def complete_week(fixtures, expected_ids):
     return sum(values) if all(value is not None for value in values) else None
 
 
+def fixture_vectors(snapshot, points):
+    """Align slots to the official calendar without inventing a double split."""
+    calendar = defaultdict(list)
+    for fixture in snapshot.fixtures:
+        if snapshot.week <= fixture.week < snapshot.week + 5:
+            for club in (fixture.home, fixture.away):
+                calendar[club, fixture.week].append(fixture)
+    return {
+        p.player_id: [
+            {"week": week,
+             "fixtures": [{"fixture_id": f.fixture_id,
+                           "kickoff": f.kickoff_at.isoformat() if f.kickoff_at else None,
+                           "venue": "home" if f.home == p.club else "away",
+                           "opponent": f.away if f.home == p.club else f.home,
+                           "points": {name: vector[p.player_id][week-snapshot.week]
+                                      if len(matches) == 1 and f.kickoff_at is not None else None
+                                      for name,vector in points.items()}}
+                          for f in sorted(matches, key=lambda x: x.fixture_id)],
+             "calendar_covered": week in snapshot.covered_weeks}
+            for week in range(snapshot.week, snapshot.week + 5)
+            for matches in (calendar[p.club, week],)
+        ] for p in snapshot.players
+    }
+
+
 def minutes_projection(snapshot, receipts, baseline):
     rows = usage_labels(snapshot, receipts)
     players = {p.player_id: p for p in snapshot.players}
@@ -146,6 +171,7 @@ def run(*, common_tail=False, full_vectors=False, source=GW14, digest=SHA14, set
     if full_vectors:
         minutes = forecast_usage(snapshot, usage_labels(snapshot, receipts))
         comparability.update(full_vectors=points, fixture_components=forecasts_by_player,
+                             fixture_vectors=fixture_vectors(snapshot, points),
                              target_usage=[{"player_id": pid, "fixture": fid, "models": result}
                                            for (pid, fid), result in sorted(minutes.items())],
                              candidate_pool=[dict(player_id=p.player_id, club=p.club, position=p.position,

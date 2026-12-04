@@ -1104,6 +1104,100 @@
       ],
       "blocker": null,
       "next": "Compare checked 7+/10+ and actual net under new independent complete vectors."
+    },
+    {
+      "id": "AX-A1",
+      "priority": 80,
+      "kind": "engineering",
+      "dependencies": [],
+      "workstream": "private text-to-squad normalization",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "fpl_engine/manager.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Handle ambiguous identity evidence in a private public-history adapter."
+    },
+    {
+      "id": "AX-B1",
+      "priority": 81,
+      "kind": "engineering",
+      "dependencies": [],
+      "workstream": "checked outcome fixture join",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "fpl_engine/fixture_outcomes.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Capture independently checked schedule and event receipts after an eligible target."
+    },
+    {
+      "id": "AX-C1",
+      "priority": 82,
+      "kind": "engineering",
+      "dependencies": [
+        "E56"
+      ],
+      "workstream": "forecast fixture packet coverage",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "research/tools/full_forecast_packet.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Support complete fixture-based DGW forecasts before opening a double origin."
+    },
+    {
+      "id": "AX-D1",
+      "priority": 83,
+      "kind": "engineering",
+      "dependencies": [],
+      "workstream": "carried next-deadline replan comparison",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "research/tools/compare_deadline_replans.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Attribute a sealed repeated 3\u20135-club-match comparison after independent forecasts exist."
+    },
+    {
+      "id": "AX-E1",
+      "priority": 84,
+      "kind": "engineering",
+      "dependencies": [
+        "E56"
+      ],
+      "workstream": "full-packet checked settlement",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "research/tools/settle_full_forecast.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Score independently sealed forecasts without reconstructing historical vectors."
     }
   ]
 }

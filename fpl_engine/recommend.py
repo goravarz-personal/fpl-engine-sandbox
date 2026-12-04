@@ -13,7 +13,7 @@ from fpl_engine.decision_audit import common_continuation, scenario_audit
 from fpl_engine.forecast import Forecast, forecast, limit_to_club_games
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.live import NoRedirect
-from fpl_engine.manager import manual_state
+from fpl_engine.manager import manual_state, parse_transcription
 from fpl_engine.official import OfficialFeed, read_public
 from fpl_engine.planning import plan_sequence
 from fpl_engine.settlement import settle_archives
@@ -259,6 +259,7 @@ def render(report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("squad", type=Path)
+    parser.add_argument("--squad-format", choices=("json", "transcription"), default="json")
     parser.add_argument("--rules", required=True, type=Path)
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--sha256")
@@ -274,7 +275,9 @@ def main():
     if bool(opts.prior_archives) != bool(opts.settlements) or opts.archive and opts.prior_archives:
         parser.error("Live settlement requires both prior archive and separate output directories")
     snapshot, captured = inputs(opts.archive, opts.sha256)
-    result = advise(snapshot, captured, read(opts.squad), read(opts.rules),
+    settings = (parse_transcription(opts.squad.read_text(encoding="utf-8"))
+                if opts.squad_format == "transcription" else read(opts.squad))
+    result = advise(snapshot, captured, settings, read(opts.rules),
                     club_games=opts.club_games, allow_hit=opts.allow_hit,
                     compare_chips=opts.compare_chips, rolling_sequence=opts.rolling_sequence, decision_audit=opts.decision_audit)
     result["mode"] = "historical input demonstration" if opts.archive else "private on-demand advice"

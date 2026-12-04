@@ -121,3 +121,13 @@ The draws include genuine FPL autosub and captain fallback rules.
 They are uncalibrated and do not rank operational actions. A fresh
 outcome dataset is required to evaluate them. The audit is optional
 and can be slower than the stable path.
+
+For a confirmed plain-text transcription, pass
+`--squad-format transcription` instead of JSON. Use one line each
+for `current_gameweek 14`, `bank_tenths 8`, and `free_transfers 2`.
+Add exactly 15 `player OFFICIAL_ID PURCHASE_TENTHS [SALE_TENTHS]`
+lines and either `played_chips none` (when confirmed) or chronological
+`chip WEEK OFFICIAL_CHIP_NAME` lines. This adapter never guesses a
+purchase price from a displayed selling price. It uses the same budget,
+sale-price, season and chip checks as JSON. Keep the transcription in
+private local storage.

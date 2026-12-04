@@ -122,3 +122,15 @@ input, limitations and exact reproduction are in ops/ON_DEMAND.md.
 - **Exploratory** Underlying-event top player screen linked with
   forecast rank compression. No checked target, role change causality
   or improvement in actual captaincy, transfer or season points.
+
+## Standing acceptance batch
+
+- **Software validated** Explicit text transcriptions share the private
+  champion's resource checks. No inferred purchase prices or chip use.
+- **Software validated** Packet schema 2 records calendar and fixture
+  slots for the entire research candidate universe. Checked fixture
+  outcome joining and score attribution cover doubles, blanks and
+  missing labels. Real provider proof and checked targets are pending.
+- **Exploratory** Compare holding and refreshed replanning at the next
+  archived deadline, with the same carried legal resources. A GW14
+  projected difference does not establish realized transfer value.

@@ -2195,3 +2195,32 @@ Rehearsal produced byte-identical packets with 675 player vectors
 per arm, 675 usage rows, 1,825 outfield fixture rows and 28 plans.
 All 208 local tests, pip check, artifact reproduction and private
 smoke tests passed. Both base hosted CI runs passed.
+
+### Standing acceptance batch
+
+Incorporated `d82de93`: read the standing mandate and fixed the
+remaining batch denominator in `research/ACCEPTANCE_INVENTORY.md`.
+Implemented text input parity, checked fixture joins, packet fixture
+coverage, refreshed-deadline comparison and full-packet scoring.
+
+The archived replan example carries one common initial action from
+GW13 to GW14. Against holding, the second action improves projected
+immediate points from 83.5 to 89.0 using two free transfers.
+The paths leave three and one free transfers respectively after
+GW14. This is projection sensitivity and no realized relative
+gain. Secured synthetic settlement recovers 24 points after
+keeper and outfield autosubs and a vice fallback.
+
+Latest official receipt 2026-12-04 20:43:38 IST
+(`90f8057e9a1d4cb989253571c145464a1faa28be5949fc5e738424309fd5e2b8`)
+confirms GW13 checked and GW14 unfinished and unchecked. The frozen
+GW13 report reproduced unchanged. Resume from the accepted checkpoint.
+Next independent engineering: public entry history with explicit
+unresolved purchase basis, complete DGW fixture point vectors, and
+timestamped keeper/outfield source quality coverage. A true provider
+seal, checked future results and dated market continuity remain
+outstanding outside this engineering denominator.
+
+Accepted engineering gates: 5/5 in the fixed baseline batch. All
+213 tests passed, pip check passed, archives and research artifacts
+reproduced, and Recent Five smoke passed in both input formats.

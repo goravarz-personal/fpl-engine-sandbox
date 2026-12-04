@@ -201,3 +201,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Rehearse deterministic full forecast packets and verify exact provider delivery and predeadline time gates offline.
 - [x] Diagnose high-return forecast compression with verified underlying attacking and role fields without retuning.
 - [ ] Independently seal a separately approved eligible forecast and score common checked 7+/10+ and realized decisions.
+- [x] Validate private squad text transcription through the JSON advice pipeline.
+- [x] Add checked fixture outcome joining and matched full-packet evaluation without a prospective dispatch.
+- [x] Rehearse fixture slot coverage and compare fixed ownership against replanning from a later official deadline receipt.
+- [ ] Independently evaluate carried ownership with matched sealed forecasts and checked outcomes across several deadlines.

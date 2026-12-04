@@ -63,6 +63,13 @@ def verify(packet):
                 or any(set(values) != universe or any(len(row) != 5 for row in values.values())
                        for values in vectors["full_vectors"].values())):
             raise ValueError("Every forecast vector must cover the same candidate universe")
+        if manifest["schema"] == 2:
+            fixture_slots = vectors.get("fixture_vectors", {})
+            if set(fixture_slots) != universe or any(
+                [slot["week"] for slot in slots] != list(range(manifest["week"], manifest["week"] + 5))
+                for slots in fixture_slots.values()
+            ):
+                raise ValueError("Fixture slots must align with every candidate's forecast horizon")
     return manifest
 
 
@@ -92,7 +99,7 @@ def verify_provider(packet, delivery, provider_response, *, repository, run, art
     deadline = datetime.fromisoformat(manifest["deadline"])
     if not before_deadline(observed, deadline) or created.utcoffset() is None or created > observed:
         raise ValueError("Provider timestamp must precede the forecast deadline")
-    if manifest["schema"] != 1:
+    if manifest["schema"] not in (1, 2):
         raise ValueError("Unsupported forecast packet schema")
     # Bind every input's availability to the external publication timestamp.
     with ZipFile(BytesIO(packet)) as wrapped, ZipFile(BytesIO(wrapped.read("inputs.zip"))) as inputs:
