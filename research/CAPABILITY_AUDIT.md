@@ -112,3 +112,13 @@ input, limitations and exact reproduction are in ops/ON_DEMAND.md.
 - **Software validated** Common-cohort high-return scoring and
   receipt-dated public player state comparisons are available.
   Strict independent outfield player outcomes remain pending.
+
+## Full forecast packet and high-return evidence
+
+- **Software validated** Deterministic candidate and decision packet,
+  digest and provider timestamp checks, and deliberately ineligible
+  rehearsal mode. External authentic origin and provider round trip
+  pending after existing reservations.
+- **Exploratory** Underlying-event top player screen linked with
+  forecast rank compression. No checked target, role change causality
+  or improvement in actual captaincy, transfer or season points.

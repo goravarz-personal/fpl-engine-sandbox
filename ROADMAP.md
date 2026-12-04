@@ -198,3 +198,6 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Settle the frozen GW13 hypothetical decisions from checked official receipts.
 - [x] Verify same-deadline changes in public availability, prices and roles without inferring historical onset.
 - [ ] Evaluate 7+/10+, scale and realized decision value on independently sealed complete forecasts after reservations.
+- [x] Rehearse deterministic full forecast packets and verify exact provider delivery and predeadline time gates offline.
+- [x] Diagnose high-return forecast compression with verified underlying attacking and role fields without retuning.
+- [ ] Independently seal a separately approved eligible forecast and score common checked 7+/10+ and realized decisions.

@@ -2,7 +2,7 @@
 from collections import defaultdict
 import json
 from math import isclose
-from statistics import mean
+from statistics import mean, median
 
 from fpl_engine.availability import operational_availability
 from fpl_engine.forecast import Forecast
@@ -30,6 +30,7 @@ def run():
         snapshot, bootstrap, receipts["raw_bootstrap"][1].available_at, 3,
     )
     groups = defaultdict(list)
+    official = {row["id"]: row for row in bootstrap["elements"]}
     missing = defaultdict(int)
     for item in mask:
         r = report["vectors"][item.player.player_id]
@@ -51,7 +52,12 @@ def run():
         usage = r["projected_usage"]
         delta = component_delta(r["observed_form_components"], fixture, base)
         counterfactual, = (f for f in r["observed_usage_counterfactual"] if f["week"] == snapshot.week)
-        row = {"usage_fixed_total": counterfactual["total_points"], "player_id": item.player.player_id, "base": base, "outfield": fixture["total_points"],
+        source = official[item.player.player_id]
+        row = {"prior_attacking": r["prior_attacking_totals"],
+               "official_penalty_rank": source["penalties_order"],
+               "official_set_piece_ranks": {name: source.get(name) for name in
+                   ("direct_freekicks_order", "corners_and_indirect_freekicks_order")},
+               "usage_fixed_total": counterfactual["total_points"], "player_id": item.player.player_id, "base": base, "outfield": fixture["total_points"],
                "deltas": delta, "past_usage": observed,
                "projected_usage": {"minutes": usage["expected_minutes"],
                                    "positive_minutes": 1-usage["probability_zero"],
@@ -67,7 +73,21 @@ def run():
                 "mean_component_delta": {name: mean(r["deltas"][name] for r in rows) for name in FIELDS},
                 "mean_usage_delta": {name: mean(r["projected_usage"][name] - r["past_usage"][name]
                                                 for r in rows) for name in rows[0]["past_usage"]}}
-    return {"classification": "Archived forecast accounting; no accuracy or calibration claim",
+    elite = groups["champion_top_20"]
+    outfield_twenty = sorted(groups["all"], key=lambda r: (-r["outfield"], r["player_id"]))[:20]
+    underlying = [r for r in groups["all"] if r["prior_attacking"]["minutes"] >= 180
+                  and r["prior_attacking"]["xa"] is not None]
+    top_attack = sorted(underlying, key=lambda r: (
+        -(r["prior_attacking"]["xg"] + r["prior_attacking"]["xa"]) / r["prior_attacking"]["minutes"],
+        r["player_id"],
+    ))[:20]
+    median_elite = median(r["base"] for r in elite)
+    return {"rank_diagnostics": {
+                "top20_common": len({r["player_id"] for r in elite} & {r["player_id"] for r in outfield_twenty}),
+                "top20_underlying_below_champion_top20_median": sum(r["outfield"] < median_elite
+                                                                 for r in top_attack),
+                "top20_underlying": top_attack,
+            }, "classification": "Archived forecast accounting; no accuracy or calibration claim",
             "source_sha256": SHA14, "fallback_and_exclusions": dict(missing),
             "groups": {name:summarize(rows) for name, rows in groups.items()}}
 

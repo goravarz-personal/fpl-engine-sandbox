@@ -278,6 +278,12 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
                         "start": mean(r.starts for r in recent),
                     }
                     result["projected_usage"] = usage
+                    result["prior_attacking_totals"] = {
+                        "minutes": sum(r[1] for r in records), "goals": sum(r[2] for r in records),
+                        "xg": sum(r[3] for r in records),
+                        "xa": sum(float(r[6]) for r in records) if all(r[6] is not None for r in records) else None,
+                        "fpl_assists": sum(r[9] for r in records) if all(r[9] is not None for r in records) else None,
+                    }
                     historical_usage = asdict(minutes_forecast((r.starts, r.minutes) for r in recent))
                     result["observed_usage_counterfactual"] = outfield_fixtures(
                         snapshot, player, records, population, historical_usage, allowed, scored, league,

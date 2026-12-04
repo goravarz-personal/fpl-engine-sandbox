@@ -1071,6 +1071,39 @@
       ],
       "blocker": null,
       "next": "Settle frozen GW14 only once officially finished and checked."
+    },
+    {
+      "id": "E56",
+      "priority": 75,
+      "kind": "engineering",
+      "dependencies": [
+        "E54"
+      ],
+      "workstream": "full research forecast packet rehearsal",
+      "status": "DONE",
+      "acceptance": "Reproduce complete vectors and verify exact authenticated-provider digest and deadline checks in offline rehearsal.",
+      "evidence": [
+        "research/tools/full_forecast_packet.py",
+        "research/FULL_FORECAST_PACKET.md"
+      ],
+      "blocker": null,
+      "next": "Use a genuine provider upload only after explicit authorization and existing prospective order."
+    },
+    {
+      "id": "E57",
+      "priority": 76,
+      "kind": "exploratory",
+      "dependencies": [
+        "E54"
+      ],
+      "workstream": "high-return prior-underlying forecast screen",
+      "status": "DONE",
+      "acceptance": "Link verified prior minutes and underlying event data to common outfield rank diagnostics.",
+      "evidence": [
+        "experiments/diagnostics/outfield-tail-audit-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Compare checked 7+/10+ and actual net under new independent complete vectors."
     }
   ]
 }

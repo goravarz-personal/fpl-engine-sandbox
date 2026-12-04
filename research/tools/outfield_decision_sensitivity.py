@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
+from fpl_engine.appearance_audit import forecast_usage
 from fpl_engine.availability import operational_availability
 from fpl_engine.captaincy import select_captains
 from fpl_engine.forecast import forecast, limit_to_club_games
@@ -56,13 +57,18 @@ def minutes_projection(snapshot, receipts, baseline):
     return result
 
 
-def run(*, common_tail=False):
-    snapshot, receipts = read_input_archive(GW14, SHA14)
+def run(*, common_tail=False, full_vectors=False, source=GW14, digest=SHA14, settings=None, profile=None):
+    snapshot, receipts = read_input_archive(source, digest)
     bootstrap = json.loads(receipts["raw_bootstrap"][0])
-    settings = json.loads(Path("examples/hypothetical-gw14-squad.json").read_bytes())
-    rules = rules_from(json.loads(Path("configs/official-2026-27.json").read_bytes()), bootstrap)
+    if settings is None:
+        settings = json.loads(Path("examples/hypothetical-gw14-squad.json").read_bytes())
+    if profile is None:
+        profile = json.loads(Path("configs/official-2026-27.json").read_bytes())
+    if settings["current_gameweek"] != snapshot.week or profile["season"] != snapshot.season:
+        raise ValueError("Resources and season rules must match the source origin")
+    rules = rules_from(profile, bootstrap)
     state, _ = manual_state(settings, rules, snapshot.week)
-    event_report = run_origin(GW14, SHA14, score_outfield=True)
+    event_report = run_origin(source, digest, score_outfield=True)
     baseline, opponent, *_ = component_forecasts(snapshot, receipts)
     priors = minutes_projection(snapshot, receipts, baseline)
     counts = Counter((club, f.week) for f in snapshot.fixtures for club in (f.home, f.away))
@@ -137,12 +143,22 @@ def run(*, common_tail=False):
               and all(points[name][pid][0] is not None for name in points)]
     comparability = {"horizon_control": "Same fixture calendar and common Recent Five tail after GW14",
                      "held_outcome_status": "No checked result admitted"} if common_tail else {}
+    if full_vectors:
+        minutes = forecast_usage(snapshot, usage_labels(snapshot, receipts))
+        comparability.update(full_vectors=points, fixture_components=forecasts_by_player,
+                             target_usage=[{"player_id": pid, "fixture": fid, "models": result}
+                                           for (pid, fid), result in sorted(minutes.items())],
+                             candidate_pool=[dict(player_id=p.player_id, club=p.club, position=p.position,
+                                                  price_tenths=p.price_tenths, buyable=p.buyable,
+                                                  official_next_chance=p.next_availability)
+                                             for p in snapshot.players],
+                             week=snapshot.week, season=snapshot.season, deadline=snapshot.deadline.isoformat())
     return {"classification":"Projection sensitivity only; fixed squad after first action",
             **comparability,
             "scored_fixture_rows": len(scored), "common_eligible_scored_players": len(common),
             "common_player_mean_gw14": {name: mean(vector[pid][0] for pid in common)
                                        for name, vector in points.items()},
-            "source_sha256":SHA14, "outfield_players":sum(bool(v) for v in forecasts_by_player.values()),
+            "source_sha256":digest, "outfield_players":sum(bool(v) for v in forecasts_by_player.values()),
             "decisions":decisions}
 
 

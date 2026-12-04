@@ -2171,3 +2171,27 @@ for calibration, tail evaluation and decisions. No promotion.
 All 207 local tests passed, pip check passed, the retained artifacts
 reproduced byte-for-byte, and the private read-only smoke recognized
 GW13 as checked while keeping Recent Five and three GW14 alternatives.
+
+### Full forecast packet and top-tail audit
+
+Fetched `84c6e3a` with no later remote supervisor checkpoint at
+start. Added byte-reproducible offline packet construction and
+strict provider digest, revision and deadline verification. No
+prospective trial or provider upload was executed. Hypothetical
+candidate, fixture, resource and forecast decisions stay offline.
+Preserve identical future horizons by using the common continuation.
+
+The 20 leading prior xG+xA rates all project below the median of
+the Recent Five top 20. There are 13 shared top-20 names. That is
+forecast compression, without an observed forecasting success.
+The official receipt at 2026-12-04 20:23:38 IST
+(`55cf10f93171a983a3af5bb72a58f5a57feeb55fb6dcdcf7a6ca6b726871545b`)
+confirms GW13 checked and GW14 still unfinished/unchecked. GW13
+settlement reproduced. No new independent outcome or deployment.
+See `research/FULL_FORECAST_PACKET.md` for the next authorized
+seal, source limitations and frozen order.
+
+Rehearsal produced byte-identical packets with 675 player vectors
+per arm, 675 usage rows, 1,825 outfield fixture rows and 28 plans.
+All 208 local tests, pip check, artifact reproduction and private
+smoke tests passed. Both base hosted CI runs passed.
