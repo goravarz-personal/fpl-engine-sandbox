@@ -333,3 +333,17 @@ subject to the checked-event and timestamp gates. Verify historical
 round prices against a separate predeadline snapshot before use in
 ownership or reacquisition experiments. The GW14 row was present
 while the official bootstrap still marked GW14 unchecked.
+
+### Structured event schema and direct matchups
+
+Inspected all 40 retained Premier League structured event receipts
+in `experiments/context/gw9-gw11/captures.zip` and
+`experiments/context/gw12-batch/captures.zip`. The first group has
+144 cards, 277 substitutions and 81 goals. The second has 57 cards,
+90 substitutions and 33 goals. Goals name scorers and credited
+assist actors. Substitutions name the players on and off, and cards
+name their recipient. No row supplies an opposing actor for a foul,
+tackle, save or duel. This source supports lineup and substitution
+history, and cannot establish direct player-versus-player events.
+Verified live duel features still require a source with explicitly
+linked opposing actors, fixture identities and dated availability.

@@ -2570,3 +2570,24 @@ digest is b78a6d0456141f9033c32fc4122931baae780ac4a4938683451b1fce7a4fdd15.
 This is a distinct season for this ablation and remains exploratory
 because historical publication and market availability are unverified
 and parts of the season were used in other project workstreams.
+
+### 7 December 2026 — predeclared 2022/23 extension
+
+The unchanged form-component ablation ran on the pinned 2022/23
+season and reproduced byte-for-byte. Over 23 matched GWs,
+Recent Five scored 1,197, xG 1,216 (+19), xA 1,214 (+17),
+minutes 1,192 (-5) and the combined arm 1,196 (-1).
+All paired within-season intervals include zero. xG identified 109
+actual 7+ scorers in the top 20, below Recent Five's 116. Keep xG
+as a distinct research challenger rather than adopting the
+combined variant. No independent promotion evidence.
+
+To reproduce, fetch the pinned upstream 2022/23 CSV and run
+`python -m research.tools.component_form_replay /tmp/fpl-event-sources
+--additional-2022 /tmp/fpl-2022-component.csv`.
+
+Next predictive task: predeclare a later independent matched
+comparison of the narrow xG arm. In parallel, build published-at
+joins for opponent and venue data using independently captured
+fixture calendars. Direct duels require different source coverage
+from the 40 audited PL event receipts; see DATA_ACQUISITION.md.

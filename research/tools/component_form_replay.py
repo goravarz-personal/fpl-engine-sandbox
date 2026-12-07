@@ -10,6 +10,8 @@ from fpl_engine.scoring import settle
 from research.tools.ability_form_backtest import DIGESTS, GOAL_VALUE, download, evaluate, load, predictions
 from research.tools.form_decisions import fixed_squad, lineup, outcome, paired_uncertainty
 
+ADDITIONAL_2022 = "b78a6d0456141f9033c32fc4122931baae780ac4a4938683451b1fce7a4fdd15"
+
 METHODS = ("recent_five", "xg_only", "xa_only", "minutes_only", "combined")
 
 
@@ -91,7 +93,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source_root", type=Path)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--additional-2022", type=Path,
+                        help="evaluate only the predeclared pinned 2022/23 CSV")
     args = parser.parse_args()
+    if args.additional_2022:
+        result = {"classification": "Distinct exploratory component cohort; publication unverified",
+                  "source": ADDITIONAL_2022, "season": "2022-23",
+                  "replay": replay(load(args.additional_2022, ADDITIONAL_2022))}
+        print(json.dumps(result, sort_keys=True, separators=(",", ":")))
+        raise SystemExit(0)
     if args.download:
         download(args.source_root)
     print(json.dumps(run(args.source_root), sort_keys=True, separators=(",", ":")))
