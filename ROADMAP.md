@@ -225,3 +225,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Audit the fixed narrow xG challenger against admitted official deadline sources and preserve champion fallback for missing older windows.
 - [ ] Prepare separately guarded twelve-round research input capture and verify historical club coverage for the narrow xG challenger.
 - [x] Settle the frozen hypothetical GW14 decisions from checked official receipts and replay the unchanged usage models on the distinct GW14 target.
+- [x] Add and rehearse the research-only twelve-round capture and strict historical club membership fallback, with the default and pinned GW15 capture paths preserved.

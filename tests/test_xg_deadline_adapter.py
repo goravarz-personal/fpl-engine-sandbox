@@ -18,3 +18,13 @@ class XGDeadlineAdapterTests(unittest.TestCase):
         self.assertEqual(variant(player, 2, history, rows), (2, "incomplete_fixture_labels"))
         del rows[1, 1]
         self.assertEqual(variant(player, 2, history, rows), (2, "incomplete_fixture_labels"))
+
+    def test_twelve_round_synthetic_fixture_history_preserves_unsupported_players(self):
+        player = Player(1, 1, "MID", 50)
+        history = {week: [SimpleNamespace(fixture_id=week, points=2)] for week in range(1, 13)}
+        rows = {(1, week): {"position": "MID", "minutes": 90, "total_points": 2,
+                            "goals_scored": 0, "expected_goals": 1 if week <= 7 else 0}
+                for week in history}
+        self.assertEqual(variant(player, 2, history, rows), (4.5, "supported"))
+        self.assertEqual(variant(Player(2, 1, "MID", 50), 2, history, rows),
+                         (2, "incomplete_fixture_labels"))

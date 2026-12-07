@@ -22,11 +22,15 @@ POSITIONS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
 class OfficialFeed:
     history_weeks: int = 5
     require_next: bool = False
+    research_history: bool = False
 
     def capture(self, season: str, week: int, deadline: datetime, token: str | None = None):
         if token is not None:
             raise ValueError("The public FPL feed does not use credentials")
-        if not 1 <= self.history_weeks <= 8:
+        if self.research_history:
+            if self.history_weeks != 12 or not self.require_next or week <= 12:
+                raise ValueError("Research history requires twelve prior rounds and the official next event")
+        elif not 1 <= self.history_weeks <= 8:
             raise ValueError("Official history window must be between one and eight weeks")
         if not before_deadline(datetime.now(timezone.utc), deadline):
             raise ValueError("Live capture deadline has passed")
@@ -86,7 +90,13 @@ class OfficialFeed:
         fixtures_by_id = {row["fixture_id"]: row for row in fixtures}
         history = []
         parents = ["raw_bootstrap", "raw_fixtures"]
-        for past in range(max(1, week - self.history_weeks), week):
+        past_rounds = range(max(1, week - self.history_weeks), week)
+        if self.research_history and any(
+            past not in events or not (events[past]["finished"] and events[past]["data_checked"])
+            for past in past_rounds
+        ):
+            raise ValueError("Research history requires all twelve rounds officially checked")
+        for past in past_rounds:
             if not (events[past]["finished"] and events[past]["data_checked"]):
                 continue
             key = f"raw_event_{past}"

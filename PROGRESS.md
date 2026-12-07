@@ -2651,3 +2651,23 @@ Reproduce with `unzip research/sources/official/gw14-checked-receipts.zip
 `python -m research.tools.usage_prior_replay /tmp/fpl-gw14-usage-checked
 --archive research/sources/official/2026-27-gw14-2026-12-02.zip
 --sha256 7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c`.
+
+### 7 December 2026 — gated twelve-round source capture
+
+Added the separate `capture_research_history` entry point. It uses
+a six-hour predeadline gate, official next-event identity, complete
+checked coverage of exactly twelve preceding rounds and immutable
+receipt digests. Default capture behavior and the pinned GW15
+runner were preserved. Synthetic archive tests exercised twelve
+raw receipts, missing checked coverage and stale/early rejection
+before opening the network. The narrow xG adapter accepts a
+digest-pinned input archive and, in that mode, requires separately
+verified historical club identity for every used fixture row.
+Omitted or conflicting match-sheet identity leaves the champion
+projection unchanged. No live trial was captured.
+
+The strict official archives repeat the fallback finding. The
+synthetic twelve-round comparison exercises both an xG change
+and a missing-evidence fallback. Next source task: obtain more
+predeadline historical club identity evidence to pair with the
+new capture. No new official twelve-round trial archive was executed.

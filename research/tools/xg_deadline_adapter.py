@@ -14,7 +14,7 @@ from research.tools.opponent_components import context_coverage
 from research.tools.underlying_event_coverage import explicit_number
 
 
-def admitted_rows(snapshot, captures, identities):
+def admitted_rows(snapshot, captures, identities, match_squads=None):
     labels = {(row.player_id, row.fixture_id): row for row in usage_labels(snapshot, captures)}
     market = {p.player_id: p for p in snapshot.players}
     admitted = {}
@@ -33,6 +33,10 @@ def admitted_rows(snapshot, captures, identities):
             evidence = identities.get(key, ())
             if label.minutes and (len(evidence) != 1 or evidence[0][0] != player.club):
                 continue
+            if match_squads is not None:
+                historical_clubs = match_squads.get(label.fixture_id, {}).get(label.player_id, set())
+                if historical_clubs != {player.club}:
+                    continue
             xg = explicit_number(row["stats"].get("expected_goals"))
             goals = explicit_number(row["stats"].get("goals_scored"))
             if xg is not None and goals is not None:
@@ -61,7 +65,7 @@ def variant(player, base, history, admitted):
     return base + delta, "supported"
 
 
-def run_origin(path, digest):
+def run_origin(path, digest, *, require_named_membership=False):
     snapshot, captures = read_input_archive(path, digest)
     bootstrap = json.loads(captures["raw_bootstrap"][0])
     profile = json.loads(Path("configs/official-2026-27.json").read_bytes())
@@ -71,8 +75,9 @@ def run_origin(path, digest):
     if any(count > 1 for count in counts.values()):
         raise ValueError("Narrow xG audit requires one current fixture per club")
     identities = {}
-    context_coverage(snapshot, bootstrap, appearances=identities)
-    admitted = admitted_rows(snapshot, captures, identities)
+    match_squads = {} if require_named_membership else None
+    context = context_coverage(snapshot, bootstrap, appearances=identities, match_squads=match_squads)
+    admitted = admitted_rows(snapshot, captures, identities, match_squads)
     history = defaultdict(lambda: defaultdict(list))
     for row in snapshot.history:
         if row.week < snapshot.week and before_deadline(row.available_at, snapshot.deadline):
@@ -88,11 +93,25 @@ def run_origin(path, digest):
         reasons[reason] += 1
         if forecast != base:
             players[pid] = {"baseline": base, "xg": forecast}
-    return {"week": snapshot.week, "source_sha256": digest, "admitted_rows": len(admitted),
-            "coverage": reasons, "changed_predictions": players}
+    report = {"week": snapshot.week, "source_sha256": digest, "admitted_rows": len(admitted),
+              "coverage": reasons, "changed_predictions": players}
+    if require_named_membership:
+        report["club_evidence_sha256"] = context["archive_sha256"]
+    return report
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--sha256")
+    parser.add_argument("--strict-membership", action="store_true")
+    args = parser.parse_args()
+    if (args.archive is None) != (args.sha256 is None):
+        parser.error("--archive and --sha256 must be provided together")
+    paths = [(args.archive, args.sha256)] if args.archive else [(GW13, SHA13), (GW14, SHA14)]
     result = {"classification": "Offline coverage audit, no prospective forecast",
-              "origins": [run_origin(path, digest) for path, digest in ((GW13, SHA13), (GW14, SHA14))]}
+              "origins": [run_origin(path, digest, require_named_membership=args.strict_membership or bool(args.archive))
+                          for path, digest in paths]}
     print(json.dumps(result, sort_keys=True, separators=(",", ":")))
