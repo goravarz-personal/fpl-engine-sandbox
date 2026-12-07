@@ -2236,3 +2236,24 @@ publishing private ownership. The provisional champion is unchanged.
 Next independent task: audit native fixture-based challengers for
 one-to-one double-GW packet export and exact round-sum reconciliation;
 retain missing splits for round-only models.
+
+### 7 December 2026 — hosted test repair and fixture-native splits
+
+Hosted runs 47363052983 and 47363064468 failed after the deadline
+ownership adapter. The hosted test job uses standard-library
+unittest while the new test imported pytest. Converted the test to
+unittest. Local workflow-equivalent discovery passed and the
+ownership behavior remains covered.
+
+The research packet builder emits schema 2. Its split requires
+official fixture coverage, finite native estimates and reconciliation
+to the exported round total. Round-only and incomplete splits remain
+null. Synthetic doubles cover valid splits, missing and duplicate
+fixtures, inconsistent sums and nonfinite estimates.
+
+Official bootstrap fetched 7 December (SHA-256
+5418c3170c9cacc469f7c566faf3fa383d4c24a9d3e679c530dfdc852222904a)
+still showed GW13 finished and checked, and GW14 neither. No new
+settlement. Next executable task: audit fixture kickoff and source
+identity coverage for the archived keeper/outfield cohorts, reporting
+missing inputs by provider and fixture before comparing models.

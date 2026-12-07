@@ -56,3 +56,10 @@ approved fresh outcome cohort to test 7+/10+, captain returns and
 legal point gains. Match opponent and venue identities, verify
 injury, role and workload chronology, and require later eligible
 market receipts before evaluating carried ownership.
+
+Schema 2 rehearsals preserve official fixture slots. A double has
+numeric fixture points only for a native model with every fixture
+identified and a finite split summing to the availability-adjusted
+round forecast. Round-only forecasts, partial club-match windows
+and missing native fixtures produce null splits. The archived
+decision sensitivity CLI still requires one match per club per week.

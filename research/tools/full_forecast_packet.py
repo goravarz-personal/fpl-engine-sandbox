@@ -30,7 +30,7 @@ def build(source, digest, resources, profile, revision, *, example=False):
     content = {"inputs.zip": source.read_bytes(), "forecasts.json": canonical(result),
                "resources.json": canonical(resources), "rules.json": canonical(profile)}
     content["manifest.json"] = canonical({
-        "schema": 1, "authorization": "rehearsal_only" if example else "requires_separate_trial_approval",
+        "schema": 2, "authorization": "rehearsal_only" if example else "requires_separate_trial_approval",
         "revision": revision, "season": result["season"], "week": result["week"],
         "deadline": result["deadline"], "sha256": {name: sha256(data).hexdigest()
                                                     for name, data in content.items()},

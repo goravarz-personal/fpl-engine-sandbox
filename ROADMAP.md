@@ -206,3 +206,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Rehearse fixture slot coverage and compare fixed ownership against replanning from a later official deadline receipt.
 - [ ] Independently evaluate carried ownership with matched sealed forecasts and checked outcomes across several deadlines.
 - [x] Recover supported purchase bases from published deadline picks and dated public transfer and chip histories. Leave unresolved bases and current resources for owner confirmation.
+- [x] Reconcile native fixture projections against round totals and preserve unknown Double Gameweek splits in research packets.

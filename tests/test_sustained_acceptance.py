@@ -35,6 +35,24 @@ class AcceptanceTest(unittest.TestCase):
         self.assertEqual(vector[2]["fixtures"][0]["points"]["recent_five"], 3)
         self.assertFalse(vector[3]["calendar_covered"])
 
+    def test_native_split_requires_exact_fixture_coverage_and_reconciled_total(self):
+        when = datetime(2026, 12, 4, tzinfo=timezone.utc)
+        snapshot = SimpleNamespace(week=14, covered_weeks={14},
+                                   fixtures=(Fixture(1, 14, 1, 2, when), Fixture(2, 14, 3, 1, when)),
+                                   players=(Player(1, 1, "DEF", 50),))
+        values = {"outfield": {1: [7, None, None, None, None]}}
+        a = {"fixture_id": 1, "week": 14, "total_points": 3.5}
+        b = {"fixture_id": 2, "week": 14, "total_points": 3.5}
+
+        def exported(rows):
+            slots = fixture_vectors(snapshot, values, native={"outfield": {1: rows}})[1]
+            return [row["points"]["outfield"] for row in slots[0]["fixtures"]]
+
+        self.assertEqual(exported([b, a]), [3.5, 3.5])
+        for incomplete in ([a], [a, a], [a, dict(b, total_points=2)], [a, dict(b, total_points=float("nan"))]):
+            with self.subTest(rows=incomplete):
+                self.assertEqual(exported(incomplete), [None, None])
+
     def test_checked_outcomes_join_full_double_and_verified_blank(self):
         cutoff = datetime(2026, 12, 4, tzinfo=timezone.utc)
         kick = cutoff + timedelta(days=1)
