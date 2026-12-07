@@ -2439,3 +2439,24 @@ verified later price vector and by adding predeclared independent
 usage-fallback scoring once checked target labels exist. The archives
 leave weather, manager changes, transfers beyond the tested
 two-deadline path and GW14 realized results unverified.
+
+### 7 December 2026 — checked GW13 usage-prior replay
+
+Compared the fixed league, position, team-position and recent
+shrunk estimates with checked GW13 outcomes for 675 matched
+player-fixtures. Starts Brier was respectively 0.2197, 0.2177,
+0.2958 and 0.1320. Minutes MAE was 35.03, 34.67, 40.57 and
+23.71. Among 274 players with only zero minutes in recent
+admitted rounds, minutes MAE was 29.39, 28.71, 45.17 and 17.84.
+The poorer team-position coverage relies on historical appearances
+whose club identity was verifiable and underrepresents absences.
+Do not use it as an unconditional operational fallback. The
+diagnostic uses one previously observed GW and supports no
+promotion. Keep the settings fixed for a distinct origin.
+
+Run `python -m research.tools.usage_prior_replay
+/tmp/fpl-gw13-wildcard-settlement` with the preserved GW13 receipt
+directory. Resume by acquiring an independently eligible target
+after existing reservations or by investigating historical team
+registration evidence that includes inactive players. Do not use
+observed starting lineups to fill omitted players' clubs.

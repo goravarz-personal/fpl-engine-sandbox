@@ -67,6 +67,7 @@ def run_origin(path, digest):
         pool[("prior_only_" if not personal else "has_personal_") + source] += 1
         summaries[pid] = {
             "personal_observations": len(personal),
+            "all_recent_minutes_zero": bool(personal) and not any(minutes for _, minutes in personal),
             "source": source,
             "observed_role": ("insufficient" if len(personal) < 3 else
                               "frequent_starter" if sum(starts for starts, _ in personal) / len(personal) >= .8

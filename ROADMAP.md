@@ -215,3 +215,4 @@ selection and scoring separately on a fresh independent holdout.
 - [ ] Independently evaluate the usage fallbacks on checked targets and quantify premium buy-back, future transfer and chip opportunity costs over several admissible deadlines.
 - [x] Compare early and delayed Wildcard use across consecutive archived deadline markets with carried chip state and separately score checked GW13 captaincy and autosubs.
 - [x] Test basis-aware premium reacquisition and net value of one follow-up transfer under captured market marks.
+- [x] Retrospectively score league, position, team-position and recent usage priors on checked GW13, including players with zero recent usage.
