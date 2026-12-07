@@ -219,3 +219,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Audit structured match squads for explicitly named unused players and distinguish omitted or unmapped players from positive affiliation evidence.
 - [x] Reprice premium retain, sell and buy-back paths at an independently refreshed archived market and compare captaincy and transfer allowance.
 - [x] Add opt-in joint later-captain optimization and compare it with fixed-ownership XI scoring under the pinned champion forecasts.
+- [x] Apply optional matched captain objectives to the rolling ordinary transfer and chip opportunity paths, with season-rollout scoring regression.

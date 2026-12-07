@@ -192,6 +192,11 @@ class ChipTests(unittest.TestCase):
         self.assertEqual([row["chip"] for row in result["weeks"]], [None, Chip.BENCH_BOOST])
         self.assertEqual(result["projected_gross"], 60)
         self.assertEqual(result["projected_net"], result["projected_gross"] - result["hits"])
+        captain_aware = season_rollout(forecasts, squad, 12, 2, rules, ChipState(),
+                                       max_transfers=0, captain_aware=True)
+        self.assertEqual(captain_aware["projected_gross"], 60)
+        self.assertEqual([row["captain_bonus_proxy"] for row in captain_aware["weeks"]], [1, 3])
+        self.assertEqual([row["chip"] for row in captain_aware["weeks"]], [None, Chip.BENCH_BOOST])
 
     def test_separate_scoring_chip_does_not_buy_for_the_bench(self):
         from fpl_engine.chips import chip_options

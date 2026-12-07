@@ -2505,3 +2505,24 @@ Reproduce with `python -m research.tools.premium_refresh` and
 `python -m research.tools.premium_wildcard --joint-captains`.
 The fixed usage replay now accepts any digest-pinned input archive
 and still requires official checked outcomes for that origin.
+
+### 7 December 2026 — captain parity in rolling chip opportunity research
+
+Added an opt-in captain-aware mode to chip planning and the season
+rollout. Candidate selection uses the same captain valuation for the
+ordinary transfer trajectory, the chip opportunity comparisons and
+the subsequent ownership states. Reported captain bonus is counted
+once for ordinary captaincy and twice for Triple Captain. Existing
+callers preserve their objective and the private recommendation
+champion remains Recent Five. The synthetic season regression
+confirmed the deferred Bench Boost, the one- and three-point
+captain additions, and a 60-point gross total.
+
+Next executable engineering is a chip path search that can compare
+an opening Wildcard with its own carried-state continuation
+rather than valuing all future chip opportunities along a no-chip
+trajectory. Start from `fpl_engine/planning.py:plan_chips` and use
+`python -m unittest discover -s tests -p test_chips.py` for regression.
+For empirical 3–5-deadline validation require one admitted market per
+step and checked outcomes. The pinned GW13/GW14 pair is two markets,
+and official GW14 was unfinished and unchecked at the last receipt.
