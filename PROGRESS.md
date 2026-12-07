@@ -2671,3 +2671,43 @@ synthetic twelve-round comparison exercises both an xG change
 and a missing-evidence fallback. Next source task: obtain more
 predeadline historical club identity evidence to pair with the
 new capture. No new official twelve-round trial archive was executed.
+
+### 7 December 2026 — scoring calibration, opponent xG and GW14 decision audit
+
+A fixed position prior and a recent-five empirical mixture now
+report marginal probabilities for positive minutes, 60+ minutes,
+credited clean sheets, attacking returns, and 5/7/10/15 points.
+On 604 matched checked GW14 player-fixtures, shrinking recent
+history improved 60+ Brier from 0.20912 to 0.11272 and 7+ from
+0.05326 to 0.05285. It worsened 10+ from 0.01949 to 0.02095
+and 15+ from 0.00165 to 0.00189. Both arms missed the actual
+10+ and 15+ scorers in their respective top 20. These are
+marginal calibration diagnostics from one retrospective target.
+
+Fixture 137 kept the same ID, clubs and FPL GW14 assignment but
+its kickoff changed from 15:00 to 16:35 UTC. The strict audit
+excluded the two affected bench labels and could score captain
+regret only. An explicit retrospective same-round revision mode
+reconciled the two labels. It still rejects a fixture reassigned
+to a different round, changed participants or unfinished results.
+In this separate hypothetical comparison, hold scored 40 and
+immediate/rolling free scored 25 each, for 15 points of regret
+against holding. The champion captain had zero same-XI regret
+for all three choices; using the 7+ proxy gave less captain bonus.
+The scoring source change did not alter any frozen inputs.
+
+The opponent xG audit identified totals for recorded appearances
+across 40 prior fixtures at each origin. Every upcoming club side
+had a home/away pair, but none had three matches per relevant venue
+for both teams. The official event snapshots also lack shot volume
+and linked opposing actors. Do not fit or promote a venue-specific
+adjustment on these sparse slices.
+
+Reproduce with `python -m research.tools.scoring_distribution`,
+`python -m research.tools.opponent_xg_coverage`, and
+`python -m research.tools.gw14_decision_regret
+--audit-same-round-kickoff-revision`. The next runnable milestone
+is to preserve more provenance-bound historical team-xG and shot
+receipts, then predeclare a venue-shrunk model and calibrate it on
+a distinct eligible origin. A verified private squad selection
+and forecasts are still needed for an actual-manager comparison.

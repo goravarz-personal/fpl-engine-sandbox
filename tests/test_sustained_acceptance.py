@@ -83,6 +83,16 @@ class AcceptanceTest(unittest.TestCase):
         self.assertEqual(actual.players[1].points, 4)
         self.assertFalse(actual.players[2].appeared)
         self.assertEqual(actual.excluded[3], "missing_event_row")
+        fixtures[0]["kickoff_time"] = (kick + timedelta(hours=1)).isoformat()
+        receipts["fixtures"] = receipt("fixtures/", fixtures)
+        strict = checked_fixture_outcomes(snapshot, receipts)
+        self.assertNotIn(1, strict.players)
+        revised = checked_fixture_outcomes(snapshot, receipts, audit_same_round_kickoff_revision=True)
+        self.assertEqual(revised.players[1].points, 4)
+        fixtures[0]["event"] = 15
+        receipts["fixtures"] = receipt("fixtures/", fixtures)
+        reassigned = checked_fixture_outcomes(snapshot, receipts, audit_same_round_kickoff_revision=True)
+        self.assertNotIn(1, reassigned.players)
         bootstrap["events"][1]["data_checked"] = False
         receipts["bootstrap"] = receipt("bootstrap-static/", bootstrap)
         with self.assertRaises(SettlementPending):

@@ -226,3 +226,6 @@ selection and scoring separately on a fresh independent holdout.
 - [ ] Prepare separately guarded twelve-round research input capture and verify historical club coverage for the narrow xG challenger.
 - [x] Settle the frozen hypothetical GW14 decisions from checked official receipts and replay the unchanged usage models on the distinct GW14 target.
 - [x] Add and rehearse the research-only twelve-round capture and strict historical club membership fallback, with the default and pinned GW15 capture paths preserved.
+- [x] Evaluate fixed marginal player scoring probabilities on checked GW14 and report tail calibration and ranking separately from selection performance.
+- [x] Reconcile narrowly scoped same-round kickoff revisions in the retrospective GW14 regret audit while retaining strict settlement defaults.
+- [x] Audit verified upcoming-opponent home and away xG/xGA sample sizes and document remaining shot and tactical coverage gaps.

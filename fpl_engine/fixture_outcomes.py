@@ -19,7 +19,7 @@ class FixtureOutcomes:
     excluded: dict[int, str]
 
 
-def checked_fixture_outcomes(snapshot, receipts):
+def checked_fixture_outcomes(snapshot, receipts, *, audit_same_round_kickoff_revision=False):
     """Require complete identity and fixture scoring for every admitted player."""
     endpoints = {"bootstrap": "bootstrap-static/", "fixtures": "fixtures/",
                  "event": f"event/{snapshot.week}/live/"}
@@ -60,13 +60,25 @@ def checked_fixture_outcomes(snapshot, receipts):
             raise ValueError("Duplicate official outcome identity")
         events[row["id"]] = row
 
+    def equivalent(club):
+        before, after = frozen[club], actual[club]
+        if before == after:
+            return True
+        if not audit_same_round_kickoff_revision or before.keys() != after.keys():
+            return False
+        return all(original[:2] == after[fid][:2] and original[2] is not None
+                   and after[fid][2] is not None
+                   and before_deadline(snapshot.deadline, original[2])
+                   and before_deadline(snapshot.deadline, after[fid][2])
+                   for fid, original in before.items())
+
     players, minutes, excluded = {}, {}, {}
     for player in snapshot.players:
         pid, club = player.player_id, player.club
         row = events.get(pid)
         if market.get(pid) != club:
             excluded[pid] = "unverified_player_club"
-        elif club in unfinished or frozen[club] != actual[club]:
+        elif club in unfinished or not equivalent(club):
             excluded[pid] = "fixture_assignment_changed_or_unfinished"
         elif snapshot.week not in snapshot.covered_weeks:
             excluded[pid] = "unknown_calendar"
