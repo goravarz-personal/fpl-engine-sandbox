@@ -2357,3 +2357,37 @@ Resume from the current remote development branch and exercise
 the constrained solver under the same pinned GW14 champion vectors
 for Haaland retained and sold. The existing unrestricted archive
 comparison provides the matched control and ordinary path.
+
+### 7 December 2026 — premium allocation and usage evidence
+
+Both hosted checks for 623bf0b and 9479870 passed. The new archived
+GW14 comparison uses the operational Recent Five vectors, identical
+within-case resources and a fixed post-move squad. It reports later
+captain points under a common highest-projected-XI policy. The solver
+still optimizes the first captain only. In the repository's public
+hypothetical squad Haaland was initially absent. We additionally
+constructed a legal market-funded starting squad that owns him at the
+archived £15.7m price with £2.7m bank. This is synthetic ownership,
+not a recovered manager purchase. Within that case, excluding versus
+retaining him projected 91.25 versus 90.00 immediately, 236.73 versus
+233.61 across three matches, and 346.22 versus 341.81 across five.
+The unconstrained squad matched exclusion on projected net. Captain
+points were identical between Wildcard arms. Bank and transfer
+trade-offs are in the artifact. Cash shortfall before sales is not
+the full future cost of reacquiring a player.
+
+Every player behind the archived usage-history scoring gates had
+admitted usage labels. All 274 at GW13 and 288 at GW14 had only zero
+minutes in their recent admitted rows. These are genuine absent
+outcomes, and they do not establish that no minutes will be played
+in the future. Verified team-position pools met the 20-label support
+rule for 447 players each week. The remaining 228 used position
+pools. League support and observed role cohorts are reported
+separately. The league empirical p10–p90 minutes range was 0–90 at
+both archives, not a calibrated prediction interval. The diagnostic
+does not infer individual attacking rates.
+
+Reproduce with `python -m research.tools.premium_wildcard` and
+`python -m research.tools.usage_prior_coverage`. Both artifacts
+reproduced byte-for-byte. Latest official bootstrap still marked
+GW14 unfinished and unchecked, so there was no new settlement.

@@ -210,3 +210,6 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Quantify archived goalkeeper and outfield projection coverage against the full scheduled market and persist source digests.
 - [x] Attribute archived fixture-model coverage gaps to usage, identity and scoring evidence, and decouple future goalkeeper coverage from immediate fixture evidence.
 - [x] Use the same captain-aware immediate optimization objective for optional Wildcard and ordinary transfer alternatives on the full official pool.
+- [x] Compare retained, excluded and unrestricted premium ownership on a matched archived market, including purchase basis, bank and later captain forecasts.
+- [x] Separate absent usage labels from checked zero-minute history and audit league, position and verified team-position prior coverage.
+- [ ] Independently evaluate the usage fallbacks on checked targets and quantify premium buy-back, future transfer and chip opportunity costs over several admissible deadlines.

@@ -67,27 +67,8 @@ def inputs(archive, digest):
                          **{key: captured[key] for key in ("players", "fixtures", "history")}), captured
 
 
-def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
-           compare_chips=False, rolling_sequence=False, decision_audit=False):
-    bootstrap = json.loads(captures["raw_bootstrap"][0])
-    event = next_event(bootstrap)
-    if (snapshot.season != profile["season"] or event["id"] != snapshot.week
-            or datetime.fromisoformat(event["deadline_time"]) != snapshot.deadline
-            or squad.get("current_gameweek") != snapshot.week):
-        raise ValueError("Squad, official target Gameweek and season rules must agree")
-    rules = rules_from(profile, bootstrap)
-    state, inventory = manual_state(squad, rules, snapshot.week)
-    market = {p.player_id: p for p in snapshot.players}
-    paid = dict(state.purchase_prices)
-    if not paid.keys() <= market.keys():
-        raise ValueError("Owned player missing from official price snapshot")
-    for player, quoted in squad.get("selling_prices", ()):
-        if player not in paid or type(quoted) is not int or quoted != sale_price(paid[player], market[player].price_tenths):
-            raise ValueError("Supplied selling price differs from the current official-price calculation")
-    if Counter(market[p].position for p in paid) != SQUAD_COUNTS:
-        raise ValueError("Owned squad has invalid positional quotas")
-    if not snapshot.history:
-        raise ValueError("No checked historical results for a points forecast")
+def operational_forecasts(snapshot, captures, bootstrap, rules, club_games):
+    """Use the same admitted Recent Five vectors in advice and offline research."""
     counts = Counter(club for f in snapshot.fixtures if f.week == snapshot.week for club in (f.home, f.away))
     max_days = min(8, rules.final_week - snapshot.week + 1)
     elapsed = Counter()
@@ -112,6 +93,33 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
                         for p, a in zip(rolling, current))
     rolling, unavailable, returns = operational_availability(
         rolling, snapshot, bootstrap, captures["raw_bootstrap"][1].available_at, club_games
+    )
+    return rolling, unavailable, returns, counts, elapsed, days, double
+
+
+def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
+           compare_chips=False, rolling_sequence=False, decision_audit=False):
+    bootstrap = json.loads(captures["raw_bootstrap"][0])
+    event = next_event(bootstrap)
+    if (snapshot.season != profile["season"] or event["id"] != snapshot.week
+            or datetime.fromisoformat(event["deadline_time"]) != snapshot.deadline
+            or squad.get("current_gameweek") != snapshot.week):
+        raise ValueError("Squad, official target Gameweek and season rules must agree")
+    rules = rules_from(profile, bootstrap)
+    state, inventory = manual_state(squad, rules, snapshot.week)
+    market = {p.player_id: p for p in snapshot.players}
+    paid = dict(state.purchase_prices)
+    if not paid.keys() <= market.keys():
+        raise ValueError("Owned player missing from official price snapshot")
+    for player, quoted in squad.get("selling_prices", ()):
+        if player not in paid or type(quoted) is not int or quoted != sale_price(paid[player], market[player].price_tenths):
+            raise ValueError("Supplied selling price differs from the current official-price calculation")
+    if Counter(market[p].position for p in paid) != SQUAD_COUNTS:
+        raise ValueError("Owned squad has invalid positional quotas")
+    if not snapshot.history:
+        raise ValueError("No checked historical results for a points forecast")
+    rolling, unavailable, returns, counts, elapsed, days, double = operational_forecasts(
+        snapshot, captures, bootstrap, rules, club_games
     )
     points = {r.player.player_id: r.weekly_points[0] for r in rolling}
     availability = {r["id"]: {"name": r.get("web_name"), "status": r.get("status"), "news": r.get("news") or None}
