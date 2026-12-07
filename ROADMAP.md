@@ -221,3 +221,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Add opt-in joint later-captain optimization and compare it with fixed-ownership XI scoring under the pinned champion forecasts.
 - [x] Apply optional matched captain objectives to the rolling ordinary transfer and chip opportunity paths, with season-rollout scoring regression.
 - [x] Ablate older xG, older xA and recent workload effects on common-squad decisions and high-return identification across the pinned exploratory seasons.
+- [x] Compare Wildcard-now, deferred dates and preserving the chip on separate carried ownership paths using a fixed projection scenario.

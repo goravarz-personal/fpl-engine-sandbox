@@ -2548,3 +2548,25 @@ Reproduce via `python -m research.tools.component_form_replay
 `--download` to fetch the pinned bytes. Official GW14 remains
 unfinished and unchecked. No later match outcomes were admitted
 into the existing frozen forecasts.
+
+### 7 December 2026 — carried-squad Wildcard comparison
+
+The research solver now enumerates a first Wildcard date along
+each branch and reruns the ordinary transfer policy on the actual
+hypothetical ownership state after that choice. It includes
+captain bonuses each round and preserves basis, bank, transfers and
+chip availability per branch. The controlled three-week synthetic
+example projects 127 for Wildcard immediately, 111 one week later,
+and 98 either in the final week or preserving throughout. These
+numbers validate mechanism only. Future market prices are held
+fixed, and the comparison omits chip value beyond its horizon.
+Reproduce via `python -m research.tools.wildcard_continuation`.
+
+Predeclared predictive extension: run the same fixed component
+ablation, with no parameter or eligibility changes, on full
+2022/23 from GW13 through season end. The pinned upstream commit
+is 7ca01d3821a68ced454cd1f2195be40ed697629b and the verified CSV
+digest is b78a6d0456141f9033c32fc4122931baae780ac4a4938683451b1fce7a4fdd15.
+This is a distinct season for this ablation and remains exploratory
+because historical publication and market availability are unverified
+and parts of the season were used in other project workstreams.
