@@ -2257,3 +2257,30 @@ still showed GW13 finished and checked, and GW14 neither. No new
 settlement. Next executable task: audit fixture kickoff and source
 identity coverage for the archived keeper/outfield cohorts, reporting
 missing inputs by provider and fixture before comparing models.
+
+### 7 December 2026 — fixture model source coverage
+
+The pinned GW13/GW14 research receipts each join 1,246 historical
+appearances. Of 380 scheduled goalkeeper slots at each origin, the
+model scored 15 at GW13 and 110 at GW14. Of 2,995 scheduled outfield
+slots, it scored 475 and 1,825 respectively. The denominators include
+scheduled market players without sufficient model input history.
+The player cohorts and receipts overlap. Coverage measures support
+for a forecast and cannot measure its accuracy.
+
+Reproduce with `python -m research.tools.fixture_source_coverage`
+and compare against
+`experiments/diagnostics/fixture-source-coverage-gw13-14.json`.
+Artifact SHA-256 is
+`ed22738e0f31c4ae3b81d4ead424e36839a7e4bef44bc108f2a5ea93549ad04a`.
+The two schema 2 packet rehearsals also matched byte-for-byte
+(`322f689f9b783f631aa91df559d372fcba1aa0921ca3a07227ae0ff8410f65a0`).
+
+Next runnable engineering: audit the workload and role-dropout
+reasons in `research/tools/position_event_forecasts.py:run_origin`
+and break the slot denominator down by missing recent usage,
+fixture identity and score receipts. Then test the resulting common
+cohort without changing model settings. Independent forecast
+evaluation still needs an eligible sealed origin after reservations
+and checked outcomes. Historical full-season comparison still needs
+dated markets and continuous fixture assignment evidence.

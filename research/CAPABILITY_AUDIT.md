@@ -134,3 +134,6 @@ input, limitations and exact reproduction are in ops/ON_DEMAND.md.
 - **Exploratory** Compare holding and refreshed replanning at the next
   archived deadline, with the same carried legal resources. A GW14
   projected difference does not establish realized transfer value.
+- **Software validated** Research packet export reconciles native
+  splits to round totals. Role-specific coverage on the two pinned
+  archives remains incomplete and measures inputs, not accuracy.

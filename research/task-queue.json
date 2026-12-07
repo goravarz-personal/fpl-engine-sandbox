@@ -1121,7 +1121,7 @@
       "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
       "estimated_effort": "One engineering checkpoint",
       "blocker": null,
-      "next": "Public purchase-basis adapter implemented. Acquire genuine as-of market and current resource evidence before continuous ownership evaluation."
+      "next": "Public purchase-basis adapter implemented and covered by hosted unittest discovery. Acquire genuine as-of market and current resource evidence before continuous ownership evaluation."
     },
     {
       "id": "AX-B1",
