@@ -2526,3 +2526,25 @@ trajectory. Start from `fpl_engine/planning.py:plan_chips` and use
 For empirical 3–5-deadline validation require one admitted market per
 step and checked outcomes. The pinned GW13/GW14 pair is two markets,
 and official GW14 was unfinished and unchecked at the last receipt.
+
+### 7 December 2026 — attacking components and minutes ablation
+
+Both hosted checks for 77a4233 passed. A new fixed ablation
+isolates older xG, older xA and short-versus-recent minutes on the
+existing pinned three-season completed-match archive. It estimates
+availability only from prior rows, adjusts minutes on the residual
+after observed attacking points, fixes the common pre-origin squad,
+and settles all arms with identical XI, captain and autosub rules.
+Across 22/24/24 matched weeks, the combined arm changed net by
+-6/+34/+32 versus Recent Five. Individually, xG changed net by
+-5/+15/+30, xA 0/+7/-31 and minutes -7/+16/-1.
+The combined arm ranked 98/107/85 actual 7+ returns against
+105/99/88 for Recent Five. No combined within-season block interval
+strictly excludes zero. These are observed exploratory cohorts
+without independently verified market captures. No promotion.
+
+Reproduce via `python -m research.tools.component_form_replay
+/tmp/fpl-event-sources`, or supply an empty source root and
+`--download` to fetch the pinned bytes. Official GW14 remains
+unfinished and unchecked. No later match outcomes were admitted
+into the existing frozen forecasts.
