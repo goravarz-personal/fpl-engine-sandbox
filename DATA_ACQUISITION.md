@@ -317,3 +317,19 @@ do not prove injury onset or playing availability. Role ranks are
 listed provider roles without verified execution. Both receipt
 digests and timing are retained in the report. No evidence fills
 gaps in manager, cross-competition workload or historical ownership.
+
+### Official player history endpoint, 7 December 2026
+
+`fantasy.premierleague.com/api/element-summary/{id}/` returned HTTP
+200 for Haaland. The sample digest was
+`fcdcf9fd4e844e8928573d87307159c4336837b84c95b3ac9a92ee03d8255807`.
+The 14 current-season rows include fixture IDs, opponent, venue,
+kickoff, starts, minutes and nominal `value`. The `modified` field
+was boolean on every row. No independent price publication timestamp
+or historical registration field was present. Previous seasons
+provide aggregate start/end cost and minutes rather than fixture
+snapshots. Use this endpoint for fixture-level completed history
+subject to the checked-event and timestamp gates. Verify historical
+round prices against a separate predeadline snapshot before use in
+ownership or reacquisition experiments. The GW14 row was present
+while the official bootstrap still marked GW14 unchecked.
