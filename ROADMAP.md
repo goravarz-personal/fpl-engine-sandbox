@@ -224,3 +224,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare Wildcard-now, deferred dates and preserving the chip on separate carried ownership paths using a fixed projection scenario.
 - [x] Audit the fixed narrow xG challenger against admitted official deadline sources and preserve champion fallback for missing older windows.
 - [ ] Prepare separately guarded twelve-round research input capture and verify historical club coverage for the narrow xG challenger.
+- [x] Settle the frozen hypothetical GW14 decisions from checked official receipts and replay the unchanged usage models on the distinct GW14 target.

@@ -2623,3 +2623,31 @@ capture. Regression should prove that stale, late, missing and
 ambiguous older fixtures cannot contribute. Then execute the
 unregistered preview on archived or synthetic data. Live trial
 approval and checked outcomes remain separate dependencies.
+
+### 7 December 2026 — official GW14 checked outcomes
+
+Both hosted checks for 87a25c7 passed. The official feed now marks
+GW14 finished and data-checked. Existing frozen GW14 artifacts
+settled without forecast regeneration. The recommendation draft
+scored 47 versus its 101 projected net, with 12 captain bonus
+and +3 from an autosub. The separate benchmark scored 19 versus
+6.25 projected, with eight captain points. Both recorded zero hits
+and no transfers. The starting resources differed. Neither draft
+retained player prediction vectors, and no private actual squad
+was admitted. This result cannot validate a matched policy or
+substitute for the user's actual-squad audit.
+
+The unchanged usage-prior replay ran on the distinct GW14 checked
+target using its retained predeadline inputs. Across 604 matched
+player-fixtures, recent-shrunk minutes MAE was 23.99 and start Brier
+0.1312, versus 34.27 and 0.2175 for position and 40.48 and 0.2960
+for team-or-position. Over 257 recent-zero rows the MAEs were
+20.50, 29.01 and 45.58 respectively. This is an archived-origin
+retrospective test, without independent predeadline model sealing.
+No production promotion.
+
+Reproduce with `unzip research/sources/official/gw14-checked-receipts.zip
+-d /tmp/fpl-gw14-usage-checked` and
+`python -m research.tools.usage_prior_replay /tmp/fpl-gw14-usage-checked
+--archive research/sources/official/2026-27-gw14-2026-12-02.zip
+--sha256 7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c`.

@@ -1,0 +1,116 @@
+{
+  "benchmark": {
+    "event_sha256": "af96b0d941d9e98b023475d0ad09068497bfa8d69b554b0ec3a34d0fbac608a3",
+    "receipts": {
+      "bootstrap": {
+        "received_at": "2026-12-07T15:02:37.992175+00:00",
+        "sha256": "854e2841e2e375d1d6ddf2d19575b7e643c078485791ac1e15432324464ca9f0",
+        "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+      },
+      "event": {
+        "received_at": "2026-12-07T15:02:38.300298+00:00",
+        "sha256": "af96b0d941d9e98b023475d0ad09068497bfa8d69b554b0ec3a34d0fbac608a3",
+        "source": "https://fantasy.premierleague.com/api/event/14/live/"
+      }
+    },
+    "report": {
+      "bench_boost_points": 0,
+      "captain_bonus": 8,
+      "gross_points": 19,
+      "hit_points": 0,
+      "net_points": 19,
+      "net_points_mae": 12.75,
+      "scored_weeks": 1,
+      "substitution_points_delta": 0,
+      "weeks": [
+        {
+          "bench_boost_points": 0,
+          "captain_bonus": 8,
+          "captain_points_player": 539,
+          "digest": "1cac09ec9012d49ebb942f805164c2890fa3d35630e9211b4f863aafa7a95381",
+          "expected_net_points": 6.25,
+          "gross_points": 19,
+          "hit_points": 0,
+          "model_revision": "857da2249c06a8e272dbd4511fa757bd6693a688",
+          "net_points": 19,
+          "season": "2026-27",
+          "substitution_points_delta": 0,
+          "substitutions": [],
+          "week": 14
+        }
+      ],
+      "weeks_with_estimates": 1
+    },
+    "status": "settled"
+  },
+  "classification": "Checked settlement of two genuine frozen hypothetical drafts with unequal initial states. No private squad settlement.",
+  "decisions": {
+    "changed": [
+      "starters",
+      "bench",
+      "captain",
+      "vice",
+      "chip"
+    ],
+    "identical": false,
+    "shared_starting_state": false
+  },
+  "net_points_delta": 28,
+  "recommendation": {
+    "event_sha256": "af96b0d941d9e98b023475d0ad09068497bfa8d69b554b0ec3a34d0fbac608a3",
+    "receipts": {
+      "bootstrap": {
+        "received_at": "2026-12-07T15:02:37.992175+00:00",
+        "sha256": "854e2841e2e375d1d6ddf2d19575b7e643c078485791ac1e15432324464ca9f0",
+        "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+      },
+      "event": {
+        "received_at": "2026-12-07T15:02:38.300298+00:00",
+        "sha256": "af96b0d941d9e98b023475d0ad09068497bfa8d69b554b0ec3a34d0fbac608a3",
+        "source": "https://fantasy.premierleague.com/api/event/14/live/"
+      }
+    },
+    "report": {
+      "bench_boost_points": 0,
+      "captain_bonus": 12,
+      "gross_points": 47,
+      "hit_points": 0,
+      "net_points": 47,
+      "net_points_mae": 54.0,
+      "scored_weeks": 1,
+      "substitution_points_delta": 3,
+      "weeks": [
+        {
+          "bench_boost_points": 0,
+          "captain_bonus": 12,
+          "captain_points_player": 52,
+          "digest": "4f5c330b85a35357b62fdf24fcea50488e564a09000d2cb0d8c2a4dfda718b81",
+          "expected_net_points": 101.0,
+          "gross_points": 47,
+          "hit_points": 0,
+          "model_revision": "857da2249c06a8e272dbd4511fa757bd6693a688",
+          "net_points": 47,
+          "season": "2026-27",
+          "substitution_points_delta": 3,
+          "substitutions": [
+            [
+              295,
+              161
+            ]
+          ],
+          "week": 14
+        }
+      ],
+      "weeks_with_estimates": 1
+    },
+    "status": "settled"
+  },
+  "score_component_deltas": {
+    "bench_boost_points": 0,
+    "captain_bonus": 4,
+    "gross_points": 28,
+    "hit_points": 0,
+    "substitution_points_delta": 3
+  },
+  "status": "settled"
+}
