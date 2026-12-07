@@ -28,3 +28,14 @@ class PremiumWildcardTests(unittest.TestCase):
         self.assertEqual(repurchase["replacement_sale_tenths"], 50)
         self.assertEqual(repurchase["maximum_affordable_price_tenths_with_same_sale"], 50)
         self.assertEqual(repurchase["hit_points"], 0)
+
+    def test_joint_captains_include_later_bonus_in_the_solver(self):
+        from fpl_engine.transfers import optimize
+
+        roles = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        vectors = tuple(Forecast(Player(i, i // 3, role, 50), (2, 6 if i == 12 else 2))
+                        for i, role in enumerate(roles))
+        state = SquadState(tuple((i, 50) for i in range(15)), 0, 1)
+        ordinary = optimize(vectors, state, 2, include_captain=True)
+        shared = optimize(vectors, state, 2, include_captain=True, include_future_captains=True)
+        self.assertEqual(shared.net_expected_points - ordinary.net_expected_points, 6)

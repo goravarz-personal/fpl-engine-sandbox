@@ -35,7 +35,7 @@ def buyback(vectors, carried, premium, price_rules):
     }
 
 
-def compare(snapshot, vectors, state, player_id, horizon, rules):
+def compare(snapshot, vectors, state, player_id, horizon, rules, *, joint_captains=False):
     """Carry the same fixed ownership continuation and score each week's captain."""
     market = {v.player.player_id: v.player for v in vectors}
     paid = dict(state.purchase_prices)
@@ -50,6 +50,7 @@ def compare(snapshot, vectors, state, player_id, horizon, rules):
         ordinary = label == "ordinary"
         start = state if ordinary else unlimited
         decision = optimize(vectors, start, horizon, include_captain=True,
+                            include_future_captains=joint_captains,
                             free_transfer_cap=rules.free_transfer_cap if ordinary else 15,
                             hit_cost=rules.hit_cost,
                             max_transfers=state.free_transfers if ordinary else 15, **params)
@@ -94,14 +95,7 @@ def compare(snapshot, vectors, state, player_id, horizon, rules):
     }
 
 
-def run(player_id=None):
-    snapshot, receipts = read_input_archive(GW14, SHA14)
-    bootstrap = json.loads(receipts["raw_bootstrap"][0])
-    rules = rules_from(json.loads(Path("configs/official-2026-27.json").read_bytes()), bootstrap)
-    state, _ = manual_state(json.loads(Path("examples/hypothetical-gw14-squad.json").read_bytes()),
-                            rules, snapshot.week)
-    if player_id is None:
-        player_id, = [row["id"] for row in bootstrap["elements"] if row["second_name"] == "Haaland"]
+def ownership_cases(snapshot, state, player_id):
     market = {p.player_id: p for p in snapshot.players}
     premium = market[player_id]
     paid = dict(state.purchase_prices)
@@ -117,13 +111,26 @@ def run(player_id=None):
                 inputs["hypothetical_preowned_at_market"] = replace(
                     state, bank_tenths=bank, purchase_prices=tuple(sorted(new_paid.items()))
                 )
+    return inputs
+
+
+def run(player_id=None, *, joint_captains=False):
+    snapshot, receipts = read_input_archive(GW14, SHA14)
+    bootstrap = json.loads(receipts["raw_bootstrap"][0])
+    rules = rules_from(json.loads(Path("configs/official-2026-27.json").read_bytes()), bootstrap)
+    state, _ = manual_state(json.loads(Path("examples/hypothetical-gw14-squad.json").read_bytes()),
+                            rules, snapshot.week)
+    if player_id is None:
+        player_id, = [row["id"] for row in bootstrap["elements"] if row["second_name"] == "Haaland"]
+    inputs = ownership_cases(snapshot, state, player_id)
     origins = {}
     for games in (3, 5):
         vectors, _, _, _, _, days, _ = operational_forecasts(snapshot, receipts, bootstrap, rules, games)
         origins[games] = (vectors, days)
     origins[1] = (vectors, 1)
     cases = {name: {"bank_tenths": squad.bank_tenths, "purchase_prices": squad.purchase_prices,
-                    "windows": {games: compare(snapshot, forecasts, squad, player_id, days, rules)
+                    "windows": {games: compare(snapshot, forecasts, squad, player_id, days, rules,
+                                                   joint_captains=joint_captains)
                                 for games, (forecasts, days) in origins.items()}}
              for name, squad in inputs.items()}
     return {"classification": "Archived forecast sensitivity, fixed ownership", "source_sha256": SHA14,
@@ -133,4 +140,7 @@ def run(player_id=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--player-id", type=int, help="official player ID, defaults to Haaland")
-    print(json.dumps(run(parser.parse_args().player_id), sort_keys=True, separators=(",", ":")))
+    parser.add_argument("--joint-captains", action="store_true", help="optimize later captain bonuses")
+    args = parser.parse_args()
+    print(json.dumps(run(args.player_id, joint_captains=args.joint_captains),
+                     sort_keys=True, separators=(",", ":")))

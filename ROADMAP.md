@@ -217,3 +217,5 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Test basis-aware premium reacquisition and net value of one follow-up transfer under captured market marks.
 - [x] Retrospectively score league, position, team-position and recent usage priors on checked GW13, including players with zero recent usage.
 - [x] Audit structured match squads for explicitly named unused players and distinguish omitted or unmapped players from positive affiliation evidence.
+- [x] Reprice premium retain, sell and buy-back paths at an independently refreshed archived market and compare captaincy and transfer allowance.
+- [x] Add opt-in joint later-captain optimization and compare it with fixed-ownership XI scoring under the pinned champion forecasts.

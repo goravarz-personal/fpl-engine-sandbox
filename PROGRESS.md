@@ -2478,3 +2478,30 @@ alone still conditions on selection.
 Reproduce with `python -m research.tools.registration_audit`.
 The GW14 status check again returned unfinished and unchecked.
 No new genuine outcome or distinct eligible target was admitted.
+
+### 7 December 2026 — premium buy-back at an independently refreshed market
+
+The new two-market sensitivity carries a common synthetic Haaland
+owner from the pinned GW13 archive into the genuinely later pinned
+GW14 market. Both recorded market prices are £15.7m. Following the
+GW13 sell branch, holding projects 83.50 in GW14, an ordinary
+free move 87.00, and a forced free buy-back 81.25. The buy-back
+sold a replacement at its verified basis-aware £7.3m selling
+price and left £4.4m bank. All three used the same captain.
+Retaining at GW13 and then choosing an unrestricted free GW14
+move projected 85.25 and sold Haaland. These are archived forecasts
+from later prices actually captured before GW14, not live advice or
+observed purchase prices for a specific manager.
+
+The rolling solver can now optimize subsequent captain scores
+jointly with every XI under an explicit research option. It includes
+captain bonuses on later weeks and preserves default behavior.
+Re-optimization showed zero additional projected points versus
+scoring captains on the earlier XI solutions for both archived GW14
+squads and both horizons. The isolated unit case covers a later
+captain adding six expected points to the objective.
+
+Reproduce with `python -m research.tools.premium_refresh` and
+`python -m research.tools.premium_wildcard --joint-captains`.
+The fixed usage replay now accepts any digest-pinned input archive
+and still requires official checked outcomes for that origin.

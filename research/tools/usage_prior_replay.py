@@ -1,4 +1,4 @@
-"""Score unchanged usage priors on checked GW13 labels as a retrospective replay."""
+"""Score fixed usage priors on checked labels from a digest-pinned origin."""
 
 import argparse
 from datetime import datetime
@@ -37,17 +37,17 @@ def evaluate(snapshot, prior, receipts):
         if entry["all_recent_minutes_zero"]:
             zero_history.append(record)
     return {
-        "classification": "Archived predeadline predictors and checked GW13 outcomes, retrospective",
-        "source_sha256": SHA13,
+        "classification": f"Archived predeadline predictors and checked GW{prior.get('week', 13)} outcomes, retrospective",
+        "source_sha256": prior.get("sha256", SHA13),
         "settlement_sha256": {name: receipt.digest for name, (_, receipt) in receipts.items()},
         "all": score_usage(joined, POLICIES),
         "recent_zero_minutes": score_usage(zero_history, POLICIES),
     }
 
 
-def run(directory):
-    snapshot, _ = read_input_archive(GW13, SHA13)
-    prior = run_origin(GW13, SHA13)
+def run(directory, archive=GW13, digest=SHA13):
+    snapshot, _ = read_input_archive(archive, digest)
+    prior = run_origin(archive, digest)
     evidence = json.loads((directory / "settlement.json").read_bytes())["sources"]
     receipts = {}
     for name, row in evidence.items():
@@ -60,4 +60,10 @@ def run(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receipt_directory", type=Path)
-    print(json.dumps(run(parser.parse_args().receipt_directory), sort_keys=True, separators=(",", ":")))
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--sha256")
+    args = parser.parse_args()
+    if (args.archive is None) != (args.sha256 is None):
+        parser.error("--archive and --sha256 must be provided together")
+    print(json.dumps(run(args.receipt_directory, args.archive or GW13, args.sha256 or SHA13),
+                     sort_keys=True, separators=(",", ":")))

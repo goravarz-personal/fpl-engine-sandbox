@@ -64,6 +64,7 @@ def optimize(
     bench_boost: bool = False,
     extra_captain: bool = False,
     include_captain: bool = False,
+    include_future_captains: bool = False,
     require_roster: frozenset[int] = frozenset(),
     exclude_roster: frozenset[int] = frozenset(),
 ) -> TransferDecision:
@@ -73,7 +74,8 @@ def optimize(
     The base objective includes starting XI points and today's hits. Chip
     modes can replace first-week XI points with full squad points or add
     one extra captain score. Opt in to include standard first-week captain
-    points. Using both flags counts both bonus copies for Triple Captain.
+    points, and optionally to include standard captain points in later
+    weeks. The extra first-week copy handles Triple Captain.
     Autosubs and vice cover are settled separately.
     """
     paid = dict(state.purchase_prices)
@@ -105,8 +107,10 @@ def optimize(
         raise ValueError("Provide a full horizon of finite scores or missing values")
 
     captain_start = n * (horizon + 1)
-    captain_copies = int(extra_captain) + int(include_captain)
-    hit = captain_start + (n if captain_copies else 0)
+    captain_copies = [int(extra_captain) + int(include_captain)]
+    captain_copies.extend([int(include_future_captains)] * (horizon - 1))
+    captain_weeks = [(week, copies) for week, copies in enumerate(captain_copies) if copies]
+    hit = captain_start + n * len(captain_weeks)
     objective = np.zeros(hit + 1)
     upper = np.ones(hit + 1)
     for i in new:
@@ -170,12 +174,14 @@ def optimize(
                     upper[i] = 0
                 else:
                     objective[i] = -row[0]
-    if captain_copies:
-        constrain(((captain_start + i, 1) for i in range(n)), 1, 1)
+    for block, (week, copies) in enumerate(captain_weeks):
+        offset = captain_start + n * block
+        lineup_offset = n * (week + 1)
+        constrain(((offset + i, 1) for i in range(n)), 1, 1)
         for i, row in enumerate(points):
-            constrain(((captain_start + i, 1), (n + i, -1)), -np.inf, 0)
-            if row[0] is not None:
-                objective[captain_start + i] = -row[0] * captain_copies
+            constrain(((offset + i, 1), (lineup_offset + i, -1)), -np.inf, 0)
+            if row[week] is not None:
+                objective[offset + i] = -row[week] * copies
 
     if _minimize_draft_cost:
         objective[:] = 0
