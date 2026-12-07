@@ -222,3 +222,5 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Apply optional matched captain objectives to the rolling ordinary transfer and chip opportunity paths, with season-rollout scoring regression.
 - [x] Ablate older xG, older xA and recent workload effects on common-squad decisions and high-return identification across the pinned exploratory seasons.
 - [x] Compare Wildcard-now, deferred dates and preserving the chip on separate carried ownership paths using a fixed projection scenario.
+- [x] Audit the fixed narrow xG challenger against admitted official deadline sources and preserve champion fallback for missing older windows.
+- [ ] Prepare separately guarded twelve-round research input capture and verify historical club coverage for the narrow xG challenger.

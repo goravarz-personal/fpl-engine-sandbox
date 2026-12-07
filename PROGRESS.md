@@ -2601,3 +2601,25 @@ Recent Five for ambiguous fixture or participation evidence.
 Use `tests/test_component_form_replay.py` as the component
 isolation reference. Live evaluation still requires an eligible
 independent sealed event and checked outcomes.
+
+### 7 December 2026 — narrow xG deadline source gate
+
+Implemented and tested the offline adapter for the draft protocol.
+It checks archived official usage, exact fixture membership and
+agreement with normalized Recent Five scoring rows. The raw
+event layer returned 3,057 admissible rows at GW13 and 2,691 at
+GW14. Both pinned archives had zero eligible older windows
+for the 431 outfield players needing the component replacement.
+No xG projections changed. The packet builder did not register
+or capture a new trial. Reproduce the coverage result with
+`python -m research.tools.xg_deadline_adapter`.
+
+The next runnable acquisition engineering is to prepare a
+research-only 12-round history capture that preserves raw receipt
+times, independent club identity and checked rounds. The current
+public feed history limit is eight and the pinned captures used
+five; do not alter the pinned GW15 runner or default champion
+capture. Regression should prove that stale, late, missing and
+ambiguous older fixtures cannot contribute. Then execute the
+unregistered preview on archived or synthetic data. Live trial
+approval and checked outcomes remain separate dependencies.
