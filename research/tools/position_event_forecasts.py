@@ -156,7 +156,7 @@ def outfield_fixtures(snapshot, player, records, population, usage, allowed, sco
     return result
 
 
-def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, score_outfield=False, diagnose_scale=False):
+def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, score_outfield=False, diagnose_scale=False, diagnose_coverage=False):
     snapshot, receipts = read_input_archive(path, digest)
     labels = usage_labels(snapshot, receipts)
     bootstrap = json.loads(receipts["raw_bootstrap"][0])
@@ -175,17 +175,23 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
 
     inputs_by_player = defaultdict(list)
     pooled = defaultdict(list)
+    rejected = {}
     for row in labels:
         key = row.player_id, row.fixture_id
         player = players[row.player_id]
         if not row.minutes:
             continue
         sources = verified.get(key, ())
-        if len(sources) != 1 or sources[0][0] != player.club or key not in raw:
+        if len(sources) != 1 or sources[0][0] != player.club:
+            rejected[key] = "historical_fixture_identity"
+            continue
+        if key not in raw:
+            rejected[key] = "missing_event_explanation"
             continue
         stats, components = raw[key]
         fields = [explicit_number(stats.get(field)) for field in ("goals_scored", "expected_goals", "saves")]
         if any(field is None for field in fields):
+            rejected[key] = "missing_event_stats"
             continue
         goals, xg, saves = map(float, fields)
         keeper_points = sum(s["points"] for s in components
@@ -223,7 +229,7 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
     history = defaultdict(list)
     for row in labels:
         history[row.player_id].append(row)
-    vectors = {}
+    vectors, coverage = {}, {}
     for row in baseline:
         player = row.player
         pid, position = player.player_id, player.position
@@ -232,7 +238,11 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
                   "xg_recent_five": base, "keeper_player_rate": base, "keeper_fixture": base}
         vectors[pid] = result
         fixture = targets.get(player.club)
-        if fixture is None or base is None or (pid, fixture.fixture_id) not in appearance:
+        if fixture is None:
+            coverage[pid] = ["missing_target_fixture"]
+            continue
+        if base is None or (pid, fixture.fixture_id) not in appearance:
+            coverage[pid] = ["missing_usage_or_form"]
             continue
         records = sorted(inputs_by_player[pid])
         available = history[pid]
@@ -240,7 +250,10 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
         recent = [r for r in available if r.week in weeks]
         if (not weeks or len(recent) != len(weeks)
                 or not records or {r[0] for r in records} != {r.week for r in recent if r.minutes}):
+            coverage[pid] = sorted({rejected[r.player_id, r.fixture_id] for r in recent
+                                    if (r.player_id, r.fixture_id) in rejected}) or ["insufficient_usage_history"]
             continue
+        coverage[pid] = []
         usage = appearance[pid, fixture.fixture_id]["last_five_shrunk"]
         minutes = usage["expected_minutes"]
         population = pooled[position]
@@ -297,7 +310,20 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
         venue, other = ("H", "A") if fixture.home == player.club else ("A", "H")
         opponent = fixture.away if venue == "H" else fixture.home
         club_rates, opponent_rates = allowed[player.club, venue], scored[opponent, other]
+        role_saves = sum(r[4] for r in population) / total_minutes
+        save_rate = 90 * (sum(r[4] for r in records) + PRIOR_MINUTES * role_saves) / (
+            sum(r[1] for r in records) + PRIOR_MINUTES)
+        old_component = sum(r[5] for r in records) / len(weeks)
+        if keeper_preview:
+            result["next_fixtures"] = scheduled_keeper_components(
+                snapshot, player.club, minutes, usage["probability_sixty"], save_rate, allowed, scored, league
+            )
+            for item in result["next_fixtures"]:
+                if "component_points" in item:
+                    item["points_with_unchanged_residual"] = base - old_component + item["component_points"]
+
         if not club_rates or not opponent_rates:
+            coverage[pid] = ["missing_venue_score_evidence"]
             continue
         prior = mean(league[other])
 
@@ -305,10 +331,6 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
             return (sum(rates) + 5 * prior) / (len(rates) + 5)
 
         conceded = (shrink(club_rates) + shrink(opponent_rates)) / 2
-        role_saves = sum(r[4] for r in population) / total_minutes
-        save_rate = 90 * (sum(r[4] for r in records) + PRIOR_MINUTES * role_saves) / (
-            sum(r[1] for r in records) + PRIOR_MINUTES)
-        old_component = sum(r[5] for r in records) / len(weeks)
         simple, _ = goalkeeper_components(minutes, usage["probability_sixty"],
                                           shrink(club_rates), save_rate)
         conditioned, p_clean = goalkeeper_components(minutes, usage["probability_sixty"],
@@ -317,13 +339,6 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
                       keeper_fixture=base + conditioned - old_component,
                       clean_sheet_eligible_proxy=p_clean, saves_mean_proxy=save_rate * minutes / 90,
                       conceded_rate=conceded)
-        if keeper_preview:
-            result["next_fixtures"] = scheduled_keeper_components(
-                snapshot, player.club, minutes, usage["probability_sixty"], save_rate, allowed, scored, league
-            )
-            for item in result["next_fixtures"]:
-                if "component_points" in item:
-                    item["points_with_unchanged_residual"] = base - old_component + item["component_points"]
 
     settled = {event["id"]: (event["finished"], event["data_checked"]) for event in bootstrap["events"]}
     return {"week": snapshot.week, "sources": {"input_sha256": digest,
@@ -333,7 +348,7 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
             "keeper_players": sum("conceded_rate" in row for row in vectors.values()),
             "target_official_flags_at_capture": settled[snapshot.week],
             "projected_decisions": decision_diagnostic(snapshot, receipts, bootstrap, baseline, vectors),
-            "vectors": vectors}
+            "vectors": vectors, **({"coverage_reasons": coverage} if diagnose_coverage else {})}
 
 
 def decision_diagnostic(snapshot, receipts, bootstrap, baseline, vectors):

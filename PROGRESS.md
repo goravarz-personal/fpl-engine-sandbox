@@ -2284,3 +2284,26 @@ cohort without changing model settings. Independent forecast
 evaluation still needs an eligible sealed origin after reservations
 and checked outcomes. Historical full-season comparison still needs
 dated markets and continuous fixture assignment evidence.
+
+### 7 December 2026 — slot dropout attribution
+
+Both hosted checks for 8418ded passed (47753237364 and 47753243618).
+The repeated fixture source audit now classifies unscored slots.
+At GW13, historical club or fixture identity accounted for 100
+goalkeeper and 1,415 outfield slots. Insufficient usable history
+accounted for another 265 goalkeeper and 1,105 outfield slots.
+At GW14 the corresponding usage-history gaps were 270 goalkeeper
+and 1,170 outfield slots. No missing event stats or venue score
+evidence was the first failing gate for those remaining slots.
+
+The keeper preview can now emit independently supported future
+fixture rows when the immediate venue score gate fails. This
+removes an unnecessary dependency and recovered zero additional
+rows in these two origins. GW13 club/fixture evidence admitted
+by GW14 cannot be backdated. The updated source artifact reproduced
+byte-for-byte at SHA-256
+`de3177826a27188704d1fc5cd4cd7e40a4372de680cefe934db7f797d4cfbd43`.
+
+Latest public bootstrap still showed GW14 unfinished and unchecked
+(SHA-256 `77ffa47906c39dee1a2c135667a64521b445da0cc8b418af09e63cabad291704`).
+No new eligible outcome or promotion.

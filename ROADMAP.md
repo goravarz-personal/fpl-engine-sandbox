@@ -208,3 +208,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Recover supported purchase bases from published deadline picks and dated public transfer and chip histories. Leave unresolved bases and current resources for owner confirmation.
 - [x] Reconcile native fixture projections against round totals and preserve unknown Double Gameweek splits in research packets.
 - [x] Quantify archived goalkeeper and outfield projection coverage against the full scheduled market and persist source digests.
+- [x] Attribute archived fixture-model coverage gaps to usage, identity and scoring evidence, and decouple future goalkeeper coverage from immediate fixture evidence.
