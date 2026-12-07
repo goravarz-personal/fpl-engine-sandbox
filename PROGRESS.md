@@ -2346,3 +2346,14 @@ under each common continuation and add binding-budget Haaland
 retained/sold sensitivities without changing the unrestricted optimum.
 Then test future independent checked paired policies and preserve
 the existing GW14 settlement and GW15 dispatch gates.
+
+The transfer solver accepts optional explicit required/excluded roster
+IDs for controlled research. The exact optimizer still checks market,
+budget, club limits and XI independently. Synthetic regression verifies
+retention without a forced start, sale with a legal replacement, and
+rejection of conflicting constraints. Empty sets preserve existing
+selection. The operational CLI does not impose these sensitivities.
+Resume from the current remote development branch and exercise
+the constrained solver under the same pinned GW14 champion vectors
+for Haaland retained and sold. The existing unrestricted archive
+comparison provides the matched control and ordinary path.

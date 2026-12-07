@@ -64,6 +64,8 @@ def optimize(
     bench_boost: bool = False,
     extra_captain: bool = False,
     include_captain: bool = False,
+    require_roster: frozenset[int] = frozenset(),
+    exclude_roster: frozenset[int] = frozenset(),
 ) -> TransferDecision:
     """Plan the current deadline using a frozen squad and projected XI each week.
 
@@ -78,6 +80,9 @@ def optimize(
     players = [entry.player for entry in forecasts]
     ids = [player.player_id for player in players]
     n = len(players)
+    if (require_roster & exclude_roster
+            or not (require_roster | exclude_roster) <= set(ids)):
+        raise ValueError("Roster constraints require distinct known players")
     owned_count = 0 if _draft else 15
     if len(paid) != owned_count or len(state.purchase_prices) != owned_count or not paid.keys() <= set(ids):
         raise ValueError("Provide 15 unique owned players and their market prices")
@@ -119,6 +124,12 @@ def optimize(
             coefficients.append(value)
         lower_limits.append(low)
         upper_limits.append(high)
+
+    for i, player_id in enumerate(ids):
+        if player_id in require_roster:
+            constrain(((i, 1),), 1, 1)
+        elif player_id in exclude_roster:
+            upper[i] = 0
 
     positions = {
         position: [i for i, player in enumerate(players) if player.position == position]
