@@ -1,6 +1,7 @@
 """Private, read-only next-Gameweek advice. Never writes a trial forecast."""
 import argparse
 from collections import Counter, defaultdict
+from dataclasses import replace
 from datetime import datetime
 import json
 from pathlib import Path
@@ -187,15 +188,36 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
                                       for w, c in inventory.played) < a.count
                               and not (a.chip == Chip.FREE_HIT and
                                        violates_free_hit_gap(rules.chips, inventory, snapshot.week))})
-    chip_scenarios = {}
+    chip_scenarios, rolling_wildcard = {}, None
     if compare_chips and available_chips and alternatives["immediate_free"]["status"] == "feasible":
         for option in chip_options(rolling, state, inventory, rules.chips, snapshot.week, 1,
                                    free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost,
-                                   free_only=True):
+                                   free_only=True, include_captain=True):
             if option.chip is not None:
                 row = describe(option.transfer, option.chip, option.carried)
                 row["net_delta_vs_free_no_chip"] = row["expected_net"] - alternatives["immediate_free"]["expected_net"]
                 chip_scenarios[option.chip.value] = row
+    if "wildcard" in chip_scenarios and days > 1:
+        wildcard_rules = replace(rules.chips, allowances=tuple(
+            window for window in rules.chips.allowances if window.chip == Chip.WILDCARD
+        ))
+        try:
+            free, wildcard = chip_options(rolling, state, inventory, wildcard_rules, snapshot.week, days,
+                                          free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost,
+                                          free_only=True, include_captain=True)
+        except NoLegalPlan:
+            rolling_wildcard = {"status": "no_legal_full_horizon"}
+        else:
+            rolling_wildcard = {
+                "status": "feasible",
+                "horizon_gameweeks": days, "club_games": club_games,
+                "objective": "Fixed ownership, XI points each week and captain points in the first week",
+                "ordinary": describe(free.transfer, carried=free.carried),
+                "wildcard": describe(wildcard.transfer, wildcard.chip, wildcard.carried),
+                "ordinary_projected_net": free.expected_points,
+                "wildcard_projected_net": wildcard.expected_points,
+                "net_delta": wildcard.expected_points - free.expected_points,
+            }
     finalized = [e["id"] for e in bootstrap["events"] if e["id"] < snapshot.week and e["finished"] and e["data_checked"]]
     pending = [e["id"] for e in bootstrap["events"] if e.get("is_current") and e["id"] < snapshot.week and e["id"] not in finalized]
     audit = None
@@ -213,7 +235,7 @@ def advise(snapshot, captures, squad, profile, *, club_games=5, allow_hit=False,
                 rules_source=rules.source, recorded_played_chips=inventory.played, eligible_chips=available_chips,
                 forecast_method="trailing completed fixture average for double Gameweek" if double else "Recent Five Gameweeks",
                 player_forecasts=[{"id": p, "points": score, **availability[p]} for p, score in points.items()],
-                alternatives=alternatives, recommendation=recommended, chip_scenarios=chip_scenarios, decision_policy="immediate_net_then_fewer_transfers",
+                alternatives=alternatives, recommendation=recommended, chip_scenarios=chip_scenarios, rolling_wildcard_sensitivity=rolling_wildcard, decision_policy="immediate_net_then_fewer_transfers",
                 decision_audit=audit,
                 rolling_type="sequential free-only" if rolling_sequence else "fixed post-transfer squad",
                 limitations=["Chips held in recommendations. Separate chip comparisons omit future opportunity cost",
@@ -247,6 +269,12 @@ def render(report):
         lines.append(f'{display} ({player}) | projected {info["points"]}{notes}')
     for chip, scenario in report["chip_scenarios"].items():
         lines.append(f'{chip} immediate net {scenario["expected_net"]:.2f} | future opportunity cost unknown')
+    wildcard = report.get("rolling_wildcard_sensitivity")
+    if wildcard and wildcard["status"] == "feasible":
+        lines.append(f'Rolling Wildcard sensitivity ({wildcard["club_games"]} club matches) | '
+                     f'Wildcard {wildcard["wildcard_projected_net"]:.2f} | '
+                     f'ordinary {wildcard["ordinary_projected_net"]:.2f} | '
+                     f'{wildcard["objective"]}')
     if report["decision_audit"]:
         audit = report["decision_audit"]
         lines.append(f'Unpromoted common-continuation challenger | {audit["rolling_challenger"]}')

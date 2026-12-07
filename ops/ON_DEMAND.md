@@ -144,3 +144,13 @@ are in FPL price units of £0.1m. Unknown values require a confirmed
 purchase basis before using the recommendation CLI. Use the actual
 bank, free transfers, chip inventory and squad for today's run.
 A public deadline squad is historical, and Free Hit picks are temporary.
+
+Immediate chip comparisons optimize the starting XI and captain
+points on the same basis as ordinary alternatives. The projected
+advantage displayed for Wildcard excludes its future opportunity
+cost and should be interpreted as immediate only.
+With `--compare-chips`, a separate rolling Wildcard sensitivity
+uses the supplied `--club-games 3` or `5` and holds the resulting
+squad after the first move on both paths. Its objective includes
+XI points each week and the first captain bonus. It omits future
+transfer decisions, later captain bonuses and chip opportunity cost.

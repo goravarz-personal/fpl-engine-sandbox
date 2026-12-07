@@ -49,6 +49,25 @@ class ChipTests(unittest.TestCase):
         self.assertEqual(options[Chip.FREE_HIT].transfer.incoming, (15,))
         self.assertEqual(options[Chip.FREE_HIT].carried, state)
 
+    def test_wildcard_can_optimize_the_same_captain_objective_as_free_moves(self):
+        from fpl_engine.chips import chip_options
+        from fpl_engine.forecast import Forecast, Player
+
+        roles = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        players = tuple(Forecast(Player(i, i // 3, role, 50), (11 if role == "GK" else 9 if role == "DEF" else 5,))
+                        for i, role in enumerate(roles))
+        players += (Forecast(Player(15, 6, "DEF", 60), (13,)),
+                    Forecast(Player(16, 7, "MID", 60), (10,)))
+        state = SquadState(tuple((i, 50) for i in range(15)), 10, 0)
+        rules = ChipRules((Allowance(Chip.WILDCARD, 12, 12),), True)
+        _, xi_only = chip_options(players, state, ChipState(), rules, 12, 1, free_only=True)
+        _, captain = chip_options(players, state, ChipState(), rules, 12, 1,
+                                  free_only=True, include_captain=True)
+        self.assertEqual(xi_only.transfer.incoming, (16,))
+        self.assertEqual(captain.transfer.incoming, (15,))
+        self.assertEqual(captain.transfer.hit_points, 0)
+        self.assertEqual(captain.carried.free_transfers, state.free_transfers)
+
     def test_season_allocator_reserves_chips_for_better_compatible_weeks(self):
         from fpl_engine.chips import allocate_chips
 

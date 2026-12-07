@@ -209,3 +209,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Reconcile native fixture projections against round totals and preserve unknown Double Gameweek splits in research packets.
 - [x] Quantify archived goalkeeper and outfield projection coverage against the full scheduled market and persist source digests.
 - [x] Attribute archived fixture-model coverage gaps to usage, identity and scoring evidence, and decouple future goalkeeper coverage from immediate fixture evidence.
+- [x] Use the same captain-aware immediate optimization objective for optional Wildcard and ordinary transfer alternatives on the full official pool.

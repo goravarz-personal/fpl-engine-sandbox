@@ -76,6 +76,14 @@ class RecommendTests(unittest.TestCase):
         self.assertEqual(free_hit["hits"], 0)
         self.assertEqual(free_hit["carried_bank_tenths"], self.squad["bank_tenths"])
         self.assertEqual(free_hit["next_free_transfers"], self.squad["free_transfers"])
+        sensitivity = report["rolling_wildcard_sensitivity"]
+        self.assertEqual(sensitivity["status"], "feasible")
+        self.assertEqual(sensitivity["club_games"], 3)
+        self.assertEqual(sensitivity["net_delta"], 0)
+        self.assertEqual(sensitivity["wildcard"]["hits"], 0)
+        self.assertEqual(sensitivity["ordinary"]["incoming"], [])
+        self.assertEqual(sensitivity["wildcard"]["next_free_transfers"], self.squad["free_transfers"])
+
 
     def test_confirmed_absence_cannot_start_or_receive_either_armband(self):
         bootstrap_raw, receipt = self.captures["raw_bootstrap"]

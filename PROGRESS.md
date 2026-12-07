@@ -2307,3 +2307,42 @@ byte-for-byte at SHA-256
 Latest public bootstrap still showed GW14 unfinished and unchecked
 (SHA-256 `77ffa47906c39dee1a2c135667a64521b445da0cc8b418af09e63cabad291704`).
 No new eligible outcome or promotion.
+
+### 7 December 2026 — equivalent immediate Wildcard objective
+
+The optional private chip comparison now passes the same immediate
+captain-aware objective to the Wildcard solver as the ordinary
+transfer solver. The existing default chip-planning API objective
+is preserved for historical callers. A binding-budget regression
+shows the captain-aware optimum can select a different acquisition
+from the XI-only optimum, with zero Wildcard hits and preserved
+free transfers.
+
+The pinned hypothetical GW14 recommendation used 675 players.
+The one-free-transfer option projected 87.00 net with £16.5m
+bank. The full-pool Wildcard projected 91.25 net with £18.3m bank
+and five incoming players. Both retained one free transfer.
+The 4.25 points are immediate projections and omit the opportunity
+cost of using a Wildcard. This comparison uses the repository's
+hypothetical squad and makes no claim about a private user's team.
+
+Reproduce using the archived command in ops/ON_DEMAND.md with
+`--compare-chips --format json`. Next executable milestone is to
+cross-score immediate, three- and five-match Wildcard squads with
+one common fixed-ownership continuation, alongside the same
+ordinary transfer paths. Do not compare an immediate captain
+derivation with a rolling objective as if they were equivalent.
+
+The fixed-ownership Wildcard sensitivity now uses the same immediate
+captain bonus and per-week XI objective for ordinary and Wildcard
+paths. For the archived hypothetical squad, the comparable three-match
+scores were 210.63 ordinary and 221.34 Wildcard (+10.71), and the
+five-match scores were 304.24 and 319.43 (+15.19). These are projections
+without future purchases or chip opportunity costs. The artifact is
+`experiments/diagnostics/archived-gw14-wildcard.json`.
+
+Exact next task: cross-score immediate and rolling Wildcard squads
+under each common continuation and add binding-budget Haaland
+retained/sold sensitivities without changing the unrestricted optimum.
+Then test future independent checked paired policies and preserve
+the existing GW14 settlement and GW15 dispatch gates.
