@@ -2591,3 +2591,13 @@ comparison of the narrow xG arm. In parallel, build published-at
 joins for opponent and venue data using independently captured
 fixture calendars. Direct duels require different source coverage
 from the 40 audited PL event receipts; see DATA_ACQUISITION.md.
+
+The narrow xG benchmark has an unregistered protocol draft at
+`research/XG_COMPONENT_PROTOCOL.md`. Existing reservations and
+promotion requirements remain in force. The next executable
+prediction engineering is the deadline-bound xG adapter: join older
+fixture event xG to each player's checked event rows and preserve
+Recent Five for ambiguous fixture or participation evidence.
+Use `tests/test_component_form_replay.py` as the component
+isolation reference. Live evaluation still requires an eligible
+independent sealed event and checked outcomes.
