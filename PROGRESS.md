@@ -2419,3 +2419,23 @@ values and released budget. For a longer retrospective chip trial,
 require dated market evidence at every replanning origin and
 checked outcomes for autosub scoring. Do not use an unapproved
 GW15 forecast or a later price to fill a missing deadline.
+
+### 7 December 2026 — premium reacquisition at captured prices
+
+The premium tool now accepts any official player ID and reports a
+one-move buy-back after a sale or exclusion. It carries the transfer
+allowance and checks the replacement's basis-aware selling price,
+club constraints, affordability and hit cost. It also compares the
+next projected net against holding. In the synthetic preowned
+Haaland case, the five-match Wildcard exclusion left £17.6m bank.
+At captured prices the next projected buy-back sold a £5.7m
+replacement, left £7.6m bank, used a free transfer and reduced the
+next expected net by 1.88 points. This sensitivity uses frozen
+price marks and forecasts. No actual next-deadline purchase price
+was supplied.
+
+Resume by using the same one-move comparator on a separately
+verified later price vector and by adding predeclared independent
+usage-fallback scoring once checked target labels exist. The archives
+leave weather, manager changes, transfers beyond the tested
+two-deadline path and GW14 realized results unverified.

@@ -24,3 +24,7 @@ class PremiumWildcardTests(unittest.TestCase):
         self.assertEqual(excluded["weekly"][1]["captain_points"], 6)
         self.assertEqual(excluded["next_free_transfers"], 1)
         self.assertEqual(excluded["hits"], 0)
+        repurchase = excluded["frozen_price_buyback"]
+        self.assertEqual(repurchase["replacement_sale_tenths"], 50)
+        self.assertEqual(repurchase["maximum_affordable_price_tenths_with_same_sale"], 50)
+        self.assertEqual(repurchase["hit_points"], 0)

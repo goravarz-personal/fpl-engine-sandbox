@@ -1,5 +1,6 @@
 """Offline premium-budget sensitivity on the public GW14 hypothetical squad."""
 
+import argparse
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -8,8 +9,30 @@ from fpl_engine.captaincy import select_captains
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.manager import manual_state
 from fpl_engine.recommend import operational_forecasts, rules_from
-from fpl_engine.transfers import optimize, sale_price
+from fpl_engine.transfers import NoLegalPlan, optimize, sale_price
 from research.tools.appearance_checkpoint import GW14, SHA14
+
+
+def buyback(vectors, carried, premium, price_rules):
+    """One next-round move at frozen marks, using basis-aware replacement sales."""
+    try:
+        hold = optimize(vectors, carried, 1, max_transfers=0, include_captain=True,
+                        **price_rules)
+        acquire = optimize(vectors, carried, 1, max_transfers=1, include_captain=True,
+                           require_roster=frozenset({premium}), **price_rules)
+    except NoLegalPlan:
+        return {"status": "no_legal_one_move_at_captured_prices"}
+    market = {v.player.player_id: v.player for v in vectors}
+    basis = dict(carried.purchase_prices)
+    outgoing, = acquire.outgoing
+    sale = sale_price(basis[outgoing], market[outgoing].price_tenths)
+    return {
+        "status": "feasible", "outgoing": outgoing, "replacement_sale_tenths": sale,
+        "premium_price_tenths": market[premium].price_tenths, "bank_after_tenths": acquire.state.bank_tenths,
+        "maximum_affordable_price_tenths_with_same_sale": carried.bank_tenths + sale,
+        "hit_points": acquire.hit_points,
+        "next_round_projected_net_delta_vs_hold": acquire.net_expected_points - hold.net_expected_points,
+    }
 
 
 def compare(snapshot, vectors, state, player_id, horizon, rules):
@@ -43,10 +66,18 @@ def compare(snapshot, vectors, state, player_id, horizon, rules):
                 "xi_points": sum(points[pid][offset] for pid in lineup),
                 "captain_points": points[armband][offset],
             })
+        next_transfers = decision.state.free_transfers if ordinary else state.free_transfers
+        next_buyback = None
+        if horizon > 1 and player_id not in roster:
+            shifted = tuple(replace(row, weekly_points=row.weekly_points[1:]) for row in vectors)
+            carried = replace(decision.state, free_transfers=next_transfers)
+            next_buyback = buyback(shifted, carried, player_id, {
+                "free_transfer_cap": rules.free_transfer_cap, "hit_cost": rules.hit_cost
+            })
         options[label] = {
             "roster": sorted(roster.items()), "incoming": decision.incoming, "outgoing": decision.outgoing,
             "bank_tenths": decision.state.bank_tenths,
-            "next_free_transfers": decision.state.free_transfers if ordinary else state.free_transfers,
+            "next_free_transfers": next_transfers, "frozen_price_buyback": next_buyback,
             "hits": decision.hit_points, "vice": vice,
             "reacquisition_cash_shortfall_before_sales_tenths": (
                 max(0, market[player_id].price_tenths - decision.state.bank_tenths)
@@ -100,4 +131,6 @@ def run(player_id=None):
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), sort_keys=True, separators=(",", ":")))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--player-id", type=int, help="official player ID, defaults to Haaland")
+    print(json.dumps(run(parser.parse_args().player_id), sort_keys=True, separators=(",", ":")))
