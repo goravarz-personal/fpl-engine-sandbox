@@ -1,0 +1,103 @@
+{
+  "classification": "Retrospectively generated hypothetical decisions, official checked GW13 outcomes",
+  "scores": {
+    "ordinary_then_ordinary": {
+      "bonus_player": 295,
+      "captain_bonus": 6,
+      "lineup": [
+        4,
+        161,
+        166,
+        60,
+        68,
+        79,
+        95,
+        295,
+        385,
+        366,
+        112
+      ],
+      "points": 50,
+      "substitutions": [
+        [
+          31,
+          161
+        ]
+      ]
+    },
+    "ordinary_then_wildcard": {
+      "bonus_player": 295,
+      "captain_bonus": 6,
+      "lineup": [
+        4,
+        161,
+        166,
+        60,
+        68,
+        79,
+        95,
+        295,
+        385,
+        366,
+        112
+      ],
+      "points": 50,
+      "substitutions": [
+        [
+          31,
+          161
+        ]
+      ]
+    },
+    "wildcard_then_ordinary": {
+      "bonus_player": 295,
+      "captain_bonus": 6,
+      "lineup": [
+        4,
+        161,
+        166,
+        60,
+        68,
+        79,
+        95,
+        295,
+        385,
+        366,
+        112
+      ],
+      "points": 50,
+      "substitutions": [
+        [
+          31,
+          161
+        ]
+      ]
+    }
+  },
+  "sources": {
+    "bootstrap": {
+      "availability_record": "Public FPL HTTPS receipt",
+      "available_at": "2026-12-07 05:59:32.909998+00:00",
+      "captured_at": "2026-12-07 05:59:32.909998+00:00",
+      "digest": "ce1b03db3064adf12fa6fb51b3351d489690dbd54735aafa9bcb3d6006397f1d",
+      "revision": "ce1b03db3064adf12fa6fb51b3351d489690dbd54735aafa9bcb3d6006397f1d",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/"
+    },
+    "event": {
+      "availability_record": "Public FPL HTTPS receipt",
+      "available_at": "2026-12-07 05:59:33.185365+00:00",
+      "captured_at": "2026-12-07 05:59:33.185365+00:00",
+      "digest": "8603f7b14123f9260b73a916fac5968a4251ec1c9a6e31855b44360f4e45a5c3",
+      "revision": "8603f7b14123f9260b73a916fac5968a4251ec1c9a6e31855b44360f4e45a5c3",
+      "source": "https://fantasy.premierleague.com/api/event/13/live/"
+    },
+    "fixtures": {
+      "availability_record": "Public FPL HTTPS receipt",
+      "available_at": "2026-12-07 05:59:33.052387+00:00",
+      "captured_at": "2026-12-07 05:59:33.052387+00:00",
+      "digest": "812763369c51bbe49af2683e785f77ebf671c19c80f068a4a58e9a1e30f58812",
+      "revision": "812763369c51bbe49af2683e785f77ebf671c19c80f068a4a58e9a1e30f58812",
+      "source": "https://fantasy.premierleague.com/api/fixtures/"
+    }
+  }
+}

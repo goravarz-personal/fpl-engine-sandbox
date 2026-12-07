@@ -2391,3 +2391,31 @@ Reproduce with `python -m research.tools.premium_wildcard` and
 `python -m research.tools.usage_prior_coverage`. Both artifacts
 reproduced byte-for-byte. Latest official bootstrap still marked
 GW14 unfinished and unchecked, so there was no new settlement.
+
+### 7 December 2026 — Wildcard opportunity cost at a refreshed deadline
+
+The two-deadline GW13/GW14 research branch uses one starting
+ledger, carries purchase bases and bank, and updates the chip
+ledger after a GW13 Wildcard. All second actions are independently
+optimized on fresh archived GW14 prices and availability. The
+summed deadline nowcasts are 179.80 for ordinary twice, 177.80
+for Wildcard first, and 182.05 for deferring Wildcard to GW14.
+They compare those two specific opportunities and do not estimate
+season-long chip value.
+
+Separate retrospective scoring of generated GW13 decisions with
+official checked fixture receipts yielded 50 net points on every
+path, including one identical autosub and six captain points.
+This is not a newly sealed independent trial. GW14 is unscored.
+The three postdeadline public receipts were retained in
+`/tmp/fpl-gw13-wildcard-settlement` and their digests and receipt
+times are recorded in the settlement artifact. The archived
+forecast paths reproduce with
+`python -m research.tools.wildcard_deadline_paths`.
+
+Next executable engineering: test price-sensitive premium
+reacquisition across a sequence, accounting for replacement sale
+values and released budget. For a longer retrospective chip trial,
+require dated market evidence at every replanning origin and
+checked outcomes for autosub scoring. Do not use an unapproved
+GW15 forecast or a later price to fill a missing deadline.

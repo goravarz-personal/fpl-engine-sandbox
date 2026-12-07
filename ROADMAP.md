@@ -213,3 +213,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare retained, excluded and unrestricted premium ownership on a matched archived market, including purchase basis, bank and later captain forecasts.
 - [x] Separate absent usage labels from checked zero-minute history and audit league, position and verified team-position prior coverage.
 - [ ] Independently evaluate the usage fallbacks on checked targets and quantify premium buy-back, future transfer and chip opportunity costs over several admissible deadlines.
+- [x] Compare early and delayed Wildcard use across consecutive archived deadline markets with carried chip state and separately score checked GW13 captaincy and autosubs.
