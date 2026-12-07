@@ -21,7 +21,9 @@ class ResearchHistoryTests(unittest.TestCase):
              "finished": week < 13, "data_checked": week < 13, "is_next": week == 13}
             for week in range(1, 14)
         ]
-        self.fixtures = [{"id": idx, "event": min(idx, 13), "team_h": home, "team_a": away}
+        self.fixtures = [{"id": idx, "event": min(idx, 13), "team_h": home, "team_a": away,
+                          "finished": idx < 13,
+                          "kickoff_time": (self.deadline - timedelta(weeks=max(0, 13-idx))).isoformat()}
                          for idx, (home, away) in enumerate(permutations(range(1, 6), 2), 1)]
 
     def response(self, request, timeout):
@@ -68,3 +70,12 @@ class ResearchHistoryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Outside research history"):
                     capture_research_history(path, season=self.season, week=13, deadline=deadline)
             opener.assert_not_called()
+
+    def test_rejects_old_round_when_an_assigned_fixture_is_unfinished(self):
+        self.fixtures[3]["finished"] = False
+        with TemporaryDirectory() as dir_name, patch("fpl_engine.official.build_opener") as opener:
+            opener.return_value.open.side_effect = self.response
+            path = Path(dir_name) / "study.zip"
+            with self.assertRaisesRegex(ValueError, "finished fixtures"):
+                capture_research_history(path, season=self.season, week=13, deadline=self.deadline)
+            self.assertFalse(path.exists())

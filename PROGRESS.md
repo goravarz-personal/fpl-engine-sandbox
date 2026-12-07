@@ -2711,3 +2711,14 @@ is to preserve more provenance-bound historical team-xG and shot
 receipts, then predeclare a venue-shrunk model and calibrate it on
 a distinct eligible origin. A verified private squad selection
 and forecasts are still needed for an actual-manager comparison.
+
+The research collector additionally reconciles each historical
+event's explained fixture IDs against the official assignment set,
+rejects duplicate player-fixture explanations and checks that each
+assigned fixture was finished with a kickoff preceding the receipt.
+The default feed retains the original behavior. Next checkpoint
+tasks are to verify hosted CI, extend club identity and shots
+evidence, and run a separately approved narrow-xG or calibrated
+probability trial only after existing reservations. Run the
+reproducible offline tests with
+`python -m unittest discover -s tests -p test_research_history.py`.

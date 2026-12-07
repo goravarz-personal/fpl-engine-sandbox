@@ -101,6 +101,8 @@ class OfficialFeed:
                 continue
             key = f"raw_event_{past}"
             past_live = read(key, f"event/{past}/live/")
+            if self.research_history:
+                _validate_research_event(fixtures, past, past_live, captures[key][1].available_at)
             parents.append(key)
             for row in past_live["elements"]:
                 if row["id"] not in by_id:
@@ -124,6 +126,20 @@ class OfficialFeed:
         normalize("fixtures", {"covered_weeks": sorted(events), "fixtures": fixtures}, ["raw_fixtures", "raw_bootstrap"])
         normalize("history", {"through_week": week - 1, "observations": history}, parents)
         return captures
+
+
+def _validate_research_event(fixtures, week, event, receipt_at):
+    assigned = {row["fixture_id"]: row for row in fixtures if row["week"] == week}
+    appearances = [(element["id"], row["fixture"]) for element in event["elements"]
+                   for row in element["explain"]]
+    if len(appearances) != len(set(appearances)) or {fid for _, fid in appearances} != assigned.keys():
+        raise ValueError("Research history fixture evidence is missing, duplicate or assigned elsewhere")
+    if any(
+        row["finished"] is not True or not row["kickoff_at"]
+        or not before_deadline(datetime.fromisoformat(row["kickoff_at"]), receipt_at)
+        for row in assigned.values()
+    ):
+        raise ValueError("Research history requires finished fixtures before the event receipt")
 
 
 def read_public(client, endpoint: str) -> tuple[bytes, CaptureEvidence]:
