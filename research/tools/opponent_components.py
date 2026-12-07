@@ -41,7 +41,7 @@ def observed_penalties(events, fixture, players_by_code, team_codes, received):
             }
 
 
-def context_coverage(snapshot, bootstrap, *, appearances=None, team_reports=None):
+def context_coverage(snapshot, bootstrap, *, appearances=None, team_reports=None, match_squads=None):
     fixtures = {row.fixture_id: row for row in snapshot.fixtures}
     records = defaultdict(list)
     digests = {}
@@ -82,6 +82,17 @@ def context_coverage(snapshot, bootstrap, *, appearances=None, team_reports=None
                     (fixture_id, fixture.away, fixture.home, fixture.kickoff_at),
                 } or len(context.reports) != 2:
                     raise ValueError("Normalized reports do not match official fixture")
+                if match_squads is not None:
+                    sheets = json.loads(archive.read(prefix + "lineups.json"))
+                    sides = {}
+                    for side, club in (("home", fixture.home), ("away", fixture.away)):
+                        for player in sheets[f"{side}_team"]["players"]:
+                            mapped = players_by_code.get(int(player["id"]))
+                            if mapped is not None:
+                                sides.setdefault(mapped["id"], set()).add(club)
+                    if fixture_id in match_squads:
+                        raise ValueError("Duplicate structured match squad")
+                    match_squads[fixture_id] = sides
                 if team_reports is not None:
                     team_reports.extend(context.reports)
                 for row in context.reports:

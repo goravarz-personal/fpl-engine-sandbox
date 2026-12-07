@@ -216,3 +216,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare early and delayed Wildcard use across consecutive archived deadline markets with carried chip state and separately score checked GW13 captaincy and autosubs.
 - [x] Test basis-aware premium reacquisition and net value of one follow-up transfer under captured market marks.
 - [x] Retrospectively score league, position, team-position and recent usage priors on checked GW13, including players with zero recent usage.
+- [x] Audit structured match squads for explicitly named unused players and distinguish omitted or unmapped players from positive affiliation evidence.

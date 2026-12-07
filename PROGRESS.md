@@ -2460,3 +2460,21 @@ directory. Resume by acquiring an independently eligible target
 after existing reservations or by investigating historical team
 registration evidence that includes inactive players. Do not use
 observed starting lineups to fill omitted players' clubs.
+
+### 7 December 2026 — match-squad evidence for inactive players
+
+Both hosted checks for 523c058 and c7300a2 passed. Verified the
+40 original structured lineup captures against the pinned deadline
+archives, including players explicitly named as substitutes. Each
+origin contains 354 zero-minute labels with positive match-squad
+identity evidence. Another 1,091 zero-minute labels were omitted or
+unmapped even where a match sheet exists; GW13 has 366 additional
+zero-minute labels without a matched admitted sheet. Omission is
+unknown registration rather than evidence of absence from the club.
+The two origins overlap. Match squads cannot verify full club
+registration, and expanding the team prior to named substitutes
+alone still conditions on selection.
+
+Reproduce with `python -m research.tools.registration_audit`.
+The GW14 status check again returned unfinished and unchecked.
+No new genuine outcome or distinct eligible target was admitted.
