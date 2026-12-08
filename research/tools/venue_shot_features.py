@@ -53,6 +53,23 @@ def feature_windows(snapshot, bootstrap, reports):
     return result
 
 
+def matchup_rate(windows, fixture, club, metric):
+    """Average the team's for-rate and the opposing venue's against-rate."""
+    if metric not in FIELDS:
+        raise ValueError("Unknown venue shot metric")
+    if club == fixture.home:
+        own, other = (club, "home"), (fixture.away, "away")
+    elif club == fixture.away:
+        own, other = (club, "away"), (fixture.home, "home")
+    else:
+        raise ValueError("Club is absent from fixture")
+    attack = windows.get(own, {}).get(f"for_{metric}")
+    resistance = windows.get(other, {}).get(f"against_{metric}")
+    if attack is None or resistance is None:
+        return None
+    return (attack["rate"] + resistance["rate"]) / 2
+
+
 def audit(path, digest):
     snapshot, captures = read_input_archive(path, digest)
     bootstrap = json.loads(captures["raw_bootstrap"][0])

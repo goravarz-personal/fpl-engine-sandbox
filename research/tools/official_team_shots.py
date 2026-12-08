@@ -16,12 +16,14 @@ from research.tools.shot_source_expansion import evidence_for
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "research/sources"
 BATCHES = {
+    "gw3-7": ("official-team-shot-gw3-7-receipts.json", "team-shot-gw3-7-receipts-2026-12-08.zip"),
     "gw9-12": ("official-team-shot-receipts.json", "team-shot-receipts-2026-12-08.zip"),
     "gw8": ("official-team-shot-gw8-receipts.json", "team-shot-gw8-receipts-2026-12-08.zip"),
     "gw13-14": ("official-team-shot-gw13-14-receipts.json", "team-shot-gw13-14-receipts-2026-12-08.zip"),
 }
 API = "https://sdp-prem-prod.premier-league-prod.pulselive.com/api"
 ARCHIVES = {
+    "gw3-gw7-received-2026-12-08": "c4a6c018389fa47bb18c7a7be47083cad9bc5dbfc4ad3e0ec843c305965f6c4f",
     "gw13-received-2026-12-08": "c8485fd921141c28586a5363ae6987cb222b491229ed6aee29259f96c5e9f447",
     "gw14-received-2026-12-08": "bd3d5e847cd0aa6ca2f9c24dad2b9e2526e33b23d47d59b746a95fe85532ceee",
     "gw8-received-2026-12-08": "9eeb25dd2e4b9a5192e54487cd5eedb24bf6309c57eaf10a2f080a9b98c12bcd",

@@ -223,7 +223,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Ablate older xG, older xA and recent workload effects on common-squad decisions and high-return identification across the pinned exploratory seasons.
 - [x] Compare Wildcard-now, deferred dates and preserving the chip on separate carried ownership paths using a fixed projection scenario.
 - [x] Audit the fixed narrow xG challenger against admitted official deadline sources and preserve champion fallback for missing older windows.
-- [ ] Prepare separately guarded twelve-round research input capture and verify historical club coverage for the narrow xG challenger.
+- [x] Prepare separately guarded twelve-round research input capture and verify historical club coverage for the narrow xG challenger.
 - [x] Settle the frozen hypothetical GW14 decisions from checked official receipts and replay the unchanged usage models on the distinct GW14 target.
 - [x] Add and rehearse the research-only twelve-round capture and strict historical club membership fallback, with the default and pinned GW15 capture paths preserved.
 - [x] Evaluate fixed marginal player scoring probabilities on checked GW14 and report tail calibration and ranking separately from selection performance.

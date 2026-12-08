@@ -2806,3 +2806,24 @@ receipts and wire the fixed venue profile into a position-specific
 keeper/attack comparison on authorized later inputs. Current
 historical markets and prospective coverage still cannot establish
 broader continuous decision or promotion conclusions.
+
+### 8 December 2026 — twelve-round source readiness
+
+Recovered all 50 missing GW3–7 official match sheets and their team
+shot receipts. Together, the verified sources now cover all 120
+GW3–14 fixture identities. The source-only readiness check compared
+the captured club codes, checked match receipts, calendar and
+availability against the currently recorded official deadline.
+It found 40 supported club/venue profiles. Each of the ten listed
+fixtures has both clubs' xG, shots and on-target rates, and six
+have both set-play rates, with the fixed minimum of three venue
+matches. The former GW13/GW14 origins continue rejecting the later
+receipts. This run generated no upcoming player forecasts.
+
+Reproduce with `python -m research.tools.historical_context_readiness`.
+The match-sheets bundle preserves raw bytes and their receipt
+times. Participant omissions remain unknown and preserve fallback.
+Next engineering: integrate the fixed for/against team matchup
+rates into a separate goalkeeper/outfield research comparator
+and verify experimentally on a separately authorized,
+independently sealed origin after existing reservations.

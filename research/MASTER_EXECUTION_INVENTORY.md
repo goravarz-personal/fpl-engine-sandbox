@@ -53,3 +53,12 @@ evidence for GW8–14. Those are partial advances toward the stated
 gates. The private GW14 audit is implemented with its inputs still
 unavailable. No gate was removed and no independently validated
 prediction or deployment has been claimed.
+
+### Twelve-round source checkpoint
+
+M26 is verified in its offline engineering scope. Twelve complete
+rounds have bound historical match sheets and team shots. Synthetic
+capture and missing/late/ambiguous-evidence tests exercise the gate,
+and the source-only readiness report has independent digest-bound
+input receipts. This is 1/26 baseline gates. Independent predictive
+score and authorization gates remain open. No GW15 forecast ran.

@@ -386,3 +386,10 @@ New checked GW13 and GW14 match sheets now contribute another
 20 match identities for later origins, including the official GW14
 same-round kickoff revision. Their actual 8 December receipt times
 remain binding.
+
+The twelve-round readiness archive joins all 120 official GW3–14
+fixture identities to provider match sheets and team-shot receipts.
+Additional raw GW3–7 FPL and provider records were collected on
+8 December and preserved separately. Their timestamps support
+later origins only. The readiness tool checks market-calendar
+identity and feature availability without generating a forecast.

@@ -21,3 +21,14 @@ class VenueShotFeaturesTests(unittest.TestCase):
                          {"rate": 2.0, "matches": 3})
         reports["3"]["available_at"] = deadline.isoformat()
         self.assertFalse(feature_windows(snapshot, bootstrap, reports))
+
+    def test_matchup_rate_uses_other_venue_and_preserves_missing_values(self):
+        from research.tools.venue_shot_features import matchup_rate
+
+        fixture = Fixture(1, 15, 1, 2)
+        windows = {(1, "home"): {"for_xg": {"rate": 2.0}},
+                   (2, "away"): {"against_xg": {"rate": 1.0}}}
+        self.assertEqual(matchup_rate(windows, fixture, 1, "xg"), 1.5)
+        self.assertIsNone(matchup_rate(windows, fixture, 2, "xg"))
+        with self.assertRaisesRegex(ValueError, "absent"):
+            matchup_rate(windows, fixture, 3, "xg")
