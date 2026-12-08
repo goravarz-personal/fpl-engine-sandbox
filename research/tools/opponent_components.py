@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from datetime import datetime
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -41,17 +42,32 @@ def observed_penalties(events, fixture, players_by_code, team_codes, received):
             }
 
 
-def context_coverage(snapshot, bootstrap, *, appearances=None, team_reports=None, match_squads=None):
+def context_archive_sources(additional=()):
+    """Bind optional historical provider bundles to independently supplied digests."""
+    sources = {group: (Path("experiments/context") / group / "captures.zip", None)
+               for group in ("gw9-gw11", "gw12-batch")}
+    for name, path, digest in additional:
+        if not name or name in sources or len(digest) != 64:
+            raise ValueError("Use a unique context archive name and exact SHA-256")
+        sources[name] = path, digest
+    return sources
+
+
+def context_coverage(snapshot, bootstrap, *, appearances=None, team_reports=None,
+                     match_squads=None, additional_archives=()):
     fixtures = {row.fixture_id: row for row in snapshot.fixtures}
     records = defaultdict(list)
     digests = {}
     converted_penalties = []
     players_by_code = {row["code"]: row for row in bootstrap["elements"]}
     team_codes = {row["id"]: row["code"] for row in bootstrap["teams"]}
-    for group in ("gw9-gw11", "gw12-batch"):
-        path = Path("experiments/context") / group / "captures.zip"
-        digests[group] = sha256(path.read_bytes()).hexdigest()
-        with ZipFile(path) as archive:
+    seen_fixtures = set()
+    for group, (path, trusted_digest) in context_archive_sources(additional_archives).items():
+        body = path.read_bytes()
+        digests[group] = sha256(body).hexdigest()
+        if trusted_digest is not None and digests[group] != trusted_digest:
+            raise ValueError("Structured context archive SHA-256 mismatch")
+        with ZipFile(BytesIO(body)) as archive:
             for member in sorted(name for name in archive.namelist() if name.endswith("/evidence.json")):
                 prefix = member.removesuffix("evidence.json")
                 item = json.loads(archive.read(member))
@@ -59,7 +75,12 @@ def context_coverage(snapshot, bootstrap, *, appearances=None, team_reports=None
                 if not before_deadline(received, snapshot.deadline):
                     continue
                 fixture_id = item["mapping"]["fixture_id"]
-                fixture = fixtures[fixture_id]
+                fixture = fixtures.get(fixture_id)
+                if fixture is None:
+                    raise ValueError("Structured source fixture missing from official calendar")
+                if fixture_id in seen_fixtures:
+                    raise ValueError("Duplicate structured context fixture")
+                seen_fixtures.add(fixture_id)
                 if fixture.week >= snapshot.week or fixture.finished is not True:
                     raise ValueError("Expected context for a completed prior fixture")
                 code = item["mapping"]["provider_match_code"]
@@ -68,8 +89,10 @@ def context_coverage(snapshot, bootstrap, *, appearances=None, team_reports=None
                              "lineups": f"v3/matches/{code}/lineups"}
                 for key, endpoint in endpoints.items():
                     receipt = item["receipts"][key]
+                    receipt_at = datetime.fromisoformat(receipt["received_at"])
                     if (receipt["source"] != f"{host}/{endpoint}"
-                            or datetime.fromisoformat(receipt["received_at"]) > received
+                            or fixture.kickoff_at is None or not before_deadline(fixture.kickoff_at, receipt_at)
+                            or receipt_at > received
                             or sha256(archive.read(f"{prefix}{key}.json")).hexdigest() != receipt["sha256"]):
                         raise ValueError("Structured source receipt did not match")
                 evidence = CaptureEvidence(item["receipts"]["match"]["source"], str(code),
@@ -86,7 +109,10 @@ def context_coverage(snapshot, bootstrap, *, appearances=None, team_reports=None
                     sheets = json.loads(archive.read(prefix + "lineups.json"))
                     sides = {}
                     for side, club in (("home", fixture.home), ("away", fixture.away)):
-                        for player in sheets[f"{side}_team"]["players"]:
+                        sheet = sheets[f"{side}_team"]
+                        if int(sheet["teamId"]) != team_codes[club]:
+                            raise ValueError("Structured match squad does not match the official club")
+                        for player in sheet["players"]:
                             mapped = players_by_code.get(int(player["id"]))
                             if mapped is not None:
                                 sides.setdefault(mapped["id"], set()).add(club)

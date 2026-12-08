@@ -229,3 +229,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Evaluate fixed marginal player scoring probabilities on checked GW14 and report tail calibration and ranking separately from selection performance.
 - [x] Reconcile narrowly scoped same-round kickoff revisions in the retrospective GW14 regret audit while retaining strict settlement defaults.
 - [x] Audit verified upcoming-opponent home and away xG/xGA sample sizes and document remaining shot and tactical coverage gaps.
+- [x] Recover and timestamp one additional checked round of official match sheets, with a digest-bound admission path that excludes later receipts from earlier origins.

@@ -12,7 +12,9 @@ from zipfile import ZipFile
 from zoneinfo import ZoneInfo
 
 from fpl_engine.forecast import before_deadline
+from fpl_engine.input_archive import read_input_archive
 from fpl_engine.live import MAX_PAYLOAD, NoRedirect
+from fpl_engine.official import API
 from fpl_engine.settlement import archived_snapshot, json_bytes
 
 LEAGUE = "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/"
@@ -62,6 +64,34 @@ def structured_match(artifact: Path, fixture_id: int, deadline: datetime, output
         if match is None or not match["finished"]:
             raise ValueError("Structured context requires a settled official FPL fixture")
         old = json.loads(archive.read(f"raw_event_{match['event']}.json"))
+    return _structured_receipts(snapshot.season, match, bootstrap, old, deadline, output,
+                                {"recommendation_sha256": digest})
+
+
+def structured_from_source(archive, digest, fixture_id, receipt_cutoff, output):
+    """Collect new context from an older checked market without backdating it."""
+    snapshot, captures = read_input_archive(archive, digest)
+    bootstrap = json.loads(captures["raw_bootstrap"][0])
+    matches = [row for row in json.loads(captures["raw_fixtures"][0]) if row["id"] == fixture_id]
+    if len(matches) != 1:
+        raise ValueError("Historical fixture identity is absent or ambiguous")
+    match, = matches
+    week = match["event"]
+    checked = next((row for row in bootstrap["events"] if row["id"] == week), None)
+    if (week is None or week >= snapshot.week or match["finished"] is not True
+            or not checked or not checked["finished"] or not checked["data_checked"]
+            or f"raw_event_{week}" not in captures):
+        raise ValueError("Historical context requires checked official fixture outcomes")
+    sources = {"raw_bootstrap": "bootstrap-static/", "raw_fixtures": "fixtures/",
+               f"raw_event_{week}": f"event/{week}/live/"}
+    if any(captures[name][1].source != API + endpoint for name, endpoint in sources.items()):
+        raise ValueError("Historical match receipts do not match the official endpoint")
+    past = json.loads(captures[f"raw_event_{week}"][0])
+    return _structured_receipts(snapshot.season, match, bootstrap, past, receipt_cutoff, output,
+                                {"input_sha256": digest})
+
+
+def _structured_receipts(season, match, bootstrap, past, deadline, output, identity):
     code = int(match["code"])
     client = build_opener(NoRedirect())
     captures = {key: fetch_json(client, LEAGUE + route, deadline) for key, route in {
@@ -69,11 +99,11 @@ def structured_match(artifact: Path, fixture_id: int, deadline: datetime, output
         "events": f"v1/matches/{code}/events",
     }.items()}
     data = {key: json.loads(raw) for key, (raw, _) in captures.items()}
-    context = normalize_match(bootstrap, match, old, data, max(
+    context = normalize_match(bootstrap, match, past, data, max(
         datetime.fromisoformat(receipt["received_at"]) for _, receipt in captures.values()
     ))
-    return write_capture(output, captures, {"season": snapshot.season, "reports": context},
-                         mapping={"recommendation_sha256": digest, "fixture_id": fixture_id,
+    return write_capture(output, captures, {"season": season, "reports": context},
+                         mapping={**identity, "fixture_id": match["id"],
                                   "provider_match_code": code})
 
 

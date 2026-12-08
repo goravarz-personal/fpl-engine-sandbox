@@ -16,9 +16,11 @@ At the **end of every completed milestone**, checkpoint meaningful code and evid
 
 If a Cloud execution terminates, the next execution follows this charter to resume at the last verified checkpoint. Keep checkpoints small enough to survive Cloud loss, but do not confuse checkpoint frequency with user-facing completion.
 
-## 1. 80%-completion mandate
+## 1. Completion mandate
 
-Aim to complete **at least 80% of remaining independently implementable engineering and research-infrastructure acceptance criteria** across all workstreams in one sustained assignment **if available runtime and resource limits permit**. This is a target, not a claim that one Codex session can run forever.
+The owner supplied the full [Autonomous Development Completion Mandate](MASTER_DEVELOPMENT_MANDATE.md).
+Use its 100% currently actionable target, fixed acceptance inventory, and
+termination conditions for ongoing execution.
 
 **Do not** count speculative features, new tests alone, new commits, documentation pages, experimental models, or unverifiable data as completion. Distinguish:
 - **Implemented and tested:** functioning feature with reproducible acceptance tests.
@@ -26,8 +28,6 @@ Aim to complete **at least 80% of remaining independently implementable engineer
 - **Strictly validated:** inputs and outcomes independent of the target with verifiable point-in-time eligibility.
 - **Prospectively proven:** immutable predeadline prediction with independent publication evidence and subsequently checked official outcomes.
 - **Blocked on time/evidence/owner:** requires future fixtures, unavailable provider history, authenticated authorization, secrets or deployment approval.
-
-80% can apply to **implementable engineering criteria**, not to future prospective evidence or proven prediction improvement. Publish a baseline inventory and percentage with a *fixed, finite denominator*; do not manufacture progress by splitting easy tasks or removing hard ones. Record the remaining 20% and blockers explicitly. Revisit the percentage when the inventory changes.
 
 Keep this execution autonomous: after completing a task, select the next runnable task and execute it. Only ask the owner when a real external decision or permission is essential and no independent work remains.
 
@@ -135,4 +135,4 @@ Only provide a substantive summary at major accepted milestones, a material fail
 6. Next **three executable tasks** and exact resume checkpoint;
 7. Clear reason if execution stopped.
 
-Aim to complete 80% of remaining implementable work in one sustained assignment when resources permit. The user should not have to write a new prompt for every incremental code change.
+Aim to complete all currently actionable work under the master mandate. The user should not have to write a new prompt for every incremental code change.

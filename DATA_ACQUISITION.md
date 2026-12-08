@@ -347,3 +347,16 @@ tackle, save or duel. This source supports lineup and substitution
 history, and cannot establish direct player-versus-player events.
 Verified live duel features still require a source with explicitly
 linked opposing actors, fixture identities and dated availability.
+
+### GW8 identity and lineup archive, received 8 December 2026
+
+Recovered ten structured Premier League match sheets with official FPL
+fixture IDs 71–80, preserving raw match, lineup and event receipts.
+The matched FPL GW8 event rows came from the digest-pinned GW13
+archive. New provider receipts date to 8 December 10:24 IST and
+are evidence only for later prediction origins. The binding capture
+SHA-256 is
+`9eeb25dd2e4b9a5192e54487cd5eedb24bf6309c57eaf10a2f080a9b98c12bcd`.
+Passing the bundle to the strict GW14 xG audit leaves 1,600 eligible
+fixture rows and zero changes because the new receipts postdate
+GW14. They do not establish club membership for unlisted players.

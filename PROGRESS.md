@@ -2722,3 +2722,21 @@ evidence, and run a separately approved narrow-xG or calibrated
 probability trial only after existing reservations. Run the
 reproducible offline tests with
 `python -m unittest discover -s tests -p test_research_history.py`.
+
+### 8 December 2026 — executor recovery and historical receipt extension
+
+Cloud tools, Git integrity and hosted CI were verified at fb71fb8
+(push 47850745905 and draft PR 47850765640). Recovered the exact
+owner mandate from its attachment and linked it from the existing
+runbook. The 26 remaining baseline objectives and acceptance gates
+are fixed in research/MASTER_EXECUTION_INVENTORY.md.
+
+Captured 10 previously absent GW8 match sheets using the checked
+GW8 results in the GW13 archive. The new bundle is independently
+digest-addressable and keeps actual receipt times. The extended
+adapter reproduced the prior strict GW14 counts with the later
+bundle excluded. Run `python -m research.tools.xg_deadline_adapter
+--archive research/sources/official/2026-27-gw14-2026-12-02.zip
+--sha256 7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c
+--context gw8 experiments/context/gw8-received-2026-12-08/captures.zip
+9eeb25dd2e4b9a5192e54487cd5eedb24bf6309c57eaf10a2f080a9b98c12bcd`.

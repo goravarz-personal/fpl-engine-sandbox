@@ -65,7 +65,7 @@ def variant(player, base, history, admitted):
     return base + delta, "supported"
 
 
-def run_origin(path, digest, *, require_named_membership=False):
+def run_origin(path, digest, *, require_named_membership=False, additional_archives=()):
     snapshot, captures = read_input_archive(path, digest)
     bootstrap = json.loads(captures["raw_bootstrap"][0])
     profile = json.loads(Path("configs/official-2026-27.json").read_bytes())
@@ -76,7 +76,8 @@ def run_origin(path, digest, *, require_named_membership=False):
         raise ValueError("Narrow xG audit requires one current fixture per club")
     identities = {}
     match_squads = {} if require_named_membership else None
-    context = context_coverage(snapshot, bootstrap, appearances=identities, match_squads=match_squads)
+    context = context_coverage(snapshot, bootstrap, appearances=identities, match_squads=match_squads,
+                               additional_archives=additional_archives)
     admitted = admitted_rows(snapshot, captures, identities, match_squads)
     history = defaultdict(lambda: defaultdict(list))
     for row in snapshot.history:
@@ -107,11 +108,14 @@ if __name__ == "__main__":
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--sha256")
     parser.add_argument("--strict-membership", action="store_true")
+    parser.add_argument("--context", nargs=3, metavar=("NAME", "ZIP", "SHA256"), action="append", default=[])
     args = parser.parse_args()
+    extra = [(name, Path(path), digest) for name, path, digest in args.context]
     if (args.archive is None) != (args.sha256 is None):
         parser.error("--archive and --sha256 must be provided together")
     paths = [(args.archive, args.sha256)] if args.archive else [(GW13, SHA13), (GW14, SHA14)]
     result = {"classification": "Offline coverage audit, no prospective forecast",
-              "origins": [run_origin(path, digest, require_named_membership=args.strict_membership or bool(args.archive))
+              "origins": [run_origin(path, digest, require_named_membership=args.strict_membership or bool(args.archive) or bool(extra),
+                                     additional_archives=extra)
                           for path, digest in paths]}
     print(json.dumps(result, sort_keys=True, separators=(",", ":")))

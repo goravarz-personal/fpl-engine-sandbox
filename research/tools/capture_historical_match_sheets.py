@@ -1,0 +1,48 @@
+"""Collect new public match-sheet receipts for a checked archived round."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from fpl_engine.input_archive import read_input_archive
+from fpl_engine.providers import structured_from_source
+
+
+def capture(archive, digest, week, destination):
+    if destination.exists():
+        raise FileExistsError(destination)
+    snapshot, _ = read_input_archive(archive, digest)
+    fixtures = [f.fixture_id for f in snapshot.fixtures if f.week == week and f.finished is True]
+    if not fixtures:
+        raise ValueError("No completed fixtures in requested historical round")
+    destination.mkdir()
+    cutoff = datetime.now(timezone.utc) + timedelta(minutes=5)
+
+    def retrieve(fid):
+        try:
+            record = structured_from_source(archive, digest, fid, cutoff, destination / str(fid))
+        except (ValueError, OSError) as exc:
+            return {"fixture": fid, "error": str(exc)}
+        return {"fixture": fid, "available_at": record["available_at"]}
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        report = list(executor.map(retrieve, fixtures))
+    result = destination / "captures.zip"
+    with ZipFile(result, "x", compression=ZIP_DEFLATED) as package:
+        for path in sorted(destination.glob("*/*.json")):
+            package.writestr(ZipInfo(path.relative_to(destination).as_posix()), path.read_bytes(),
+                             compress_type=ZIP_DEFLATED)
+    return {"source_sha256": digest, "historical_round": week, "receipts": report}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("sha256")
+    parser.add_argument("week", type=int)
+    parser.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(capture(args.archive, args.sha256, args.week, args.directory), sort_keys=True, indent=2))

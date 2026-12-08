@@ -1,0 +1,44 @@
+# Master execution inventory
+
+Baseline `fb71fb8` on 8 December 2026. The table retains all 26 unchecked
+baseline ROADMAP items. These cross-workstream objectives overlap, so
+keep their original denominators and require the evidence listed for
+each. The earlier five implementation gates remain complete separately
+in [ACCEPTANCE_INVENTORY.md](ACCEPTANCE_INVENTORY.md).
+
+| ID | Baseline remaining objective | State at baseline | Acceptance evidence |
+| --- | --- | --- | --- |
+| M01 | Implement forward 3/5/6/8 GW forecasts and continuous transfer optimizer with bank, sale prices and hits. | Partial | Reach all horizon cases with checked prices, ownership, hits, and matched settled net. |
+| M02 | Implement wildcard, free hit, bench boost, triple captain, double/blank GW planning with season-specific rules. | Partial | Validate every legal chip and calendar transition and compare own-path realized outcomes. |
+| M03 | Build historical manager identity/tenure, rotation, substitutions, manager matchups and formations. | Actionable | Verify dated manager / fixture IDs and chronological coverage; no inferred causal effect. |
+| M04 | Model player matchups, rest, congestion and weather using verified as-of sources. | Actionable | Verify actual pair events, all-competition appearances, rest, and venue issuance independently. |
+| M05 | Test position-specific event models, Monte Carlo, LightGBM/CatBoost and ensemble calibration. | Actionable | Reproduce matched position-specific distributions and out-of-time calibration/model comparison. |
+| M06 | Run full historical seasons and independent holdouts; compare actual user points where available. | External evidence | Bind full historical as-of markets and official outcomes, then score legal realized paths. |
+| M07 | Freeze predeadline predictions and integrate weekly reviews/audits. | Authorization / partial | Exercise recurring reports offline; retain an authorized, independently timestamped forecast. |
+| M08 | Publish reproducible report, limitations and live validation plan. | Actionable | Publish reproducible evidence, limitations, and explicit promotion gates. |
+| M09 | Independently evaluate opponent components against Recent Five at a fresh eligible origin. GW13/GW14 provide sensitivity and coverage only. | Future outcomes | Compare both frozen vectors and legal matched decisions on one reserved eligible origin. |
+| M10 | Register and capture that future appearance trial after the reservations. Require an eligible fresh origin and independent receipt before the deadline. | Authorization | Keep reservations and independently anchor the complete captured pair. |
+| M11 | Evaluate complete penalty attempt and on-pitch denominators against prospectively retained set-piece ranks. | External evidence | Establish attempts, on-pitch exposure, and an as-of rank denominator. |
+| M12 | Test opponent and venue exposure centering on independently eligible data. Current GW14 research is a projection sensitivity. | Future outcomes | Score venue-centred and unchanged champion matched outcomes. |
+| M13 | Isolate the exposure denominator with identical fit windows and compare at fresh eligible origins after existing reservations. | Future outcomes | Hold fit population and dates fixed; score on an untouched reserved origin. |
+| M14 | Acquire timestamped short-turnaround availability and all-competition workload for a fresh starts, minutes and bench evaluation. | Actionable | Acquire timestamped positive identified workload; unknown is not zero. |
+| M15 | Validate workload on independent checked short-turnaround samples with trusted cross-competition player identity and minutes. | Future outcomes | Score independently checked short-turnaround players and bench effects. |
+| M16 | Evaluate finishing, event calibration and decision value on independently eligible new origins. Compare ability/form shrinkage and fixture-specific clean-sheet/save probabilities. | Future outcomes | Analyze paired accuracy and realized selection for checked outcomes at a fresh origin. |
+| M17 | Validate underlying-event prediction and decision scoring after reserved trials on fresh independently sealed outcomes. | Future outcomes | Validate full event forecast vectors on a fresh sealed trial. |
+| M18 | Validate fixture-level probabilities and goalkeeper rotation on fresh checked outcomes, including verified shots faced where available. | Future outcomes | Measure checked probabilities and rotation on a newly eligible keeper sample. |
+| M19 | Evaluate fixture-specific goalkeeper rotation and EWMA on independent sealed outcomes with complete same-resource ownership. | Future outcomes | Use the same market and ownership on both sealed paths. |
+| M20 | Independently measure expected minutes and outfield components on sealed targets before testing rolling transfers or chips. | Future outcomes | Score minutes and outfield components on fresh sealed fixtures. |
+| M21 | Validate outfield score scale and decision value independently before using the model for carried ownership or chip timing. | Future outcomes | Measure scale and realized value before any operational promotion. |
+| M22 | Evaluate 7+/10+, scale and realized decision value on independently sealed complete forecasts after reservations. | Future outcomes | Measure linked 7+/10+ rankings and realized decisions after reservations. |
+| M23 | Independently seal a separately approved eligible forecast and score common checked 7+/10+ and realized decisions. | Authorization | Obtain genuine independent predeadline publication after explicit approval. |
+| M24 | Independently evaluate carried ownership with matched sealed forecasts and checked outcomes across several deadlines. | Future outcomes | Score multiple matched carried-state checkpoints using official outcomes. |
+| M25 | Independently evaluate the usage fallbacks on checked targets and quantify premium buy-back, future transfer and chip opportunity costs over several admissible deadlines. | Partial | Score fixed usage on additional checkable rounds and chip choices with identical resources. |
+| M26 | Prepare separately guarded twelve-round research input capture and verify historical club coverage for the narrow xG challenger. | Partial | Admit all twelve checked receipts and uniquely bound club evidence, test missing fallback. |
+
+
+The private GW14 audit additionally requires the user's confirmed
+deadline XI, ordered bench, armbands, chip and hits, plus a bound
+predeadline recommendation for any forecast/counterfactual comparison.
+These dependencies do not block further public research. The live
+GW15 lock, trial authorization, and promotion requirements remain
+unchanged. See PROGRESS.md for newly verified subcriteria and commands.
