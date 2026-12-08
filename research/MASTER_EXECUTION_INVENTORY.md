@@ -62,3 +62,13 @@ capture and missing/late/ambiguous-evidence tests exercise the gate,
 and the source-only readiness report has independent digest-bound
 input receipts. This is 1/26 baseline gates. Independent predictive
 score and authorization gates remain open. No GW15 forecast ran.
+
+### Recovered package checkpoint
+
+Full acceptance remains 1/26 (M26). Executably verified engineering
+advances cover M01/M02/M25 (two-market ownership and chip settlement),
+M03/M04 (observed manager and league workload inventory), M05/M18
+(keeper and outfield research models), and M07/M22/M23 (complete
+offline packet qualification). These are subcriteria, not extra gates.
+Independent promotion, more checked markets and non-league workload
+receipts remain open.

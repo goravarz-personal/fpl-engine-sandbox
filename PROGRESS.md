@@ -2864,3 +2864,49 @@ negative venue xG diagnostic. A distinct or authorized sealed
 validation target still needs its checked outcome. Also continue
 independent dated cross-competition workload acquisition, and
 continuous market capture for untouched ownership evaluation.
+
+### 8 December 2026 — interrupted packages recovered
+
+Verified remote and clean tracked baseline 743a6ad, successful hosted
+push/PR and a single shared worktree. Recovered the four agent
+packages plus the goalkeeper work from untracked files. Re-executed
+all four research modules and matched their saved JSON byte-for-byte.
+
+- Keeper venue-shot replay lowered saves MAE from 1.786 to 1.582
+  (19 GW13 keepers) and from 1.951 to 1.855 (20 GW14 keepers).
+  All legal matched two-keeper pairs yielded +10/+25 total points
+  across 231 overlapping pairs per round. These are exploratory
+  completed-match cuts because the shot receipts postdate both origins.
+- Fixed outfield event and minutes/venue ensemble compares
+  per-position calibration and 7+ ranking on archived checked labels.
+  Predictive scores remain retrospective. No champion change.
+- Checked continuous owned chip replay scored 87 net for both
+  ordinary paths over two markets, 78 for early Wildcard or Free Hit,
+  94 for late Wildcard or Free Hit and 97 for later Bench Boost.
+  No paid hit was chosen. These are realized counterfactual outcomes
+  on hypothetical ownership, not independent chip policy evidence.
+- Manager inventory validates 240 verified fixture sides, 22 managers
+  and two observed club manager changes. The league-only lookback
+  does not provide positive short-turnaround workload for the next
+  slate. Cup and international participation remain unknown.
+- Recovered and completed the offline packet qualifier. The archived
+  GW14 packet qualified all 675 candidates and 28 matched decisions.
+  It validates price, purchase basis, bank, free transfers, XI, venue,
+  armbands and available native fixture sums. Schema 2 settlement
+  requires the qualifier as well as the existing provider attestation.
+  The offline rehearsal asserts neither publication nor trial approval.
+
+The next independent acquisition package is to extend unique
+historical player and fixture matching for timestamped cup and
+international workload. No prior receipt was backdated and no new
+prospective reservation or account action was performed.
+
+Completed the strict keeper-window wiring. It takes the latest
+timestamp of the underlying checked event, match-sheet identity and
+team-shot receipt, reconciles the fixture and falls back to Recent
+Five when the required history is absent. Regression exercises 230
+real timestamped records against the earlier GW14 deadline and
+admits none, with unchanged strict keeper forecasts. The next
+independent test requires an eligible cutoff with both confirmed
+keeper exposure and official checked outcomes. The reserved GW15
+trial was not changed or executed.

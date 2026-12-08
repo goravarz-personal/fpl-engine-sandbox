@@ -16,7 +16,7 @@ from research.tools.official_team_shots import ARCHIVES, BATCHES, run as shot_re
 from research.tools.opponent_components import context_coverage
 
 
-def keeper_observations(snapshot, bootstrap, squads, shots, rows):
+def keeper_observations(snapshot, bootstrap, squads, shots, rows, *, membership_times=None):
     fixtures = {f.fixture_id: f for f in snapshot.fixtures}
     keepers = {p["id"] for p in bootstrap["elements"] if p["element_type"] == 1}
     clubs_by_week = Counter((club, fixture.week) for fixture in fixtures.values()
@@ -55,14 +55,21 @@ def keeper_observations(snapshot, bootstrap, squads, shots, rows):
             saves = value.get("saves")
             if type(saves) is not int or on_target is None or not 0 <= saves <= on_target:
                 continue
-            yield {"week": event, "fixture": fid, "keeper": pid, "club": club, "saves": saves,
-                   "opposing_team_shots_on_target": on_target}
+            record = {"week": event, "fixture": fid, "keeper": pid, "club": club, "saves": saves,
+                      "opposing_team_shots_on_target": on_target}
+            if membership_times is not None:
+                membership = membership_times.get((fid, club))
+                if membership is None or not before_deadline(membership, snapshot.deadline):
+                    continue
+                record["available_at"] = max(available, membership,
+                                             datetime.fromisoformat(team_shots["available_at"])).isoformat()
+            yield record
 
 
-def run():
+def run(*, with_timestamps=False):
     snapshot, bootstrap = load_index()
-    sheets = {}
-    context = context_coverage(snapshot, bootstrap, match_squads=sheets, additional_archives=[
+    sheets, reports = {}, []
+    context = context_coverage(snapshot, bootstrap, match_squads=sheets, team_reports=reports, additional_archives=[
         (name, ROOT / name / "captures.zip", digest) for name, digest in ARCHIVES.items() if "received" in name
     ])
     with ZipFile(INDEX) as package:
@@ -86,7 +93,8 @@ def run():
         if shots.keys() & batch_shots.keys():
             raise ValueError("Duplicate shot fixture across batches")
         shots.update(batch_shots)
-    observations = list(keeper_observations(snapshot, bootstrap, sheets, shots, rows))
+    times = {(r.fixture_id, r.club): r.published_at for r in reports} if with_timestamps else None
+    observations = list(keeper_observations(snapshot, bootstrap, sheets, shots, rows, membership_times=times))
     return {"classification": "Verified full-match keeper to opposing team shot proxy, no direct shot links",
             "context_sha256": context["archive_sha256"], "fixture_keepers": len(observations),
             "by_week": dict(Counter(row["week"] for row in observations)),

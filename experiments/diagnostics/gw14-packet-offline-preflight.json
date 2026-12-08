@@ -1,0 +1,15 @@
+{
+  "authorization_asserted": false,
+  "candidate_count": 675,
+  "decision_count": 28,
+  "independent_publication_asserted": false,
+  "models": [
+    "longer_minutes",
+    "opponent",
+    "outfield",
+    "recent_five"
+  ],
+  "season": "2026-27",
+  "status": "qualified_offline_structure_only",
+  "week": 14
+}

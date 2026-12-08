@@ -237,3 +237,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Evaluate a fixed named-same-manager usage diagnostic separately from the recent usage baseline.
 - [x] Run the predeclared exploratory team venue ablation for shots, xG and clean sheets without using later receipt times as historical availability.
 - [x] Link full-match goalkeeper starts to verified opposing team shots over the twelve-round source window without claiming direct player shot links.
+- [x] Recover and verify as-of manager inventory, fixed venue-save and outfield event research, two-market chip settlement and offline packet qualification.
