@@ -21,7 +21,7 @@ INDEX = ROOT / "gw3-gw7-received-2026-12-08/official-inputs.zip"
 INDEX_SHA = "6626f430fe081d7ad1903bb88a732dbdac12657d6f2baaa96cecc4b834d4aec8"
 
 
-def run():
+def load_index():
     if sha256(INDEX.read_bytes()).hexdigest() != INDEX_SHA:
         raise ValueError("Historical context index digest changed")
     with ZipFile(INDEX) as archive:
@@ -42,6 +42,12 @@ def run():
                              f["finished"]) for f in raw if f["event"] is not None)
     snapshot = SimpleNamespace(season=f"{year}-{(year + 1) % 100:02d}", week=next_round["id"],
                                deadline=deadline, fixtures=fixtures)
+    return snapshot, bootstrap
+
+
+def run():
+    snapshot, bootstrap = load_index()
+    deadline = snapshot.deadline
     extra = [(name, ROOT / name / "captures.zip", digest)
              for name, digest in ARCHIVES.items() if "received" in name]
     sheets, reports = {}, []
@@ -55,8 +61,8 @@ def run():
         shots.update(batch_result["fixtures"])
         failures.update(batch_result["rejected"])
     windows = feature_windows(snapshot, bootstrap, shots)
-    lookup = {f.fixture_id: f for f in fixtures}
-    next_matches = [f for f in fixtures if f.week == snapshot.week]
+    lookup = {f.fixture_id: f for f in snapshot.fixtures}
+    next_matches = [f for f in snapshot.fixtures if f.week == snapshot.week]
     matchup_counts = Counter()
     for f in next_matches:
         for metric in FIELDS:

@@ -2827,3 +2827,40 @@ Next engineering: integrate the fixed for/against team matchup
 rates into a separate goalkeeper/outfield research comparator
 and verify experimentally on a separately authorized,
 independently sealed origin after existing reservations.
+
+### 8 December 2026 — fixed venue-shot replay
+
+The predeclared two-origin comparison used 20 club-side outcomes
+each. Relative to league venue means, shrunk matchup shot-on-target
+MAE moved from 1.7124 to 1.6920 at GW13 and from 2.0065 to 1.9352
+at GW14. xG MAE worsened 0.4953 to 0.5115 and 0.5092 to 0.5391.
+Clean-sheet Brier worsened 0.1571 to 0.1625 and 0.1908 to 0.1966.
+No clean-sheet or attack uplift is supported. The matchup shot
+signal remains an exploratory keeper research candidate. The
+receipt dates prohibit using it as historical predeadline evidence.
+
+Run `python -m research.tools.venue_shot_replay` against the
+retained archives. The next independent evidence task is to join
+true goalkeeper starts and minutes to shot-facing opportunities,
+keeping team shot totals separate from direct shot-to-player links,
+then evaluate the fixed shot rate on a distinctly eligible sealed
+origin. Further parallel tasks are cross-competition workload
+identity and extended profitability across checked legal markets.
+
+The historical goalkeeper opportunity join recovered 230 full-match
+starts by 23 keepers across the twelve verified rounds. Each record
+binds the named keeper and club to official FPL fixture minutes and
+an admitted opposing team shots-on-target count. Single-fixture
+starts require 90 recorded minutes and a reconciled save count.
+Use `python -m research.tools.keeper_opportunity_coverage` to
+reproduce. This is a team exposure proxy, not a source of individual
+shot links or an upcoming player forecast.
+
+Next executable model step: use those verified full-match starts
+as a fixed support gate for the venue-shot keeper save rate,
+paired with a simple recent-save baseline and matched legal
+captain/bench scoring. Keep clean-sheet priors separate after the
+negative venue xG diagnostic. A distinct or authorized sealed
+validation target still needs its checked outcome. Also continue
+independent dated cross-competition workload acquisition, and
+continuous market capture for untouched ownership evaluation.

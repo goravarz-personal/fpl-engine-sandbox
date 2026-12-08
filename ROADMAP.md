@@ -235,3 +235,5 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare fixed minutes-conditioned score distributions and their realized two-market continuous ownership choices.
 - [x] Attribute the checked GW14 15-point transfer gap and implement a local private squad audit with exact identity and resource checks.
 - [x] Evaluate a fixed named-same-manager usage diagnostic separately from the recent usage baseline.
+- [x] Run the predeclared exploratory team venue ablation for shots, xG and clean sheets without using later receipt times as historical availability.
+- [x] Link full-match goalkeeper starts to verified opposing team shots over the twelve-round source window without claiming direct player shot links.

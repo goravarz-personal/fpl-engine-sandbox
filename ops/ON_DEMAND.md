@@ -154,3 +154,8 @@ uses the supplied `--club-games 3` or `5` and holds the resulting
 squad after the first move on both paths. Its objective includes
 XI points each week and the first captain bonus. It omits future
 transfer decisions, later captain bonuses and chip opportunity cost.
+
+For a local GW14 actual-squad audit, see
+[GW14 transfer attribution and private audit](../research/GW14_TRANSFER_ATTRIBUTION.md).
+The audit accepts a digest-bound owner-confirmed deadline selection
+outside the checkout and verifies it against official checked outcomes.

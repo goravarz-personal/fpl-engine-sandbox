@@ -35,15 +35,23 @@ def feature_windows(snapshot, bootstrap, reports):
         teams = evidence["teams"]
         if teams["home"]["provider_team_id"] != codes[item.home] or teams["away"]["provider_team_id"] != codes[item.away]:
             raise ValueError("Team-shot club mapping differs from the official fixture")
-        for venue, club, other in (("home", item.home, "away"), ("away", item.away, "home")):
-            for side, prefix in ((venue, "for"), (other, "against")):
-                for name in FIELDS:
-                    if name not in teams[side]:
-                        continue
-                    val = teams[side][name]
-                    metric = f"{prefix}_{name}"
-                    groups[club, venue, metric].append(val)
-                    population[venue, metric].append(val)
+        accumulate(groups, population, item.home, item.away, teams)
+    return shrink(groups, population)
+
+
+def accumulate(groups, population, home, away, teams):
+    for venue, club, other in (("home", home, "away"), ("away", away, "home")):
+        for side, prefix in ((venue, "for"), (other, "against")):
+            for name in FIELDS:
+                if name not in teams[side]:
+                    continue
+                val = teams[side][name]
+                metric = f"{prefix}_{name}"
+                groups[club, venue, metric].append(val)
+                population[venue, metric].append(val)
+
+
+def shrink(groups, population):
     result = defaultdict(dict)
     for (club, venue, metric), values in sorted(groups.items()):
         if len(values) >= MIN_MATCHES:
