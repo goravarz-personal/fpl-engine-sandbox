@@ -1,0 +1,92 @@
+{
+  "2022-23": {
+    "fixtures.csv": {
+      "bytes": 696260,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:41.570418+00:00",
+      "sha256": "e783060da73700d4ec6fd12acec4568524eac8bb3ba3ccd8ce68a374dadba8f8",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2022-23/fixtures.csv"
+    },
+    "merged_gw.csv": {
+      "bytes": 4638801,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:41.579949+00:00",
+      "sha256": "b78a6d0456141f9033c32fc4122931baae780ac4a4938683451b1fce7a4fdd15",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2022-23/gws/merged_gw.csv"
+    },
+    "shots.csv": {
+      "bytes": 176180,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:43.077327+00:00",
+      "sha256": "8442792d3b614c94ea3cf381bd2736805889cc1713169035368fff19c3d02380",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/E0.csv"
+    },
+    "teams.csv": {
+      "bytes": 1711,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:41.475717+00:00",
+      "sha256": "be6a1fe120a61f9c441a0751ca177c933bcbf234c1d28d49b3cd8827ca18066b",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2022-23/teams.csv"
+    }
+  },
+  "2023-24": {
+    "fixtures.csv": {
+      "bytes": 712532,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:41.594728+00:00",
+      "sha256": "d8521bdbb80edb5141bc17df71bf6026275f2e56fd6a6dc6041b3ae23a39ce6a",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2023-24/fixtures.csv"
+    },
+    "merged_gw.csv": {
+      "bytes": 4997188,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:42.079712+00:00",
+      "sha256": "e9c09c8856f1c86b4f920f46ddd5033af83409439dfda53be925df2a3e7c8a9e",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2023-24/gws/merged_gw.csv"
+    },
+    "shots.csv": {
+      "bytes": 172196,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:42.721553+00:00",
+      "sha256": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/E0.csv"
+    },
+    "teams.csv": {
+      "bytes": 1715,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:41.757674+00:00",
+      "sha256": "7795f091ccea17fda0752cb07b935e1515b09a9d3f924147997cbf28139edd49",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2023-24/teams.csv"
+    }
+  },
+  "2024-25": {
+    "fixtures.csv": {
+      "bytes": 751413,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:41.803834+00:00",
+      "sha256": "ce696e187569ca7c45da2562811d3c38f525b58e65575531be37bebd0769ee28",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2024-25/fixtures.csv"
+    },
+    "merged_gw.csv": {
+      "bytes": 5125595,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:42.172758+00:00",
+      "sha256": "5bbbcba6353b4c72ad273adcc8e3aa451946a826564679788f45b1cb3325b84e",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2024-25/gws/merged_gw.csv"
+    },
+    "shots.csv": {
+      "bytes": 197110,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:42.983487+00:00",
+      "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/E0.csv"
+    },
+    "teams.csv": {
+      "bytes": 1717,
+      "http_status": 200,
+      "received_at": "2026-12-08T04:53:41.924935+00:00",
+      "sha256": "d10a6db8feca6db9e44a3ba50b15168396667ea387fee9235d6b211c7f598c3b",
+      "url": "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2024-25/teams.csv"
+    }
+  }
+}

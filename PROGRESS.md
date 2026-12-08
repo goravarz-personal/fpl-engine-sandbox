@@ -2740,3 +2740,69 @@ bundle excluded. Run `python -m research.tools.xg_deadline_adapter
 --sha256 7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c
 --context gw8 experiments/context/gw8-received-2026-12-08/captures.zip
 9eeb25dd2e4b9a5192e54487cd5eedb24bf6309c57eaf10a2f080a9b98c12bcd`.
+
+### 8 December 2026 — checked prediction and decision research package
+
+- Fixed position, recent, and minutes-conditioned points distributions
+  evaluated on 675/604 matched GW13/GW14 fixture outcomes. The
+  minutes-conditioned CRPS was 0.7694/0.8219 versus 0.7938/0.8463
+  for recent shrinkage. The simple position prior performed better
+  on GW14 10+/15+ Brier. The two-deadline owned replay uses one
+  legally drafted starting squad and checked captured markets.
+  Both arms made the same decisions and scored 87 realized net.
+- The fixed named-same-manager usage diagnostic had 347/329 supported
+  labels. Minutes MAE was 27.67/26.13 versus 27.04/26.19 for unchanged
+  recent usage. This is selection-conditioned evidence, with only the
+  last observed manager carried forward. No independent improvement.
+- GW14 regret attribution: Gabriel 10 to Ajer 2 explains -8 XI points.
+  Konsa's 3 instead of Gabriel's 10 as vice fallback explains -7.
+  Both made the same captain choice, McBurnie, who did not appear.
+  Autosub points and hits were unchanged. This is separate from the
+  unequal-resource frozen drafts. The private audit CLI is tested but
+  requires the actual deadline selection and official net, and a
+  digest-bound frozen alternative for any Wildcard comparison.
+- Three-season legacy keeper-shot comparison, chronologically
+  ordered completed-match only: opponent-adjusted save MAE
+  1.5627/1.5833/1.5728 versus recent 1.5641/1.6444/1.6107.
+  No promotion. Official modern receipts are available for future
+  origins only. See DATA_ACQUISITION.md for coverage and provenance.
+
+Reproduce with `python -m research.tools.joint_score_distribution`,
+`python -m research.tools.joint_score_ownership`,
+`python -m research.tools.manager_usage_replay`,
+`python -m research.tools.gw14_transfer_attribution` and
+`python -m research.tools.official_team_shots`.
+Next runnable predictive step: extend the official shot receipt
+collector to the ten new GW8 fixtures and build a digest-gated
+window for a fixed venue-shrunk shot/keeper comparison. Prove
+strict exclusion at the checked archived origins before evaluation.
+Later empirical validation needs the next independently eligible
+capture and checked outcome. The two current archives do not
+support complete twelve-round historical club evidence.
+
+Extended future-use receipt coverage to 70 distinct match sheets
+(GW8–14) and 50 official team shot fixtures (GW8–12). The two newer
+lineup batches bind to official checked postdeadline receipts and
+retain the verified same-round kickoff revision. Existing past
+predictions continue to exclude all later captured material. Run
+`python -m research.tools.official_team_shots --batch gw8` for the
+ten-match expansion. The next evidence task is shots for the
+newly admitted GW13–14 sheets, then a fixed timestamp-gated
+opponent/keeper feature window.
+
+Verified 20/20 additional GW13–14 team shot receipts with the
+same retained fixture identities. The total verified modern
+coverage is now 70 fixtures. The venue feature gate requires
+three same-venue observations, shrinks by five role-neutral
+league venue matches, and binds each side's club, kickoff and
+receipt time to the archived calendar. Both GW13 and GW14 reject
+all 70 newly collected receipts because they arrived after the
+origins. Reproduce with `python -m research.tools.venue_shot_features`.
+These profiles remain research-only.
+
+Continuation after this integration: independently verify
+additional checked GW3–7 league and all-competition workload
+receipts and wire the fixed venue profile into a position-specific
+keeper/attack comparison on authorized later inputs. Current
+historical markets and prospective coverage still cannot establish
+broader continuous decision or promotion conclusions.

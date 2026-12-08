@@ -1,0 +1,102 @@
+{
+  "71": {
+    "bytes": 7517,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "71/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645265,
+    "received_at": "2026-12-08T04:58:46.316019+00:00",
+    "sha256": "7e43c57df880ccb05c157dfcc3d7cba666248e774fb4d1681bc8ce0e4c002924",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645265/stats"
+  },
+  "72": {
+    "bytes": 7508,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "72/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645266,
+    "received_at": "2026-12-08T04:58:46.312498+00:00",
+    "sha256": "496b232d808979cc3b96f3a46cf39f30d1f1b61e5686a72d93a56e038298cd5c",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645266/stats"
+  },
+  "73": {
+    "bytes": 7336,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "73/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645267,
+    "received_at": "2026-12-08T04:58:46.534357+00:00",
+    "sha256": "665ee4e5e64703ff3d65e767c8d122717b7b3f2c4cd13228e5ba55c1720d9824",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645267/stats"
+  },
+  "74": {
+    "bytes": 7384,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "74/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645268,
+    "received_at": "2026-12-08T04:58:46.537910+00:00",
+    "sha256": "a7b760b42c8501f19e2241cad8679fc01b857f4b8a9d5e6cedc79ec665d10e02",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645268/stats"
+  },
+  "75": {
+    "bytes": 7491,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "75/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645269,
+    "received_at": "2026-12-08T04:58:46.773944+00:00",
+    "sha256": "260947bbbbc06b501822ac5b5353d6ad06d4c1322cac8c2a70acb435273d172f",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645269/stats"
+  },
+  "76": {
+    "bytes": 7606,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "76/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645270,
+    "received_at": "2026-12-08T04:58:46.758956+00:00",
+    "sha256": "0215174511444b01a7472bc1fa018d3b17610c2bb53ae3ac31f7a4d1d523fe2a",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645270/stats"
+  },
+  "77": {
+    "bytes": 7291,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "77/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645271,
+    "received_at": "2026-12-08T04:58:46.910510+00:00",
+    "sha256": "e24e3dc3d3efdb70b144676b1d08044d65a3344c3c6d99f61ec86f7d2ddff354",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645271/stats"
+  },
+  "78": {
+    "bytes": 7619,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "78/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645272,
+    "received_at": "2026-12-08T04:58:46.976038+00:00",
+    "sha256": "0fee8d98ecf3185515306abf9d68318becb52495c3687527c41fceda46cc8048",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645272/stats"
+  },
+  "79": {
+    "bytes": 7378,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "79/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645273,
+    "received_at": "2026-12-08T04:58:47.096932+00:00",
+    "sha256": "dab6a08d22a8fd75962f7a31a378491d6003d824217a248929b974767b3cb10a",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645273/stats"
+  },
+  "80": {
+    "bytes": 7541,
+    "context_archive": "gw8-received-2026-12-08",
+    "context_member": "80/evidence.json",
+    "http_status": 200,
+    "provider_match_code": 2645274,
+    "received_at": "2026-12-08T04:58:47.119616+00:00",
+    "sha256": "49d8ac3c6583d21d940e080dbf1a095a34f630bdfcd52750caeee79aaf5837ad",
+    "url": "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v3/matches/2645274/stats"
+  }
+}

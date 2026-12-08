@@ -46,3 +46,16 @@ class HistoricalMatchSheetTests(unittest.TestCase):
         self.assertEqual(report["archive_sha256"]["gw8"], digest)
         self.assertNotIn(77, match_squads)
         self.assertEqual(len(match_squads), 40)
+
+    def test_checked_context_accepts_the_confirmed_same_round_kickoff(self):
+        from fpl_engine.providers import structured_from_settlement
+        from research.tools.appearance_checkpoint import GW14, SHA14
+        from research.tools.scoring_distribution import checked_receipts
+
+        snapshot, _ = read_input_archive(GW14, SHA14)
+        with patch("fpl_engine.providers._structured_receipts") as collector:
+            structured_from_settlement(GW14, SHA14, checked_receipts(), 137, snapshot.deadline, Path("unused"))
+            _, match, _, _, _, _, identity = collector.call_args.args
+            self.assertEqual(match["event"], 14)
+            self.assertEqual(match["kickoff_time"], "2026-12-05T16:35:00Z")
+            self.assertEqual(identity["input_sha256"], SHA14)

@@ -11,6 +11,7 @@ from urllib.request import Request, build_opener
 from zipfile import ZipFile
 from zoneinfo import ZoneInfo
 
+from fpl_engine.fixture_outcomes import checked_fixture_outcomes
 from fpl_engine.forecast import before_deadline
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.live import MAX_PAYLOAD, NoRedirect
@@ -89,6 +90,29 @@ def structured_from_source(archive, digest, fixture_id, receipt_cutoff, output):
     past = json.loads(captures[f"raw_event_{week}"][0])
     return _structured_receipts(snapshot.season, match, bootstrap, past, receipt_cutoff, output,
                                 {"input_sha256": digest})
+
+
+def structured_from_settlement(archive, digest, receipts, fixture_id, receipt_cutoff, output):
+    """Collect checked target-round context for later origins only."""
+    snapshot, captured = read_input_archive(archive, digest)
+    checked_fixture_outcomes(snapshot, receipts, audit_same_round_kickoff_revision=True)
+    old = next((row for row in snapshot.fixtures if row.fixture_id == fixture_id
+                and row.week == snapshot.week), None)
+    matches = [row for row in json.loads(receipts["fixtures"][0]) if row["id"] == fixture_id]
+    if old is None or len(matches) != 1:
+        raise ValueError("Checked fixture requires one original and one official identity")
+    match, = matches
+    kickoff = datetime.fromisoformat(match["kickoff_time"]) if match["kickoff_time"] else None
+    if (match["event"] != snapshot.week or (match["team_h"], match["team_a"]) != (old.home, old.away)
+            or match["finished"] is not True or kickoff is None
+            or not before_deadline(snapshot.deadline, kickoff)
+            or not before_deadline(kickoff, receipts["event"][1].available_at)):
+        raise ValueError("Checked fixture assignment or completion disagrees")
+    bootstrap = json.loads(captured["raw_bootstrap"][0])
+    event = json.loads(receipts["event"][0])
+    return _structured_receipts(snapshot.season, match, bootstrap, event, receipt_cutoff, output,
+                                {"input_sha256": digest, "checked_event_sha256": receipts["event"][1].digest,
+                                 "checked_fixtures_sha256": receipts["fixtures"][1].digest})
 
 
 def _structured_receipts(season, match, bootstrap, past, deadline, output, identity):

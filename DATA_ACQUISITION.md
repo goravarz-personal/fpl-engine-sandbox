@@ -360,3 +360,29 @@ SHA-256 is
 Passing the bundle to the strict GW14 xG audit leaves 1,600 eligible
 fixture rows and zero changes because the new receipts postdate
 GW14. They do not establish club membership for unlisted players.
+
+### Official team shot metrics, received 8 December 2026
+
+Recovered the public Premier League structured
+`/api/v3/matches/{provider_code}/stats` endpoint. All 40 mapped
+prior fixtures returned HTTP 200. Match IDs and full-time scores
+reconcile to the retained structured match receipts. Across 80 team
+rows, all have shots, shots on target and xG, 79 have saves and
+xG on target, and 71/67/56 have corner, set-play and direct free-kick
+attempts respectively. The raw receipts and manifest reproduce the
+audit offline via `python -m research.tools.official_team_shots`.
+The actual 8 December receipt times exclude all 40 rows from GW14.
+Team shot aggregates provide no individual duel or keeper shot link.
+
+Legacy completed-match research using pinned public sources joined
+378/379/379 of 380 fixtures in 2022/23, 2023/24 and 2024/25.
+The feature timing remains exploratory. 2022/23 has 267 contradictory
+90-minute goalkeeper rows with starts=0, which were excluded.
+
+The same official shot collector verified ten additional GW8 matches.
+All 20 club rows have shots, on-target shots and xG. Run
+`python -m research.tools.official_team_shots --batch gw8`.
+New checked GW13 and GW14 match sheets now contribute another
+20 match identities for later origins, including the official GW14
+same-round kickoff revision. Their actual 8 December receipt times
+remain binding.

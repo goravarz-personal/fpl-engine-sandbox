@@ -230,3 +230,8 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Reconcile narrowly scoped same-round kickoff revisions in the retrospective GW14 regret audit while retaining strict settlement defaults.
 - [x] Audit verified upcoming-opponent home and away xG/xGA sample sizes and document remaining shot and tactical coverage gaps.
 - [x] Recover and timestamp one additional checked round of official match sheets, with a digest-bound admission path that excludes later receipts from earlier origins.
+- [x] Recover and verify public Premier League team shots, saves, xG and set-play metrics for 40 modern match identities with true receipt-time gating.
+- [x] Extend exploratory historical keeper-shot joins to three additional pinned seasons with contradictory starts excluded.
+- [x] Compare fixed minutes-conditioned score distributions and their realized two-market continuous ownership choices.
+- [x] Attribute the checked GW14 15-point transfer gap and implement a local private squad audit with exact identity and resource checks.
+- [x] Evaluate a fixed named-same-manager usage diagnostic separately from the recent usage baseline.

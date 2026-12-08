@@ -1,0 +1,291 @@
+{
+  "classification": "Completed-match PL team aggregates; player shot links and first publication unverified",
+  "deadline": null,
+  "fixtures": {
+    "71": {
+      "available_at": "2026-12-08T04:58:46.316019+00:00",
+      "kickoff": "2026-10-24T15:00:00+01:00",
+      "provider_match_code": 2645265,
+      "teams": {
+        "away": {
+          "provider_team_id": "11",
+          "shots": 8,
+          "shots_on_target": 3,
+          "team_saves": 2,
+          "xg": 0.6277,
+          "xg_on_target": 0.4811,
+          "xg_on_target_conceded": 2.2631
+        },
+        "home": {
+          "corner_attempts": 4,
+          "provider_team_id": "3",
+          "set_play_attempts": 1,
+          "shots": 20,
+          "shots_on_target": 4,
+          "team_saves": 3,
+          "xg": 1.9636,
+          "xg_on_target": 2.2631,
+          "xg_on_target_conceded": 0.4811
+        }
+      }
+    },
+    "72": {
+      "available_at": "2026-12-08T04:58:46.312498+00:00",
+      "kickoff": "2026-10-24T12:30:00+01:00",
+      "provider_match_code": 2645266,
+      "teams": {
+        "away": {
+          "corner_attempts": 3,
+          "provider_team_id": "43",
+          "set_play_attempts": 1,
+          "shots": 15,
+          "shots_on_target": 7,
+          "xg": 1.557,
+          "xg_on_target": 2.6769,
+          "xg_on_target_conceded": 0.4635
+        },
+        "home": {
+          "corner_attempts": 2,
+          "free_kick_attempts": 1,
+          "provider_team_id": "7",
+          "shots": 8,
+          "shots_on_target": 2,
+          "team_saves": 6,
+          "xg": 0.6125,
+          "xg_on_target": 0.4635,
+          "xg_on_target_conceded": 2.6769
+        }
+      }
+    },
+    "73": {
+      "available_at": "2026-12-08T04:58:46.534357+00:00",
+      "kickoff": "2026-10-24T17:30:00+01:00",
+      "provider_match_code": 2645267,
+      "teams": {
+        "away": {
+          "corner_attempts": 2,
+          "free_kick_attempts": 2,
+          "provider_team_id": "6",
+          "shots": 15,
+          "shots_on_target": 4,
+          "team_saves": 4,
+          "xg": 0.7391,
+          "xg_on_target": 1.1239,
+          "xg_on_target_conceded": 0.3476
+        },
+        "home": {
+          "provider_team_id": "8",
+          "set_play_attempts": 1,
+          "shots": 7,
+          "shots_on_target": 4,
+          "team_saves": 3,
+          "xg": 0.4745,
+          "xg_on_target": 0.3476,
+          "xg_on_target_conceded": 1.1239
+        }
+      }
+    },
+    "74": {
+      "available_at": "2026-12-08T04:58:46.537910+00:00",
+      "kickoff": "2026-10-24T15:00:00+01:00",
+      "provider_match_code": 2645268,
+      "teams": {
+        "away": {
+          "corner_attempts": 2,
+          "provider_team_id": "54",
+          "shots": 12,
+          "shots_on_target": 3,
+          "team_saves": 2,
+          "xg": 0.5497,
+          "xg_on_target": 1.011,
+          "xg_on_target_conceded": 0.4727
+        },
+        "home": {
+          "corner_attempts": 4,
+          "free_kick_attempts": 1,
+          "provider_team_id": "9",
+          "set_play_attempts": 3,
+          "shots": 13,
+          "shots_on_target": 2,
+          "team_saves": 2,
+          "xg": 0.5125,
+          "xg_on_target": 0.4727,
+          "xg_on_target_conceded": 1.011
+        }
+      }
+    },
+    "75": {
+      "available_at": "2026-12-08T04:58:46.773944+00:00",
+      "kickoff": "2026-10-25T14:00:00+00:00",
+      "provider_match_code": 2645269,
+      "teams": {
+        "away": {
+          "corner_attempts": 1,
+          "provider_team_id": "4",
+          "set_play_attempts": 3,
+          "shots": 10,
+          "shots_on_target": 2,
+          "team_saves": 4,
+          "xg": 0.9502,
+          "xg_on_target": 1.2657,
+          "xg_on_target_conceded": 0.8608
+        },
+        "home": {
+          "corner_attempts": 6,
+          "provider_team_id": "31",
+          "set_play_attempts": 4,
+          "shots": 17,
+          "shots_on_target": 4,
+          "xg": 1.5862,
+          "xg_on_target": 0.8608,
+          "xg_on_target_conceded": 1.2657
+        }
+      }
+    },
+    "76": {
+      "available_at": "2026-12-08T04:58:46.758956+00:00",
+      "kickoff": "2026-10-25T14:00:00+00:00",
+      "provider_match_code": 2645270,
+      "teams": {
+        "away": {
+          "corner_attempts": 1,
+          "provider_team_id": "94",
+          "shots": 14,
+          "shots_on_target": 6,
+          "team_saves": 1,
+          "xg": 1.7369,
+          "xg_on_target": 1.6787,
+          "xg_on_target_conceded": 0.9042
+        },
+        "home": {
+          "corner_attempts": 2,
+          "free_kick_attempts": 1,
+          "provider_team_id": "88",
+          "shots": 12,
+          "shots_on_target": 2,
+          "team_saves": 5,
+          "xg": 1.5712,
+          "xg_on_target": 0.9042,
+          "xg_on_target_conceded": 1.6787
+        }
+      }
+    },
+    "77": {
+      "available_at": "2026-12-08T04:58:46.910510+00:00",
+      "kickoff": "2026-10-23T20:00:00+01:00",
+      "provider_match_code": 2645271,
+      "teams": {
+        "away": {
+          "corner_attempts": 5,
+          "provider_team_id": "17",
+          "set_play_attempts": 2,
+          "shots": 17,
+          "shots_on_target": 5,
+          "team_saves": 2,
+          "xg": 2.2883,
+          "xg_on_target": 1.046,
+          "xg_on_target_conceded": 1.043
+        },
+        "home": {
+          "free_kick_attempts": 1,
+          "provider_team_id": "40",
+          "shots": 7,
+          "shots_on_target": 3,
+          "team_saves": 3,
+          "xg": 0.4564,
+          "xg_on_target": 1.043,
+          "xg_on_target_conceded": 1.046
+        }
+      }
+    },
+    "78": {
+      "available_at": "2026-12-08T04:58:46.976038+00:00",
+      "kickoff": "2026-10-25T14:00:00+00:00",
+      "provider_match_code": 2645272,
+      "teams": {
+        "away": {
+          "corner_attempts": 1,
+          "free_kick_attempts": 2,
+          "provider_team_id": "36",
+          "set_play_attempts": 1,
+          "shots": 17,
+          "shots_on_target": 1,
+          "team_saves": 3,
+          "xg": 1.323,
+          "xg_on_target": 0.0902,
+          "xg_on_target_conceded": 1.2505
+        },
+        "home": {
+          "corner_attempts": 2,
+          "provider_team_id": "14",
+          "shots": 13,
+          "shots_on_target": 4,
+          "team_saves": 1,
+          "xg": 1.2027,
+          "xg_on_target": 1.2505,
+          "xg_on_target_conceded": 0.0902
+        }
+      }
+    },
+    "79": {
+      "available_at": "2026-12-08T04:58:47.096932+00:00",
+      "kickoff": "2026-10-25T14:00:00+00:00",
+      "provider_match_code": 2645273,
+      "teams": {
+        "away": {
+          "corner_attempts": 1,
+          "provider_team_id": "91",
+          "set_play_attempts": 1,
+          "shots": 10,
+          "shots_on_target": 4,
+          "team_saves": 3,
+          "xg": 2.1468,
+          "xg_on_target": 2.8127,
+          "xg_on_target_conceded": 0.3388
+        },
+        "home": {
+          "corner_attempts": 5,
+          "provider_team_id": "1",
+          "shots": 17,
+          "shots_on_target": 5,
+          "team_saves": 1,
+          "xg": 1.1742,
+          "xg_on_target": 0.3388,
+          "xg_on_target_conceded": 2.8127
+        }
+      }
+    },
+    "80": {
+      "available_at": "2026-12-08T04:58:47.119616+00:00",
+      "kickoff": "2026-10-25T16:30:00+00:00",
+      "provider_match_code": 2645274,
+      "teams": {
+        "away": {
+          "corner_attempts": 2,
+          "provider_team_id": "2",
+          "set_play_attempts": 1,
+          "shots": 11,
+          "shots_on_target": 4,
+          "team_saves": 4,
+          "xg": 0.756,
+          "xg_on_target": 0.8381,
+          "xg_on_target_conceded": 0.8488
+        },
+        "home": {
+          "corner_attempts": 3,
+          "free_kick_attempts": 1,
+          "provider_team_id": "56",
+          "set_play_attempts": 1,
+          "shots": 15,
+          "shots_on_target": 4,
+          "team_saves": 3,
+          "xg": 0.8269,
+          "xg_on_target": 0.8488,
+          "xg_on_target_conceded": 0.8381
+        }
+      }
+    }
+  },
+  "rejected": {},
+  "source_receipts": "research/sources/official-team-shot-gw8-receipts.json"
+}

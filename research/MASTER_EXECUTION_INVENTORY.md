@@ -42,3 +42,14 @@ predeadline recommendation for any forecast/counterfactual comparison.
 These dependencies do not block further public research. The live
 GW15 lock, trial authorization, and promotion requirements remain
 unchanged. See PROGRESS.md for newly verified subcriteria and commands.
+
+### First recovery checkpoint
+
+The 26 baseline gates remain open at their full evidence standard.
+M03/M04 gained verified match sheets and team shot metrics, M05
+gained a fixed joint points PMF audit, M06/M25 gained a matched
+two-market realized comparison, and M26 gained club identity
+evidence for GW8–14. Those are partial advances toward the stated
+gates. The private GW14 audit is implemented with its inputs still
+unavailable. No gate was removed and no independently validated
+prediction or deployment has been claimed.

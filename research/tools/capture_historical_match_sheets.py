@@ -8,14 +8,17 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from fpl_engine.input_archive import read_input_archive
-from fpl_engine.providers import structured_from_source
+from fpl_engine.providers import structured_from_settlement, structured_from_source
 
 
-def capture(archive, digest, week, destination):
+def capture(archive, digest, week, destination, *, checked=None):
     if destination.exists():
         raise FileExistsError(destination)
     snapshot, _ = read_input_archive(archive, digest)
-    fixtures = [f.fixture_id for f in snapshot.fixtures if f.week == week and f.finished is True]
+    if checked is not None and week != snapshot.week:
+        raise ValueError("Checked receipts must match the archive target round")
+    fixtures = [f.fixture_id for f in snapshot.fixtures if f.week == week
+                and (checked is not None or f.finished is True)]
     if not fixtures:
         raise ValueError("No completed fixtures in requested historical round")
     destination.mkdir()
@@ -23,7 +26,10 @@ def capture(archive, digest, week, destination):
 
     def retrieve(fid):
         try:
-            record = structured_from_source(archive, digest, fid, cutoff, destination / str(fid))
+            if checked is None:
+                record = structured_from_source(archive, digest, fid, cutoff, destination / str(fid))
+            else:
+                record = structured_from_settlement(archive, digest, checked, fid, cutoff, destination / str(fid))
         except (ValueError, OSError) as exc:
             return {"fixture": fid, "error": str(exc)}
         return {"fixture": fid, "available_at": record["available_at"]}
@@ -44,5 +50,12 @@ if __name__ == "__main__":
     parser.add_argument("sha256")
     parser.add_argument("week", type=int)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--checked-receipts", type=Path)
     args = parser.parse_args()
-    print(json.dumps(capture(args.archive, args.sha256, args.week, args.directory), sort_keys=True, indent=2))
+    if args.checked_receipts:
+        from research.tools.joint_score_distribution import read_checked
+        checked = read_checked(args.checked_receipts)
+    else:
+        checked = None
+    print(json.dumps(capture(args.archive, args.sha256, args.week, args.directory, checked=checked),
+                     sort_keys=True, indent=2))

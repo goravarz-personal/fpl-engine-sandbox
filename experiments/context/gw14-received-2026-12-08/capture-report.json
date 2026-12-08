@@ -1,0 +1,47 @@
+{
+  "archive_sha256": "bd3d5e847cd0aa6ca2f9c24dad2b9e2526e33b23d47d59b746a95fe85532ceee",
+  "historical_round": 14,
+  "receipts": [
+    {
+      "available_at": "2026-12-08T04:59:06.955180+00:00",
+      "fixture": 134
+    },
+    {
+      "available_at": "2026-12-08T04:59:06.864650+00:00",
+      "fixture": 131
+    },
+    {
+      "available_at": "2026-12-08T04:59:07.285436+00:00",
+      "fixture": 132
+    },
+    {
+      "available_at": "2026-12-08T04:59:07.516099+00:00",
+      "fixture": 136
+    },
+    {
+      "available_at": "2026-12-08T04:59:07.821475+00:00",
+      "fixture": 137
+    },
+    {
+      "available_at": "2026-12-08T04:59:07.970720+00:00",
+      "fixture": 139
+    },
+    {
+      "available_at": "2026-12-08T04:59:08.375359+00:00",
+      "fixture": 133
+    },
+    {
+      "available_at": "2026-12-08T04:59:08.485371+00:00",
+      "fixture": 135
+    },
+    {
+      "available_at": "2026-12-08T04:59:08.909120+00:00",
+      "fixture": 138
+    },
+    {
+      "available_at": "2026-12-08T04:59:08.961387+00:00",
+      "fixture": 140
+    }
+  ],
+  "source_sha256": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c"
+}

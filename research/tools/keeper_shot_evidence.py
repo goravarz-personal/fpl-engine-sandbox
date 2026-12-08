@@ -60,11 +60,13 @@ def linked_shots(match, lineups, events):
     return dict(counts), links
 
 
-def modern_evidence(root, player_file):
-    teams = {int(row["id"]): row["name"] for row in load(root / "teams.csv", HASHES["teams.csv"])}
-    aliases = {"Man Utd": "Man United", "Spurs": "Tottenham"}
-    fixtures = load(root / "fixtures.csv", HASHES["fixtures.csv"])
-    stats = load(root / "E0-2526.csv", HASHES["E0-2526.csv"])
+def modern_evidence(root, player_file, *, fixture_digests=None, player_digest=None, shot_name="E0-2526.csv"):
+    fixture_digests = HASHES if fixture_digests is None else fixture_digests
+    player_digest = DIGESTS["2025-26"] if player_digest is None else player_digest
+    teams = {int(row["id"]): row["name"] for row in load(root / "teams.csv", fixture_digests["teams.csv"])}
+    aliases = {"Man Utd": "Man United", "Sheffield Utd": "Sheffield United", "Spurs": "Tottenham"}
+    fixtures = load(root / "fixtures.csv", fixture_digests["fixtures.csv"])
+    stats = load(root / shot_name, fixture_digests[shot_name])
     by_fixture = {(row["HomeTeam"], row["AwayTeam"], row["Date"], row["Time"]): row for row in stats}
     if len(by_fixture) != len(stats):
         raise ValueError("Ambiguous team shot fixture")
@@ -87,7 +89,7 @@ def modern_evidence(root, player_file):
     observations = []
     coverage = Counter()
     joined_player_fixtures = set()
-    for r in load(player_file, DIGESTS["2025-26"]):
+    for r in load(player_file, player_digest):
         if r["position"] != "GK" or r["minutes"] != "90" or r["starts"] != "1":
             continue
         f = joined.get(int(r["fixture"]))
