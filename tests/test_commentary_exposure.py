@@ -89,3 +89,11 @@ class CommentaryExposureTests(unittest.TestCase):
         payload, available, _ = official_events((7,))[7]
         self.assertTrue(payload)
         self.assertEqual(available, datetime(2026, 12, 8, 5, 2, 2, 644909, tzinfo=timezone.utc))
+
+    def test_extended_event_group_binds_all_five_distinct_rounds(self):
+        from hashlib import sha256
+        from research.tools.commentary_exposure import official_events
+
+        events = official_events(range(3, 8))
+        self.assertEqual(len({sha256(events[week][0]).hexdigest() for week in range(3, 8)}), 5)
+        self.assertTrue(all(events[week][1].date().isoformat() == "2026-12-08" for week in range(3, 8)))

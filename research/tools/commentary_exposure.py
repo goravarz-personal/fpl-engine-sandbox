@@ -42,22 +42,24 @@ def official_events(weeks=range(8, 15)):
         settled = checked_fixture_outcomes(snapshot, receipts, audit_same_round_kickoff_revision=True)
         payload, receipt = receipts["event"]
         result[week] = payload, receipt.available_at, set(settled.players)
-    if 7 in weeks:
+    extended = sorted(set(weeks) & set(range(3, 8)))
+    if extended:
         if sha256(INDEX.read_bytes()).hexdigest() != INDEX_SHA:
             raise ValueError("Extended FPL context archive digest changed")
         with ZipFile(INDEX) as archive:
-            flags = json.loads(archive.read("bootstrap.json"))["events"]
-            event, = [r for r in flags if r["id"] == 7]
-            payload = archive.read("event_7.json")
-            receipt = json.loads(archive.read("receipts.json"))["event_7"]
-        available = datetime.fromisoformat(receipt["available_at"])
-        captured = datetime.fromisoformat(receipt["captured_at"])
-        if (not event["finished"] or not event["data_checked"]
-                or available.utcoffset() is None or captured.utcoffset() is None or available < captured
-                or receipt["source"] != API + "event/7/live/"
-                or sha256(payload).hexdigest() != receipt["digest"]):
-            raise ValueError("Extended FPL history is not a bound checked event")
-        result[7] = payload, available, None
+            flags = {r["id"]: r for r in json.loads(archive.read("bootstrap.json"))["events"]}
+            receipts = json.loads(archive.read("receipts.json"))
+            for week in extended:
+                payload = archive.read(f"event_{week}.json")
+                receipt = receipts[f"event_{week}"]
+                available = datetime.fromisoformat(receipt["available_at"])
+                captured = datetime.fromisoformat(receipt["captured_at"])
+                if (not flags[week]["finished"] or not flags[week]["data_checked"]
+                        or available.utcoffset() is None or captured.utcoffset() is None or available < captured
+                        or receipt["source"] != API + f"event/{week}/live/"
+                        or sha256(payload).hexdigest() != receipt["digest"]):
+                    raise ValueError("Extended FPL history is not a bound checked event")
+                result[week] = payload, available, None
     return result
 
 
@@ -306,6 +308,9 @@ if __name__ == "__main__":
     from argparse import ArgumentParser
 
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--include-gw7", action="store_true")
-    weeks = range(7, 15) if parser.parse_args().include_gw7 else range(8, 15)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--include-gw7", action="store_true")
+    selection.add_argument("--first-week", type=int, choices=range(3, 9), default=8)
+    args = parser.parse_args()
+    weeks = range(7 if args.include_gw7 else args.first_week, 15)
     print(json.dumps(run(weeks), sort_keys=True, separators=(",", ":")))

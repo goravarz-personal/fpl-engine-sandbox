@@ -3359,3 +3359,21 @@ The next offline data path is to add the similarly checked GW3–6
 fixture groups using the same receipt rules, preserve cohort
 sensitivity and then test whether goal and high-return estimates gain
 incremental value under eligible appearance forecasts.
+
+The GW3–6 expansion retained a complete set of fixture receipt
+manifests from the official feed and used separately bound checked
+FPL appearance labels. Across GW3–14, 140 of 240 team sides
+qualified, yielding 2,165 player appearances with 1,130 verified
+zero-shot outcomes. On 1,736 retrospective comparisons using only
+prior minutes, role/individual/shrunk MAE was 0.8505/0.8675/0.8212
+for attempts and 0.3815/0.3761/0.3709 for shots on target.
+The new coverage did not make any original deadline eligible for
+strict receipt training. Original seven- and eight-round artifacts
+remain reproducible. Use `python -m research.tools.commentary_exposure --first-week 3`
+to reproduce the extended artifact.
+
+Next experimental task: combine a predeclared shot-rate model with
+a separately forecast minutes distribution and verified roles on
+a future authorized capture. For a further offline step, use the
+expanded cohort to test goal conversion calibration while retaining
+nonappearances and posterior game evidence as distinct categories.
