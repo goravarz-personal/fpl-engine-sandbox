@@ -238,3 +238,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Run the predeclared exploratory team venue ablation for shots, xG and clean sheets without using later receipt times as historical availability.
 - [x] Link full-match goalkeeper starts to verified opposing team shots over the twelve-round source window without claiming direct player shot links.
 - [x] Recover and verify as-of manager inventory, fixed venue-save and outfield event research, two-market chip settlement and offline packet qualification.
+- [x] Preserve separate implementation, verification, source readiness and independent empirical status on the 26 fixed baseline gates.
+- [x] Audit historical manager formations, named substitutions and same-manager transitions from verified league match sheets.
+- [x] Compare fixed club-score dependence Monte Carlo arms on common checked outcomes, with out-of-time calibration safeguards.
+- [x] Implement offline qualified sealed origin cohort aggregation that leaves incomplete totals unknown.

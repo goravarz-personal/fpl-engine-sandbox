@@ -2925,3 +2925,20 @@ manager-opponent effects to a single meeting. Appointment dates and
 all-competition selection remain outside this evidence.
 
 Reproduce via `python -m research.tools.manager_tactics`.
+
+The fixed Monte Carlo comparison reused the checked GW13/GW14
+cohorts (675/604 players). Sharing club ranks in half the draws
+worsened marginal CRPS by 0.0026 and 0.0047 points respectively.
+Multivariate energy-score change was -0.089 and +0.224. These
+two origins do not support adopting the shared-rank sensitivity.
+Reproduce with `python -m research.tools.club_dependence_audit`.
+
+The fixed-cohort review binds exact origins and decision arms to
+independent registration evidence and qualifies and settles each
+origin separately. Missing outcomes withhold complete-cohort net
+points. The GW14 rehearsal reproduced 675 qualified market players
+and 28 decisions with no outcome scoring or authorization assertion.
+See research/SEALED_ORIGIN_BATCH.md. The new chronological ensemble
+calibrator rejects labels unavailable at each fit origin, requires
+multiple distinct training deadlines, and withholds incomplete
+target-cohort metrics. Its synthetic verification is software only.

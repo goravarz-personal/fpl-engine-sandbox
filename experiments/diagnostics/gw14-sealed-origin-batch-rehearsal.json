@@ -1,0 +1,28 @@
+{
+  "baseline": "recent_five_hold",
+  "classification": "Offline structural rehearsal; no outcome scoring or authorization",
+  "expected_weeks": [
+    14
+  ],
+  "origins": [
+    {
+      "authorization_asserted": false,
+      "candidate_count": 675,
+      "decision_count": 28,
+      "independent_publication_asserted": false,
+      "models": [
+        "longer_minutes",
+        "opponent",
+        "outfield",
+        "recent_five"
+      ],
+      "packet_sha256": "979decc917c2b5eb1ffa58b6c1baa8ef06252ff53f4e0073a0eb1a8c70947059",
+      "season": "2026-27",
+      "status": "qualified_offline_structure_only",
+      "week": 14
+    }
+  ],
+  "paired_decisions": null,
+  "registration": null,
+  "season": "2026-27"
+}

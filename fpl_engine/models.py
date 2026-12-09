@@ -193,3 +193,41 @@ def evaluate_ablations(
             errors.extend(abs(estimate - row.targets[target]) for estimate, row in zip(estimates, observed))
         scores[name] = AblationScore(len(errors), mean(errors))
     return scores
+
+
+def walk_forward_calibration(validation: tuple[ValidationPrediction, ...], *, audit_at: datetime,
+                             minimum_training_origins: int = 2) -> list[dict]:
+    """Audit learned versus equal weights without using labels received after each origin."""
+    if type(minimum_training_origins) is not int or minimum_training_origins < 1:
+        raise ValueError("Minimum training origins must be a positive integer")
+    if not validation:
+        return []
+    names = sorted(validation[0].estimates)
+    if not names or any(
+        set(row.estimates) != set(names)
+        or not before_deadline(row.predicted_at, row.deadline)
+        or not before_deadline(row.deadline, row.outcome_available_at)
+        or not isfinite(row.actual) or not all(isfinite(v) for v in row.estimates.values())
+        for row in validation
+    ):
+        raise ValueError("Walk-forward calibration requires aligned chronological forecasts")
+    reports = []
+    for origin in sorted({row.deadline for row in validation if before_deadline(row.deadline, audit_at)}):
+        training = tuple(row for row in validation if before_deadline(row.outcome_available_at, origin))
+        training_count = len({row.deadline for row in training})
+        targets = [row for row in validation if row.deadline == origin]
+        current = {"deadline": origin.isoformat(), "training_origins": training_count,
+                   "expected_targets": len(targets)}
+        if any(not before_deadline(row.outcome_available_at, audit_at) for row in targets):
+            reports.append(current | {"status": "incomplete_outcomes"})
+        elif training_count < minimum_training_origins:
+            reports.append(current | {"status": "insufficient_prior_origins"})
+        else:
+            weights = calibrate_weights(training, origin)
+            calibrated = [sum(weights[name] * row.estimates[name] for name in names) - row.actual
+                          for row in targets]
+            equal = [mean(row.estimates.values()) - row.actual for row in targets]
+            reports.append(current | {"status": "scored", "weights": weights, "metrics": {
+                label: {"mae": mean(map(abs, errors)), "rmse": mean(e * e for e in errors) ** .5}
+                for label, errors in (("calibrated", calibrated), ("equal", equal))}})
+    return reports
