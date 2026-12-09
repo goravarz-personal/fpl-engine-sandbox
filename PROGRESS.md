@@ -2942,3 +2942,24 @@ See research/SEALED_ORIGIN_BATCH.md. The new chronological ensemble
 calibrator rejects labels unavailable at each fit origin, requires
 multiple distinct training deadlines, and withholds incomplete
 target-cohort metrics. Its synthetic verification is software only.
+
+### 9 December 2026 — workload evidence and fixed cohort integration
+
+The cross-competition path joins separately timestamped fixture,
+appearance and temporal player/team bindings before computing rest
+since kickoff/finish and observed minutes or matches over seven days.
+It rejects ambiguous associations and keeps an omitted row unknown.
+The strictly admitted short-turnaround keys feed the existing usage
+research arm. The pinned Euro final replay verified 22 starters and
+seven substitutes who played. It reproduced after a fresh download,
+but admits zero FPL rows without an explicit kickoff offset, independent
+player bridge or original predeadline receipt. UEFA/ESPN probes were
+blocked by proxy CONNECT 403. StatsBomb source redistribution is
+restricted; use the pinned fetch described in research/WORKLOAD_USAGE.md.
+
+Next runnable step: acquire a recent domestic cup or international
+fixture with explicit offset, provider player IDs and authentic
+appearance times, establish a uniquely dated FPL player bridge, and
+exercise the new receipt path on those actual records. In parallel,
+continue the sealed cohort and longer ownership replay work when
+independently admitted inputs exist. No reserved trial was changed.

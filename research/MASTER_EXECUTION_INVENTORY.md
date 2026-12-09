@@ -94,7 +94,7 @@ when a replay or scoring tool is available.
 | M11 | Penalty evidence audit | Provenance checks | Complete attempt/exposure denominator missing | Pending |
 | M12 | Venue-adjusted model | Exploratory venue replay | Historical shots arrived later | Pending fresh matched outcome |
 | M13 | Matched exposure fit specification | Retrospective sensitivity | Independent fit and target windows required | Pending |
-| M14 | Workload receipt path | League positive-evidence checks | All-competition coverage incomplete | Pending |
+| M14 | Independent fixture, appearance and identity receipt join | Workload and strict usage integration tests | Euro sample has zero admissible FPL rows; modern sources restricted | Pending |
 | M15 | Checked workload scorer | Offline scorer | Short-turnaround sample incomplete | Pending |
 | M16 | Finishing and fixture save comparators | Fixed replays | Checked historical labels, shot availability late | Pending |
 | M17 | Event forecast vectors and settlement | Offline packet tests | Authorized publication missing | Pending |

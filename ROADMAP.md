@@ -242,3 +242,4 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Audit historical manager formations, named substitutions and same-manager transitions from verified league match sheets.
 - [x] Compare fixed club-score dependence Monte Carlo arms on common checked outcomes, with out-of-time calibration safeguards.
 - [x] Implement offline qualified sealed origin cohort aggregation that leaves incomplete totals unknown.
+- [x] Integrate strict cross-competition fixture and player identity receipt gates into positive workload features and validate the pinned international sample's readiness.

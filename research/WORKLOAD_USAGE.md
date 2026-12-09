@@ -54,3 +54,48 @@ recipient-verifiable cup or European workload capture with player
 identity, minutes and a predeadline receipt for a short turnaround.
 Fit only on dated historical workload flags and checked subsequent
 minutes before testing independent new origins and bench/captain value.
+
+### Strict cross-provider workload joins
+
+`fpl_engine.workload_evidence.workload_features` accepts three
+independently trusted, suitable SHA-256-bound receipts for each
+original FPL origin. Each JSON object carries `season` and one
+member:
+
+| Member | Required row fields |
+| --- | --- |
+| `fixtures` | `provider`, `fixture_id`, `competition`, `home_team_id`, `away_team_id`, `kickoff_at`, `finished_at`, `status` |
+| `appearances` | `provider`, `fixture_id`, `player_id`, `team_id`, observed positive `minutes` |
+| `bindings` | `provider`, `player_id`, `provider_team_id`, `fpl_id`, `identity_reference`, `effective_from`, optional exclusive `effective_until` |
+
+Kickoff, final whistle, effective intervals and receipts require
+explicit time zones. The fixture must be finished at both source
+captures, the player must belong to one of the recorded provider
+sides, and the documented association must cover the match date.
+Concurrent club and national team bindings can identify the same
+FPL player. Conflicting FPL IDs or overlapping bindings for the
+same team fail closed. Digest verification does not establish the
+authority of a source on its own. Callers supply independent
+evidence, including exact roster identity references and final
+whistle timestamps.
+
+The output has only verified positive exposures and distinguishes
+time since kickoff from time since final whistle. Seven-day
+minutes and appearances are observed lower bounds. Omitted
+players remain unknown. `strict_short_turnarounds` in
+`research.tools.workload_usage` converts approved original-origin
+bundles to keys usable by the existing experimental D arm,
+preserving its 72-hour kickoff-to-kickoff definition and minimum
+prior-support rule.
+
+Audit the previously pinned StatsBomb Euro final using
+`python -m research.tools.international_workload_readiness` with
+cached bytes, or supply an external cache path and `--download`
+to retrieve missing bytes from the original sources. The match
+showed 22 named starters and seven substitutes with positive
+stint evidence. Missing kickoff offset, independent FPL identity
+bridge and original predeadline evidence prevent admitting it into
+an FPL workload history. The observed 2026 receipt times were
+retained when revalidating the pinned bytes. StatsBomb provides
+the data under its terms. Raw StatsBomb payloads are retained
+locally and fetched from digest-pinned references for replay.

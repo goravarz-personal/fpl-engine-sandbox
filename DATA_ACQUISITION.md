@@ -393,3 +393,13 @@ Additional raw GW3–7 FPL and provider records were collected on
 8 December and preserved separately. Their timestamps support
 later origins only. The readiness tool checks market-calendar
 identity and feature availability without generating a forecast.
+
+### Cross-competition identity readiness, 9 December 2026
+
+The verified StatsBomb Euro final receipt resolves 22 starters and
+seven substitutes with positive participation. The retained kickoff has
+no UTC offset, no independent player-to-FPL bridge was established for
+the relevant origin, and the receipt date cannot establish earlier
+publication. Zero records passed the strict FPL workload gate. The
+pinned download and reuse conditions are in
+[workload coverage](research/WORKLOAD_USAGE.md).

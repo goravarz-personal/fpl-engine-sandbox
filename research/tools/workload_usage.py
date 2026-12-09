@@ -11,6 +11,7 @@ from fpl_engine.forecast import before_deadline
 from fpl_engine.minutes import counts, minutes_forecast
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.usage_inputs import usage_labels
+from fpl_engine.workload_evidence import workload_features
 from research.tools.appearance_checkpoint import GW13, GW14, SHA13, SHA14
 
 PRIOR_WEIGHT = 3
@@ -46,6 +47,28 @@ def admitted_short_turnarounds(snapshot, captures, deadlines):
             hours = (fixture.kickoff_at - played).total_seconds() / 3600
             if 0 < hours <= 72 and before_deadline(evidence.available_at, target_deadline):
                 eligible.add((row["player_id"], fixture.fixture_id, row["target_club"]))
+    return eligible
+
+
+
+def strict_short_turnarounds(origins):
+    """Collect verified positive exposure keys from separately archived deadlines.
+
+    Each item contains the original snapshot and its fixture, appearance
+    and identity receipts. Reuse these keys in usage_vectors, which still
+    requires enough exposed prior usage labels for the player's position.
+    """
+    eligible = set()
+    seen = set()
+    for snapshot, fixtures, appearances, identities in origins:
+        identity = snapshot.season, snapshot.week
+        if identity in seen:
+            raise ValueError("Duplicate workload origin")
+        seen.add(identity)
+        features = workload_features(snapshot, fixtures, appearances, identities)
+        eligible.update(key for key, row in features.items() if row["hours_since_last_kickoff"] <= 72)
+    if len({season for season, _ in seen}) > 1:
+        raise ValueError("Workload keys must belong to one FPL season")
     return eligible
 
 
