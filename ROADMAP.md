@@ -294,3 +294,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare role-specific opponent shot-rate adjustments on the
   reconciled player exposure cohort using prior minutes and preserve
   the negative shots-on-target result.
+
+- [x] Compare direct goal rates and two-stage observed on-target
+  conversion across GW3–14 with conditional appearance scoring,
+  negative MAE result and strict receipt eligibility reported.

@@ -3377,3 +3377,17 @@ a separately forecast minutes distribution and verified roles on
 a future authorized capture. For a further offline step, use the
 expanded cohort to test goal conversion calibration while retaining
 nonappearances and posterior game evidence as distinct categories.
+
+The extended goal-conversion study compared equally shrunk direct
+goals and a fixed on-target rate × role-adjusted conversion model.
+Both use only prior positive minutes for exposure. On 1,619 matched
+appearance targets, direct vs two-stage goal MAE was 0.1690 vs
+0.1705 and one-or-more goal Brier was 0.07517 vs 0.07463. Ranking
+by expected goals identified 48 vs 52 realized 7+ returns across
+the weekly top-20 checked-appearance subsets. This is not a market
+recommendation metric. The strict receipt version scored zero rows.
+Reproduce with `python -m research.tools.commentary_goal_conversion`.
+Next offline research task: add a point-score comparison with
+season-specific goal, clean-sheet and appearance weights on the same
+supported inputs, using separately modeled nonappearance. Reserve any
+candidate comparison for a later authorized sealed target.
