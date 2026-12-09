@@ -18,7 +18,7 @@ from research.tools.joint_score_distribution import read_checked
 from research.tools.joint_score_ownership import act, score
 from research.tools.position_event_forecasts import run_origin
 
-ARMS = ("recent_five", "position_event", "venue_event")
+ARMS = ("recent_five", "position_event", "keeper_opponent", "outfield_opponent", "venue_event")
 
 
 def current_component(row, week, position, variant):
@@ -46,7 +46,11 @@ def replace_common(baseline, week, neutral, adjusted):
         else:
             first.append(original)
             second.append(original)
-    return dict(zip(ARMS, (baseline, tuple(first), tuple(second)), strict=True)), dict(support)
+    prior = tuple(first)
+    venue = tuple(second)
+    keeper_only = tuple(b if a.player.position == "GK" else a for a, b in zip(prior, venue, strict=True))
+    outfield_only = tuple(a if a.player.position == "GK" else b for a, b in zip(prior, venue, strict=True))
+    return dict(zip(ARMS, (baseline, prior, keeper_only, outfield_only, venue), strict=True)), dict(support)
 
 
 
@@ -127,6 +131,13 @@ def run():
             "by_position": rank_metrics(values, truth,
                                         {p: r.position for p, r in labels.players.items()}, labels.minutes),
         }
+    for origin in origins.values():
+        policies = origin["policies"]
+        base, keeper, outfield, both = (policies[name]["carried_net"].get("points") for name in ARMS[1:])
+        origin["factorial_carried_net"] = (
+            {"keeper": keeper - base, "outfield": outfield - base, "interaction": both - keeper - outfield + base}
+            if all(value is not None for value in (base, keeper, outfield, both)) else None
+        )
     return {"classification": "Exploratory replay of observed public archives on hypothetical ownership",
             "venue_change": "Opponent adjustment for keeper concessions and outfield attacking exposure",
             "unchanged_between_events": "Outfield clean sheet and appearance components",

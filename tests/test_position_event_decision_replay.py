@@ -17,6 +17,8 @@ class PositionEventDecisionReplayTests(TestCase):
         self.assertEqual(support, {"DEF": 1})
         self.assertEqual([r.weekly_points for r in arms["venue_event"]], [(6, 3), (4, 3), (None, 3)])
         self.assertEqual([r.weekly_points for r in arms["position_event"]], [(5, 3), (4, 3), (None, 3)])
+        self.assertEqual(arms["keeper_opponent"], arms["position_event"])
+        self.assertEqual(arms["outfield_opponent"], arms["venue_event"])
 
     def test_replay_effects_reconcile_to_realized_delta(self):
         import json
@@ -29,7 +31,14 @@ class PositionEventDecisionReplayTests(TestCase):
             results = origin["policies"]
             champion = results["recent_five"]["carried_net"]["points"]
             hold = origin["common_start_attribution"]["baseline_hold_realized"]["points"]
+            factorial = origin["factorial_carried_net"]
+            self.assertEqual(sum(factorial.values()),
+                             results["venue_event"]["carried_net"]["points"]
+                             - results["position_event"]["carried_net"]["points"])
             for name, effect in effects.items():
+                if effect.get("status") == "diverged_prior_ownership":
+                    self.assertNotEqual(results[name]["carried"]["before"], results["recent_five"]["carried"]["before"])
+                    continue
                 total = results[name]["carried_net"]["points"]
                 self.assertEqual(sum(v for k, v in effect.items() if k.startswith("ordered_")), total - champion)
                 self.assertEqual(effect["net_delta_vs_common_hold"], total - hold)

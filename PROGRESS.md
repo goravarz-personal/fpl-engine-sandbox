@@ -3315,3 +3315,13 @@ point settlement and champion promotion gates. Further independent
 historical development can extend verified modern exposure to
 additional rounds and evaluate event-to-FPL-point mappings without
 backdating their receipts.
+
+The additional opponent terms were isolated in a 2x2 keeper/outfield
+factorial. The +6 GW14 carried difference versus position-event
+scoring came entirely from the outfield terms, with no keeper
+effect or realized interaction in this path. In the separate
+£100m draft the four arms scored 45 (neither), 52 (keeper only),
+42 (outfield only), and 53 (both). Different draft resources
+lead to different decisions. Neither pattern proves independent
+value. The fixed older captain prior's four paired intervals all
+include zero.
