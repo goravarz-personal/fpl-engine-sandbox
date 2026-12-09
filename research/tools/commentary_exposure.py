@@ -172,8 +172,9 @@ def load_exposure():
                         continue
                     accepted += 1
                     available = max(events[week][1], available_at)
-                    rows.extend(row | {"week": week, "fixture": fid, "club": club, "kickoff": fixture.kickoff_at,
-                                        "available_at": available} for row in items)
+                    opponent = fixture.away if side == "home" else fixture.home
+                    rows.extend(row | {"week": week, "fixture": fid, "club": club, "opponent": opponent,
+                                        "kickoff": fixture.kickoff_at, "available_at": available} for row in items)
         coverage[week] = {"reconciled_sides": accepted, "rejected_sides": dict(rejected)}
     return rows, deadlines, coverage, digests
 
@@ -196,7 +197,7 @@ def predict(training, player, metric):
     }
 
 
-def score(labels):
+def score(labels, methods=METHODS):
     return {method: {"count_mae": mean(abs(a - estimate[method]) for a, estimate in labels),
                      "any_shot_brier": mean(((1-exp(-est[method])) - (actual > 0))**2
                                             for actual, est in labels),
@@ -204,7 +205,7 @@ def score(labels):
                                              for actual, est in labels),
                      "count_log_loss": mean(rate - actual*log(max(1e-15, rate)) + lgamma(actual + 1)
                                             for actual, est in labels for rate in (est[method],))}
-            for method in METHODS}
+            for method in methods}
 
 
 def replay(rows, deadlines, *, strict, prior_minutes=False):

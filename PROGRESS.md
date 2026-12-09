@@ -3294,3 +3294,24 @@ The best on-target model therefore changes with the offset.
 Both cohorts condition on verified positive target appearances.
 No original historical origin admits training rows under actual
 receipt-time gates. Reproduce with `python -m research.tools.commentary_exposure`.
+
+### Opponent adjustment on verified shot exposure
+
+Used the same prior-positive-minutes offset and player shrinkage,
+then multiplied rates by a role-specific opponent factor with at
+least two distinct historical fixtures and five pseudo fixtures.
+Across 947 common retrospective targets, 674 had opponent support.
+Attempts MAE moved 0.8146 to 0.8088, while shots-on-target MAE
+worsened from 0.3699 to 0.3714. Defender and forward on-target
+errors worsened, and midfielder errors improved slightly.
+Strict receipt-only training remains empty. Reproduce with
+`python -m research.tools.commentary_opponent_rates`.
+
+The official calendar still marks GW15 upcoming and unchecked.
+No live high-scorer forecast was produced. The next runnable path
+is to verify timestamped team exposure and expected minutes at a
+later authorized origin, then apply the existing sealed ranking,
+point settlement and champion promotion gates. Further independent
+historical development can extend verified modern exposure to
+additional rounds and evaluate event-to-FPL-point mappings without
+backdating their receipts.

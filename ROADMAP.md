@@ -290,3 +290,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Reconcile modern shots to checked team totals, named lineup
   exposure, substitutions and actual minutes, then compare common
   chronological role, individual and shrunk player shot rates.
+
+- [x] Compare role-specific opponent shot-rate adjustments on the
+  reconciled player exposure cohort using prior minutes and preserve
+  the negative shots-on-target result.
