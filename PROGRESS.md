@@ -3130,3 +3130,29 @@ within each evaluated post-action squad, charging the same hits and
 applying the same chip. The candidate actions are a restricted set,
 so this is not a global transfer oracle. Three focused tests passed.
 Actual owner inputs remain unavailable and no private result is claimed.
+
+### Official reference and older-form attribution
+
+Official FPL `ep_next` covered all 675 raw player rows at both
+retained predeadline origins, with 491 common checked and supported
+players each. The archive binds field bytes to the provider's
+advertised next-event markets. Original field publication and model
+internals are unknown. On this common initial squad, Recent Five
+scored 49/38 carried net vs official 44/25. The official field
+scored 46/45 in unrestricted XIs and 42/47 in budget drafts,
+versus Recent Five 48/34 and 51/40. GW13 top-20 7+/10+/15+
+hits were official 4/1/0 and Recent Five 5/3/1. GW14 hits were
+4/0/0 and 2/0/0. Carried captain bonus was official 2/2 and
+Recent Five 6/6. These are separately constrained comparisons
+of observed targets, not independent promotion evidence.
+
+The fixed older-own form prior gained 58/-21/38/16 across
+2022/23–2025/26, totaling 91 net over 93 common-squad weeks.
+Attribution is +41 starting XI, -13 autosubs and +63 armbands.
+The position-peer prior gained eight points overall. Own-older
+uncertainty excluded zero only in 2022/23. These previously observed
+completed-match cohorts lack verified as-of market publication.
+Recent Five remains champion.
+
+Reproduce with `python -m research.tools.official_points_benchmark`
+and `python -m research.tools.position_form_attribution /tmp/fpl-event-sources /tmp/fpl-2022-component.csv`.

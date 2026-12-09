@@ -264,3 +264,9 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare direct, venue/opponent and match-first scoring on one
   verified goal-replacement cohort, including common-budget Dream
   Teams, cross-scoring and carried ownership across two checked markets.
+
+- [x] Compare Recent Five and the retained official FPL `ep_next`
+  field on common checked players, equal-budget Dream Team drafts
+  and a matched carried starting state.
+- [x] Decompose fixed older-ability and same-position peer priors
+  into raw XI, autosub and captain points across four observed seasons.
