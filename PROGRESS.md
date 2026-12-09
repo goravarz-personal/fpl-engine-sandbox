@@ -3107,3 +3107,15 @@ historical FPL player/fixture identities. No direct duels or
 predeadline predictor rows were admitted. Reproduce using the pinned
 URLs in `experiments/diagnostics/wyscout-event-readiness.json` and
 `python -m research.tools.wyscout_event_readiness INDEX SAMPLE`.
+
+The 2017/18 Wyscout pilot also reconciles one candidate FPL fixture
+by kickoff and score against a separate pinned completed archive.
+Sixteen of 28 observed players match unique normalized names on the
+same side with positive minutes. Twelve remain unmatched. The 2017/18
+teams.csv endpoint returned 404, and no authoritative cross-provider
+IDs were established. The links remain exploratory candidates and
+are not accepted as prediction features. Reproduce with
+`python -m research.tools.wyscout_fpl_crosswalk SAMPLE FPL_CSV`
+using the pinned paths in the two source artifacts. The continuation
+is to obtain a dated historical team map and an authoritative stable
+player identifier bridge, then quantify multi-match coverage.
