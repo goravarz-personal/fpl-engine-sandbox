@@ -414,3 +414,19 @@ Penalty exposure is sparse (104 rows). Absence is unknown, not zero.
 These are team proxies; they do not identify individual presses,
 defensive channels or opposing player events. Reproduce with
 `python -m research.tools.team_style_evidence`.
+
+### Historical player events
+
+The Figshare article API at `api.figshare.com/v2/articles/7734545`
+returned a CONNECT 403 on 9 December. A pinned public Wyscout
+derivative on raw.githubusercontent.com returned HTTP 200 for the
+index and inspected event file. The mirror declares CC BY 4.0 and
+attributes the data to Pappalardo et al., Scientific Data (2019),
+DOI 10.1038/s41597-019-0247-7. The English index contains 380 matches
+from 2017/18. The checked sample reconciles 1,479 of 1,593 entries to
+provider roster IDs, with 114 unattributed entries. It includes 15
+shot events, 10 corners, one penalty and 335 duel-coded entries.
+The sample does not establish opponent pairs for those duels,
+modern coverage, FPL identity or historical predeadline publication.
+Source URLs and SHA-256 digests are in the generated audit. It is
+suitable for exploratory event extraction and identity testing.

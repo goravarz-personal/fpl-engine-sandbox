@@ -3096,3 +3096,14 @@ player-fixture IDs, then test incremental decision impact. Existing
 completed-match xG/xA does not establish those features or their release
 timing. The tactical challenger still requires predeadline training
 receipts from earlier origins and a reserved-order-compatible capture.
+
+A distinct player-event source pilot found a public, licensed 2017/18
+Wyscout derivative. The 380-fixture index and one matched event file
+were fetched at a pinned revision and verified by digest. The sample
+supports player-level shot and set-piece event extraction within the
+provider namespace. The next runnable investigation is a multi-match
+role and set-piece stability audit after independently binding the
+historical FPL player/fixture identities. No direct duels or
+predeadline predictor rows were admitted. Reproduce using the pinned
+URLs in `experiments/diagnostics/wyscout-event-readiness.json` and
+`python -m research.tools.wyscout_event_readiness INDEX SAMPLE`.
