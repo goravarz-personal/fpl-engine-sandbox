@@ -3217,3 +3217,22 @@ role-prior diagnostic using the complete-reconciled subset with
 explicit selection-coverage reporting. For independent evaluation,
 obtain later sealed forecast and checked target receipts. The
 existing 26 gates and champion criteria remain fixed.
+
+The conditional shot-share replay used only the 28 fixtures where
+both team shot metrics reconciled on both sides. Among 424 positive
+player-fixture rows, 176 had prior own and peer coverage. Role-only
+MAE was 6.65 percentage points, compared with 8.56 for own recent
+positive share and 6.87 for fixed role shrinkage. The simple role
+prior led on every scored round. Conditioning on positive observed
+shots excludes zero-shot predictions, and all receipts arrived
+after the historical targets. This supports neither using this
+feature in player scoring nor claiming an independent result.
+
+Reproduce with `python -m research.tools.commentary_shot_share`
+and the same seven `--gwN-cache` paths recorded above, including an
+explicit `--gw14-cache /workspace/scratch/fpl-player-commentary-gw14`.
+Next football research task: establish player-level shot exposure
+by reconciling lineups, substitutions and minutes to complete event
+counts, then predeclare the prospective capture and forecast test
+without changing the existing trial order. The conditional positive
+share result supplies a rejection control for complex formulations.

@@ -274,3 +274,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Verify modern official commentary provision of named player
   shots, chance creation and positive shooter-to-goalkeeper links.
   Retain incomplete team totals and deadline readiness explicitly.
+
+- [x] Compare the conditional repeatability of recent positive player
+  shot shares against a positional prior on seven checked historical
+  commentary batches, preserving missing and late evidence.
