@@ -86,7 +86,7 @@ def scheduled_keeper_components(snapshot, club, minutes, probability_sixty,
 
 
 def outfield_fixtures(snapshot, player, records, population, usage, allowed, scored, league,
-                      *, scored_residual=None):
+                      *, scored_residual=None, adjust_attacking_exposure=True):
     """Forecast additive supported components only for each scheduled fixture."""
     minutes = usage["expected_minutes"]
     keeper_rows = scheduled_keeper_components(snapshot, player.club, minutes,
@@ -135,7 +135,8 @@ def outfield_fixtures(snapshot, player, records, population, usage, allowed, sco
             # Center on the verified exposure already incorporated in the
             # observed player rates. Treat missing support as neutral.
             upcoming = expected_concessions(row["opponent"], row["venue"])
-            ratio = exposure_ratio(upcoming, prior_exposure) if upcoming and all(prior_exposure) else 1.0
+            ratio = (exposure_ratio(upcoming, prior_exposure)
+                     if adjust_attacking_exposure and upcoming and all(prior_exposure) else 1.0)
             item.update(expected_minutes=minutes,
                         goal_points=GOAL_POINTS[player.position]*goal_rate*minutes*ratio,
                         assist_points_proxy=None if assist_rate is None else 3*assist_rate*minutes*ratio,
@@ -156,7 +157,7 @@ def outfield_fixtures(snapshot, player, records, population, usage, allowed, sco
     return result
 
 
-def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, score_outfield=False, diagnose_scale=False, diagnose_coverage=False):
+def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, score_outfield=False, diagnose_scale=False, diagnose_coverage=False, adjust_attacking_exposure=True):
     snapshot, receipts = read_input_archive(path, digest)
     labels = usage_labels(snapshot, receipts)
     bootstrap = json.loads(receipts["raw_bootstrap"][0])
@@ -304,7 +305,7 @@ def run_origin(path, digest, *, keeper_preview=False, outfield_preview=False, sc
                     )
                 result["outfield_fixtures"] = outfield_fixtures(
                     snapshot, player, records, population, usage, allowed, scored, league,
-                    scored_residual=residual,
+                    scored_residual=residual, adjust_attacking_exposure=adjust_attacking_exposure,
                 )
             continue
         venue, other = ("H", "A") if fixture.home == player.club else ("A", "H")

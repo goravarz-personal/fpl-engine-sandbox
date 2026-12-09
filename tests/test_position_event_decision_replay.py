@@ -1,0 +1,19 @@
+from unittest import TestCase
+
+from fpl_engine.forecast import Forecast, Player
+from research.tools.position_event_decision_replay import replace_common
+
+
+class PositionEventDecisionReplayTests(TestCase):
+    def test_common_support_preserves_availability_and_later_forecasts(self):
+        baseline = tuple(Forecast(Player(pid, 1, "DEF", 50), (points, 3))
+                         for pid, points in enumerate((4, 4, None), 1))
+        neutral = {pid: {"recent_five": 2, "outfield_fixtures": [{"week": 14, "total_points": 3}]}
+                   for pid in range(1, 4)}
+        adjusted = {1: neutral[1] | {"outfield_fixtures": [{"week": 14, "total_points": 4}]},
+                    2: neutral[2] | {"outfield_fixtures": [{"week": 14, "total_points": 4}] * 2},
+                    3: neutral[3]}
+        arms, support = replace_common(baseline, 14, neutral, adjusted)
+        self.assertEqual(support, {"DEF": 1})
+        self.assertEqual([r.weekly_points for r in arms["venue_event"]], [(6, 3), (4, 3), (None, 3)])
+        self.assertEqual([r.weekly_points for r in arms["position_event"]], [(5, 3), (4, 3), (None, 3)])

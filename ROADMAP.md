@@ -278,3 +278,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare the conditional repeatability of recent positive player
   shot shares against a positional prior on seven checked historical
   commentary batches, preserving missing and late evidence.
+
+- [x] Compare fixed position-event forecasts and isolated additional
+  opponent terms on the same supported players, legal draft rules
+  and common carried starting state across two observed markets.

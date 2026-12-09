@@ -3236,3 +3236,20 @@ by reconciling lineups, substitutions and minutes to complete event
 counts, then predeclare the prospective capture and forecast test
 without changing the existing trial order. The conditional positive
 share result supplies a rejection control for complex formulations.
+
+### Matched position-event decision replay
+
+Recent Five scored 49/38 carried net points on GW13/GW14, compared
+with 49/42 for position-event scoring and 49/48 with the additional
+venue terms. Each arm started at the same hypothetical ownership
+state and used free transfers and its own carried squad. The
+event arms shared 93/358 supported players at the two origins;
+other projections retained the baseline. The venue comparison
+varies outfield opponent attack exposure and keeper concession
+rates. Outfield clean sheets and appearance points are common to
+the two event arms. At GW14, legal £100m drafts scored 40, 45 and 53,
+respectively, and top-20 7+/10+/15+ hits were 2/0/0, 4/1/0 and 5/2/0.
+The venue arm changed both GW14 transfers and captain relative to
+the other event arm. These observed checked markets do not establish
+independent performance or justify promotion. Reproduce with
+`python -m research.tools.position_event_decision_replay`.
