@@ -3034,3 +3034,10 @@ It cannot establish the user's actual result or a matched policy gain.
 The next attacking-channel experiment is specified in
 `research/TACTICAL_CHANNEL_PROTOCOL.md`. Run it only at an eligible
 unreserved origin, after completing its isolated forecast adapter.
+
+The attacking residual estimator now enforces minimum sample size,
+training-only standardization, fixed shrinkage and neutral fallback.
+Two focused regression tests passed. Next, bind as-of team profiles and
+prior-only player component residuals to the estimator through the
+existing fixture identity and receipt gates. No archival or prospective
+performance has been measured for this model.
