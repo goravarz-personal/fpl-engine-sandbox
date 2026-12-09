@@ -3194,3 +3194,26 @@ exposure denominator. The locked GW15 trial remains unchanged.
 
 Reproduce with `python -m research.tools.player_commentary_readiness /workspace/scratch/fpl-player-commentary-gw14 --gw13-cache /workspace/scratch/fpl-player-commentary-gw13`.
 No new acceptance gate or independent performance result is claimed.
+
+The commentary effort now covers GW8–14. GW11's original 100-row
+request failed twice with HTTP 504. A supported 50-row page size
+recovered that batch, with page size bound to each manifest entry
+and consistent across the cursor chain. One GW10 fixture, FPL ID 91,
+remains excluded because the returned pages duplicate commentary
+rows. Across 69 verified fixtures, 28 reconcile both sides' shot
+and on-target totals. Those fixtures contain 248 mapped shooters,
+120 observed in at least two reconciled matches. The larger set
+provides 420 explicit mapped positive shooter–keeper links.
+All receipts are genuinely later than the evaluated historical
+origins. No GW15 capture or trial ran.
+
+Reproduce the seven-batch report using
+`python -m research.tools.player_commentary_readiness /workspace/scratch/fpl-player-commentary-gw14`
+with `--gw8-cache` through `--gw13-cache` pointing to the matching
+`/workspace/scratch/fpl-player-commentary-gwN` directory. Use
+`/workspace/scratch/fpl-player-commentary-gw11-small` for GW11.
+The next runnable step is an exploratory player shot-share versus
+role-prior diagnostic using the complete-reconciled subset with
+explicit selection-coverage reporting. For independent evaluation,
+obtain later sealed forecast and checked target receipts. The
+existing 26 gates and champion criteria remain fixed.

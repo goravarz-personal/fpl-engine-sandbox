@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fpl_engine.forecast import before_deadline
 from research.tools.historical_context_readiness import load_index
-from research.tools.player_commentary_evidence import MANIFEST, run
+from research.tools.player_commentary_evidence import GROUPS, MANIFEST, run
 
 
 def coverage(report, deadline):
@@ -60,21 +60,27 @@ def repeated_coverage(reports, deadline):
     }
 
 
-def two_round_readiness(gw14, gw13):
+def multi_round_readiness(caches):
     snapshot, bootstrap = load_index()
-    reports = [run(cache, week=week) for cache, week in ((gw13, 13), (gw14, 14))]
+    reports = [run(cache, week=week) for week, cache in sorted(caches.items())]
+    origins = set(caches) | {snapshot.week}
+    scope = "Two-round" if len(caches) == 2 else f"{len(caches)}-round"
     return {
-        "classification": "Two-round positive event readiness; absence is unknown",
+        "classification": f"{scope} positive event readiness; absence is unknown",
         "commentary_manifest_sha256": [item["commentary_manifest_sha256"] for item in reports],
         "origins": {event["id"]: repeated_coverage(reports, datetime.fromisoformat(event["deadline_time"]))
-                    for event in bootstrap["events"] if event["id"] in {13, 14, snapshot.week}},
+                    for event in bootstrap["events"] if event["id"] in origins},
     }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
-    parser.add_argument("--gw13-cache", type=Path)
+    earlier_weeks = sorted(GROUPS.keys() - {14})
+    for week in earlier_weeks:
+        parser.add_argument(f"--gw{week}-cache", type=Path)
     args = parser.parse_args()
-    result = two_round_readiness(args.cache, args.gw13_cache) if args.gw13_cache else readiness(args.cache)
+    caches = {14: args.cache} | {week: path for week in earlier_weeks
+                                if (path := getattr(args, f"gw{week}_cache")) is not None}
+    result = multi_round_readiness(caches) if len(caches) > 1 else readiness(args.cache)
     print(json.dumps(result, sort_keys=True, separators=(",", ":")))

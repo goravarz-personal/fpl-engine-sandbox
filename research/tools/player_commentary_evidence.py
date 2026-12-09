@@ -17,7 +17,11 @@ from fpl_engine.providers import LEAGUE, fetch_json
 from research.tools.historical_context_readiness import load_index
 from research.tools.official_team_shots import ARCHIVES, ROOT, run as shot_receipts
 
-GROUPS = {week: f"gw{week}-received-2026-12-08" for week in (13, 14)}
+GROUPS = {8: "gw8-received-2026-12-08", 9: "gw9-gw11", 10: "gw9-gw11",
+          11: "gw9-gw11", 12: "gw12-batch",
+          13: "gw13-received-2026-12-08", 14: "gw14-received-2026-12-08"}
+TEAM_SHOT_BATCHES = {8: "gw8", 9: "gw9-12", 10: "gw9-12", 11: "gw9-12",
+                     12: "gw9-12", 13: "gw13-14", 14: "gw13-14"}
 MANIFESTS = {week: ROOT / f"research/sources/official-player-commentary-gw{week}-receipts.json"
              for week in GROUPS}
 MANIFEST = MANIFESTS[14]
@@ -25,8 +29,10 @@ ATTEMPTS = {"attempt saved", "attempt blocked", "miss", "post", "goal", "penalty
 ONTARGET = {"attempt saved", "goal", "penalty goal"}
 
 
-def endpoint(code, cursor):
-    params = {"lang": "en", "_limit": 100}
+def endpoint(code, cursor, limit=100):
+    if limit not in (50, 100):
+        raise ValueError("Unsupported commentary page size")
+    params = {"lang": "en", "_limit": limit}
     if cursor is not None:
         params["_next"] = cursor
     return f"{LEAGUE}v2/matches/{code}/commentary?{urlencode(params)}"
@@ -35,8 +41,11 @@ def endpoint(code, cursor):
 def verify_pages(code, pages, kickoff, deadline=None):
     cursor, seen_cursors = None, set()
     rows, times = [], []
+    limit = pages[0][1].get("limit", 100) if pages else 100
     for payload, receipt in pages:
-        if receipt["source"] != endpoint(code, cursor) or sha256(payload).hexdigest() != receipt["sha256"]:
+        if receipt.get("limit", 100) != limit:
+            raise ValueError("Commentary pagination changed page size")
+        if receipt["source"] != endpoint(code, cursor, limit) or sha256(payload).hexdigest() != receipt["sha256"]:
             raise ValueError("Commentary receipt digest or endpoint disagrees")
         available = datetime.fromisoformat(receipt["received_at"])
         if not before_deadline(kickoff, available) or (times and available < times[-1]):
@@ -159,10 +168,14 @@ def captures(week):
     path = ROOT / "experiments/context" / group / "captures.zip"
     if sha256(path.read_bytes()).hexdigest() != ARCHIVES[group]:
         raise ValueError("Original structured fixture identity archive changed")
+    snapshot, _ = load_index()
+    expected_fixtures = {str(f.fixture_id) for f in snapshot.fixtures if f.week == week}
     with ZipFile(path) as bundle:
         for member in sorted(n for n in bundle.namelist() if n.endswith("/evidence.json")):
             evidence = json.loads(bundle.read(member))
             fixture = str(evidence["mapping"]["fixture_id"])
+            if fixture not in expected_fixtures:
+                continue
             code = evidence["mapping"]["provider_match_code"]
             data = {}
             for key in ("match", "lineups"):
@@ -175,26 +188,30 @@ def captures(week):
             yield fixture, code, data, datetime.fromisoformat(evidence["available_at"])
 
 
-def collect(cache, week=14):
+def collect(cache, week=14, limit=100):
     cache.mkdir(parents=True, exist_ok=True)
     client = build_opener(NoRedirect())
     cutoff = datetime.now(timezone.utc) + timedelta(minutes=4)
     manifest = {}
+    checkpoint = cache / "receipts.partial.json"
     for fixture, code, _, _ in captures(week):
         manifest[fixture] = []
         cursor = None
-        for number in range(5):
-            body, rec = fetch_json(client, endpoint(code, cursor), cutoff)
+        for number in range(8):
+            body, rec = fetch_json(client, endpoint(code, cursor, limit), cutoff)
             file = f"{fixture}-{number}.json"
             with (cache / file).open("xb") as out:
                 out.write(body)
-            manifest[fixture].append(rec | {"file": file})
+            manifest[fixture].append(rec | {"file": file, "limit": limit})
+            checkpoint.write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
             cursor = json.loads(body)["pagination"]["_next"]
             if cursor is None:
                 break
         else:
             raise ValueError("Commentary pagination exceeded pilot bound")
-    (cache / "receipts.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+    if not manifest:
+        raise ValueError("No checked fixture identities for commentary collection")
+    checkpoint.replace(cache / "receipts.json")
 
 
 def run(cache, manifest=None, *, deadline=None, week=14):
@@ -203,7 +220,7 @@ def run(cache, manifest=None, *, deadline=None, week=14):
     bound = list(captures(week))
     if indexed.keys() != {fixture for fixture, *_ in bound}:
         raise ValueError("Commentary manifest does not match the requested fixture group")
-    totals = shot_receipts(batch="gw13-14")["fixtures"]
+    totals = shot_receipts(batch=TEAM_SHOT_BATCHES[week])["fixtures"]
     snapshot, bootstrap = load_index()
     calendar = {str(row.fixture_id): row for row in snapshot.fixtures}
     teams = {row["id"]: str(row["code"]) for row in bootstrap["teams"]}
@@ -248,8 +265,9 @@ if __name__ == "__main__":
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--week", type=int, choices=GROUPS, default=14)
     parser.add_argument("--deadline", type=datetime.fromisoformat)
+    parser.add_argument("--page-size", type=int, choices=(50, 100), default=100)
     args = parser.parse_args()
     if args.collect:
-        collect(args.cache, args.week)
+        collect(args.cache, args.week, args.page_size)
     else:
         print(json.dumps(run(args.cache, args.manifest, deadline=args.deadline, week=args.week), sort_keys=True, separators=(",", ":")))

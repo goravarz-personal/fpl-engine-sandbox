@@ -52,3 +52,12 @@ class CommentaryEvidenceTests(unittest.TestCase):
         self.assertEqual(saved["text_verified_shooter_keeper_pairs"][0]["keeper"], "1")
         self.assertEqual([row["role"] for row in saved["named_set_piece_context"]], ["described_creator_after_set_piece"])
         self.assertTrue(saved["teams"]["home"]["attempts_reconciled"])
+
+    def test_smaller_pages_retain_one_verified_cursor_chain(self):
+        first, first_receipt = self.page([{"id": 1}], "cursor")
+        second, second_receipt = self.page([{"id": 2}], previous_cursor="cursor")
+        one = first, first_receipt | {"source": endpoint(25, None, 50), "limit": 50}
+        two = second, second_receipt | {"source": endpoint(25, "cursor", 50), "limit": 50}
+        self.assertEqual(verify_pages(25, [one, two], self.kickoff)[0], [{"id": 1}, {"id": 2}])
+        with self.assertRaisesRegex(ValueError, "changed page size"):
+            verify_pages(25, [one, (second, second_receipt)], self.kickoff)
