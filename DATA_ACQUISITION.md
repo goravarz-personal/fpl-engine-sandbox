@@ -403,3 +403,14 @@ the relevant origin, and the receipt date cannot establish earlier
 publication. Zero records passed the strict FPL workload gate. The
 pinned download and reuse conditions are in
 [workload coverage](research/WORKLOAD_USAGE.md).
+
+### Team tactical proxy coverage, 9 December 2026
+
+From the 120 digest-bound modern match-stat receipts, all 240 club
+sides have possession, final-third entries and opponent-box touches.
+The provider also supplies 235 attacking-third recovery rows, 216
+big-chance rows, 186 fast-break shot rows and 180 set-play rows.
+Penalty exposure is sparse (104 rows). Absence is unknown, not zero.
+These are team proxies; they do not identify individual presses,
+defensive channels or opposing player events. Reproduce with
+`python -m research.tools.team_style_evidence`.

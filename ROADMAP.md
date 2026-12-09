@@ -243,3 +243,12 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare fixed club-score dependence Monte Carlo arms on common checked outcomes, with out-of-time calibration safeguards.
 - [x] Implement offline qualified sealed origin cohort aggregation that leaves incomplete totals unknown.
 - [x] Integrate strict cross-competition fixture and player identity receipt gates into positive workload features and validate the pinned international sample's readiness.
+- [x] Export immediate research player-fixture distribution, minutes, event support and multi-window form from retained deadline archives.
+- [x] Compare season-ordered learned form-window weights on common hypothetical XIs with no independent promotion claim.
+- [x] Recover verified team-level tactical proxies and retain explicit missingness for sparse set-play and penalty fields.
+- [x] Compare a fixed match-first goal allocation with direct player event rates and Recent Five on a common checked two-market replay.
+
+- [x] Reproduce a matched unrestricted XI and legal £100m Dream Team
+  replay with cohort-specific hindsight ceilings.
+- [x] Measure chronological stability for verified team tactical
+  channels before testing their incremental decision value.

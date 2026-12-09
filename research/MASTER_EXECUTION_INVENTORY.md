@@ -107,3 +107,14 @@ when a replay or scoring tool is available.
 | M24 | Carried ownership scorer | Two-market checked hypothetical replay | Multiple independent sealed markets missing | Pending |
 | M25 | Usage and chip/premium relevance studies | Checked retrospective tests | Two markets, longer comparable paths missing | Pending |
 | M26 | Guarded research capture and strict xG gate | Twelve-round source readiness and fallback tests | 120 bound historical fixture identities | Accepted offline scope, promotion separate |
+
+### Football intelligence checkpoint
+
+M03 and M04 gained executable tactical-source coverage checks across
+120 fixtures. Club-level observations provide proxy coverage. Verified
+manager spells, direct matchup evidence and historical release timing
+remain gaps. M05 gained tested fixture probability vectors and
+chronological form-window replay. Deeper predeadline player histories
+and independent results remain pending. M06 and M22 gained a reproduced
+common-budget Dream Team replay, with independent matched decisions
+still required. Full acceptance remains 1/26.

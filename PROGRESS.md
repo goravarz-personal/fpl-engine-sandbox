@@ -2963,3 +2963,64 @@ appearance times, establish a uniquely dated FPL player bridge, and
 exercise the new receipt path on those actual records. In parallel,
 continue the sealed cohort and longer ownership replay work when
 independently admitted inputs exist. No reserved trial was changed.
+
+### 9 December 2026 — football intelligence priority and immediate prediction
+
+Recovered clean remote 0f1d839 and verified both pending CI checks
+(48226955564, 48226963090). Stored the owner's football-first
+priority alongside the standing mandate. Existing 26 acceptance
+gates and promotion requirements remain unchanged.
+
+The fixture forecast export combines retained official usage, event
+means and a fixed points distribution. Each slot states fallback,
+source support and uncertainty. Blank points are zero only on a
+verified blank, with double-week marginal availability left unresolved.
+The two archives each report 491 forecast-supported and 184
+confirmed unavailable players. GW13 has 669 complete five-fixture
+histories. Neither archive offers eight or twelve complete fixtures.
+Reproduce via `python -m research.tools.player_fixture_forecasts`
+or `--full` for actual vectors.
+
+The exploratory form study learned convex 1/3/5/8/12 weights only
+from prior seasons. The candidate gained 14 and 26 realized points
+over Recent Five on matched redrawn squads across 24 checked-label
+weeks apiece, lowering supported-row MAE from 1.091 to 1.067
+and 1.075 to 1.052. Both paired intervals span zero. Historical
+markets and source publication times remain unverified. Reproduce
+with `python -m research.tools.form_window_walk_forward /tmp/fpl-event-sources`,
+using the same pinned source bytes as the ability-form replay.
+
+Team tactical proxy coverage extends the retained 120 official
+fixtures without additional provider downloads. Possession,
+final-third entries and opponent-box touches are complete across
+240 sides. Fast-break shots and set-play attacks are incomplete
+and missing provider fields stay unknown.
+
+The match-first goals candidate uses checked venue-level scoring
+rates as a team budget, then allocates goal involvement by prior
+minutes and goal propensity. It slightly improved goal-event Brier
+versus direct goal rates, but both worsened goal MAE and missed
+the champion in the hypothetical continuous two-market replay:
+76 match-first and 75 direct versus Recent Five's 87. These were
+already observed rounds. Reproduce with
+`python -m research.tools.match_first_goals`. No promotion.
+
+The matched Dream Team replay scored 51 and 40 for the £100m
+Recent Five squads, against 51 and 44 for the fixed minutes hurdle.
+Both unrestricted XI policies scored 48 and 34. Hindsight ceilings
+of 132 and 157 apply to the checked, buyable cohort. The optional
+private-ownership comparison was not run. Reproduce with
+`python -m research.tools.dream_team_benchmark`.
+Next executable study: assess whether observed team tactical
+channels repeat across chronological fixture blocks before proposing
+them as predeadline player forecast inputs.
+
+The team-channel study fitted GW1–6 and scored subsequent fixtures
+with at least two prior club/venue records. Shrinking to the
+league/venue mean improved possession MAE from 11.11 to 10.42 on
+160 sides. Box-touch MAE worsened from 9.17 to 9.30 and fast-break
+shot MAE from 1.05 to 1.10. Completed-match archives lack
+independent historical publication evidence. These results
+qualify source coverage and proxy stability only. Next experiment:
+predeclare a receipt-gated attacking-channel comparison and use
+a common future capture with player outcomes and legal decisions.

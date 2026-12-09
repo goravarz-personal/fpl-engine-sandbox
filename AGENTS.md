@@ -5,3 +5,5 @@ Maximize cumulative net FPL points independently of rivals. Never make real tran
 For sustained FPL engine development, read and follow `AUTONOMOUS_EXECUTION.md` together with `CHARTER.md`, `ROADMAP.md`, `SUPERVISOR.md`, and the task queue. At each tested milestone, commit and continue the next runnable task in the same available execution rather than ending for a new prompt. This instruction does not override protected forecasts, user-approval gates, available compute limits or the operational Recent Five champion.
 
 Use `MASTER_DEVELOPMENT_MANDATE.md` as the owner’s complete execution mandate.
+
+Use `FOOTBALL_INTELLIGENCE_PRIORITY.md` for current work ordering alongside the unchanged completion mandate.
