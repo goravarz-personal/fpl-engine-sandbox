@@ -3119,3 +3119,14 @@ are not accepted as prediction features. Reproduce with
 using the pinned paths in the two source artifacts. The continuation
 is to obtain a dated historical team map and an authoritative stable
 player identifier bridge, then quantify multi-match coverage.
+
+### Standing mandate and private Dream Team comparison
+
+The owner mandate is now durable in `STANDING_FOOTBALL_DEVELOPMENT.md`.
+The offline private benchmark settles hold and the evaluated legal
+actions with the same checked outcomes. It decomposes hold delta,
+vice fallback and regret against an exact lineup/bench/armband solve
+within each evaluated post-action squad, charging the same hits and
+applying the same chip. The candidate actions are a restricted set,
+so this is not a global transfer oracle. Three focused tests passed.
+Actual owner inputs remain unavailable and no private result is claimed.

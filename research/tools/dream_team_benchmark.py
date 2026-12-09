@@ -120,6 +120,7 @@ def lineup_ceiling(plan, outcomes):
     """Maximize points using only the original 15 and normal sub/captain rules."""
     points = {pid: outcomes[pid].points for pid in (*plan["xi"], *plan["bench"])}
     roles = {role: sorted((p for p in points if outcomes[p].position == role)) for role in SQUAD_COUNTS}
+    chip = plan.get("chip")
     best = None
     for shape in FORMATIONS:
         for groups in product(*(combinations(roles[role], n) for role, n in zip(SQUAD_COUNTS, shape, strict=True))):
@@ -130,7 +131,9 @@ def lineup_ceiling(plan, outcomes):
                 next((points[p] for p in pair if outcomes[p].appeared), 0), pair
             ))
             for order in permutations(bench[1:]):
-                score = settle(xi, (bench[0], *order), captain, vice, outcomes)
+                score = settle(xi, (bench[0], *order), captain, vice, outcomes,
+                               hit_points=plan.get("hits", 0), bench_boost=chip == "bench_boost",
+                               triple_captain=chip == "triple_captain")
                 best = score.points if best is None else max(best, score.points)
     return best
 
@@ -189,6 +192,34 @@ def evaluate(vectors, selected, labels, official_dream_team):
     return report
 
 
+
+def owned_decision_report(candidates, selected, outcomes):
+    """Audit evaluated legal actions after selection, with no hindsight input to planning."""
+    actions = {}
+    for name, plan in candidates.items():
+        actual = realized(plan, outcomes)
+        if actual["status"] == "scored":
+            ceiling = lineup_ceiling(plan, outcomes)
+            actual.update(same_post_action_squad_hindsight_net=ceiling,
+                          same_post_action_squad_regret=ceiling - actual["points"],
+                          vice_fallback_used=actual["bonus_player"] == plan["vice"])
+        actions[name] = actual
+    selected_result = actions[selected]
+    hold = actions.get("hold", {})
+    common = all(actual["status"] == "scored" for actual in actions.values())
+    best = max((actual["same_post_action_squad_hindsight_net"] for actual in actions.values()),
+               default=None) if common else None
+    return {
+        "action": selected, "recommendation": candidates[selected], "realized": selected_result,
+        "evaluated_actions": actions,
+        "realized_net_delta_vs_hold": selected_result["points"] - hold["points"]
+        if selected_result["status"] == hold.get("status") == "scored" else None,
+        "best_checked_evaluated_action_hindsight_net": best,
+        "regret_to_best_checked_evaluated_action": best - selected_result["points"] if best is not None else None,
+        "hindsight_scope": "Exact lineup, armbands and bench within each evaluated post-action squad",
+    }
+
+
 def run(ownership=None):
     profile = json.loads(PROFILE.read_bytes())
     report = {}
@@ -208,8 +239,10 @@ def run(ownership=None):
             info = advise(origin, receipts, ownership, profile, allow_hit=True, compare_chips=True)
             candidates = {k: v for k, v in info["alternatives"].items() if v["status"] == "feasible"}
             candidates.update(info["chip_scenarios"])
-            actual_plan = max(candidates.items(), key=lambda item: (item[1]["expected_net"],
-                                                                  item[1]["chip"] == "hold", item[0]))
+            actual_plan = max(candidates, key=lambda name: (
+                candidates[name]["expected_net"], candidates[name]["chip"] == "hold",
+                -len(candidates[name]["incoming"]), name,
+            ))
         checked = read_checked(ROOT / f"gw{week}-checked-receipts.zip")
         labels = checked_fixture_outcomes(origin, checked, audit_same_round_kickoff_revision=True)
         dream_ids = {row["id"] for row in json.loads(checked["event"][0])["elements"]
@@ -219,10 +252,10 @@ def run(ownership=None):
                         **evaluate(vectors, plans, labels, dream_ids),
                         "private_owned": {"status": "no_verified_owner_state"}}
         if actual_plan is not None:
-            name, decision = actual_plan
-            report[week]["private_owned"] = {"status": "private_immediate_comparison", "action": name,
-                                              "recommendation": decision,
-                                              "realized": realized(decision, labels.players)}
+            report[week]["private_owned"] = {
+                "status": "private_immediate_comparison",
+                **owned_decision_report(candidates, actual_plan, labels.players),
+            }
     return {"classification": "Retrospective checked archives; no independent forecast seal",
             "budget_tenths": BUDGET_TENTHS, "same_round_kickoff_revision": True, "origins": report}
 

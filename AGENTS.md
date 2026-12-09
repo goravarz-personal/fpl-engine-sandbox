@@ -7,3 +7,6 @@ For sustained FPL engine development, read and follow `AUTONOMOUS_EXECUTION.md` 
 Use `MASTER_DEVELOPMENT_MANDATE.md` as the owner’s complete execution mandate.
 
 Use `FOOTBALL_INTELLIGENCE_PRIORITY.md` for current work ordering alongside the unchanged completion mandate.
+
+Follow [the standing football development mandate](STANDING_FOOTBALL_DEVELOPMENT.md)
+for continuing research priorities and reporting.

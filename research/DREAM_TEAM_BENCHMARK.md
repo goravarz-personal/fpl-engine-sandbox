@@ -37,3 +37,10 @@ outside the repository. The tool compares the existing advice
 engine's immediate transfer and legal chip alternatives. It writes
 the result to a new private file. No actual owner input was supplied
 or used in the public benchmark.
+
+The private mode also settles the hold action and each feasible proposed
+action on identical checked labels. It computes exact lineup, bench and
+armband hindsight within each post-action squad with its own chip and
+hits. The highest such score covers only the proposed action set. The
+comparison stays unknown when a relevant action lacks checked player
+outcomes. No prices, ownership or private reports enter public artifacts.

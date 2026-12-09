@@ -32,3 +32,19 @@ class DreamTeamBenchmarkTests(unittest.TestCase):
         captain = plan["captain"]
         self.outcomes[captain] = Outcome(self.outcomes[captain].position, 0, False)
         self.assertEqual(realized(plan, self.outcomes)["bonus_player"], plan["vice"])
+
+    def test_owned_comparison_reconciles_hold_and_hindsight_with_hits_and_chip(self):
+        from research.tools.dream_team_benchmark import owned_decision_report
+
+        hold = budget_squad(self.forecasts)
+        paid = hold | {"hits": 4, "chip": "triple_captain"}
+        report = owned_decision_report({"hold": hold, "paid": paid}, "paid", self.outcomes)
+        self.assertEqual(report["realized"]["points"], 22)
+        self.assertEqual(report["realized_net_delta_vs_hold"], -2)
+        self.assertEqual(report["best_checked_evaluated_action_hindsight_net"], 24)
+        self.assertEqual(report["regret_to_best_checked_evaluated_action"], 2)
+        missing = self.outcomes.copy()
+        del missing[paid["bench"][0]]
+        report = owned_decision_report({"hold": hold, "paid": paid}, "paid", missing)
+        self.assertIsNone(report["realized_net_delta_vs_hold"])
+        self.assertIsNone(report["best_checked_evaluated_action_hindsight_net"])
