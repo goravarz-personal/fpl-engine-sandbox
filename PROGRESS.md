@@ -3051,3 +3051,28 @@ Five focused tests passed, including deterministic ordering, mismatched
 fixture sides, late receipts and leakage through historical profiles.
 No independent fit or prospective run has been made. The next runnable
 study is the cached cross-season form/minutes/event ablation.
+
+The retained official possession adapter admitted 120 checked fixture
+pairs before the GW15 calendar cutoff, and zero before GW13 or GW14.
+This was source-readiness only. Neither a GW15 forecast nor a trial ran.
+The existing official match and statistics validators preserved raw
+endpoint, provider ID and digest verification.
+
+The player-signal ablation fits each position on earlier seasons only.
+Across 24 redrawn common squads in each of 2024/25 and 2025/26, Recent
+Five scored 1154 and 1253. Form alone scored 1189 and 1273, form plus
+minutes 1191 and 1273, minutes alone 1160 and 1240, xG/xA alone 1163
+and 1195, and all signals 1190 and 1254. Adding minutes worsened
+full-support MAE over form alone in both seasons. In 2025/26, the
+xG/xA-only arm averaged 3.42 top-20 7+ hits and 1.46 10+ hits versus
+3.65 and 1.65 for Recent Five. The net-points interval for xG/xA alone
+was entirely negative in that season. The paired intervals for form
+and the combined arm include zero in both seasons. Historical
+publication and acquisition prices remain unverified, and these
+seasons were previously observed. No change in champion.
+
+Reproduce with `python -m research.tools.tactical_source_readiness`
+and `python -m research.tools.player_signal_ablation /tmp/fpl-event-sources`.
+Next executable step: align direct, opponent-adjusted and match-first
+vectors at common checked markets and cross-score their legal XI and
+transfer decisions before any fresh trial is considered.

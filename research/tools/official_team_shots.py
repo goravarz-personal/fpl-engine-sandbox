@@ -89,7 +89,7 @@ def admit(payload, receipt, match, *, deadline=None):
             "provider_match_code": code, "teams": metrics(json.loads(payload), match)}
 
 
-def run(raw=None, *, download=False, deadline=None, batch="gw9-12"):
+def run(raw=None, *, download=False, deadline=None, batch="gw9-12", include_identity_receipt=False):
     receipt_file, zip_file = BATCHES[batch]
     manifest_path = SOURCES / receipt_file
     manifest = json.loads(manifest_path.read_bytes())
@@ -135,6 +135,8 @@ def run(raw=None, *, download=False, deadline=None, batch="gw9-12"):
                     raise ValueError("Match identity receipt does not predate deadline")
                 payload = retained.read(filename) if retained is not None else path.read_bytes()
                 result[fixture] = admit(payload, receipt, json.loads(summary), deadline=deadline)
+                if include_identity_receipt:
+                    result[fixture]["identity_available_at"] = mapping["available_at"]
             except ValueError as exc:
                 rejected[fixture] = str(exc)
     return {"classification": "Completed-match PL team aggregates; player shot links and first publication unverified",

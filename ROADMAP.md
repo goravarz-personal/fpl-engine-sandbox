@@ -252,3 +252,11 @@ selection and scoring separately on a fresh independent holdout.
   replay with cohort-specific hindsight ceilings.
 - [x] Measure chronological stability for verified team tactical
   channels before testing their incremental decision value.
+
+- [x] Reconcile possession sources to checked official fixture identities
+  and test as-of attacking-channel fit and fallback behavior.
+- [x] Isolate player form, minutes and xG/xA signal families on a common
+  earlier-season training and later-season scoring setup. Observed
+  match archives support exploratory evidence only.
+- [ ] Run a common-resource attacking-channel comparison on an eligible
+  unreserved capture with demonstrably timely training-source receipts.
