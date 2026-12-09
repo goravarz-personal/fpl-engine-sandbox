@@ -3276,3 +3276,21 @@ On the two checked archived XIs, official ep_next earned 8 bonus
 points versus 12 for Recent Five. Neither archived origin had the
 older player window, so that comparison excludes the older prior.
 Reproduce with `python -m research.tools.same_xi_captaincy /tmp/fpl-event-sources /tmp/fpl-2022-component.csv`.
+
+### Checked shot-denominator replay
+
+87 of 140 sides reconciled official attempts and on-target totals,
+stable player IDs, checked starts and minutes, and provider starters
+and on/off substitutions. The checked exposure cohort has 1,345
+positive appearances, with 700 explicitly supported zero-shot
+rows. Unverified and nonappearing rows are not populated with zero.
+
+On 947 chronologically eligible retrospective targets, role,
+individual and shrunk attempt MAE were 0.771/0.900/0.745 with
+observed exposure as a scoring offset. With only prior positive
+minutes for exposure, MAE was 0.842/0.867/0.815. Shots-on-target
+MAE was 0.361/0.366/0.351 and 0.381/0.360/0.370 respectively.
+The best on-target model therefore changes with the offset.
+Both cohorts condition on verified positive target appearances.
+No original historical origin admits training rows under actual
+receipt-time gates. Reproduce with `python -m research.tools.commentary_exposure`.

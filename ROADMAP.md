@@ -286,3 +286,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare fixed and earlier-season learned older-own captain
   rankings on the same Recent Five XIs and benchmark the official
   provider field on separately checked archived XIs.
+
+- [x] Reconcile modern shots to checked team totals, named lineup
+  exposure, substitutions and actual minutes, then compare common
+  chronological role, individual and shrunk player shot rates.

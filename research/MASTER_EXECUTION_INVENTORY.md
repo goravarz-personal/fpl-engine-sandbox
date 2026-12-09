@@ -128,3 +128,11 @@ links but incomplete counts and no comprehensive set-piece exposure.
 The external comparator and four-season replay remain observed
 targets. The private audit requires verified owner state. Full
 acceptance remains 1/26.
+
+The prioritized exposure and armband checkpoint adds a reconciled
+positive-minute denominator and explicit zero-shot rows for M04,
+M05, M16 and M18, plus an earlier-season same-XI captain replay,
+isolated archived event model decisions and common-state hold
+attribution for M06, M19, M22 and M24. Original shot receipt timing
+does not admit historical training, and all compared decisions
+are on observed cohorts. Full acceptance remains 1/26.
