@@ -260,3 +260,7 @@ selection and scoring separately on a fresh independent holdout.
   match archives support exploratory evidence only.
 - [ ] Run a common-resource attacking-channel comparison on an eligible
   unreserved capture with demonstrably timely training-source receipts.
+
+- [x] Compare direct, venue/opponent and match-first scoring on one
+  verified goal-replacement cohort, including common-budget Dream
+  Teams, cross-scoring and carried ownership across two checked markets.

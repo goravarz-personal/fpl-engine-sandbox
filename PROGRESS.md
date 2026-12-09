@@ -3076,3 +3076,23 @@ and `python -m research.tools.player_signal_ablation /tmp/fpl-event-sources`.
 Next executable step: align direct, opponent-adjusted and match-first
 vectors at common checked markets and cross-score their legal XI and
 transfer decisions before any fresh trial is considered.
+
+The four-arm goal-policy comparison admitted 216 GW13 and 491 GW14
+players to every goal-replacement arm, with champion fallback for
+others. Cumulative carried net points were 87 Recent Five, 75 direct,
+76 venue/opponent, and 76 match-first. The same-budget draft scored
+51/40, 51/37, 54/31 and 51/36 respectively. Match-first and
+venue/opponent identified three rather than two checked outfield
+7+ scorers in GW14's top 20, but both lost carried points and found
+no 10+ scorers. Their GW14 captain and one transfer differed from
+Recent Five. Cross-scoring reverses model preferences, so projected
+gain offers no independent support. Both origins were already observed,
+and the ownership state was hypothetical.
+
+Reproduce with `python -m research.tools.goal_policy_comparison`.
+The next distinct research task is to find a traceable historical
+player event feed for roles, chances and set pieces with stable
+player-fixture IDs, then test incremental decision impact. Existing
+completed-match xG/xA does not establish those features or their release
+timing. The tactical challenger still requires predeadline training
+receipts from earlier origins and a reserved-order-compatible capture.
