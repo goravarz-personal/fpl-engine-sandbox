@@ -69,3 +69,15 @@ class CommentaryExposureTests(unittest.TestCase):
         estimate = replay(prior + [target], deadline, strict=False, prior_minutes=True)
         changed_minutes = replay(prior + [target | {"minutes": 90}], deadline, strict=False, prior_minutes=True)
         self.assertEqual(estimate, changed_minutes)
+
+    def test_event_disagreement_retains_both_directions_and_missing_side(self):
+        from research.tools.commentary_exposure import event_gap
+
+        result = event_gap({"shots": 12, "shots_on_target": 2},
+                           {"attempts": 10, "on_target": 3}, admitted=False)
+        self.assertEqual(result["attempts_fewer_descriptions"], 2)
+        self.assertEqual(result["on_target_extra_descriptions"], 1)
+        self.assertEqual(result["attempts_excluded_from_exposure"], 12)
+        missing = event_gap({"shots": 11}, None, admitted=False)
+        self.assertEqual(missing["attempts_without_commentary_side"], 11)
+        self.assertEqual(missing["on_target_unknown_official_sides"], 1)

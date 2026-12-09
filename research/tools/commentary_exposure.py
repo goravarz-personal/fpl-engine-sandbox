@@ -103,6 +103,27 @@ def side_samples(fixture, lineup, substitutions, shots, codes, labels, totals):
     return samples, None
 
 
+
+def event_gap(official, commentary, *, admitted):
+    """Quantify differences without netting excess and missing descriptions."""
+    counts = Counter()
+    for metric, field in (("attempts", "shots"), ("on_target", "shots_on_target")):
+        expected = official.get(field)
+        if expected is None:
+            counts[f"{metric}_unknown_official_sides"] += 1
+            continue
+        counts[f"{metric}_reported_official"] += expected
+        if not admitted:
+            counts[f"{metric}_excluded_from_exposure"] += expected
+        observed = commentary.get(metric) if commentary is not None else None
+        if observed is None:
+            counts[f"{metric}_without_commentary_side"] += expected
+            continue
+        counts[f"{metric}_fewer_descriptions"] += max(0, expected - observed)
+        counts[f"{metric}_extra_descriptions"] += max(0, observed - expected)
+    return counts
+
+
 def load_exposure():
     snapshot, bootstrap = load_index()
     calendar = {f.fixture_id: f for f in snapshot.fixtures}
@@ -128,13 +149,15 @@ def load_exposure():
         digests[week] = {"derived_artifact": sha256(raw).hexdigest(), "official_event": sha256(events[week][0]).hexdigest(),
                          "commentary_manifest": expected}
         labels = explicit_minutes(events[week][0], events[week][2])
-        rejected = Counter()
+        rejected, differences = Counter(), Counter()
         accepted = 0
         with ZipFile(ROOT / "experiments/context" / group / "captures.zip") as bundle:
             for fixture_id, code, evidence, mapped_at in captures(week):
                 target = report["fixtures"].get(fixture_id)
                 if target is None:
                     rejected["commentary_unavailable"] += 2
+                    for official_side in shot_batches[TEAM_SHOT_BATCHES[week]][fixture_id]["teams"].values():
+                        differences.update(event_gap(official_side, None, admitted=False))
                     continue
                 fid = int(fixture_id)
                 fixture = calendar[fid]
@@ -154,11 +177,12 @@ def load_exposure():
                     raise ValueError("Match substitution receipt changed")
                 match_events = json.loads(raw_events)
                 for side, club in (("home", fixture.home), ("away", fixture.away)):
-                    if counts[week, club] != 1:
-                        rejected["multiple_club_fixtures"] += 1
-                        continue
                     totals = target["teams"][side]
                     official = proved_shots["teams"][side]
+                    if counts[week, club] != 1:
+                        rejected["multiple_club_fixtures"] += 1
+                        differences.update(event_gap(official, totals["commentary"], admitted=False))
+                        continue
                     if totals["official_team_statistics"] != {
                         "attempts": official.get("shots"), "on_target": official.get("shots_on_target")
                     }:
@@ -167,6 +191,7 @@ def load_exposure():
                                                   match_events[f"{side}Team"]["subs"],
                                                   target["provider_player_attempts"], codes,
                                                   labels, totals)
+                    differences.update(event_gap(official, totals["commentary"], admitted=problem is None))
                     if problem:
                         rejected[problem] += 1
                         continue
@@ -175,7 +200,8 @@ def load_exposure():
                     opponent = fixture.away if side == "home" else fixture.home
                     rows.extend(row | {"week": week, "fixture": fid, "club": club, "opponent": opponent,
                                         "kickoff": fixture.kickoff_at, "available_at": available} for row in items)
-        coverage[week] = {"reconciled_sides": accepted, "rejected_sides": dict(rejected)}
+        coverage[week] = {"reconciled_sides": accepted, "rejected_sides": dict(rejected),
+                          "event_gaps": dict(differences)}
     return rows, deadlines, coverage, digests
 
 

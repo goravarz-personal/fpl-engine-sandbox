@@ -3325,3 +3325,20 @@ effect or realized interaction in this path. In the separate
 lead to different decisions. Neither pattern proves independent
 value. The fixed older captain prior's four paired intervals all
 include zero.
+
+The seven-round exposure audit separately counts shortages, excess
+descriptions and withheld official totals. Compared with official
+reports of 1,935 attempts and 615 on target, the accepted exposure
+sides omit 777 and 252 events respectively. In side-by-side
+comparisons, descriptions fall short by one attempt and 20 on-target
+events while exceeding official counts elsewhere by 48 and 12.
+The rejected missing-commentary fixture supplies another 28 attempts,
+12 on target, whose player allocation remains unknown. These figures
+quantify coverage gaps rather than individual event errors.
+
+Continuation: collect and reconcile additional checked modern fixture
+batches around later deadlines with actual receipts. Then bound
+expected minutes and market eligibility on a fresh authorized target
+before appraising shot rates, opponent terms or older captain ranks
+for prospective promotion. Latest checked match point evidence remains
+GW13/GW14. No GW15 prediction or trial registration took place.
