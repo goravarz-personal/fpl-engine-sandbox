@@ -3262,3 +3262,17 @@ The venue arm's +10 over Recent Five decomposes to +11 from the
 different post-transfer squad under Recent Five selection and -1
 from the armband switch. Its XI/bench step added zero. This ordered
 decomposition is specific to one observed decision.
+
+### Captaincy-only season-ordered replay
+
+On identical Recent Five XIs and benches, replacing only captain and
+vice ranks with a fixed own-older prior gained 30/-7/23/17 bonus points
+from 2022/23 through 2025/26 (93 weeks). The walk-forward fit chooses
+from five weights using earlier-season captain bonuses only and
+selected 0.375 in all three later seasons, gaining +33 across 70
+weeks. The checks record position picks, paired intervals and
+hindsight regret. These historical seasons were already observed.
+On the two checked archived XIs, official ep_next earned 8 bonus
+points versus 12 for Recent Five. Neither archived origin had the
+older player window, so that comparison excludes the older prior.
+Reproduce with `python -m research.tools.same_xi_captaincy /tmp/fpl-event-sources /tmp/fpl-2022-component.csv`.

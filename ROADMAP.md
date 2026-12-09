@@ -282,3 +282,7 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare fixed position-event forecasts and isolated additional
   opponent terms on the same supported players, legal draft rules
   and common carried starting state across two observed markets.
+
+- [x] Compare fixed and earlier-season learned older-own captain
+  rankings on the same Recent Five XIs and benchmark the official
+  provider field on separately checked archived XIs.
