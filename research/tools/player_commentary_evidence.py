@@ -17,8 +17,10 @@ from fpl_engine.providers import LEAGUE, fetch_json
 from research.tools.historical_context_readiness import load_index
 from research.tools.official_team_shots import ARCHIVES, ROOT, run as shot_receipts
 
-GROUP = "gw14-received-2026-12-08"
-MANIFEST = ROOT / "research/sources/official-player-commentary-gw14-receipts.json"
+GROUPS = {week: f"gw{week}-received-2026-12-08" for week in (13, 14)}
+MANIFESTS = {week: ROOT / f"research/sources/official-player-commentary-gw{week}-receipts.json"
+             for week in GROUPS}
+MANIFEST = MANIFESTS[14]
 ATTEMPTS = {"attempt saved", "attempt blocked", "miss", "post", "goal", "penalty goal"}
 ONTARGET = {"attempt saved", "goal", "penalty goal"}
 
@@ -152,9 +154,10 @@ def summarize(rows, lineups, match, kickoff, received, team_totals):
             "text_verified_shooter_keeper_pairs": direct_pairs, "named_set_piece_context": set_piece_evidence}
 
 
-def captures():
-    path = ROOT / "experiments/context" / GROUP / "captures.zip"
-    if sha256(path.read_bytes()).hexdigest() != ARCHIVES[GROUP]:
+def captures(week):
+    group = GROUPS[week]
+    path = ROOT / "experiments/context" / group / "captures.zip"
+    if sha256(path.read_bytes()).hexdigest() != ARCHIVES[group]:
         raise ValueError("Original structured fixture identity archive changed")
     with ZipFile(path) as bundle:
         for member in sorted(n for n in bundle.namelist() if n.endswith("/evidence.json")):
@@ -172,12 +175,12 @@ def captures():
             yield fixture, code, data, datetime.fromisoformat(evidence["available_at"])
 
 
-def collect(cache):
+def collect(cache, week=14):
     cache.mkdir(parents=True, exist_ok=True)
     client = build_opener(NoRedirect())
     cutoff = datetime.now(timezone.utc) + timedelta(minutes=4)
     manifest = {}
-    for fixture, code, _, _ in captures():
+    for fixture, code, _, _ in captures(week):
         manifest[fixture] = []
         cursor = None
         for number in range(5):
@@ -194,8 +197,12 @@ def collect(cache):
     (cache / "receipts.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
 
 
-def run(cache, manifest=MANIFEST, *, deadline=None):
+def run(cache, manifest=None, *, deadline=None, week=14):
+    manifest = MANIFESTS[week] if manifest is None else manifest
     indexed = json.loads(manifest.read_bytes())
+    bound = list(captures(week))
+    if indexed.keys() != {fixture for fixture, *_ in bound}:
+        raise ValueError("Commentary manifest does not match the requested fixture group")
     totals = shot_receipts(batch="gw13-14")["fixtures"]
     snapshot, bootstrap = load_index()
     calendar = {str(row.fixture_id): row for row in snapshot.fixtures}
@@ -204,7 +211,7 @@ def run(cache, manifest=MANIFEST, *, deadline=None):
     for player in bootstrap["elements"]:
         fpl_ids[str(player["code"])].add(player["id"])
     result, rejected = {}, {}
-    for fixture, code, payload, context_available in captures():
+    for fixture, code, payload, context_available in bound:
         match = payload["match"]
         actual = calendar[fixture]
         kickoff = datetime.fromisoformat(match["kickoff"]).replace(tzinfo=ZoneInfo(match["kickoffTimezoneString"]))
@@ -230,7 +237,7 @@ def run(cache, manifest=MANIFEST, *, deadline=None):
                            "available_at": max(received, context_available, shots_available).isoformat(), **data}
     return {"classification": "Official commentary coverage only, shots reconciled separately; no xG or set-piece taker inference",
             "deadline": deadline.isoformat() if deadline else None,
-            "fixture_context_sha256": ARCHIVES[GROUP], "commentary_manifest_sha256": sha256(manifest.read_bytes()).hexdigest(),
+            "fixture_context_sha256": ARCHIVES[GROUPS[week]], "commentary_manifest_sha256": sha256(manifest.read_bytes()).hexdigest(),
             "fixtures": result, "rejected": rejected}
 
 
@@ -238,10 +245,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
     parser.add_argument("--collect", action="store_true")
-    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--week", type=int, choices=GROUPS, default=14)
     parser.add_argument("--deadline", type=datetime.fromisoformat)
     args = parser.parse_args()
     if args.collect:
-        collect(args.cache)
+        collect(args.cache, args.week)
     else:
-        print(json.dumps(run(args.cache, args.manifest, deadline=args.deadline), sort_keys=True, separators=(",", ":")))
+        print(json.dumps(run(args.cache, args.manifest, deadline=args.deadline, week=args.week), sort_keys=True, separators=(",", ":")))

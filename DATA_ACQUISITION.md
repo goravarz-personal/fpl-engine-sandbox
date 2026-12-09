@@ -449,3 +449,11 @@ and player xG. The archived rollout cannot use these 9 December
 receipts at the earlier GW14 deadline. Raw prose is retained only
 in the local Cloud cache. Public artifacts contain derived coverage,
 source URLs and digests. Confirm reuse terms before broader republication.
+
+The GW13 batch used the same endpoints and matching rules with a
+separate contemporaneous receipt manifest. The combined 20 fixtures
+have seven with both team sides fully reconciled, 97 positively
+observed mapped shooters in that subset and 126 positive mapped
+shooter–keeper links overall. Only eight players had positive shot
+events in at least two fully reconciled fixtures. No assumption about
+unobserved shots, starts, player xG or prior publication was applied.

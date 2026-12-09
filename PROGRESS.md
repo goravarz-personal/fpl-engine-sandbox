@@ -3180,3 +3180,17 @@ and `python -m research.tools.player_commentary_readiness /workspace/scratch/fpl
 The next runnable data task is to add a distinct batch of checked
 recent rounds to measure repeated player and fixture coverage, with
 no claim of historical feature availability before actual receipt.
+
+The two-round commentary expansion verified 20 fixtures. Seven
+fully reconcile both sides, with 97 mapped shooters and eight
+positively observed in multiple reconciled fixtures. There are 126
+mapped positive shooter–keeper links. Neither original GW13 nor GW14
+has eligible commentary receipts. Future eligible research can use
+these as timestamped event evidence, with sparse and negative evidence
+kept separate. The next runnable action is a bounded expansion to
+GW8–12 using the existing bound match sheets and team shot receipts,
+then evaluate whether position or team aggregation yields a usable
+exposure denominator. The locked GW15 trial remains unchanged.
+
+Reproduce with `python -m research.tools.player_commentary_readiness /workspace/scratch/fpl-player-commentary-gw14 --gw13-cache /workspace/scratch/fpl-player-commentary-gw13`.
+No new acceptance gate or independent performance result is claimed.

@@ -1,9 +1,10 @@
 """Measure which commentary features survive the checked fixture cutoff."""
 
 from datetime import datetime
+import argparse
+from collections import Counter
 import json
 from pathlib import Path
-import sys
 
 from fpl_engine.forecast import before_deadline
 from research.tools.historical_context_readiness import load_index
@@ -39,5 +40,41 @@ def readiness(cache):
     }
 
 
+def repeated_coverage(reports, deadline):
+    fixtures = {}
+    for report in reports:
+        if fixtures.keys() & report["fixtures"].keys():
+            raise ValueError("Commentary batches overlap")
+        fixtures.update(report["fixtures"])
+    exposures = Counter()
+    for row in fixtures.values():
+        if not before_deadline(datetime.fromisoformat(row["available_at"]), deadline):
+            continue
+        if len(row["teams"]) != 2 or not all(side["attempts_reconciled"] and side["on_target_reconciled"]
+                                           for side in row["teams"].values()):
+            continue
+        crosswalk = row["fpl_id_crosswalk"]
+        exposures.update({crosswalk[pid] for pid in row["provider_player_attempts"] if pid in crosswalk})
+    return coverage({"fixtures": fixtures}, deadline) | {
+        "players_with_positive_shots_in_multiple_reconciled_fixtures": sum(n >= 2 for n in exposures.values())
+    }
+
+
+def two_round_readiness(gw14, gw13):
+    snapshot, bootstrap = load_index()
+    reports = [run(cache, week=week) for cache, week in ((gw13, 13), (gw14, 14))]
+    return {
+        "classification": "Two-round positive event readiness; absence is unknown",
+        "commentary_manifest_sha256": [item["commentary_manifest_sha256"] for item in reports],
+        "origins": {event["id"]: repeated_coverage(reports, datetime.fromisoformat(event["deadline_time"]))
+                    for event in bootstrap["events"] if event["id"] in {13, 14, snapshot.week}},
+    }
+
+
 if __name__ == "__main__":
-    print(json.dumps(readiness(Path(sys.argv[1])), sort_keys=True, separators=(",", ":")))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument("--gw13-cache", type=Path)
+    args = parser.parse_args()
+    result = two_round_readiness(args.cache, args.gw13_cache) if args.gw13_cache else readiness(args.cache)
+    print(json.dumps(result, sort_keys=True, separators=(",", ":")))
