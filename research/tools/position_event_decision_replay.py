@@ -6,10 +6,11 @@ import json
 from math import isfinite
 
 from fpl_engine.fixture_outcomes import checked_fixture_outcomes
+from fpl_engine.captaincy import select_captains
 from fpl_engine.forecast import before_deadline
 from fpl_engine.input_archive import read_input_archive
 from fpl_engine.recommend import operational_forecasts, rules_from
-from fpl_engine.transfers import draft_squad
+from fpl_engine.transfers import SquadState, draft_squad
 from research.tools.appearance_checkpoint import GW13, GW14, ROOT, SHA13, SHA14
 from research.tools.dream_team_benchmark import PROFILE, budget_squad, expected, realized, unrestricted
 from research.tools.high_return_metrics import rank_metrics
@@ -48,6 +49,43 @@ def replace_common(baseline, week, neutral, adjusted):
     return dict(zip(ARMS, (baseline, tuple(first), tuple(second)), strict=True)), dict(support)
 
 
+
+def attributed_net(cell, reference):
+    if "points" not in cell or "points" not in reference:
+        return None
+    return cell["points"] - reference["points"]
+
+
+def counterfactuals(snapshot, vectors, starts, plans, rules, labels):
+    """Cross-evaluate already selected transfer and armband choices using checked outcomes."""
+    reference = plans["recent_five"]["carried"]
+    benchmark_state = starts["recent_five"]
+    _, hold = act(snapshot, vectors["recent_five"], benchmark_state, rules, allow_transfers=False)
+    hold_score = score(hold, labels)
+    reference_score = score(reference, labels)
+    effects = {}
+    for name in ARMS:
+        chosen = plans[name]["carried"]
+        chosen_score = score(chosen, labels)
+        if starts[name] != benchmark_state:
+            effects[name] = {"status": "diverged_prior_ownership"}
+            continue
+        frozen_post = SquadState(**chosen["after"])
+        _, own_roster_reference_lineup = act(
+            snapshot, vectors["recent_five"], frozen_post, rules, allow_transfers=False
+        )
+        c, v = select_captains(chosen["xi"], vectors["recent_five"], snapshot)
+        roster_reference = score(own_roster_reference_lineup | {"hit_points": chosen["hit_points"]}, labels)
+        lineup_reference = score(chosen | {"captain": c, "vice": v}, labels)
+        effects[name] = {
+            "ordered_roster_effect": attributed_net(roster_reference, reference_score),
+            "ordered_lineup_bench_effect": attributed_net(lineup_reference, roster_reference),
+            "ordered_armband_effect": attributed_net(chosen_score, lineup_reference),
+            "net_delta_vs_common_hold": attributed_net(chosen_score, hold_score),
+        }
+    return {"baseline_hold": hold, "baseline_hold_realized": hold_score, "effects": effects}
+
+
 def run():
     profile = json.loads(PROFILE.read_bytes())
     origins, states, previous = {}, {}, None
@@ -66,7 +104,7 @@ def run():
         vectors, support = replace_common(baseline, snapshot.week, neutral["vectors"], venue["vectors"])
         if not states:
             states = dict.fromkeys(ARMS, draft_squad(baseline, 1000))
-        plans = {}
+        plans, starts = {}, states.copy()
         for name, rows in vectors.items():
             states[name], action = act(snapshot, rows, states[name], rules)
             plans[name] = {"carried": action, "dream_xi": unrestricted(rows), "dream_squad": budget_squad(rows, snapshot)}
@@ -85,6 +123,7 @@ def run():
         origins[snapshot.week] = {
             "archive_sha256": digest, "results_sha256": checked["event"][1].digest,
             "component_support": support, "common_checked": len(common), "policies": plans,
+            "common_start_attribution": counterfactuals(snapshot, vectors, starts, plans, rules, labels),
             "by_position": rank_metrics(values, truth,
                                         {p: r.position for p, r in labels.players.items()}, labels.minutes),
         }

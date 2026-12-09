@@ -3249,7 +3249,16 @@ varies outfield opponent attack exposure and keeper concession
 rates. Outfield clean sheets and appearance points are common to
 the two event arms. At GW14, legal £100m drafts scored 40, 45 and 53,
 respectively, and top-20 7+/10+/15+ hits were 2/0/0, 4/1/0 and 5/2/0.
-The venue arm changed both GW14 transfers and captain relative to
-the other event arm. These observed checked markets do not establish
+The venue arm changed one GW14 signing and the captain relative
+to the other event arm. These observed checked markets do not establish
 independent performance or justify promotion. Reproduce with
 `python -m research.tools.position_event_decision_replay`.
+
+
+With the same GW14 starting ownership, holding scored 44. The
+Recent Five transfers scored six fewer points than hold; the
+position-event arm scored two fewer and the venue arm four more.
+The venue arm's +10 over Recent Five decomposes to +11 from the
+different post-transfer squad under Recent Five selection and -1
+from the armband switch. Its XI/bench step added zero. This ordered
+decomposition is specific to one observed decision.

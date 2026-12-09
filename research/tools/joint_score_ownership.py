@@ -32,8 +32,9 @@ def challenger_vectors(vectors, predictions, counts):
     return tuple(changed)
 
 
-def act(snapshot, vectors, current, rules):
-    move = optimize(vectors, current, 1, include_captain=True, max_transfers=current.free_transfers,
+def act(snapshot, vectors, current, rules, *, allow_transfers=True):
+    limit = current.free_transfers if allow_transfers else 0
+    move = optimize(vectors, current, 1, include_captain=True, max_transfers=limit,
                     free_transfer_cap=rules.free_transfer_cap, hit_cost=rules.hit_cost)
     xi, = move.weekly_lineups
     forecast = {row.player.player_id: row for row in vectors}
