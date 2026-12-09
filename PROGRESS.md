@@ -3024,3 +3024,13 @@ independent historical publication evidence. These results
 qualify source coverage and proxy stability only. Next experiment:
 predeclare a receipt-gated attacking-channel comparison and use
 a common future capture with player outcomes and legal decisions.
+
+Remote checkpoint `74a917a` contains the football-first implementation
+and archived comparisons. The official bootstrap recheck on 9 December
+confirmed GW13 and GW14 both finished and data-checked. The existing
+GW14 checked settlement was retained because its archives were already
+scored. Its two hypothetical decisions started from different resources.
+It cannot establish the user's actual result or a matched policy gain.
+The next attacking-channel experiment is specified in
+`research/TACTICAL_CHANNEL_PROTOCOL.md`. Run it only at an eligible
+unreserved origin, after completing its isolated forecast adapter.
