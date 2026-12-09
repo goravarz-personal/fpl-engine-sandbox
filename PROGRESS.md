@@ -3156,3 +3156,10 @@ Recent Five remains champion.
 
 Reproduce with `python -m research.tools.official_points_benchmark`
 and `python -m research.tools.position_form_attribution /tmp/fpl-event-sources /tmp/fpl-2022-component.csv`.
+
+The four-season fixed-XI armband crossover isolated the older-own
+prior's +91 into +63 from armband ordering alone on the champion XI
+and +28 from XI/bench changes with the champion armband ordering.
+The interaction was zero. The armband-only change was +30/-7/+23/+17
+by season. This identifies an armband ordering hypothesis without
+selecting a new champion or changing the optimizer.

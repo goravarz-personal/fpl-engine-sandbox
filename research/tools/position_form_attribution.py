@@ -45,8 +45,8 @@ def shrink(recent, prior_mean):
     return (sum(recent) + PRIOR_WEIGHT * prior_mean) / (len(recent) + PRIOR_WEIGHT)
 
 
-def attribution(owned, expected, actual):
-    xi, bench, captain, vice = lineup(owned, expected)
+def attribution(owned, plan, actual):
+    xi, bench, captain, vice = plan
     score = settle(xi, bench, captain, vice, actual)
     xi_points = sum(actual[pid].points for pid in xi)
     by_role = Counter()
@@ -57,6 +57,27 @@ def attribution(owned, expected, actual):
     return {"net": score.points, "xi": xi_points,
             "autosub": score.points - xi_points - score.captain_bonus,
             "captain": score.captain_bonus, "roles": dict(by_role)}
+
+
+
+def armband_crossover(plans, projections, outcomes):
+    """Cross-score each lineup with each forecast's armband ordering."""
+    result = {}
+    for lineup_policy, (xi, bench, _, _) in plans.items():
+        for armband_policy, forecasts in projections.items():
+            captain, vice = sorted(xi, key=lambda pid: (-forecasts[pid], pid))[:2]
+            score = settle(xi, bench, captain, vice, outcomes)
+            result[lineup_policy, armband_policy] = score.points
+    baseline = result["recent_five", "recent_five"]
+    return {
+        name: {
+            "armband_change_on_champion_xi": result["recent_five", name] - baseline,
+            "xi_bench_change_with_champion_armbands": result[name, "recent_five"] - baseline,
+            "lineup_armband_interaction": (result[name, name] - result[name, "recent_five"]
+                                           - result["recent_five", name] + baseline),
+        }
+        for name in projections if name != "recent_five"
+    }
 
 
 def replay(rows):
@@ -73,9 +94,11 @@ def replay(rows):
         if not owned or not owned.keys() <= target.keys():
             return
         checked = {pid: outcome(role, target[pid]) for pid, role in owned.items()}
-        scored = {name: attribution(owned, {pid: estimates[pid][1][name] for pid in owned}, checked)
-                  for name in MODELS}
-        weeks.append({"week": week, "scores": scored})
+        projections = {name: {pid: estimates[pid][1][name] for pid in owned} for name in MODELS}
+        plans = {name: lineup(owned, expected) for name, expected in projections.items()}
+        scored = {name: attribution(owned, plan, checked) for name, plan in plans.items()}
+        weeks.append({"week": week, "scores": scored, "crossover": armband_crossover(
+            plans, projections, checked)})
 
     coverage = evaluate(rows, compare_decisions=observe)["coverage"]
     scores = {}
@@ -88,7 +111,11 @@ def replay(rows):
             roles.update(week["scores"][name]["roles"])
         scores[name] = totals | {"roles": roles, "net_delta": sum(deltas),
                                  "paired_weekly_delta_interval": paired_uncertainty(deltas)}
-    return {"coverage": coverage, "weeks": weeks, "totals": scores,
+    crossover = defaultdict(Counter)
+    for week in weeks:
+        for name, effects in week["crossover"].items():
+            crossover[name].update(effects)
+    return {"coverage": coverage, "weeks": weeks, "totals": scores, "crossover": crossover,
             "by_position": {role: {name: {"n": len(values), "mae": mean(map(abs, values)),
                                             "rmse": mean(v * v for v in values) ** .5}
                                    for name, values in sorted(group.items())}
