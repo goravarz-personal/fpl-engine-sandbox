@@ -17,10 +17,10 @@ from fpl_engine.providers import LEAGUE, fetch_json
 from research.tools.historical_context_readiness import load_index
 from research.tools.official_team_shots import ARCHIVES, ROOT, run as shot_receipts
 
-GROUPS = {8: "gw8-received-2026-12-08", 9: "gw9-gw11", 10: "gw9-gw11",
+GROUPS = {7: "gw3-gw7-received-2026-12-08", 8: "gw8-received-2026-12-08", 9: "gw9-gw11", 10: "gw9-gw11",
           11: "gw9-gw11", 12: "gw12-batch",
           13: "gw13-received-2026-12-08", 14: "gw14-received-2026-12-08"}
-TEAM_SHOT_BATCHES = {8: "gw8", 9: "gw9-12", 10: "gw9-12", 11: "gw9-12",
+TEAM_SHOT_BATCHES = {7: "gw3-7", 8: "gw8", 9: "gw9-12", 10: "gw9-12", 11: "gw9-12",
                      12: "gw9-12", 13: "gw13-14", 14: "gw13-14"}
 MANIFESTS = {week: ROOT / f"research/sources/official-player-commentary-gw{week}-receipts.json"
              for week in GROUPS}

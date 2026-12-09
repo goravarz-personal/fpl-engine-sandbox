@@ -12,9 +12,10 @@ from fpl_engine.event_training import fixture_event_values
 from fpl_engine.fixture_outcomes import checked_fixture_outcomes
 from fpl_engine.forecast import before_deadline
 from fpl_engine.providers import LEAGUE
+from fpl_engine.official import API
 from fpl_engine.input_archive import read_input_archive
 from research.tools.appearance_checkpoint import GW13, GW14, ROOT as OFFICIAL, SHA13, SHA14
-from research.tools.historical_context_readiness import load_index
+from research.tools.historical_context_readiness import INDEX, INDEX_SHA, load_index
 from research.tools.joint_score_distribution import read_checked
 from research.tools.official_team_shots import ARCHIVES, ROOT, run as official_shots
 from research.tools.player_commentary_evidence import GROUPS, MANIFESTS, TEAM_SHOT_BATCHES, captures
@@ -24,7 +25,7 @@ METRICS = ("attempts", "on_target")
 METHODS = ("role", "individual", "minute_shrinkage")
 
 
-def official_events():
+def official_events(weeks=range(8, 15)):
     """Recover positive checked match outcomes while retaining actual receipt times."""
     _, source = read_input_archive(GW13, SHA13)
     bootstrap = json.loads(source["raw_bootstrap"][0])
@@ -41,6 +42,22 @@ def official_events():
         settled = checked_fixture_outcomes(snapshot, receipts, audit_same_round_kickoff_revision=True)
         payload, receipt = receipts["event"]
         result[week] = payload, receipt.available_at, set(settled.players)
+    if 7 in weeks:
+        if sha256(INDEX.read_bytes()).hexdigest() != INDEX_SHA:
+            raise ValueError("Extended FPL context archive digest changed")
+        with ZipFile(INDEX) as archive:
+            flags = json.loads(archive.read("bootstrap.json"))["events"]
+            event, = [r for r in flags if r["id"] == 7]
+            payload = archive.read("event_7.json")
+            receipt = json.loads(archive.read("receipts.json"))["event_7"]
+        available = datetime.fromisoformat(receipt["available_at"])
+        captured = datetime.fromisoformat(receipt["captured_at"])
+        if (not event["finished"] or not event["data_checked"]
+                or available.utcoffset() is None or captured.utcoffset() is None or available < captured
+                or receipt["source"] != API + "event/7/live/"
+                or sha256(payload).hexdigest() != receipt["digest"]):
+            raise ValueError("Extended FPL history is not a bound checked event")
+        result[7] = payload, available, None
     return result
 
 
@@ -124,7 +141,7 @@ def event_gap(official, commentary, *, admitted):
     return counts
 
 
-def load_exposure():
+def load_exposure(weeks=range(8, 15)):
     snapshot, bootstrap = load_index()
     calendar = {f.fixture_id: f for f in snapshot.fixtures}
     counts = Counter((f.week, club) for f in snapshot.fixtures for club in (f.home, f.away))
@@ -132,12 +149,13 @@ def load_exposure():
     for player in bootstrap["elements"]:
         mapping[str(player["code"])].add(player["id"])
     codes = {code: next(iter(ids)) for code, ids in mapping.items() if len(ids) == 1}
-    events = official_events()
+    events = official_events(weeks)
     deadlines = {e["id"]: datetime.fromisoformat(e["deadline_time"]) for e in bootstrap["events"]}
     rows, coverage, digests = [], {}, {}
     shot_batches = {batch: official_shots(batch=batch)["fixtures"]
-                    for batch in sorted(set(TEAM_SHOT_BATCHES.values()))}
-    for week, group in GROUPS.items():
+                    for batch in sorted({TEAM_SHOT_BATCHES[week] for week in weeks})}
+    for week in weeks:
+        group = GROUPS[week]
         source = ROOT / f"experiments/diagnostics/gw{week}-player-commentary-coverage.json"
         raw = source.read_bytes()
         report = json.loads(raw)
@@ -274,8 +292,8 @@ def replay(rows, deadlines, *, strict, prior_minutes=False):
     }}
 
 
-def run():
-    rows, deadlines, coverage, digests = load_exposure()
+def run(weeks=range(8, 15)):
+    rows, deadlines, coverage, digests = load_exposure(weeks)
     return {"classification": "Retrospective shot rates conditional on observed positive minutes; no prospective xG or complete appearance forecast",
             "evidence": digests, "coverage": coverage, "positive_appearance_rows": len(rows),
             "zero_shot_appearances": sum(r["attempts"] == 0 for r in rows),
@@ -285,4 +303,9 @@ def run():
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), sort_keys=True, separators=(",", ":")))
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--include-gw7", action="store_true")
+    weeks = range(7, 15) if parser.parse_args().include_gw7 else range(8, 15)
+    print(json.dumps(run(weeks), sort_keys=True, separators=(",", ":")))

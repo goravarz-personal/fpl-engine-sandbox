@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from research.tools.player_commentary_evidence import GROUPS, captures, run
+from research.tools.player_commentary_evidence import captures, run
 
 
 def fixture_samples(week, report):
@@ -70,8 +70,9 @@ def evaluate(caches):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for week in GROUPS:
+    weeks = range(8, 15)
+    for week in weeks:
         parser.add_argument(f"--gw{week}-cache", type=Path, required=True)
     args = parser.parse_args()
-    caches = {week: getattr(args, f"gw{week}_cache") for week in GROUPS}
+    caches = {week: getattr(args, f"gw{week}_cache") for week in weeks}
     print(json.dumps(evaluate(caches), sort_keys=True, separators=(",", ":")))

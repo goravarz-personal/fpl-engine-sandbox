@@ -3342,3 +3342,20 @@ expected minutes and market eligibility on a fresh authorized target
 before appraising shot rates, opponent terms or older captain ranks
 for prospective promotion. Latest checked match point evidence remains
 GW13/GW14. No GW15 prediction or trial registration took place.
+
+The first older-round expansion added GW7 from separately digest-bound
+checked FPL event labels, official lineup and shot receipts, and a
+50-row commentary capture. Thirteen of 20 sides qualified. The
+separate GW7–14 diagnostic has 1,545 appearances including 809
+zero-shot rows. On 1,137 matched retrospective targets with prior
+minutes, shrinkage attempts MAE was 0.8185 vs role-only 0.8478;
+on-target MAE was 0.3611 vs 0.3725, with individual history at
+0.3636. The earlier GW8–14 variant retains its different on-target
+ranking and original artifact. No new strict training rows qualify.
+
+Reproduce with `python -m research.tools.commentary_exposure --include-gw7`.
+Raw commentary is retained under `/workspace/scratch/fpl-player-commentary-gw7`.
+The next offline data path is to add the similarly checked GW3–6
+fixture groups using the same receipt rules, preserve cohort
+sensitivity and then test whether goal and high-return estimates gain
+incremental value under eligible appearance forecasts.

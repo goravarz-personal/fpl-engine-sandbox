@@ -81,3 +81,11 @@ class CommentaryExposureTests(unittest.TestCase):
         missing = event_gap({"shots": 11}, None, admitted=False)
         self.assertEqual(missing["attempts_without_commentary_side"], 11)
         self.assertEqual(missing["on_target_unknown_official_sides"], 1)
+
+    def test_extended_round_uses_original_late_check_receipt(self):
+        from research.tools.commentary_exposure import official_events
+
+        self.assertNotIn(7, official_events())
+        payload, available, _ = official_events((7,))[7]
+        self.assertTrue(payload)
+        self.assertEqual(available, datetime(2026, 12, 8, 5, 2, 2, 644909, tzinfo=timezone.utc))
