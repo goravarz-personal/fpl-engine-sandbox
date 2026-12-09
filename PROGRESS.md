@@ -2910,3 +2910,18 @@ admits none, with unchanged strict keeper forecasts. The next
 independent test requires an eligible cutoff with both confirmed
 keeper exposure and official checked outcomes. The reserved GW15
 trial was not changed or executed.
+
+### 9 December 2026 — management source transitions and gate tracking
+
+Started from c063ab1 with a clean checkout and both hosted checks
+passing (48090949253, 48090965409). Added separate implementation,
+executable verification, data readiness and independent validation
+columns against the existing 26 gates. Full acceptance remains
+1/26. The observed manager tactics audit covers 240 fixture sides,
+218 comparable same-manager lineup transitions, 34 formation changes,
+446 starters changed and 1,061 recorded substitute entries. All
+240 directed manager pairings have one observation each. Do not fit
+manager-opponent effects to a single meeting. Appointment dates and
+all-competition selection remain outside this evidence.
+
+Reproduce via `python -m research.tools.manager_tactics`.

@@ -72,3 +72,38 @@ M03/M04 (observed manager and league workload inventory), M05/M18
 offline packet qualification). These are subcriteria, not extra gates.
 Independent promotion, more checked markets and non-league workload
 receipts remain open.
+
+### Evidence by dimension
+
+These columns report current evidence against the unchanged baseline
+gates above. “Pending” denotes a missing independent evaluation, even
+when a replay or scoring tool is available.
+
+| Gate | Implementation | Executable verification | Data readiness | Independent empirical validation |
+| --- | --- | --- | --- | --- |
+| M01 | Continuous optimizer and archive replay | Transfer tests and two-market replay | Two verified markets, longer price paths missing | Pending |
+| M02 | Chip rules and ownership transitions | Checked chip paths and synthetic double/blank tests | Two checked market dates | Pending |
+| M03 | Observed spells and tactics transitions | Manager and formation audits | 240 league sides, appointment dates incomplete | Pending |
+| M04 | Fixture-bound context and weather | Context and weather receipt tests | League context available, direct duels and workload incomplete | Pending |
+| M05 | Fixed event and PMF research | Position metrics and ensemble replays | Two checked origins and exploratory archives | Pending |
+| M06 | Ownership and private audit paths | Two-market replay and private input tests | No season-long as-of market or confirmed actual ledger | Pending |
+| M07 | Packet construction, preflight and settlement | Offline packet rehearsal | Two checked dates; future seal requires approval | Pending |
+| M08 | Reproducible reports and promotion criteria | Artifact reproduction commands | Research evidence retained | Pending consolidated validation |
+| M09 | Opponent experiment | Archived sensitivity replay | Two observed origins | Pending fresh matched seal |
+| M10 | Appearance trial tooling | Offline gates | Future reserved origin and approval | Pending |
+| M11 | Penalty evidence audit | Provenance checks | Complete attempt/exposure denominator missing | Pending |
+| M12 | Venue-adjusted model | Exploratory venue replay | Historical shots arrived later | Pending fresh matched outcome |
+| M13 | Matched exposure fit specification | Retrospective sensitivity | Independent fit and target windows required | Pending |
+| M14 | Workload receipt path | League positive-evidence checks | All-competition coverage incomplete | Pending |
+| M15 | Checked workload scorer | Offline scorer | Short-turnaround sample incomplete | Pending |
+| M16 | Finishing and fixture save comparators | Fixed replays | Checked historical labels, shot availability late | Pending |
+| M17 | Event forecast vectors and settlement | Offline packet tests | Authorized publication missing | Pending |
+| M18 | Keeper save and rotation research | Verified exposure and retrospective replay | Later receipts inadmissible at old origins | Pending |
+| M19 | Keeper/EWMA research paths | Exploratory comparisons | Common sealed ownership missing | Pending |
+| M20 | Minutes and outfield event models | Archived discrimination and calibration tests | Future sealed targets required | Pending |
+| M21 | Outfield scale research | Archived replay | Independent labels and decision paths required | Pending |
+| M22 | Ranking and matched decision scoring | Offline packet and scorer checks | Complete independent forecast packet missing | Pending |
+| M23 | Provider attestation and checked scorer | Negative and offline receipt tests | Authorized independent seal missing | Pending |
+| M24 | Carried ownership scorer | Two-market checked hypothetical replay | Multiple independent sealed markets missing | Pending |
+| M25 | Usage and chip/premium relevance studies | Checked retrospective tests | Two markets, longer comparable paths missing | Pending |
+| M26 | Guarded research capture and strict xG gate | Twelve-round source readiness and fallback tests | 120 bound historical fixture identities | Accepted offline scope, promotion separate |
