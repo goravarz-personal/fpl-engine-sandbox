@@ -3163,3 +3163,20 @@ and +28 from XI/bench changes with the champion armband ordering.
 The interaction was zero. The armband-only change was +30/-7/+23/+17
 by season. This identifies an armband ordering hypothesis without
 selecting a new champion or changing the optimizer.
+
+### Modern player-level source checkpoint
+
+The official commentary pilot verified all ten checked GW14 fixtures
+and 217 unique FPL ID links. Five fixtures reconcile both shot totals
+on both sides. Those fixtures have 75 uniquely mapped shooters.
+There are 71 mapped positive shooter–keeper links across the ten
+fixtures; an unobserved event remains unknown. All ten receipts are
+too late for original GW14. They qualify by receipt timing against
+the GW15 cutoff, without running a forecast or touching its lock.
+No player xG or complete set-piece exposures are supported.
+
+Reproduce with `python -m research.tools.player_commentary_evidence /workspace/scratch/fpl-player-commentary-gw14`
+and `python -m research.tools.player_commentary_readiness /workspace/scratch/fpl-player-commentary-gw14`.
+The next runnable data task is to add a distinct batch of checked
+recent rounds to measure repeated player and fixture coverage, with
+no claim of historical feature availability before actual receipt.

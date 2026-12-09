@@ -430,3 +430,22 @@ The sample does not establish opponent pairs for those duels,
 modern coverage, FPL identity or historical predeadline publication.
 Source URLs and SHA-256 digests are in the generated audit. It is
 suitable for exploratory event extraction and identity testing.
+
+### Modern player-level match commentary
+
+The official Premier League structured `/api/v2/matches/{code}/commentary`
+endpoint returned 19 successful English-language pages across all ten
+checked GW14 fixtures. Digests and actual receipts from 9 December
+2026 at approximately 21:40 IST are retained. The parser reconciles
+the pagination chain, fixture and named squad IDs, full-time scores,
+player club and timestamp. It recorded 291 described attempts and
+98 on target versus 284 and 96 in official team statistics. Thirteen
+of 20 team sides reconciled both totals. The report retains 206
+described chances with a same-team assister, 71 positive named
+shooter–opposition goalkeeper links, 25 creators described after set
+pieces, three penalty scorers and one direct free-kick shooter.
+Commentary is incomplete for broader event counts, taker estimates
+and player xG. The archived rollout cannot use these 9 December
+receipts at the earlier GW14 deadline. Raw prose is retained only
+in the local Cloud cache. Public artifacts contain derived coverage,
+source URLs and digests. Confirm reuse terms before broader republication.

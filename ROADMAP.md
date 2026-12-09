@@ -270,3 +270,7 @@ selection and scoring separately on a fresh independent holdout.
   and a matched carried starting state.
 - [x] Decompose fixed older-ability and same-position peer priors
   into raw XI, autosub and captain points across four observed seasons.
+
+- [x] Verify modern official commentary provision of named player
+  shots, chance creation and positive shooter-to-goalkeeper links.
+  Retain incomplete team totals and deadline readiness explicitly.

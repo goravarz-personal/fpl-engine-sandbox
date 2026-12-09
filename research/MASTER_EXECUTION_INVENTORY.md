@@ -118,3 +118,13 @@ chronological form-window replay. Deeper predeadline player histories
 and independent results remain pending. M06 and M22 gained a reproduced
 common-budget Dream Team replay, with independent matched decisions
 still required. Full acceptance remains 1/26.
+
+The standing football mandate checkpoint added a modern commentary
+parser and deadline coverage tests for M04/M11/M18, an official
+external field comparator and older-form attribution for M05/M06/M16
+and M22, and private same-squad hindsight and hold verification for
+M06. Recent commentary supports positive named shooter–keeper
+links but incomplete counts and no comprehensive set-piece exposure.
+The external comparator and four-season replay remain observed
+targets. The private audit requires verified owner state. Full
+acceptance remains 1/26.
