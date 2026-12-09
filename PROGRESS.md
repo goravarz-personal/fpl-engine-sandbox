@@ -3041,3 +3041,13 @@ Two focused regression tests passed. Next, bind as-of team profiles and
 prior-only player component residuals to the estimator through the
 existing fixture identity and receipt gates. No archival or prospective
 performance has been measured for this model.
+
+The attacking-channel research join now verifies receipt digests and
+cutoffs, exact fixture sides and kickoff, checked completion, and
+effective player club membership supplied by a trusted label adapter.
+It rebuilds each training feature from receipts preceding that round's
+historical cutoff and falls back to Recent Five when support is missing.
+Five focused tests passed, including deterministic ordering, mismatched
+fixture sides, late receipts and leakage through historical profiles.
+No independent fit or prospective run has been made. The next runnable
+study is the cached cross-season form/minutes/event ablation.
