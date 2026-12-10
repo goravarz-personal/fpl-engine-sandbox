@@ -3411,3 +3411,15 @@ before any later authorization. It neither registers nor runs a trial.
 
 Reproduce with `python -m research.tools.shot_armband_readiness`.
 See `research/SHOT_ARMBAND_VALIDATION_PROTOCOL.md`.
+
+The same-XI captain concentration check reproduced the fixed +63
+bonus points on the 93 previously observed weeks. After excluding
+each season's most nominated Recent Five captain from both armbands,
+the older-own advantage was +50. When the omitted leader was chosen
+only from prior predeadline nominations, it was +72. Only six of the
+original +63 points came from weeks where the season leader wore an
+armband in either arm. Every season's block interval includes zero
+under both exclusion variants. The result tests concentration on
+observed cohorts without qualifying an independent promotion case.
+
+Reproduce with `python -m research.tools.captain_concentration /tmp/fpl-event-sources /tmp/fpl-2022-component.csv`.
