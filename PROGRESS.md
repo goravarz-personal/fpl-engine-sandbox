@@ -3454,3 +3454,20 @@ and no independent or realized selection benefit is established.
 Reproduce with `python -m research.tools.commentary_point_scores`.
 The shot/armband source gate additionally rejects any apparent
 single club fixture when a second assigned fixture has unknown kickoff.
+
+The archive market representativeness audit compares the newly
+scored named-roster subset with all 568 checked buyable players in
+each of GW13 and GW14. The reconciled sample covers 198 and 258
+players. Its nonappearance counts are 47/198 and 54/258, versus
+214/370 and 206/310 outside the sample. Points means are 2.18/2.39
+inside and 1.29/0.95 outside. The point study's named-roster results
+cannot be transported to market rankings or ownership without a
+separately verified roster eligibility and nonappearance forecast.
+
+Reproduce with `python -m research.tools.named_roster_selection_audit`.
+Next action: source a later independently timed registration and
+appearance history sufficient to build the full eligible market vector
+with explicit unsupported fallback, then use the existing sealed
+comparison protocol on an authorized later target. The remaining
+historical follow-up is to verify sufficient named-registration
+coverage for nonappearance calibration outside the commentary subset.
