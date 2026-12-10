@@ -3391,3 +3391,23 @@ Next offline research task: add a point-score comparison with
 season-specific goal, clean-sheet and appearance weights on the same
 supported inputs, using separately modeled nonappearance. Reserve any
 candidate comparison for a later authorized sealed target.
+
+### 10 December continuation from reviewed checkpoint
+
+Fast-forwarded the clean local branch from 908f2e3 to 86c6a1f
+after confirming both hosted checks passed. No uncommitted agent
+work required recovery. The cached commentary batches and historical
+season files remain present. The previous position-event, shot and
+captaincy experiments are retained.
+
+The read-only shot and armband readiness audit finds 568 buyable
+players per retained GW13/GW14 market with prior usage and a single
+upcoming fixture. None meets the six-round older-own threshold or
+the combined requirement of two timely shot exposures and usable
+positive usage history. The strict cutoff and calendar rejection have
+focused regression coverage. A separate protocol defines exposure
+eligibility, independent minutes, common-XI scoring and settlement
+before any later authorization. It neither registers nor runs a trial.
+
+Reproduce with `python -m research.tools.shot_armband_readiness`.
+See `research/SHOT_ARMBAND_VALIDATION_PROTOCOL.md`.
