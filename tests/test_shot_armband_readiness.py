@@ -20,3 +20,15 @@ class ShotArmbandReadinessTests(TestCase):
         self.assertEqual(shot_support(market, [row | {"available_at": deadline}]), {})
         with self.assertRaisesRegex(ValueError, "bind"):
             shot_support(market, [row | {"kickoff": kickoff - timedelta(hours=1)}])
+
+    def test_unknown_second_fixture_does_not_turn_double_into_single(self):
+        from research.tools.shot_armband_readiness import single_future_clubs
+
+        deadline = datetime(2026, 12, 5, tzinfo=timezone.utc)
+        known = SimpleNamespace(week=15, home=1, away=2, finished=False,
+                                kickoff_at=deadline + timedelta(days=1))
+        unknown = SimpleNamespace(week=15, home=1, away=3, finished=False, kickoff_at=None)
+        origin = SimpleNamespace(week=15, deadline=deadline, covered_weeks={15}, fixtures=(known, unknown))
+        self.assertEqual(single_future_clubs(origin), {2})
+        origin.covered_weeks = set()
+        self.assertEqual(single_future_clubs(origin), set())

@@ -298,3 +298,10 @@ selection and scoring separately on a fresh independent holdout.
 - [x] Compare direct goal rates and two-stage observed on-target
   conversion across GW3–14 with conditional appearance scoring,
   negative MAE result and strict receipt eligibility reported.
+
+- [x] Settle three- and five-club-match transfer alternatives on a
+  common realized second deadline and compare with holding.
+- [x] Compare older-own captain ranking after omitting the most
+  nominated armband across observed seasons and earlier origins only.
+- [x] Compare 2026/27 position scores using measured goals, minutes,
+  nonappearances and checked clean-sheet components in named squads.

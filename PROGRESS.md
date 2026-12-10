@@ -3434,3 +3434,23 @@ players preserve an unknown delta. The result does not distinguish
 horizons or establish future replan value.
 
 Reproduce with `python -m research.tools.scored_deadline_replans`.
+
+### Season-specific event-to-points replay
+
+The named-squad replay reconciles 2,797 archived player rows including
+632 independently checked unused named substitutes. Three arms share
+1,870 matched predictions, 251 of them confirmed nonappearances.
+Total points MAE was 2.300 for the cohort trailing-five benchmark,
+2.092 for the direct goal model and 2.086 for shot conversion. The
+arms found 44/49/49 weekly top-20 returns of seven points or more.
+On nonappearances, MAE rose from 1.404 to 1.973/1.970. The gain
+therefore does not carry through to verified unavailable players.
+No goalkeeper comparison qualified. The positional scoring weights
+are for 2026/27 and the later bootstrap supplies archived roles.
+The cohort is selected from checked named match squads, so this
+compares conditional points only. Strict eligibility remains zero
+and no independent or realized selection benefit is established.
+
+Reproduce with `python -m research.tools.commentary_point_scores`.
+The shot/armband source gate additionally rejects any apparent
+single club fixture when a second assigned fixture has unknown kickoff.

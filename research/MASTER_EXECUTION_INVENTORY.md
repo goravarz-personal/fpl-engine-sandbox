@@ -136,3 +136,13 @@ isolated archived event model decisions and common-state hold
 attribution for M06, M19, M22 and M24. Original shot receipt timing
 does not admit historical training, and all compared decisions
 are on observed cohorts. Full acceptance remains 1/26.
+
+The December resume adds a 2026/27 named-squad points replay with
+explicit checked nonappearances (M05/M16/M20/M22), a same-XI
+captain concentration check (M19/M22), and same-state checked
+rolling replan settlement (M01/M06/M24). These extend executable
+verification and positional and nonappearance coverage. Source
+readiness still has zero historic shot candidates and insufficient
+older-own histories at the retained deadline markets. Independent
+validation remains open. No gate or acceptance criterion changed
+and full acceptance remains 1/26.

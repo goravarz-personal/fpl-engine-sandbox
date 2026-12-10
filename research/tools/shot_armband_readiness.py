@@ -30,6 +30,21 @@ def shot_support(snapshot, exposures):
     return checked
 
 
+
+def single_future_clubs(snapshot):
+    if snapshot.week not in snapshot.covered_weeks:
+        return set()
+    scheduled = defaultdict(list)
+    for fixture in snapshot.fixtures:
+        if fixture.week == snapshot.week:
+            for club in (fixture.home, fixture.away):
+                scheduled[club].append(fixture)
+    return {club for club, matches in scheduled.items() if len(matches) == 1
+            and matches[0].kickoff_at is not None
+            and matches[0].finished is not True
+            and before_deadline(snapshot.deadline, matches[0].kickoff_at)}
+
+
 def origin_coverage(snapshot, captures, exposures):
     shots = shot_support(snapshot, exposures)
     usage = defaultdict(set)
@@ -37,10 +52,7 @@ def origin_coverage(snapshot, captures, exposures):
         if row.week >= snapshot.week or not before_deadline(row.available_at, snapshot.deadline):
             raise ValueError("Usage is not earlier than the forecast")
         usage[row.player_id].add(row.week)
-    fixture_counts = Counter(club for fixture in snapshot.fixtures
-                             if fixture.week == snapshot.week and fixture.kickoff_at is not None
-                             and before_deadline(snapshot.deadline, fixture.kickoff_at)
-                             for club in (fixture.home, fixture.away))
+    single_fixture = single_future_clubs(snapshot)
     scopes = defaultdict(Counter)
     for p in snapshot.players:
         if not p.buyable:
@@ -48,12 +60,12 @@ def origin_coverage(snapshot, captures, exposures):
         for scope in ("all", p.position):
             counts = scopes[scope]
             counts["buyable"] += 1
-            counts["single_future_fixture"] += fixture_counts[p.club] == 1
+            counts["single_future_fixture"] += p.club in single_fixture
             counts["at_least_one_usage_round"] += bool(usage[p.player_id])
             counts["older_own_at_least_six_rounds"] += len(usage[p.player_id]) >= 6
             counts["two_shot_fixtures_plus_usage"] += (len(shots[p.player_id]) >= 2
                                                        and bool(usage[p.player_id])
-                                                       and fixture_counts[p.club] == 1)
+                                                       and p.club in single_fixture)
     return {role: dict(counts) for role, counts in sorted(scopes.items())}
 
 
