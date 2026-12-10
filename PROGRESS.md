@@ -3471,3 +3471,21 @@ with explicit unsupported fallback, then use the existing sealed
 comparison protocol on an authorized later target. The remaining
 historical follow-up is to verify sufficient named-registration
 coverage for nonappearance calibration outside the commentary subset.
+
+The independent named-usage audit removes the requirement for
+commentary counts to reconcile before an appearance or unused-bench
+label can qualify. Across checked GW8–14 match sheets it reports
+2,165 positive minutes, 630 explicit named unused substitutes,
+one ambiguous zero-minute label, and five unbound or missing outcomes.
+Both historical markets had the same 1,600 already received prior
+labels (1,246 positive and 354 unused). They supply conditional
+usage history. As-of market registration outside named match squads,
+and timely shot exposure, remain separate missing requirements.
+
+Reproduce with `python -m research.tools.named_registration_readiness`.
+The next offline task is to compare an explicit two-stage probability
+of nomination and appearance against the market-usage baseline.
+Only admit nomination negatives with dated player registration, a
+known fixture and a complete verified match sheet; otherwise keep
+the champion fallback. Prospective shot or older-captain tests still
+require a later authorized origin and checked settlement.
