@@ -1,8 +1,10 @@
 """Replay unconditional form on the complete archived eligible market."""
 
+import argparse
 from collections import Counter, defaultdict
 from dataclasses import replace
 import json
+from pathlib import Path
 from statistics import mean
 
 from fpl_engine.appearance_audit import forecast_usage
@@ -24,6 +26,8 @@ from research.tools.shot_armband_readiness import shot_support, single_future_cl
 from research.tools.position_event_decision_replay import counterfactuals
 
 POLICIES = ("recent_five", "availability_form", "availability_direct", "availability_shots", "official_ep_next")
+ARCHIVES = ((GW13, SHA13, ROOT / "gw13-checked-receipts.zip"),
+            (GW14, SHA14, ROOT / "gw14-checked-receipts.zip"))
 
 
 def nomination_usage(registered, prior_weight=0, role_nomination=None):
@@ -140,7 +144,9 @@ def usage_metrics(details, labels, checked, common):
             "minutes_mae": mean(abs(usage["expected_minutes"] - minutes) for usage, minutes, _ in pairs)}
 
 
-def run():
+def run(sources=ARCHIVES):
+    if not sources:
+        raise ValueError("Provide at least one retained archived origin and checked outcome")
     profile = json.loads(PROFILE.read_bytes())
     origins, states, previous = {}, {}, None
     weeks = range(3, 15)
@@ -149,7 +155,7 @@ def run():
     shot_rows = [r | {"goals": goal_truth[key][0]} for r in exposures
                  if (key := (r["week"], r["fixture"], r["player"])) in goal_truth
                  and goal_truth[key][0] <= r["on_target"]]
-    for path, digest in ((GW13, SHA13), (GW14, SHA14)):
+    for path, digest, checked_path in sources:
         snapshot, captures = read_input_archive(path, digest)
         if previous and (snapshot.season != previous.season or snapshot.week != previous.week + 1
                          or not before_deadline(previous.deadline, snapshot.players_captured_at)
@@ -172,7 +178,7 @@ def run():
             states[name], move = act(snapshot, rows, states[name], rules)
             plans[name] = {"carried": move, "dream_xi": unrestricted(rows),
                            "dream_squad": budget_squad(rows, snapshot)}
-        checked = read_checked(ROOT / f"gw{snapshot.week}-checked-receipts.zip")
+        checked = read_checked(checked_path)
         labels = checked_fixture_outcomes(snapshot, checked, audit_same_round_kickoff_revision=True)
         market = {p.player_id for p in snapshot.players if p.buyable}
         common = sorted(market & labels.players.keys())
@@ -211,4 +217,8 @@ def run():
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), sort_keys=True, separators=(",", ":")))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--origin", nargs=3, action="append", metavar=("ARCHIVE", "SHA256", "CHECKED"))
+    args = parser.parse_args()
+    sources = [(Path(path), digest, Path(checked)) for path, digest, checked in args.origin] if args.origin else ARCHIVES
+    print(json.dumps(run(sources), sort_keys=True, separators=(",", ":")))

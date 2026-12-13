@@ -3578,3 +3578,13 @@ an authorized unreserved origin. In parallel, retain predeadline
 manager reports and formation information to create fresh
 receipt-gated opposition profiles. The missed GW15 freeze cannot
 be recovered from later outcome data.
+
+The unconditional comparison also accepts explicit offline origin
+triples using repeated `--origin ARCHIVE SHA256 CHECKED` arguments.
+The explicit historical pair reproduces the default artifact byte
+for byte. This path reads existing deadline and settlement files;
+it neither captures nor seals forecasts. The next decision study
+can use this command once another eligible archived market and its
+officially checked results exist. Independent nomination/shot
+promotion still requires timely registered histories and a new
+authorized sealed comparison.

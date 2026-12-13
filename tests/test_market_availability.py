@@ -42,3 +42,9 @@ class MarketAvailabilityTests(TestCase):
                 if "status" not in effect:
                     self.assertEqual(sum(v for k, v in effect.items() if k.startswith("ordered_")),
                                      plans[name]["carried_settled"]["points"] - reference)
+
+    def test_replay_requires_an_explicit_offline_archive_set(self):
+        from research.tools.market_availability import run
+
+        with self.assertRaisesRegex(ValueError, "retained archived origin"):
+            run(())
