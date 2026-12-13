@@ -21,6 +21,7 @@ from research.tools.joint_score_ownership import act, score
 from research.tools.official_points_benchmark import official_vectors
 from research.tools.match_first_goals import GOAL_POINTS, historical_goals, projections as goal_projections
 from research.tools.shot_armband_readiness import shot_support, single_future_clubs
+from research.tools.position_event_decision_replay import counterfactuals
 
 POLICIES = ("recent_five", "availability_form", "availability_direct", "availability_shots", "official_ep_next")
 
@@ -166,8 +167,7 @@ def run():
         if not states:
             states = dict.fromkeys(POLICIES, draft_squad(baseline, 1000))
         vectors = dict(zip(POLICIES, (baseline, form, direct, shots, official), strict=True))
-        plans = {}
-        _, hold = act(snapshot, baseline, states["recent_five"], rules, allow_transfers=False)
+        plans, starts = {}, states.copy()
         for name, rows in vectors.items():
             states[name], move = act(snapshot, rows, states[name], rules)
             plans[name] = {"carried": move, "dream_xi": unrestricted(rows),
@@ -187,10 +187,13 @@ def run():
                 market_scored=len(errors), market_mae=mean(errors) if errors else None,
                 nonappearance_mae=mean(missed) if missed else None,
                 top20_seven_plus=sum(labels.players[p].points >= 7 for p in ranking[:20]),
+                top20_ten_plus=sum(labels.players[p].points >= 10 for p in ranking[:20]),
+                top20_fifteen_plus=sum(labels.players[p].points >= 15 for p in ranking[:20]),
                 carried_settled=score(plans[name]["carried"], labels),
                 dream_xi_settled=realized(plans[name]["dream_xi"], labels.players),
                 dream_squad_settled=realized(plans[name]["dream_squad"], labels.players),
             )
+        attribution = counterfactuals(snapshot, vectors, starts, plans, rules, labels)
         origins[snapshot.week] = {"deadline_sha256": digest, "checked_sha256": checked["event"][1].digest,
                                   "buyable": len(market), "checked_buyable": len(common),
                                   "checked_nonappearances": sum(not labels.players[p].appeared for p in common),
@@ -199,7 +202,8 @@ def run():
                                   "shot_support": sum(not details[p]["shot_conversion_fallback"] for p in market),
                                   "masked_confirmed_unavailable": len(market & unavailable),
                                   "usage_calibration": usage_metrics(details, labels, checked, common),
-                                  "hold_from_champion_state": score(hold, labels), "policies": plans}
+                                  "hold_from_champion_state": attribution["baseline_hold_realized"],
+                                  "same_state_attribution": attribution["effects"], "policies": plans}
     return {"classification": "Observed archived market replay; operational champion unchanged",
             "support": "Unknown nomination uses the direct market usage estimator; unsupported event terms retain availability form",
             "exposure_evidence": exposure_evidence,

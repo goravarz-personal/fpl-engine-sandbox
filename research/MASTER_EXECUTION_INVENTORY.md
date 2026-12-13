@@ -146,3 +146,11 @@ readiness still has zero historic shot candidates and insufficient
 older-own histories at the retained deadline markets. Independent
 validation remains open. No gate or acceptance criterion changed
 and full acceptance remains 1/26.
+
+The 13 December continuation extends forecast/decision verification
+for M05, M16, M20, M22 and M24 through full checked market replay.
+It adds dated nomination label coverage without historical fit
+support, match-sheet persistence for M03, and a read-only GW15
+capture disposition for M07/M23. The hosted GW15 evidence window
+was missed and no result is available to settle. No empirical
+promotion or acceptance change. Full acceptance remains 1/26.

@@ -68,7 +68,7 @@ def counterfactuals(snapshot, vectors, starts, plans, rules, labels):
     hold_score = score(hold, labels)
     reference_score = score(reference, labels)
     effects = {}
-    for name in ARMS:
+    for name in vectors:
         chosen = plans[name]["carried"]
         chosen_score = score(chosen, labels)
         if starts[name] != benchmark_state:

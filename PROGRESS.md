@@ -3551,3 +3551,11 @@ lineup receipts arrived after the original deadlines, including
 the next market's deadline, so prior nomination fit support
 remains zero. Reproduce with
 `python -m research.tools.market_nomination_readiness`.
+
+The GW14 common-state attribution places the direct-goal arm's
+12-point loss versus Recent Five entirely in the post-transfer
+squad, with zero additional XI, bench or armband policy effect
+under the ordered crossover. This explains why the raw five-point
+captain gap does not isolate captain selection. The official
+provider arm started GW14 with different ownership after GW13,
+so a same-state causal comparison is withheld for that arm.

@@ -28,3 +28,17 @@ class MarketAvailabilityTests(TestCase):
         self.assertEqual(unconditional_form(usage, history, None), (None, "champion_fallback"))
         self.assertEqual(combine_goals(2.5, "MID", usage, [1], .3), 1.5)
         self.assertEqual(combine_goals(2.5, "MID", usage, [1], None), 2.5)
+
+    def test_checked_market_and_decision_attribution_reconcile(self):
+        import json
+        from pathlib import Path
+
+        artifact = Path("experiments/diagnostics/gw13-14-market-availability.json")
+        for origin in json.loads(artifact.read_bytes())["origins"].values():
+            plans = origin["policies"]
+            reference = plans["recent_five"]["carried_settled"]["points"]
+            for name, effect in origin["same_state_attribution"].items():
+                self.assertEqual(plans[name]["market_scored"], origin["checked_buyable"])
+                if "status" not in effect:
+                    self.assertEqual(sum(v for k, v in effect.items() if k.startswith("ordered_")),
+                                     plans[name]["carried_settled"]["points"] - reference)
