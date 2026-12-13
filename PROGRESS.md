@@ -3489,3 +3489,24 @@ Only admit nomination negatives with dated player registration, a
 known fixture and a complete verified match sheet; otherwise keep
 the champion fallback. Prospective shot or older-captain tests still
 require a later authorized origin and checked settlement.
+
+### 13 December GW15 evidence and manager persistence
+
+Read-only hosted verification at 12:24 IST found zero runs of
+manual workflow 438669272 and no GW15 entry in the untruncated
+evidence ledger or published artifacts. The locked deadline was
+12 December 19:00 IST. The hosted window was missed, and official
+FPL still marked GW15 unfinished and unchecked at the observation.
+There is no qualifying frozen pair to settle. The retained audit
+records the official response digest, observed workflow inventory
+and evidence ledger revision. No capture, dispatch or forecast ran.
+
+The new manager/formation persistence audit used 180 club sides
+with complete historical lookback. Following the latest XI,
+latest same-venue XI and three-match frequency yielded respectively
+8.861, 8.422 and 8.672 correct starters on average. Three-match
+modal formation hit 156 shapes versus 149 for latest formation.
+Only 20 GW13 sides had eligible predictor receipts. None had a
+known manager switch, so there is no evidence of a manager-regime
+effect within that gated subset. Reproduce with
+`python -m research.tools.manager_lineup_persistence`.

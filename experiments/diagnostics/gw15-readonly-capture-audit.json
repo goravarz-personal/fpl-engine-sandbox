@@ -1,0 +1,63 @@
+{
+  "classification": "read-only hosted capture audit",
+  "disposition": "missed_locked_hosted_window_no_qualifying_pair_outcome_unchecked",
+  "evidence_ledger": {
+    "gw15_paths": [],
+    "main": "a0bd73e6a0882539be9c95ef5f28b33d436f7d92",
+    "tree_sha256": "4cfd1739ef60177b25ff49968593ba3efd365a5715fb602b7633c3701924d5d8",
+    "tree_truncated": false
+  },
+  "observed_at": "2026-12-13T06:54:39Z",
+  "official": {
+    "endpoint": "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "games": [
+      {
+        "data_checked": true,
+        "deadline_time": "2026-12-05T11:00:00Z",
+        "finished": true,
+        "id": 14,
+        "is_current": false,
+        "is_next": false
+      },
+      {
+        "data_checked": false,
+        "deadline_time": "2026-12-12T13:30:00Z",
+        "finished": false,
+        "id": 15,
+        "is_current": true,
+        "is_next": false
+      },
+      {
+        "data_checked": false,
+        "deadline_time": "2026-12-19T11:00:00Z",
+        "finished": false,
+        "id": 16,
+        "is_current": false,
+        "is_next": true
+      }
+    ],
+    "sha256": "28e0ba7ae550cfe62f6b54e9cfbdf466de57ac66d6e06cbd97fbfa9ce15724b4"
+  },
+  "sandbox": {
+    "main": "2cfe5b87dd7a282cd469b257ce7be79f3839fadf",
+    "retained_artifacts": [
+      {
+        "expired": false,
+        "id": 15638195159,
+        "name": "fpl-public-evidence-46937420054-1"
+      },
+      {
+        "expired": false,
+        "id": 15636824443,
+        "name": "fpl-public-evidence-46934682076-1"
+      },
+      {
+        "expired": false,
+        "id": 15635487938,
+        "name": "fpl-public-evidence-46934738431-1"
+      }
+    ],
+    "run_count": 0,
+    "workflow_id": 438669272
+  }
+}
