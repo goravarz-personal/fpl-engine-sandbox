@@ -48,3 +48,14 @@ class MarketAvailabilityTests(TestCase):
 
         with self.assertRaisesRegex(ValueError, "retained archived origin"):
             run(())
+
+    def test_other_season_cannot_use_2026_27_rules(self):
+        from unittest.mock import patch
+        from research.tools.market_availability import run
+
+        with (patch("research.tools.market_availability.load_exposure", return_value=([], {}, {}, {})),
+              patch("research.tools.market_availability.checked_goals", return_value={}),
+              patch("research.tools.market_availability.read_input_archive",
+                    return_value=(SimpleNamespace(season="2025-26"), {}))):
+            with self.assertRaisesRegex(ValueError, "matching verified season"):
+                run((("market", "sha", "checked"),))

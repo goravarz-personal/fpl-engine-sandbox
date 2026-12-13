@@ -157,6 +157,8 @@ def run(sources=ARCHIVES):
                  and goal_truth[key][0] <= r["on_target"]]
     for path, digest, checked_path in sources:
         snapshot, captures = read_input_archive(path, digest)
+        if snapshot.season != profile["season"]:
+            raise ValueError("Archived market requires the matching verified season rules")
         if previous and (snapshot.season != previous.season or snapshot.week != previous.week + 1
                          or not before_deadline(previous.deadline, snapshot.players_captured_at)
                          or not before_deadline(previous.deadline, snapshot.fixtures_captured_at)):
