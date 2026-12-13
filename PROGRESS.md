@@ -3510,3 +3510,34 @@ Only 20 GW13 sides had eligible predictor receipts. None had a
 known manager switch, so there is no evidence of a manager-regime
 effect within that gated subset. Reproduce with
 `python -m research.tools.manager_lineup_persistence`.
+
+### Unconditional market replay
+
+The research-only nomination hurdle requires dated registration, a
+complete fixture sheet and an earlier checked receipt. Zero rows met
+that full training contract at the two retained origins. The fallback
+estimates starting, appearance and minutes directly from earlier
+market-usage labels. It weights past appearance points once, retains
+verified nonappearance cards and falls back to Recent Five where form
+is unsupported. The direct-goal arm replaces the historical goal
+contribution only with linked prior scoring evidence. The shot arm
+has no qualifying predeadline joint evidence and therefore matches
+availability form. No postdeadline target nomination or minutes enter
+any decision.
+
+All arms scored 568 checked buyable players each week, including
+261/260 nonappearances. The 77 official unavailability masks per
+week count as expected zero only for market error measurement; they
+remain unavailable for selection. Starts Brier was 0.140/0.136,
+appearance Brier 0.129/0.132 and minutes MAE 23.31/23.02.
+Recent Five, form, direct goals and official points market MAE were
+1.274/1.202/1.196/1.350 in GW13 and 1.408/1.306/1.278/1.342 in GW14.
+
+Carried net points were 87/87/75/84 respectively. In GW14 the
+direct-goal arm identified one more 7+ scorer and scored 44 in a
+fresh legal £100m draft versus Recent Five's 40. Its carried squad
+scored 26 versus 38, with one captain point versus six. Better
+forecast error did not produce better carried decisions. Hold from
+the champion state scored 49/44. No promotion.
+
+Reproduce with `python -m research.tools.market_availability`.

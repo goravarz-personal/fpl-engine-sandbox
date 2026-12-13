@@ -305,3 +305,9 @@ selection and scoring separately on a fresh independent holdout.
   nominated armband across observed seasons and earlier origins only.
 - [x] Compare 2026/27 position scores using measured goals, minutes,
   nonappearances and checked clean-sheet components in named squads.
+
+- [x] Score unconditional availability form and direct event scoring
+  over checked market outcomes with explicit shot and eligibility
+  fallback, separate Dream Team rules and carried decisions.
+- [x] Audit GW15 publication without dispatch and test prior-only
+  historical lineup and formation persistence.
