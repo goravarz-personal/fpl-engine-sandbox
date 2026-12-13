@@ -3541,3 +3541,13 @@ forecast error did not produce better carried decisions. Hold from
 the champion state scored 49/44. No promotion.
 
 Reproduce with `python -m research.tools.market_availability`.
+
+The market nomination evidence audit binds exact checked fixture
+outcomes to named starting XIs and nine-person benches with
+effective predeadline buyable membership. It verifies 378/396
+nominations and 165/172 omissions at GW13/GW14 respectively.
+One side was incomplete and excluded. The checked usage and
+lineup receipts arrived after the original deadlines, including
+the next market's deadline, so prior nomination fit support
+remains zero. Reproduce with
+`python -m research.tools.market_nomination_readiness`.
