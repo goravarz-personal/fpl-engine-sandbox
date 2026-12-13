@@ -3559,3 +3559,22 @@ under the ordered crossover. This explains why the raw five-point
 captain gap does not isolate captain selection. The official
 provider arm started GW14 with different ownership after GW13,
 so a same-state causal comparison is withheld for that arm.
+
+The opponent-shape continuation compared a club's latest formation
+with its previous shape against opponents anticipated to use the
+same formation, within the last observed manager's matches.
+On 180 reconstructed sides, latest and matchup-conditioned shape
+were correct 149/156 times. The 126 matchup-supported sides gained
+5.56 percentage points. No side retained two prior comparable
+matchups under original receipt cutoffs, so both policies made
+identical predictions on the 40 receipt-gated sides (33 correct).
+This is retrospective tactical coverage, not FPL match-up value.
+Reproduce with `python -m research.tools.opponent_formation_readiness`.
+
+Next continuation is to join later checked nomination labels only
+after securing earlier registered targets with genuinely timely
+receipts, then run the joint availability and shot comparison on
+an authorized unreserved origin. In parallel, retain predeadline
+manager reports and formation information to create fresh
+receipt-gated opposition profiles. The missed GW15 freeze cannot
+be recovered from later outcome data.
