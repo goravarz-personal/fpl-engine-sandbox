@@ -311,3 +311,10 @@ selection and scoring separately on a fresh independent holdout.
   fallback, separate Dream Team rules and carried decisions.
 - [x] Audit GW15 publication without dispatch and test prior-only
   historical lineup and formation persistence.
+
+- [x] Compare chronological aggregate MAE, aggregate squared and
+  selection-weighted forecast objectives with checked common squads.
+- [x] Attribute checked transfer mistakes, rank errors, high-return
+  misses and legal same-resource hindsight regret.
+- [x] Rehearse the next reserved origin's timing guard and verify
+  the official calendar before owner-authorized execution.

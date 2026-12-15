@@ -35,3 +35,17 @@ class WeeklyOriginReadiness(unittest.TestCase):
         self.assertEqual(template["week"], 15)
         with self.assertRaises(ValueError):
             role_window_preview(status | {"upcoming_week": 15}, template, Path("rules"), "a" * 40)
+
+    def test_double_with_unknown_kickoff_disqualifies_complete_slate(self):
+        from research.tools.weekly_origin_readiness import calendar_check
+
+        status = {"upcoming_week": 16, "official_deadline": "2026-12-19T11:00:00Z"}
+        ordinary = {"id": 1, "team_h": 1, "team_a": 2, "event": 16, "finished": False,
+                    "kickoff_time": "2026-12-19T13:00:00Z"}
+        duplicate = ordinary | {"id": 2, "kickoff_time": None}
+        raw = json.dumps([ordinary, duplicate]).encode()
+        result = calendar_check(status, raw, sha256(raw).hexdigest(),
+                                datetime.fromisoformat("2026-12-15T02:40:10Z"), {1, 2})
+        self.assertFalse(result["complete_single_fixture_slate"])
+        self.assertEqual(result["double_clubs"], [1, 2])
+        self.assertEqual(result["unknown_or_stale_kickoffs"], 1)

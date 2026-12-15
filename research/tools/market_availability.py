@@ -144,7 +144,7 @@ def usage_metrics(details, labels, checked, common):
             "minutes_mae": mean(abs(usage["expected_minutes"] - minutes) for usage, minutes, _ in pairs)}
 
 
-def run(sources=ARCHIVES):
+def run(sources=ARCHIVES, *, decision_diagnostics=False):
     if not sources:
         raise ValueError("Provide at least one retained archived origin and checked outcome")
     profile = json.loads(PROFILE.read_bytes())
@@ -212,6 +212,10 @@ def run(sources=ARCHIVES):
                                   "usage_calibration": usage_metrics(details, labels, checked, common),
                                   "hold_from_champion_state": attribution["baseline_hold_realized"],
                                   "same_state_attribution": attribution["effects"], "policies": plans}
+        if decision_diagnostics:
+            from research.tools.decision_quality import analyze
+
+            origins[snapshot.week]["decision_quality"] = analyze(snapshot, vectors, plans, labels)
     return {"classification": "Observed archived market replay; operational champion unchanged",
             "support": "Unknown nomination uses the direct market usage estimator; unsupported event terms retain availability form",
             "exposure_evidence": exposure_evidence,
@@ -221,6 +225,7 @@ def run(sources=ARCHIVES):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", nargs=3, action="append", metavar=("ARCHIVE", "SHA256", "CHECKED"))
+    parser.add_argument("--decision-diagnostics", action="store_true")
     args = parser.parse_args()
     sources = [(Path(path), digest, Path(checked)) for path, digest, checked in args.origin] if args.origin else ARCHIVES
-    print(json.dumps(run(sources), sort_keys=True, separators=(",", ":")))
+    print(json.dumps(run(sources, decision_diagnostics=args.decision_diagnostics), sort_keys=True, separators=(",", ":")))

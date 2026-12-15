@@ -5,6 +5,15 @@
   "earlier_unchecked_weeks": [
     15
   ],
+  "fixtures": {
+    "blank_clubs": [],
+    "complete_single_fixture_slate": true,
+    "double_clubs": [],
+    "received_at": "2026-12-15T02:44:42+00:00",
+    "scheduled_fixtures": 10,
+    "sha256": "68cd6c98585309c62a4e8804bd9060306298ea16f9879ceb64ebd8835c13eeaa",
+    "unknown_or_stale_kickoffs": 0
+  },
   "official_deadline": "2026-12-19T11:00:00+00:00",
   "received_at": "2026-12-15T02:42:33+00:00",
   "required_authorization": "Specific origin and capture window",

@@ -3609,3 +3609,42 @@ displayed 47 remains provisional. No GW15 forecast or competition
 outcome was reconstructed. Reproduce readiness with
 `python -m research.tools.weekly_origin_readiness BOOTSTRAP SHA256 RECEIVED_AT`
 and consult `ops/next-origin-readiness.md` for the authorized workflow.
+
+### Selection loss, ranking and transfer opportunity cost
+
+Using only earlier seasons to choose the older-form weight, the
+aggregate MAE, aggregate squared and fixed champion-XI/captain
+weighted squared objectives chose 0.20, 0.375 and 0.60 in each
+later season. On the same redrawn hypothetical squads over 70
+observed weeks they gained +7/+33/+67 net versus Recent Five.
+Selection-weighted season totals were -12/+62/+17. Its exact
+crossover attributes +50 to armband changes on the unchanged XI,
++27 to lineup and bench under the old armbands and -10 to their
+interaction. Only one season's paired interval excluded zero.
+The history sources have no verified original publication times
+or ownership and do not establish promotion.
+
+On GW14's common rank-eligible cohort the availability/direct
+forecast improved MAE from 1.589 to 1.438 but worsened MAE on actual
+7+ scorers from 6.306 to 7.010. The direct model signed defenders
+ranked third and fourth in its predictions who finished 40th and
+39th, both scoring two points. It sold a defender ranked 22nd in
+the forecast who finished fourth and scored ten. Its trade bundle
+projected +2.81 raw player points and realized -9; Recent Five
+projected +10.25 and realized -2. The different signings and sales
+therefore cost seven raw points before actual lineup and armband
+effects. The settled carried loss was 12 versus Recent Five and 18
+versus hold. FPL defensive ranks use a common archive pool with
+a fixed identifier tie-break. The checked GW14 £100m ceiling
+was 157 in that cohort, with regret 117/113/110 for Recent Five,
+availability/direct and the official field. An exact same-squad
+lineup oracle showed 3/8/7 regret respectively. Hindsight was
+computed only after checked settlement.
+
+Reproduce with `python -m research.tools.market_availability --decision-diagnostics`
+and `python -m research.tools.form_objective_replay /tmp/fpl-event-sources /tmp/fpl-2022-component.csv`.
+
+The GW16 source-only fixture receipt verifies ten single fixtures
+and no unknown kickoff. The preview now rejects blank, double,
+duplicate or stale calendars. Reconfirm near the authorized window
+with the retained fixture digest and `--fixtures BODY SHA256 RECEIVED_AT`.
