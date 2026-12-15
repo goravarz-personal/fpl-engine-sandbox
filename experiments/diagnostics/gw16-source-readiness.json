@@ -1,0 +1,13 @@
+{
+  "authorization_asserted": false,
+  "bootstrap_sha256": "8c81199cdc29007e044b54be5c456130d6fee557521c054ec4bd2b45b5cdbdc7",
+  "classification": "source-only readiness",
+  "earlier_unchecked_weeks": [
+    15
+  ],
+  "official_deadline": "2026-12-19T11:00:00+00:00",
+  "received_at": "2026-12-15T02:42:33+00:00",
+  "required_authorization": "Specific origin and capture window",
+  "six_hour_window_opens": "2026-12-19T05:00:00+00:00",
+  "upcoming_week": 16
+}

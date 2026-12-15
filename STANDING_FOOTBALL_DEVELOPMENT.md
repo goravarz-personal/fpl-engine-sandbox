@@ -14,10 +14,13 @@ identify high-return players and recommend a legal squad, formation,
 XI, captain, vice, bench, transfers and chips. Use 3–5 forthcoming
 fixtures for transfer flexibility and replan with new evidence.
 
-Devote roughly 70% to football intelligence, data and predictions,
-20% to historical experimentation and independent validation, and
-10% to essential engineering and integration. Prioritize realized
-points. Keep nonessential infrastructure and UI low priority.
+Allocate roughly 70% to immediate next-Gameweek prediction and legal
+team selection, 15% to football intelligence (availability, minutes,
+form, tactics and matchups), 10% to realistic rolling transfers across
+3–5 club fixtures and 5% to essential engineering. Prioritize realized
+net points, upper-tail ranking and armband value. Compare selection-
+weighted losses with aggregate MAE and RMSE on chronological folds.
+Keep nonessential infrastructure and UI low priority.
 
 ## Football evidence and modelling
 
@@ -118,3 +121,16 @@ Report acquired evidence and gaps, tested models, realized points,
 Dream Team, top scorers, armbands and transfers, independence,
 acceptance, remaining actions, exact blockers and stopping reason,
 commit and verified CI.
+
+
+## Weekly capture responsibility
+
+Check the next official deadline early and identify owner-only capture
+authorization, runner access, evidence retention and private squad
+inputs while independent research continues. Prepare and rehearse the
+existing reserved workflow offline. Preserve the complete eligible
+forecast, legal decisions, uncertainty and supporting receipts within
+the authorized window. After checked settlement, retain the official
+average, verified actual score, forecast errors, actual net, competing
+policies and root-cause analysis. Record any missed window without
+reconstructing its forecast from later information.

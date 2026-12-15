@@ -3588,3 +3588,24 @@ can use this command once another eligible archived market and its
 officially checked results exist. Independent nomination/shot
 promotion still requires timely registered histories and a new
 authorized sealed comparison.
+
+### Points-first priorities and GW16 preparation
+
+The updated standing mandate allocates 70/15/10/5 to immediate
+prediction and legal decision value, football intelligence, rolling
+transfer value and essential engineering. The current official
+source-only receipt identifies GW16 at 16:30 IST on 19 December.
+The reserved role-window window opens at 10:30 IST that day.
+The existing role-window planner refused the prepared config outside
+the window before any forecast output or capture. No hosted role-window
+dispatch or scheduling authorization is on record. Runner and timestamp
+access and specific-origin permission remain owner-dependent, as does
+the verified private squad snapshot for actual-ownership scoring.
+
+The raw public receipt and preview are retained locally under
+`/workspace/scratch/fpl-gw16-readiness`. The official GW15 displayed
+average was 52, with both finished and data_checked false. The owner's
+displayed 47 remains provisional. No GW15 forecast or competition
+outcome was reconstructed. Reproduce readiness with
+`python -m research.tools.weekly_origin_readiness BOOTSTRAP SHA256 RECEIVED_AT`
+and consult `ops/next-origin-readiness.md` for the authorized workflow.
