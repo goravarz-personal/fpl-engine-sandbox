@@ -3648,3 +3648,29 @@ The GW16 source-only fixture receipt verifies ten single fixtures
 and no unknown kickoff. The preview now rejects blank, double,
 duplicate or stale calendars. Reconfirm near the authorized window
 with the retained fixture digest and `--fixtures BODY SHA256 RECEIVED_AT`.
+
+The same selection-weighted fit by position gained +73 versus
+Recent Five compared with the global weight's +67. The entire
+six-point difference was in 2023/24, when the position fit used
+an older-form weight of 1.0 for forwards while other positions
+used 0.6. All later position weights equal 0.6. This sensitivity
+does not establish a distinct positional improvement.
+
+The checked weekly reporting rehearsal admitted 491 per-player
+errors per forecast policy and the official GW14 average of 48.
+Hypothetical Recent Five hold projected 83.5 and realized 40;
+the free transfer arm projected 87 and realized 25, or -15 versus
+hold. This is a distinct existing GW14 resource example from the
+common carried path. The scorer now exposes official average only
+after checked settlement, signed errors, frozen-to-realized net
+gaps, armband and autosub contributions, and net versus hold.
+Reproduce with `python -m research.tools.weekly_settlement_rehearsal`.
+
+Next runnable task after acquiring a fresh eligible checked market:
+admit complete receipt-timed usage, compare the fixed selection-
+weighted forecaster against Recent Five and official FPL on one
+common squad and separately fix XI while comparing captaincy.
+Do not repeat tuning on the observed historical cohorts. Prepare
+the reserved role-window pair at the verified opening time only
+after specific owner authorization. Keep private actual ownership
+separate and record any missed capture as a miss.

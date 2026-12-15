@@ -154,3 +154,10 @@ support, match-sheet persistence for M03, and a read-only GW15
 capture disposition for M07/M23. The hosted GW15 evidence window
 was missed and no result is available to settle. No empirical
 promotion or acceptance change. Full acceptance remains 1/26.
+
+The points-first continuation extends M05/M06/M16/M19/M22 with
+chronological selection-weighted and aggregate loss comparisons,
+fixed-XI armband attribution and realized market regret. M07/M23
+gain a read-only GW16 calendar and guard preflight plus checked
+weekly reporting rehearsal. Authorized capture, private holdings
+and independent validation remain open. Full acceptance is 1/26.

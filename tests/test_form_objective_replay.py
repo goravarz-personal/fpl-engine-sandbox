@@ -15,6 +15,7 @@ class FormObjectiveReplayTests(unittest.TestCase):
         past = {name: Counter(dict.fromkeys(WEIGHTS, 9)) for name in ("aggregate", "aggregate_mae", "selected")}
         past["selected"][.6] = 2
         with patch("research.tools.form_objective_replay.evaluate", return_value=None):
-            result, new = replay([], past)
+            result, new = replay([], past, {"FWD": Counter({0: 5, 1: 0, .2: 5, .375: 5, .6: 5})})
         self.assertEqual(result["weights"], {"aggregate": 0, "aggregate_mae": 0, "selected": .6})
         self.assertEqual(new["selected"], {})
+        self.assertEqual(result["position_weights"], {"DEF": 0, "FWD": 1, "GK": 0, "MID": 0})
