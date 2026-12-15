@@ -1,0 +1,71 @@
+{
+  "classification": "Prior empirical marginals only, no calibrated outcomes or promotion",
+  "origins": [
+    {
+      "week": 13,
+      "players_with_marginals": 11,
+      "pairs": 110,
+      "stable": {
+        "captain": 295,
+        "vice": 4,
+        "captain_observations": 5,
+        "vice_observations": 5,
+        "empirical_captain_mean": 9.4,
+        "empirical_captain_nonappearance": 0.0,
+        "empirical_captain_7_plus": 0.8,
+        "independence_captain_bonus": 9.4,
+        "conditional_empirical_bonus_bounds": [
+          9.4,
+          9.4
+        ]
+      },
+      "best_empirical_lower_bound": {
+        "captain": 295,
+        "vice": 4,
+        "captain_observations": 5,
+        "vice_observations": 5,
+        "empirical_captain_mean": 9.4,
+        "empirical_captain_nonappearance": 0.0,
+        "empirical_captain_7_plus": 0.8,
+        "independence_captain_bonus": 9.4,
+        "conditional_empirical_bonus_bounds": [
+          9.4,
+          9.4
+        ]
+      }
+    },
+    {
+      "week": 14,
+      "players_with_marginals": 11,
+      "pairs": 110,
+      "stable": {
+        "captain": 295,
+        "vice": 31,
+        "captain_observations": 4,
+        "vice_observations": 4,
+        "empirical_captain_mean": 9.75,
+        "empirical_captain_nonappearance": 0.0,
+        "empirical_captain_7_plus": 0.75,
+        "independence_captain_bonus": 9.75,
+        "conditional_empirical_bonus_bounds": [
+          9.75,
+          9.75
+        ]
+      },
+      "best_empirical_lower_bound": {
+        "captain": 295,
+        "vice": 31,
+        "captain_observations": 4,
+        "vice_observations": 4,
+        "empirical_captain_mean": 9.75,
+        "empirical_captain_nonappearance": 0.0,
+        "empirical_captain_7_plus": 0.75,
+        "independence_captain_bonus": 9.75,
+        "conditional_empirical_bonus_bounds": [
+          9.75,
+          9.75
+        ]
+      }
+    }
+  ]
+}

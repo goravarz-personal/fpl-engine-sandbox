@@ -1,0 +1,115 @@
+{
+  "classification": "Archived forecast accounting; no accuracy or calibration claim",
+  "fallback_and_exclusions": {
+    "masked_or_missing": 29,
+    "no_joined_components": 234
+  },
+  "groups": {
+    "DEF": {
+      "mean_component_delta": {
+        "appearance_points": -0.2569550328606018,
+        "clean_sheet_points": -0.1918051308026642,
+        "defensive_contribution_points": -0.07380570988049519,
+        "fpl_assist_points": -0.0211720028771893,
+        "goal_points": 0.07296781908248161,
+        "goals_conceded_deduction": 0.13770503110974183,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -10.505049463853336,
+        "positive_minutes": -0.14554617779315115,
+        "sixty_minutes": -0.11140885506745067,
+        "start": -0.11572258734002075
+      },
+      "n": 118,
+      "outfield": 1.9571892110594085,
+      "outfield_with_observed_usage": 2.3672570826655837,
+      "recent_five": 2.2902542372881354
+    },
+    "FWD": {
+      "mean_component_delta": {
+        "appearance_points": -0.26678642809555536,
+        "clean_sheet_points": 0.0,
+        "defensive_contribution_points": 0.0,
+        "fpl_assist_points": -0.04689960640541729,
+        "goal_points": -0.19216340026789996,
+        "goals_conceded_deduction": 0.0,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -8.904135338345869,
+        "positive_minutes": -0.17541876844008752,
+        "sixty_minutes": -0.0913676596554678,
+        "start": -0.09315218425811365
+      },
+      "n": 38,
+      "outfield": 2.178361091546917,
+      "outfield_with_observed_usage": 2.6689596015824395,
+      "recent_five": 2.6842105263157894
+    },
+    "MID": {
+      "mean_component_delta": {
+        "appearance_points": -0.20054708288653242,
+        "clean_sheet_points": -0.05311558943216058,
+        "defensive_contribution_points": -0.024138053953870586,
+        "fpl_assist_points": -0.0510362050665207,
+        "goal_points": -0.03732447544862694,
+        "goals_conceded_deduction": 0.0,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -7.2222760038126985,
+        "positive_minutes": -0.12743705071686723,
+        "sixty_minutes": -0.07311003216966519,
+        "start": -0.07976537988005877
+      },
+      "n": 180,
+      "outfield": 1.9227274821011777,
+      "outfield_with_observed_usage": 2.2748137385434246,
+      "recent_five": 2.2888888888888888
+    },
+    "all": {
+      "mean_component_delta": {
+        "appearance_points": -0.2278483722165415,
+        "clean_sheet_points": -0.09581491527530739,
+        "defensive_contribution_points": -0.03885096273093791,
+        "fpl_assist_points": -0.04008035206811881,
+        "goal_points": -0.01610241708095303,
+        "goals_conceded_deduction": 0.04836069544925457,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -8.565365060351555,
+        "positive_minutes": -0.13922330746830733,
+        "sixty_minutes": -0.0886250647482342,
+        "start": -0.09390719251887306
+      },
+      "n": 336,
+      "outfield": 1.9637410570297769,
+      "outfield_with_observed_usage": 2.3518549808109763,
+      "recent_five": 2.334077380952381
+    },
+    "champion_top_20": {
+      "mean_component_delta": {
+        "appearance_points": -0.48525493180940193,
+        "clean_sheet_points": -0.585385205771693,
+        "defensive_contribution_points": -0.15377967724016775,
+        "fpl_assist_points": -0.4004818547540781,
+        "goal_points": -1.0119664063220317,
+        "goals_conceded_deduction": -0.02644964534634365,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -22.01381960987898,
+        "positive_minutes": -0.21605858834829422,
+        "sixty_minutes": -0.26919634346110777,
+        "start": -0.2686331383317149
+      },
+      "n": 20,
+      "outfield": 4.061682278756284,
+      "outfield_with_observed_usage": 5.1519405222412225,
+      "recent_five": 6.725
+    }
+  },
+  "source_sha256": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c"
+}

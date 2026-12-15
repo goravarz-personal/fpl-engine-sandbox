@@ -22,11 +22,15 @@ POSITIONS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
 class OfficialFeed:
     history_weeks: int = 5
     require_next: bool = False
+    research_history: bool = False
 
     def capture(self, season: str, week: int, deadline: datetime, token: str | None = None):
         if token is not None:
             raise ValueError("The public FPL feed does not use credentials")
-        if not 1 <= self.history_weeks <= 8:
+        if self.research_history:
+            if self.history_weeks != 12 or not self.require_next or week <= 12:
+                raise ValueError("Research history requires twelve prior rounds and the official next event")
+        elif not 1 <= self.history_weeks <= 8:
             raise ValueError("Official history window must be between one and eight weeks")
         if not before_deadline(datetime.now(timezone.utc), deadline):
             raise ValueError("Live capture deadline has passed")
@@ -86,11 +90,19 @@ class OfficialFeed:
         fixtures_by_id = {row["fixture_id"]: row for row in fixtures}
         history = []
         parents = ["raw_bootstrap", "raw_fixtures"]
-        for past in range(max(1, week - self.history_weeks), week):
+        past_rounds = range(max(1, week - self.history_weeks), week)
+        if self.research_history and any(
+            past not in events or not (events[past]["finished"] and events[past]["data_checked"])
+            for past in past_rounds
+        ):
+            raise ValueError("Research history requires all twelve rounds officially checked")
+        for past in past_rounds:
             if not (events[past]["finished"] and events[past]["data_checked"]):
                 continue
             key = f"raw_event_{past}"
             past_live = read(key, f"event/{past}/live/")
+            if self.research_history:
+                _validate_research_event(fixtures, past, past_live, captures[key][1].available_at)
             parents.append(key)
             for row in past_live["elements"]:
                 if row["id"] not in by_id:
@@ -114,6 +126,20 @@ class OfficialFeed:
         normalize("fixtures", {"covered_weeks": sorted(events), "fixtures": fixtures}, ["raw_fixtures", "raw_bootstrap"])
         normalize("history", {"through_week": week - 1, "observations": history}, parents)
         return captures
+
+
+def _validate_research_event(fixtures, week, event, receipt_at):
+    assigned = {row["fixture_id"]: row for row in fixtures if row["week"] == week}
+    appearances = [(element["id"], row["fixture"]) for element in event["elements"]
+                   for row in element["explain"]]
+    if len(appearances) != len(set(appearances)) or {fid for _, fid in appearances} != assigned.keys():
+        raise ValueError("Research history fixture evidence is missing, duplicate or assigned elsewhere")
+    if any(
+        row["finished"] is not True or not row["kickoff_at"]
+        or not before_deadline(datetime.fromisoformat(row["kickoff_at"]), receipt_at)
+        for row in assigned.values()
+    ):
+        raise ValueError("Research history requires finished fixtures before the event receipt")
 
 
 def read_public(client, endpoint: str) -> tuple[bytes, CaptureEvidence]:

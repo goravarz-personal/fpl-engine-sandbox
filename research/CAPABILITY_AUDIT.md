@@ -27,3 +27,113 @@ or production ready.
 
 The archive source and timing limitations are in [the source audit](sources/README.md).
 Independent gates and comparative results are in [the validation report](VALIDATION_REPORT.md).
+
+### Master charter operational checkpoint
+
+The on-demand Recent Five entry point is software tested on a
+675-player archived source and has completed a read-only public
+refresh with the hypothetical example. Recommendation scenarios,
+budget and current chip eligibility are available. Optional
+free-only rolling state and immediate chip comparisons are
+implemented and software exercised. These additions carry no new
+historical outcome or independent prospective performance evidence.
+Starts and minutes are descriptive, and advanced predictive
+intelligence remains outside the operational champion. Practical
+input, limitations and exact reproduction are in ops/ON_DEMAND.md.
+
+## GW14 operational follow-up
+
+- **Software validated** Private recommendation applies a receipt-gated
+  availability mask before optimizing transfers and lineups. Uncertain
+  availability is descriptive. Dates affect temporary ownership plans
+  through per-round eligibility. Partial double forecasts approximate
+  aggregate points by prorating for the eligible fixtures.
+- **Exploratory** Checked single-fixture underlying event coverage and a
+  goal-component replacement diagnostic. No held-out predictive or
+  decision evidence. The underlying xG label is a provider estimate.
+- **Partially implemented** Cross-competition workload gates and sparse
+  minutes challengers. Verified cross-competition workload and short
+  turnaround outcomes are still unavailable.
+
+## Ability/form and fixture components
+
+- **Retrospectively evaluated** Three pinned completed-match seasons
+  compare Recent Five with longer, exponentially weighted and
+  event-shrunk points forecasts. No independently verified deadline
+  publications or continuous ownership score.
+- **Software validated and exploratory** Five fixture-specific keeper
+  components and rotation disagreement using retained official inputs.
+  Future minutes and saves stay fixed per keeper. Rotation calibration
+  and point gains require checked independent outcomes.
+
+## Fixed-squad decisions and shots evidence
+
+- **Retrospectively evaluated** Common 15-player hypothetical selection
+  compares Recent Five and EWMA with actual mirror scoring, captain
+  fallback and substitutions. It has no historical affordability or
+  independent prediction evidence.
+- **Retrospectively evaluated** Goalkeeper save rate with and without
+  venue-specific opponent shot volumes. Team on-target counts are
+  separate from direct player event links. Neither model is validated
+  prospectively or supports a promotion.
+
+## Minutes and outfield fixture components
+
+- **Retrospectively evaluated** Earlier-round starts, appearance, 60+
+  and minutes comparison and 17 common weekly squad selections.
+  Role continuity derives from completed-match rows. No verified
+  historical affordability, predeadline publication, manager, or workload.
+- **Software validated and exploratory** Outfield per-fixture goals,
+  assists proxy, clean sheets, defensive contributions and minutes.
+  Capped aggregates preserve blanks, doubles and unknown components.
+  No independently calibrated outfield probabilities or realized
+  strategic decision improvement.
+
+## Outfield decision scoring and usage attribution
+
+- **Software validated and exploratory** Outfield fixture-to-score
+  conversion distinguishes actual FPL assists and xA, checks full
+  double coverage and cross-scores identical hypothetical resources.
+  No independent calibration or realized transfer effects.
+- **Retrospectively evaluated** Point attribution and choice changes
+  across the prior 17 weekly usage-blend comparisons. No eligibility
+  changes, refit or independent evidence.
+
+## Forecast scale and checked settlement
+
+- **Exploratory** Exact matched outfield component accounting and an
+  observed-usage counterfactual diagnose projection compression.
+  The common-tail decision study controls future forecast scope
+  and leaves actual decision superiority unresolved.
+- **Genuine prospective settlement** Three frozen hypothetical GW13
+  plans were scored via checked official outcomes. The matched
+  arms made identical decisions. Full player forecasts were not
+  archived, so no high-return or population calibration claim.
+- **Software validated** Common-cohort high-return scoring and
+  receipt-dated public player state comparisons are available.
+  Strict independent outfield player outcomes remain pending.
+
+## Full forecast packet and high-return evidence
+
+- **Software validated** Deterministic candidate and decision packet,
+  digest and provider timestamp checks, and deliberately ineligible
+  rehearsal mode. External authentic origin and provider round trip
+  pending after existing reservations.
+- **Exploratory** Underlying-event top player screen linked with
+  forecast rank compression. No checked target, role change causality
+  or improvement in actual captaincy, transfer or season points.
+
+## Standing acceptance batch
+
+- **Software validated** Explicit text transcriptions share the private
+  champion's resource checks. No inferred purchase prices or chip use.
+- **Software validated** Packet schema 2 records calendar and fixture
+  slots for the entire research candidate universe. Checked fixture
+  outcome joining and score attribution cover doubles, blanks and
+  missing labels. Real provider proof and checked targets are pending.
+- **Exploratory** Compare holding and refreshed replanning at the next
+  archived deadline, with the same carried legal resources. A GW14
+  projected difference does not establish realized transfer value.
+- **Software validated** Research packet export reconciles native
+  splits to round totals. Role-specific coverage on the two pinned
+  archives remains incomplete and measures inputs, not accuracy.

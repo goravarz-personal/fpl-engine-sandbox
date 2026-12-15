@@ -1,0 +1,901 @@
+{
+  "classification": "Archived forecast accounting; no accuracy or calibration claim",
+  "fallback_and_exclusions": {
+    "masked_or_missing": 29,
+    "no_joined_components": 234
+  },
+  "groups": {
+    "DEF": {
+      "mean_component_delta": {
+        "appearance_points": -0.2569550328606018,
+        "clean_sheet_points": -0.1918051308026642,
+        "defensive_contribution_points": -0.07380570988049519,
+        "fpl_assist_points": -0.0211720028771893,
+        "goal_points": 0.07296781908248161,
+        "goals_conceded_deduction": 0.13770503110974183,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -10.505049463853336,
+        "positive_minutes": -0.14554617779315115,
+        "sixty_minutes": -0.11140885506745067,
+        "start": -0.11572258734002075
+      },
+      "n": 118,
+      "outfield": 1.9571892110594085,
+      "outfield_with_observed_usage": 2.3672570826655837,
+      "recent_five": 2.2902542372881354
+    },
+    "FWD": {
+      "mean_component_delta": {
+        "appearance_points": -0.26678642809555536,
+        "clean_sheet_points": 0.0,
+        "defensive_contribution_points": 0.0,
+        "fpl_assist_points": -0.04689960640541729,
+        "goal_points": -0.19216340026789996,
+        "goals_conceded_deduction": 0.0,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -8.904135338345869,
+        "positive_minutes": -0.17541876844008752,
+        "sixty_minutes": -0.0913676596554678,
+        "start": -0.09315218425811365
+      },
+      "n": 38,
+      "outfield": 2.178361091546917,
+      "outfield_with_observed_usage": 2.6689596015824395,
+      "recent_five": 2.6842105263157894
+    },
+    "MID": {
+      "mean_component_delta": {
+        "appearance_points": -0.20054708288653242,
+        "clean_sheet_points": -0.05311558943216058,
+        "defensive_contribution_points": -0.024138053953870586,
+        "fpl_assist_points": -0.0510362050665207,
+        "goal_points": -0.03732447544862694,
+        "goals_conceded_deduction": 0.0,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -7.2222760038126985,
+        "positive_minutes": -0.12743705071686723,
+        "sixty_minutes": -0.07311003216966519,
+        "start": -0.07976537988005877
+      },
+      "n": 180,
+      "outfield": 1.9227274821011777,
+      "outfield_with_observed_usage": 2.2748137385434246,
+      "recent_five": 2.2888888888888888
+    },
+    "all": {
+      "mean_component_delta": {
+        "appearance_points": -0.2278483722165415,
+        "clean_sheet_points": -0.09581491527530739,
+        "defensive_contribution_points": -0.03885096273093791,
+        "fpl_assist_points": -0.04008035206811881,
+        "goal_points": -0.01610241708095303,
+        "goals_conceded_deduction": 0.04836069544925457,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -8.565365060351555,
+        "positive_minutes": -0.13922330746830733,
+        "sixty_minutes": -0.0886250647482342,
+        "start": -0.09390719251887306
+      },
+      "n": 336,
+      "outfield": 1.9637410570297769,
+      "outfield_with_observed_usage": 2.3518549808109763,
+      "recent_five": 2.334077380952381
+    },
+    "champion_top_20": {
+      "mean_component_delta": {
+        "appearance_points": -0.48525493180940193,
+        "clean_sheet_points": -0.585385205771693,
+        "defensive_contribution_points": -0.15377967724016775,
+        "fpl_assist_points": -0.4004818547540781,
+        "goal_points": -1.0119664063220317,
+        "goals_conceded_deduction": -0.02644964534634365,
+        "unmodeled_points_residual": 0.0
+      },
+      "mean_usage_delta": {
+        "minutes": -22.01381960987898,
+        "positive_minutes": -0.21605858834829422,
+        "sixty_minutes": -0.26919634346110777,
+        "start": -0.2686331383317149
+      },
+      "n": 20,
+      "outfield": 4.061682278756284,
+      "outfield_with_observed_usage": 5.1519405222412225,
+      "recent_five": 6.725
+    }
+  },
+  "rank_diagnostics": {
+    "top20_common": 13,
+    "top20_underlying": [
+      {
+        "base": 3,
+        "deltas": {
+          "appearance_points": -0.4064994638389132,
+          "clean_sheet_points": 0.18318901669849647,
+          "defensive_contribution_points": 0.07612423579630294,
+          "fpl_assist_points": -0.3149647714055593,
+          "goal_points": -0.3585020945023376,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 1,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 1,
+          "direct_freekicks_order": null
+        },
+        "outfield": 2.1793469227479894,
+        "past_usage": {
+          "minutes": 65.75,
+          "positive_minutes": 1,
+          "sixty_minutes": 0.75,
+          "start": 0.75
+        },
+        "player_id": 45,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 1.0,
+          "minutes": 263,
+          "xa": 0.79,
+          "xg": 1.79
+        },
+        "projected_usage": {
+          "minutes": 49.8402239961873,
+          "positive_minutes": 0.7898248540450375,
+          "sixty_minutes": 0.5536756821160491,
+          "start": 0.5672584296437507
+        },
+        "usage_fixed_total": 3.094509176065193
+      },
+      {
+        "base": 5,
+        "deltas": {
+          "appearance_points": -0.5628390596745028,
+          "clean_sheet_points": 0.0,
+          "defensive_contribution_points": 0.0,
+          "fpl_assist_points": -0.2809753468041933,
+          "goal_points": -0.43903960968092925,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 1,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 3.717145983840375,
+        "past_usage": {
+          "minutes": 86.5,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 346,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 2.0,
+          "minutes": 346,
+          "xa": 0.58,
+          "xg": 2.54
+        },
+        "projected_usage": {
+          "minutes": 59.39285714285713,
+          "positive_minutes": 0.765370705244123,
+          "sixty_minutes": 0.6717902350813743,
+          "start": 0.6812839059674503
+        },
+        "usage_fixed_total": 5.206478517975366
+      },
+      {
+        "base": 1.25,
+        "deltas": {
+          "appearance_points": -0.19221374955319925,
+          "clean_sheet_points": 0.10347848615840055,
+          "defensive_contribution_points": 0.07014993595122425,
+          "fpl_assist_points": 0.17229039266055168,
+          "goal_points": 0.49947679248909227,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": null,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 5,
+          "direct_freekicks_order": null
+        },
+        "outfield": 1.9031818577060695,
+        "past_usage": {
+          "minutes": 46.5,
+          "positive_minutes": 0.75,
+          "sixty_minutes": 0.5,
+          "start": 0.75
+        },
+        "player_id": 431,
+        "prior_attacking": {
+          "fpl_assists": 0.0,
+          "goals": 0.0,
+          "minutes": 186,
+          "xa": 0.39,
+          "xg": 1.24
+        },
+        "projected_usage": {
+          "minutes": 38.840223996187305,
+          "positive_minutes": 0.6469677111878946,
+          "sixty_minutes": 0.4108185392589062,
+          "start": 0.5672584296437506
+        },
+        "usage_fixed_total": 2.2615114870020476
+      },
+      {
+        "base": 7.25,
+        "deltas": {
+          "appearance_points": -0.5628390596745028,
+          "clean_sheet_points": 0.0,
+          "defensive_contribution_points": 0.0,
+          "fpl_assist_points": -0.3783676016101536,
+          "goal_points": -1.6321376409762545,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 1,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 4.676655697739089,
+        "past_usage": {
+          "minutes": 81.75,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 249,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 3.0,
+          "minutes": 327,
+          "xa": 0.33,
+          "xg": 2.49
+        },
+        "projected_usage": {
+          "minutes": 56.67857142857142,
+          "positive_minutes": 0.765370705244123,
+          "sixty_minutes": 0.6717902350813743,
+          "start": 0.6812839059674503
+        },
+        "usage_fixed_total": 6.0089499053054265
+      },
+      {
+        "base": 4.25,
+        "deltas": {
+          "appearance_points": -0.5628390596745028,
+          "clean_sheet_points": 0.0,
+          "defensive_contribution_points": 0.0,
+          "fpl_assist_points": -0.3296983621400811,
+          "goal_points": 0.25373204589173604,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 2,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 3.611194624077152,
+        "past_usage": {
+          "minutes": 88.5,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 379,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 1.0,
+          "minutes": 354,
+          "xa": 0.41000000000000003,
+          "xg": 2.6100000000000003
+        },
+        "projected_usage": {
+          "minutes": 60.53571428571428,
+          "positive_minutes": 0.765370705244123,
+          "sixty_minutes": 0.6717902350813743,
+          "start": 0.6812839059674503
+        },
+        "usage_fixed_total": 4.94734835890065
+      },
+      {
+        "base": 7.75,
+        "deltas": {
+          "appearance_points": -0.5628390596745025,
+          "clean_sheet_points": 0.0,
+          "defensive_contribution_points": 0.0,
+          "fpl_assist_points": -0.3558739602397123,
+          "goal_points": -1.5478828194843923,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": null,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 7,
+          "direct_freekicks_order": null
+        },
+        "outfield": 5.283404160601393,
+        "past_usage": {
+          "minutes": 83.25,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 79,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 3.0,
+          "minutes": 333,
+          "xa": 0.25,
+          "xg": 2.5
+        },
+        "projected_usage": {
+          "minutes": 57.535714285714285,
+          "positive_minutes": 0.765370705244123,
+          "sixty_minutes": 0.6717902350813744,
+          "start": 0.6812839059674503
+        },
+        "usage_fixed_total": 6.671379855036072
+      },
+      {
+        "base": 4.5,
+        "deltas": {
+          "appearance_points": -0.5136423209817704,
+          "clean_sheet_points": 0.17544525234397032,
+          "defensive_contribution_points": -0.24835912997146653,
+          "fpl_assist_points": -0.2583094384945996,
+          "goal_points": -0.2229048869382888,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 1,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 1,
+          "direct_freekicks_order": 1
+        },
+        "outfield": 3.432229475957845,
+        "past_usage": {
+          "minutes": 90,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 426,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 1.0,
+          "minutes": 360,
+          "xa": 1.09,
+          "xg": 1.88
+        },
+        "projected_usage": {
+          "minutes": 63.697366853330166,
+          "positive_minutes": 0.7898248540450374,
+          "sixty_minutes": 0.696532824973192,
+          "start": 0.7101155725008937
+        },
+        "usage_fixed_total": 4.716426801682566
+      },
+      {
+        "base": 9,
+        "deltas": {
+          "appearance_points": -0.5136423209817704,
+          "clean_sheet_points": -0.1059216361710818,
+          "defensive_contribution_points": 0.07612423579630294,
+          "fpl_assist_points": -1.310648597388067,
+          "goal_points": -1.4677950628954608,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 4,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 3,
+          "direct_freekicks_order": 2
+        },
+        "outfield": 5.6781166183599225,
+        "past_usage": {
+          "minutes": 87,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 366,
+        "prior_attacking": {
+          "fpl_assists": 3.0,
+          "goals": 2.0,
+          "minutes": 348,
+          "xa": 1.51,
+          "xg": 1.27
+        },
+        "projected_usage": {
+          "minutes": 61.983081139044444,
+          "positive_minutes": 0.7898248540450375,
+          "sixty_minutes": 0.696532824973192,
+          "start": 0.7101155725008936
+        },
+        "usage_fixed_total": 7.070525835728748
+      },
+      {
+        "base": 3.5,
+        "deltas": {
+          "appearance_points": -0.19221374955319903,
+          "clean_sheet_points": 0.08120196817406747,
+          "defensive_contribution_points": 0.07014993595122425,
+          "fpl_assist_points": -0.3871312305974539,
+          "goal_points": -0.6135009556717496,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": null,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 1,
+          "direct_freekicks_order": 1
+        },
+        "outfield": 2.458505968302889,
+        "past_usage": {
+          "minutes": 55.75,
+          "positive_minutes": 0.75,
+          "sixty_minutes": 0.5,
+          "start": 0.75
+        },
+        "player_id": 211,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 1.0,
+          "minutes": 223,
+          "xa": 0.55,
+          "xg": 1.12
+        },
+        "projected_usage": {
+          "minutes": 44.125938281901604,
+          "positive_minutes": 0.6469677111878946,
+          "sixty_minutes": 0.41081853925890627,
+          "start": 0.5672584296437507
+        },
+        "usage_fixed_total": 2.9427815897831957
+      },
+      {
+        "base": 4.5,
+        "deltas": {
+          "appearance_points": -0.5136423209817704,
+          "clean_sheet_points": -0.31915685160981544,
+          "defensive_contribution_points": -0.24835912997146653,
+          "fpl_assist_points": 0.19380147960124255,
+          "goal_points": -0.48345561438923446,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 1,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 1,
+          "direct_freekicks_order": 1
+        },
+        "outfield": 3.129187562648956,
+        "past_usage": {
+          "minutes": 90,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 124,
+        "prior_attacking": {
+          "fpl_assists": 0.0,
+          "goals": 1.0,
+          "minutes": 360,
+          "xa": 1.3,
+          "xg": 1.37
+        },
+        "projected_usage": {
+          "minutes": 63.697366853330166,
+          "positive_minutes": 0.7898248540450374,
+          "sixty_minutes": 0.696532824973192,
+          "start": 0.7101155725008937
+        },
+        "usage_fixed_total": 4.185139410276531
+      },
+      {
+        "base": 3.25,
+        "deltas": {
+          "appearance_points": -0.5136423209817704,
+          "clean_sheet_points": -0.35592163617108186,
+          "defensive_contribution_points": 0.07612423579630294,
+          "fpl_assist_points": -0.8378636727371901,
+          "goal_points": 0.5956524974418353,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": null,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 2.2143491033480958,
+        "past_usage": {
+          "minutes": 75.5,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 627,
+        "prior_attacking": {
+          "fpl_assists": 2.0,
+          "goals": 0.0,
+          "minutes": 302,
+          "xa": 0.89,
+          "xg": 1.26
+        },
+        "projected_usage": {
+          "minutes": 55.41165256761587,
+          "positive_minutes": 0.7898248540450375,
+          "sixty_minutes": 0.6965328249731919,
+          "start": 0.7101155725008935
+        },
+        "usage_fixed_total": 3.26700607105449
+      },
+      {
+        "base": 3.75,
+        "deltas": {
+          "appearance_points": -0.5628390596745025,
+          "clean_sheet_points": 0.0,
+          "defensive_contribution_points": 0.0,
+          "fpl_assist_points": 0.1542513501142511,
+          "goal_points": 0.006991310463979161,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 1,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 3.348403600903728,
+        "past_usage": {
+          "minutes": 90,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 411,
+        "prior_attacking": {
+          "fpl_assists": 0.0,
+          "goals": 1.0,
+          "minutes": 360,
+          "xa": 0.18,
+          "xg": 2.37
+        },
+        "projected_usage": {
+          "minutes": 61.392857142857146,
+          "positive_minutes": 0.765370705244123,
+          "sixty_minutes": 0.6717902350813744,
+          "start": 0.6812839059674503
+        },
+        "usage_fixed_total": 4.452345261580652
+      },
+      {
+        "base": 6,
+        "deltas": {
+          "appearance_points": -0.5628390596745028,
+          "clean_sheet_points": 0.0,
+          "defensive_contribution_points": 0.0,
+          "fpl_assist_points": -0.3178276568366768,
+          "goal_points": -0.6418870317585899,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 3,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 4.477446251730231,
+        "past_usage": {
+          "minutes": 82.25,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 166,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 2.0,
+          "minutes": 329,
+          "xa": 0.28,
+          "xg": 2.04
+        },
+        "projected_usage": {
+          "minutes": 56.9642857142857,
+          "positive_minutes": 0.765370705244123,
+          "sixty_minutes": 0.6717902350813743,
+          "start": 0.6812839059674503
+        },
+        "usage_fixed_total": 5.834969951200691
+      },
+      {
+        "base": 5.5,
+        "deltas": {
+          "appearance_points": -0.34855334538878835,
+          "clean_sheet_points": 0.0,
+          "defensive_contribution_points": 0.0,
+          "fpl_assist_points": 0.12522576499839175,
+          "goal_points": -2.080793222728079,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 1,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 3.1958791968815246,
+        "past_usage": {
+          "minutes": 50,
+          "positive_minutes": 1,
+          "sixty_minutes": 0.5,
+          "start": 0.5
+        },
+        "player_id": 271,
+        "prior_attacking": {
+          "fpl_assists": 0.0,
+          "goals": 3.0,
+          "minutes": 200,
+          "xa": 0.06,
+          "xg": 1.34
+        },
+        "projected_usage": {
+          "minutes": 38.535714285714285,
+          "positive_minutes": 0.765370705244123,
+          "sixty_minutes": 0.38607594936708867,
+          "start": 0.39556962025316456
+        },
+        "usage_fixed_total": 3.855148803687153
+      },
+      {
+        "base": 3,
+        "deltas": {
+          "appearance_points": -0.45569620253164556,
+          "clean_sheet_points": 0.0,
+          "defensive_contribution_points": 0.0,
+          "fpl_assist_points": 0.14176394347375318,
+          "goal_points": -0.14811986548639633,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 1,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 2.5379478754557114,
+        "past_usage": {
+          "minutes": 66.25,
+          "positive_minutes": 1,
+          "sixty_minutes": 0.75,
+          "start": 0.75
+        },
+        "player_id": 526,
+        "prior_attacking": {
+          "fpl_assists": 0.0,
+          "goals": 1.0,
+          "minutes": 265,
+          "xa": 0.05,
+          "xg": 1.75
+        },
+        "projected_usage": {
+          "minutes": 47.82142857142857,
+          "positive_minutes": 0.765370705244123,
+          "sixty_minutes": 0.5289330922242315,
+          "start": 0.5384267631103075
+        },
+        "usage_fixed_total": 3.3765569564350613
+      },
+      {
+        "base": 3.75,
+        "deltas": {
+          "appearance_points": -0.29935660669605624,
+          "clean_sheet_points": -0.3745721592464192,
+          "defensive_contribution_points": 0.07014993595122425,
+          "fpl_assist_points": -1.058347594514283,
+          "goal_points": 0.3769414221728134,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": null,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 1,
+          "direct_freekicks_order": 1
+        },
+        "outfield": 2.464814997667279,
+        "past_usage": {
+          "minutes": 65.75,
+          "positive_minutes": 0.75,
+          "sixty_minutes": 0.75,
+          "start": 0.75
+        },
+        "player_id": 286,
+        "prior_attacking": {
+          "fpl_assists": 2.0,
+          "goals": 0.0,
+          "minutes": 263,
+          "xa": 0.61,
+          "xg": 1.1
+        },
+        "projected_usage": {
+          "minutes": 49.840223996187305,
+          "positive_minutes": 0.6469677111878946,
+          "sixty_minutes": 0.5536756821160491,
+          "start": 0.5672584296437507
+        },
+        "usage_fixed_total": 3.0811258313205676
+      },
+      {
+        "base": 6,
+        "deltas": {
+          "appearance_points": -0.5136423209817704,
+          "clean_sheet_points": -0.25882836463118564,
+          "defensive_contribution_points": -0.24835912997146653,
+          "fpl_assist_points": -0.3058414341027585,
+          "goal_points": -0.48852387504453687,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 3,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 1,
+          "direct_freekicks_order": 1
+        },
+        "outfield": 4.1848048752682825,
+        "past_usage": {
+          "minutes": 90,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 68,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 1.0,
+          "minutes": 360,
+          "xa": 1.23,
+          "xg": 1.03
+        },
+        "projected_usage": {
+          "minutes": 63.697366853330166,
+          "positive_minutes": 0.7898248540450374,
+          "sixty_minutes": 0.696532824973192,
+          "start": 0.7101155725008937
+        },
+        "usage_fixed_total": 5.368328210736515
+      },
+      {
+        "base": 5,
+        "deltas": {
+          "appearance_points": -0.5136423209817704,
+          "clean_sheet_points": -0.31915685160981544,
+          "defensive_contribution_points": 0.07612423579630294,
+          "fpl_assist_points": -0.34682713830920325,
+          "goal_points": -0.5854344146094469,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": null,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": null,
+          "direct_freekicks_order": null
+        },
+        "outfield": 3.311063510286067,
+        "past_usage": {
+          "minutes": 87.25,
+          "positive_minutes": 1,
+          "sixty_minutes": 1,
+          "start": 1
+        },
+        "player_id": 16,
+        "prior_attacking": {
+          "fpl_assists": 1.0,
+          "goals": 1.0,
+          "minutes": 349,
+          "xa": 1.27,
+          "xg": 0.88
+        },
+        "projected_usage": {
+          "minutes": 62.12593828190158,
+          "positive_minutes": 0.7898248540450375,
+          "sixty_minutes": 0.696532824973192,
+          "start": 0.7101155725008936
+        },
+        "usage_fixed_total": 4.355552092664587
+      },
+      {
+        "base": 2.75,
+        "deltas": {
+          "appearance_points": -0.4064994638389132,
+          "clean_sheet_points": 0.09992879594962237,
+          "defensive_contribution_points": 0.07612423579630294,
+          "fpl_assist_points": 0.14620343960036905,
+          "goal_points": -0.7250192825714473,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": null,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 3,
+          "direct_freekicks_order": 3
+        },
+        "outfield": 1.9407377249359339,
+        "past_usage": {
+          "minutes": 52.75,
+          "positive_minutes": 1,
+          "sixty_minutes": 0.75,
+          "start": 0.75
+        },
+        "player_id": 155,
+        "prior_attacking": {
+          "fpl_assists": 0.0,
+          "goals": 1.0,
+          "minutes": 211,
+          "xa": 0.30000000000000004,
+          "xg": 0.98
+        },
+        "projected_usage": {
+          "minutes": 42.41165256761587,
+          "positive_minutes": 0.7898248540450375,
+          "sixty_minutes": 0.5536756821160491,
+          "start": 0.5672584296437506
+        },
+        "usage_fixed_total": 2.5665363893038444
+      },
+      {
+        "base": 1.25,
+        "deltas": {
+          "appearance_points": -0.29935660669605624,
+          "clean_sheet_points": 0.10347848615840055,
+          "defensive_contribution_points": 0.07612423579630294,
+          "fpl_assist_points": 0.19818524738858168,
+          "goal_points": 0.4485746046423925,
+          "goals_conceded_deduction": 0.0,
+          "unmodeled_points_residual": 0.0
+        },
+        "official_penalty_rank": 2,
+        "official_set_piece_ranks": {
+          "corners_and_indirect_freekicks_order": 3,
+          "direct_freekicks_order": 2
+        },
+        "outfield": 1.7770059672896215,
+        "past_usage": {
+          "minutes": 59.5,
+          "positive_minutes": 1,
+          "sixty_minutes": 0.5,
+          "start": 0.75
+        },
+        "player_id": 427,
+        "prior_attacking": {
+          "fpl_assists": 0.0,
+          "goals": 0.0,
+          "minutes": 238,
+          "xa": 0.88,
+          "xg": 0.56
+        },
+        "projected_usage": {
+          "minutes": 46.26879542475873,
+          "positive_minutes": 0.7898248540450375,
+          "sixty_minutes": 0.4108185392589062,
+          "start": 0.5672584296437508
+        },
+        "usage_fixed_total": 2.3040328141520066
+      }
+    ],
+    "top20_underlying_below_champion_top20_median": 20
+  },
+  "source_sha256": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c"
+}

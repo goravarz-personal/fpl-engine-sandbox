@@ -1,0 +1,75 @@
+name: Manual FPL acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Capture public FPL receipts and test protected-ledger publication
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: public-fpl-acceptance
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    if: github.repository == 'goravarz-personal/fpl-engine-sandbox' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: fpl-evidence-publication
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify pinned history and evidence credential
+        env:
+          GH_TOKEN: ${{ secrets.FPL_EVIDENCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 661eaa9e5f5a5f412a868a6b78c7b9e3cd553ea7 HEAD
+          git diff --exit-code 661eaa9 -- experiments/prospective experiments/protocols/GW15.md experiments/protocols/gw15-matched-club-games.json
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo '::error::FPL_EVIDENCE_TOKEN is missing from fpl-evidence-publication'
+            exit 1
+          fi
+          endpoint=repos/goravarz-personal/fpl-engine-evidence
+          test "$(gh api "$endpoint" --jq '.permissions.push')" = true
+          test "$(gh api "$endpoint" --jq '.default_branch')" = main
+          test "$(gh api "$endpoint/rules/branches/main" --jq 'map(.type) | (index("deletion") != null and index("non_fast_forward") != null)')" = true
+      - uses: actions/checkout@v4
+        if: inputs.publish
+        with:
+          repository: goravarz-personal/fpl-engine-evidence
+          ref: main
+          token: ${{ secrets.FPL_EVIDENCE_TOKEN }}
+          path: evidence-ledger
+      - uses: actions/setup-python@v5
+        if: inputs.publish
+        with:
+          python-version-file: .python-version
+      - name: Capture public inputs only
+        if: inputs.publish
+        env:
+          PYTHONPATH: .
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.txt
+          python ops/manual_acceptance.py "$RUNNER_TEMP/fpl-delta" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          python ops/evidence_packet.py pack "$RUNNER_TEMP/fpl-delta" "$RUNNER_TEMP/evidence-packet.zip"
+      - uses: actions/upload-artifact@v4
+        if: inputs.publish
+        id: anchor
+        with:
+          name: fpl-public-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence-packet.zip
+          retention-days: 30
+          if-no-files-found: error
+      - name: Publish, repeat, reject a stale writer and recover
+        if: inputs.publish
+        env:
+          PYTHONPATH: .
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.anchor.outputs.artifact-id }}
+        run: bash ops/manual_acceptance_publish.sh

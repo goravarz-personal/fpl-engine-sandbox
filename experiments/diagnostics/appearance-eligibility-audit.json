@@ -1,0 +1,56 @@
+{
+  "raw_cohort_sizes": [
+    3360,
+    2691
+  ],
+  "common_keys": 2691,
+  "distinct_keys": 3360,
+  "common_keys_with_revised_values": 0,
+  "earlier_rounds": [
+    {
+      "gameweek": 8,
+      "unique_outcome_labels": 669,
+      "deadline": "2026-10-23T17:30:00+00:00",
+      "first_retained_receipt": "2026-12-01T15:56:48.674761+00:00",
+      "target_labels_before_own_deadline": 0,
+      "earlier_labels_available_before_deadline": 0
+    },
+    {
+      "gameweek": 9,
+      "unique_outcome_labels": 670,
+      "deadline": "2026-10-31T11:00:00+00:00",
+      "first_retained_receipt": "2026-12-01T15:56:48.800350+00:00",
+      "target_labels_before_own_deadline": 0,
+      "earlier_labels_available_before_deadline": 0
+    },
+    {
+      "gameweek": 10,
+      "unique_outcome_labels": 672,
+      "deadline": "2026-11-06T18:30:00+00:00",
+      "first_retained_receipt": "2026-12-01T15:56:48.980715+00:00",
+      "target_labels_before_own_deadline": 0,
+      "earlier_labels_available_before_deadline": 0
+    },
+    {
+      "gameweek": 11,
+      "unique_outcome_labels": 674,
+      "deadline": "2026-11-21T11:00:00+00:00",
+      "first_retained_receipt": "2026-12-01T15:56:49.029724+00:00",
+      "target_labels_before_own_deadline": 0,
+      "earlier_labels_available_before_deadline": 0
+    },
+    {
+      "gameweek": 12,
+      "unique_outcome_labels": 675,
+      "deadline": "2026-11-27T18:30:00+00:00",
+      "first_retained_receipt": "2026-12-01T15:56:49.144463+00:00",
+      "target_labels_before_own_deadline": 0,
+      "earlier_labels_available_before_deadline": 0
+    }
+  ],
+  "source_sha256": {
+    "GW13": "0201c0dd799121b4d7ca5658e10756180118de3bf979739578a25e602d93863e",
+    "GW14": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c"
+  },
+  "classification": "Earliest retained receipt, no claim of original public release"
+}

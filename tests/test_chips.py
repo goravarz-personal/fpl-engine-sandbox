@@ -49,6 +49,43 @@ class ChipTests(unittest.TestCase):
         self.assertEqual(options[Chip.FREE_HIT].transfer.incoming, (15,))
         self.assertEqual(options[Chip.FREE_HIT].carried, state)
 
+    def test_wildcard_can_optimize_the_same_captain_objective_as_free_moves(self):
+        from fpl_engine.chips import chip_options
+        from fpl_engine.forecast import Forecast, Player
+
+        roles = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        players = tuple(Forecast(Player(i, i // 3, role, 50), (11 if role == "GK" else 9 if role == "DEF" else 5,))
+                        for i, role in enumerate(roles))
+        players += (Forecast(Player(15, 6, "DEF", 60), (13,)),
+                    Forecast(Player(16, 7, "MID", 60), (10,)))
+        state = SquadState(tuple((i, 50) for i in range(15)), 10, 0)
+        rules = ChipRules((Allowance(Chip.WILDCARD, 12, 12),), True)
+        _, xi_only = chip_options(players, state, ChipState(), rules, 12, 1, free_only=True)
+        _, captain = chip_options(players, state, ChipState(), rules, 12, 1,
+                                  free_only=True, include_captain=True)
+        self.assertEqual(xi_only.transfer.incoming, (16,))
+        self.assertEqual(captain.transfer.incoming, (15,))
+        self.assertEqual(captain.transfer.hit_points, 0)
+        self.assertEqual(captain.carried.free_transfers, state.free_transfers)
+
+    def test_fixed_roster_sensitivity_constrains_ownership_without_forcing_xi(self):
+        from fpl_engine.forecast import Forecast, Player
+        from fpl_engine.transfers import optimize
+
+        roles = ["GK"] * 2 + ["DEF"] * 5 + ["MID"] * 5 + ["FWD"] * 3
+        pool = tuple(Forecast(Player(i, i // 3, role, 50), (0 if i == 2 else 5,))
+                     for i, role in enumerate(roles))
+        pool += (Forecast(Player(15, 6, "DEF", 50), (9,)),)
+        state = SquadState(tuple((i, 50) for i in range(15)), 0, 1)
+        retained = optimize(pool, state, 1, require_roster=frozenset({2}))
+        sold = optimize(pool, state, 1, exclude_roster=frozenset({2}))
+        self.assertIn(2, dict(retained.state.purchase_prices))
+        self.assertNotIn(2, retained.weekly_lineups[0])
+        self.assertEqual(sold.outgoing, (2,))
+        self.assertEqual(sold.incoming, (15,))
+        with self.assertRaisesRegex(ValueError, "distinct known players"):
+            optimize(pool, state, 1, require_roster=frozenset({2}), exclude_roster=frozenset({2}))
+
     def test_season_allocator_reserves_chips_for_better_compatible_weeks(self):
         from fpl_engine.chips import allocate_chips
 
@@ -155,6 +192,11 @@ class ChipTests(unittest.TestCase):
         self.assertEqual([row["chip"] for row in result["weeks"]], [None, Chip.BENCH_BOOST])
         self.assertEqual(result["projected_gross"], 60)
         self.assertEqual(result["projected_net"], result["projected_gross"] - result["hits"])
+        captain_aware = season_rollout(forecasts, squad, 12, 2, rules, ChipState(),
+                                       max_transfers=0, captain_aware=True)
+        self.assertEqual(captain_aware["projected_gross"], 60)
+        self.assertEqual([row["captain_bonus_proxy"] for row in captain_aware["weeks"]], [1, 3])
+        self.assertEqual([row["chip"] for row in captain_aware["weeks"]], [None, Chip.BENCH_BOOST])
 
     def test_separate_scoring_chip_does_not_buy_for_the_bench(self):
         from fpl_engine.chips import chip_options

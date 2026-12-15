@@ -1,0 +1,285 @@
+{
+  "classification": "Prior completed match evidence only; no held-out outcomes",
+  "origins": [
+    {
+      "events": {
+        "DEF": {
+          "coverage": {
+            "assists": 509,
+            "bonus": 509,
+            "clean_sheets": 509,
+            "defensive_contribution": 509,
+            "expected_assists": 509,
+            "expected_goals": 509,
+            "goals_scored": 509,
+            "minutes": 509,
+            "positive_minutes_rows": 509,
+            "saves": 509,
+            "starts": 509
+          },
+          "sum": {
+            "assists": "21",
+            "bonus": "72",
+            "clean_sheets": "124",
+            "defensive_contribution": "3281",
+            "expected_assists": "24.26",
+            "expected_goals": "22.00",
+            "goals_scored": "9",
+            "minutes": "36946",
+            "saves": "0",
+            "starts": "413"
+          }
+        },
+        "FWD": {
+          "coverage": {
+            "assists": 178,
+            "bonus": 178,
+            "clean_sheets": 178,
+            "defensive_contribution": 178,
+            "expected_assists": 178,
+            "expected_goals": 178,
+            "goals_scored": 178,
+            "minutes": 178,
+            "positive_minutes_rows": 178,
+            "saves": 178,
+            "starts": 178
+          },
+          "sum": {
+            "assists": "15",
+            "bonus": "75",
+            "clean_sheets": "39",
+            "defensive_contribution": "438",
+            "expected_assists": "5.69",
+            "expected_goals": "42.34",
+            "goals_scored": "45",
+            "minutes": "9031",
+            "saves": "0",
+            "starts": "100"
+          }
+        },
+        "GK": {
+          "coverage": {
+            "assists": 101,
+            "bonus": 101,
+            "clean_sheets": 101,
+            "defensive_contribution": 101,
+            "expected_assists": 101,
+            "expected_goals": 101,
+            "goals_scored": 101,
+            "minutes": 101,
+            "positive_minutes_rows": 101,
+            "saves": 101,
+            "starts": 101
+          },
+          "sum": {
+            "assists": "0",
+            "bonus": "29",
+            "clean_sheets": "30",
+            "defensive_contribution": "0",
+            "expected_assists": "0.23",
+            "expected_goals": "0.03",
+            "goals_scored": "0",
+            "minutes": "8999",
+            "saves": "304",
+            "starts": "100"
+          }
+        },
+        "MID": {
+          "coverage": {
+            "assists": 761,
+            "bonus": 761,
+            "clean_sheets": 761,
+            "defensive_contribution": 761,
+            "expected_assists": 761,
+            "expected_goals": 761,
+            "goals_scored": 761,
+            "minutes": 761,
+            "positive_minutes_rows": 761,
+            "saves": 761,
+            "starts": 761
+          },
+          "sum": {
+            "assists": "79",
+            "bonus": "140",
+            "clean_sheets": "160",
+            "defensive_contribution": "4182",
+            "expected_assists": "62.08",
+            "expected_goals": "83.52",
+            "goals_scored": "72",
+            "minutes": "43256",
+            "saves": "0",
+            "starts": "487"
+          }
+        }
+      },
+      "goal_component_counterfactual": {
+        "DEF": {
+          "changed_players": 16,
+          "joined_players": 35,
+          "maximum_absolute_gw_change": 0.564,
+          "mean_gw_points_change": 0.04937142857142857
+        },
+        "FWD": {
+          "changed_players": 7,
+          "joined_players": 9,
+          "maximum_absolute_gw_change": 1.696,
+          "mean_gw_points_change": -0.19466666666666665
+        },
+        "GK": {
+          "changed_players": 0,
+          "joined_players": 3,
+          "maximum_absolute_gw_change": 0.0,
+          "mean_gw_points_change": 0.0
+        },
+        "MID": {
+          "changed_players": 33,
+          "joined_players": 51,
+          "maximum_absolute_gw_change": 1.57,
+          "mean_gw_points_change": 0.0037254901960784314
+        }
+      },
+      "origin": 13,
+      "source_sha256": "0201c0dd799121b4d7ca5658e10756180118de3bf979739578a25e602d93863e"
+    },
+    {
+      "events": {
+        "DEF": {
+          "coverage": {
+            "assists": 411,
+            "bonus": 411,
+            "clean_sheets": 411,
+            "defensive_contribution": 411,
+            "expected_assists": 411,
+            "expected_goals": 411,
+            "goals_scored": 411,
+            "minutes": 411,
+            "positive_minutes_rows": 411,
+            "saves": 411,
+            "starts": 411
+          },
+          "sum": {
+            "assists": "17",
+            "bonus": "51",
+            "clean_sheets": "93",
+            "defensive_contribution": "2607",
+            "expected_assists": "19.68",
+            "expected_goals": "17.68",
+            "goals_scored": "6",
+            "minutes": "29647",
+            "saves": "0",
+            "starts": "331"
+          }
+        },
+        "FWD": {
+          "coverage": {
+            "assists": 143,
+            "bonus": 143,
+            "clean_sheets": 143,
+            "defensive_contribution": 143,
+            "expected_assists": 143,
+            "expected_goals": 143,
+            "goals_scored": 143,
+            "minutes": 143,
+            "positive_minutes_rows": 143,
+            "saves": 143,
+            "starts": 143
+          },
+          "sum": {
+            "assists": "13",
+            "bonus": "62",
+            "clean_sheets": "29",
+            "defensive_contribution": "346",
+            "expected_assists": "4.24",
+            "expected_goals": "36.14",
+            "goals_scored": "38",
+            "minutes": "7347",
+            "saves": "0",
+            "starts": "81"
+          }
+        },
+        "GK": {
+          "coverage": {
+            "assists": 81,
+            "bonus": 81,
+            "clean_sheets": 81,
+            "defensive_contribution": 81,
+            "expected_assists": 81,
+            "expected_goals": 81,
+            "goals_scored": 81,
+            "minutes": 81,
+            "positive_minutes_rows": 81,
+            "saves": 81,
+            "starts": 81
+          },
+          "sum": {
+            "assists": "0",
+            "bonus": "19",
+            "clean_sheets": "22",
+            "defensive_contribution": "0",
+            "expected_assists": "0.16",
+            "expected_goals": "0.03",
+            "goals_scored": "0",
+            "minutes": "7199",
+            "saves": "252",
+            "starts": "80"
+          }
+        },
+        "MID": {
+          "coverage": {
+            "assists": 611,
+            "bonus": 611,
+            "clean_sheets": 611,
+            "defensive_contribution": 611,
+            "expected_assists": 611,
+            "expected_goals": 611,
+            "goals_scored": 611,
+            "minutes": 611,
+            "positive_minutes_rows": 611,
+            "saves": 611,
+            "starts": 611
+          },
+          "sum": {
+            "assists": "68",
+            "bonus": "122",
+            "clean_sheets": "118",
+            "defensive_contribution": "3329",
+            "expected_assists": "50.19",
+            "expected_goals": "70.99",
+            "goals_scored": "65",
+            "minutes": "34324",
+            "saves": "0",
+            "starts": "388"
+          }
+        }
+      },
+      "goal_component_counterfactual": {
+        "DEF": {
+          "changed_players": 83,
+          "joined_players": 127,
+          "maximum_absolute_gw_change": 1.545,
+          "mean_gw_points_change": 0.13795275590551181
+        },
+        "FWD": {
+          "changed_players": 38,
+          "joined_players": 43,
+          "maximum_absolute_gw_change": 2.55,
+          "mean_gw_points_change": -0.04325581395348837
+        },
+        "GK": {
+          "changed_players": 1,
+          "joined_players": 22,
+          "maximum_absolute_gw_change": 0.075,
+          "mean_gw_points_change": 0.003409090909090909
+        },
+        "MID": {
+          "changed_players": 161,
+          "joined_players": 195,
+          "maximum_absolute_gw_change": 2.4625,
+          "mean_gw_points_change": 0.0383974358974359
+        }
+      },
+      "origin": 14,
+      "source_sha256": "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c"
+    }
+  ]
+}

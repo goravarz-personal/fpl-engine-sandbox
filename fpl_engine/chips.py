@@ -112,7 +112,8 @@ class ChipDecision:
     expected_points: float
 
 
-def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_transfer_cap=5, hit_cost=4, max_transfers=15, free_only=False, joint_lineup=True):
+def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_transfer_cap=5, hit_cost=4, max_transfers=15, free_only=False, joint_lineup=True, include_captain=False,
+                 include_future_captains=False):
     """Compare a normal move with legal chip uses at this deadline.
 
     Scores include projected immediate bench/captain bonuses and value the
@@ -120,6 +121,8 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
     Triple Captain reoptimize the squad and XI. Prices are frozen.
     """
     parameters = {"free_transfer_cap": free_transfer_cap, "hit_cost": hit_cost,
+                  "include_captain": include_captain,
+                  "include_future_captains": include_future_captains,
                   "max_transfers": min(max_transfers, state.free_transfers) if free_only else max_transfers}
     normal = optimize(forecasts, state, horizon, **parameters)
     options = [ChipDecision(normal, None, inventory, normal.state, normal.net_expected_points)]
@@ -161,7 +164,8 @@ def chip_options(forecasts, state, inventory, rules, week, horizon, *, free_tran
             unlimited = replace(state, free_transfers=15)
             window = 1 if chip == Chip.FREE_HIT else horizon
             choice = optimize(forecasts, unlimited, window, free_transfer_cap=15,
-                              hit_cost=hit_cost, max_transfers=max_transfers)
+                              hit_cost=hit_cost, max_transfers=max_transfers, include_captain=include_captain,
+                              include_future_captains=include_future_captains)
             value = choice.net_expected_points
             if chip == Chip.FREE_HIT and horizon > 1:
                 restored = state if rules.preserve_saved_transfers else replace(state, free_transfers=1)

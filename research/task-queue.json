@@ -852,6 +852,352 @@
       ],
       "blocker": null,
       "next": "Before crossing GW7, seek specific official free-transfer treatment evidence and verify complete archived predeadline fixture and price coverage separately."
+    },
+    {
+      "id": "E43",
+      "priority": 1,
+      "kind": "engineering",
+      "workstream": "operational confirmed availability",
+      "dependencies": [],
+      "acceptance": "Private recommendation excludes confirmed unavailable starts and armbands while preserving legal ownership. Regression covers return dates, blanks and doubles.",
+      "status": "DONE",
+      "evidence": [
+        "fpl_engine/availability.py",
+        "tests/test_availability.py",
+        "tests/test_recommend.py"
+      ],
+      "blocker": null,
+      "next": "Keep prospective revision pinned and recheck arrival support when additional fixture information is available."
+    },
+    {
+      "id": "E44",
+      "priority": 64,
+      "kind": "exploratory",
+      "workstream": "checked underlying event coverage",
+      "dependencies": [],
+      "acceptance": "Report fixture-level coverage and goal component sensitivity on prior-only receipts, separately from outcome validation.",
+      "status": "DONE",
+      "evidence": [
+        "research/tools/underlying_event_coverage.py",
+        "experiments/diagnostics/underlying-event-coverage-gw13-14.json"
+      ],
+      "blocker": null,
+      "next": "Predeclare ability shrinkage and expected clean sheets/saves comparisons on a fresh origin when admissible."
+    },
+    {
+      "id": "E45",
+      "priority": 65,
+      "kind": "exploratory",
+      "workstream": "position-specific goal and goalkeeper challengers",
+      "dependencies": [
+        "E43",
+        "E44"
+      ],
+      "acceptance": "Reproduce fixed, prior-only goal and goalkeeper challengers and cross-score identical legal resources. Preserve the prospective order.",
+      "status": "DONE",
+      "evidence": [
+        "research/tools/position_event_forecasts.py",
+        "research/POSITION_EVENT_PROTOCOL.md",
+        "experiments/diagnostics/position-event-forecasts-gw13-14.json"
+      ],
+      "blocker": null,
+      "next": "Acquire independently eligible checked outcomes after reservations before reporting accuracy, calibration or realized decision gains."
+    },
+    {
+      "id": "E46",
+      "priority": 66,
+      "kind": "exploratory",
+      "workstream": "completed-match ability and form replay",
+      "dependencies": [
+        "E44"
+      ],
+      "acceptance": "Pin sources and compare prior-only form and older xG across three seasons with coverage and outcome caveats.",
+      "status": "DONE",
+      "evidence": [
+        "research/tools/ability_form_backtest.py",
+        "experiments/diagnostics/ability-form-three-seasons.json"
+      ],
+      "blocker": null,
+      "next": "Predeclare separate independently sealed EWMA comparison after existing reservations."
+    },
+    {
+      "id": "E47",
+      "priority": 67,
+      "kind": "exploratory",
+      "workstream": "five-fixture goalkeeper component projections",
+      "dependencies": [
+        "E45"
+      ],
+      "acceptance": "Emit opposition- and venue-specific keeper components and quantify same-calendar rotation differences.",
+      "status": "DONE",
+      "evidence": [
+        "research/tools/keeper_fixture_preview.py",
+        "experiments/diagnostics/keeper-fixtures-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Capture shots faced and checked outcome evidence to evaluate keeper rotation."
+    },
+    {
+      "id": "E48",
+      "priority": 68,
+      "kind": "exploratory",
+      "dependencies": [
+        "E46"
+      ],
+      "workstream": "fixed-squad EWMA decision replay",
+      "status": "DONE",
+      "acceptance": "Verify common prior-only squad and settled decision decomposition across three seasons.",
+      "evidence": [
+        "research/tools/form_decisions.py",
+        "experiments/diagnostics/form-decisions-three-seasons.json"
+      ],
+      "blocker": null,
+      "next": "Predeclare a fresh eligible EWMA trial after the existing reservations."
+    },
+    {
+      "id": "E49",
+      "priority": 69,
+      "kind": "acquisition",
+      "dependencies": [
+        "E47"
+      ],
+      "workstream": "shots faced and keeper save benchmark",
+      "status": "DONE",
+      "acceptance": "Join completed team shot, on-target and goalkeeper fields, retaining direct-link and provenance distinctions.",
+      "evidence": [
+        "research/tools/keeper_shot_evidence.py",
+        "experiments/diagnostics/keeper-shot-evidence.json"
+      ],
+      "blocker": null,
+      "next": "Verify deadline fixture, keeper eligibility and forecast receipt before evaluating fixture-specific rotation."
+    },
+    {
+      "id": "E50",
+      "priority": 70,
+      "kind": "exploratory",
+      "dependencies": [
+        "E48"
+      ],
+      "workstream": "earlier-round expected minutes and fixed-squad points",
+      "status": "DONE",
+      "acceptance": "Compare common role priors and usage length and separate start/minutes error from same-squad points on an earlier cohort.",
+      "evidence": [
+        "research/tools/minutes_decision_replay.py",
+        "experiments/diagnostics/minutes-decisions-early-rounds.json"
+      ],
+      "blocker": null,
+      "next": "Seek independently verified manager/availability/workload and a fresh sealed minutes comparison."
+    },
+    {
+      "id": "E51",
+      "priority": 71,
+      "kind": "exploratory",
+      "dependencies": [
+        "E45",
+        "E47"
+      ],
+      "workstream": "outfield fixture scoring components",
+      "status": "DONE",
+      "acceptance": "Bind outfield components to scheduled fixture identities and test capped blank and double aggregation.",
+      "evidence": [
+        "research/tools/outfield_fixture_preview.py",
+        "experiments/diagnostics/outfield-fixtures-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Evaluate calibration and complete component residuals before connecting to rolling ownership."
+    },
+    {
+      "id": "E52",
+      "priority": 72,
+      "kind": "exploratory",
+      "dependencies": [
+        "E50"
+      ],
+      "workstream": "observed minutes decision attribution",
+      "status": "DONE",
+      "acceptance": "Attribute common weekly changes to XI, captain and autosub points with frozen replay inputs.",
+      "evidence": [
+        "research/tools/minutes_attribution.py",
+        "experiments/diagnostics/minutes-decision-attribution.json"
+      ],
+      "blocker": null,
+      "next": "Acquire dated role and availability histories to test response to role changes."
+    },
+    {
+      "id": "E53",
+      "priority": 73,
+      "kind": "exploratory",
+      "dependencies": [
+        "E51"
+      ],
+      "workstream": "outfield scored fixtures and same-state transfer sensitivity",
+      "status": "DONE",
+      "acceptance": "Cross-score complete fixture-level point estimates under identical legal resources and compare first moves with and without a hit.",
+      "evidence": [
+        "research/tools/outfield_decision_sensitivity.py",
+        "experiments/diagnostics/outfield-decision-sensitivity-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Validate absolute forecast scale on independent targets before real future replanning or chip evaluation."
+    },
+    {
+      "id": "E54",
+      "priority": 74,
+      "kind": "exploratory",
+      "dependencies": [
+        "E53"
+      ],
+      "workstream": "component scale and common tail",
+      "status": "DONE",
+      "acceptance": "Reconcile totals from common archived form, isolate usage, and cross-score common continuation.",
+      "evidence": [
+        "research/tools/outfield_scale_audit.py",
+        "experiments/diagnostics/outfield-common-tail-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Use high-return metrics on independently sealed and checked new origins."
+    },
+    {
+      "id": "E55",
+      "priority": 2,
+      "kind": "completed",
+      "dependencies": [],
+      "workstream": "checked GW13 official settlement",
+      "status": "DONE",
+      "acceptance": "Replay all retained GW13 recommendations from a digest-verified checked official receipt.",
+      "evidence": [
+        "experiments/settlements/2026-27-gw13-report.json",
+        "research/tools/replay_checked_gw13.py"
+      ],
+      "blocker": null,
+      "next": "Settle frozen GW14 only once officially finished and checked."
+    },
+    {
+      "id": "E56",
+      "priority": 75,
+      "kind": "engineering",
+      "dependencies": [
+        "E54"
+      ],
+      "workstream": "full research forecast packet rehearsal",
+      "status": "DONE",
+      "acceptance": "Reproduce complete vectors and verify exact authenticated-provider digest and deadline checks in offline rehearsal.",
+      "evidence": [
+        "research/tools/full_forecast_packet.py",
+        "research/FULL_FORECAST_PACKET.md"
+      ],
+      "blocker": null,
+      "next": "Use a genuine provider upload only after explicit authorization and existing prospective order."
+    },
+    {
+      "id": "E57",
+      "priority": 76,
+      "kind": "exploratory",
+      "dependencies": [
+        "E54"
+      ],
+      "workstream": "high-return prior-underlying forecast screen",
+      "status": "DONE",
+      "acceptance": "Link verified prior minutes and underlying event data to common outfield rank diagnostics.",
+      "evidence": [
+        "experiments/diagnostics/outfield-tail-audit-gw14.json"
+      ],
+      "blocker": null,
+      "next": "Compare checked 7+/10+ and actual net under new independent complete vectors."
+    },
+    {
+      "id": "AX-A1",
+      "priority": 80,
+      "kind": "engineering",
+      "dependencies": [],
+      "workstream": "private text-to-squad normalization",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "fpl_engine/manager.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Public purchase-basis adapter implemented and covered by hosted unittest discovery. Acquire genuine as-of market and current resource evidence before continuous ownership evaluation."
+    },
+    {
+      "id": "AX-B1",
+      "priority": 81,
+      "kind": "engineering",
+      "dependencies": [],
+      "workstream": "checked outcome fixture join",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "fpl_engine/fixture_outcomes.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Capture independently checked schedule and event receipts after an eligible target."
+    },
+    {
+      "id": "AX-C1",
+      "priority": 82,
+      "kind": "engineering",
+      "dependencies": [
+        "E56"
+      ],
+      "workstream": "forecast fixture packet coverage",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "research/tools/full_forecast_packet.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Support complete fixture-based DGW forecasts before opening a double origin."
+    },
+    {
+      "id": "AX-D1",
+      "priority": 83,
+      "kind": "engineering",
+      "dependencies": [],
+      "workstream": "carried next-deadline replan comparison",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "research/tools/compare_deadline_replans.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Attribute a sealed repeated 3\u20135-club-match comparison after independent forecasts exist."
+    },
+    {
+      "id": "AX-E1",
+      "priority": 84,
+      "kind": "engineering",
+      "dependencies": [
+        "E56"
+      ],
+      "workstream": "full-packet checked settlement",
+      "status": "DONE",
+      "acceptance": "See the fixed acceptance gate in research/ACCEPTANCE_INVENTORY.md.",
+      "evidence": [
+        "research/tools/settle_full_forecast.py",
+        "tests/test_sustained_acceptance.py"
+      ],
+      "provenance_need": "Prior-only fixture or public/source identity; no unverified historical state",
+      "expected_points_impact": "Enables comparable operational choices or avoids invalid evidence",
+      "estimated_effort": "One engineering checkpoint",
+      "blocker": null,
+      "next": "Score independently sealed forecasts without reconstructing historical vectors."
     }
   ]
 }

@@ -1,0 +1,103 @@
+name: Full-pool GW14 synthetic rehearsal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gw15-offline-clock-rehearsal
+  cancel-in-progress: false
+jobs:
+  rehearsal:
+    if: github.repository == 'goravarz-personal/fpl-engine-sandbox' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: fpl-evidence-publication
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: goravarz-personal/fpl-engine-evidence
+          ref: main
+          token: ${{ secrets.FPL_EVIDENCE_TOKEN }}
+          path: evidence-ledger
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - name: Install pinned requirements
+        run: |
+          git show 661eaa9:requirements.txt > "$RUNNER_TEMP/rehearsal-requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/rehearsal-requirements.txt"
+      - name: Acquire immutable archived source
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/gw14-source.zip"
+          git show 661eaa9:research/sources/official/2026-27-gw14-2026-12-02.zip > "$stage"
+          echo "7930b506cf58a725537045639e708760b645ee0bdbc4acd19a731c8ece6bb69c  $stage" | sha256sum -c -
+      - name: Plan and seal synthetic full pool
+        run: |
+          set -euo pipefail
+          set +e
+          timeout 20m python ops/gw15_full_pool_rehearsal.py "$RUNNER_TEMP/gw14-source.zip" "$RUNNER_TEMP/gw14-stage" "$GITHUB_RUN_ID" 2>"$RUNNER_TEMP/rehearsal-trace.log"
+          rc=$?
+          set -e
+          if [[ "$rc" != 0 ]]; then
+            cat "$RUNNER_TEMP/rehearsal-trace.log"
+            stack="$(grep -E 'milp|transfers.py|planning.py|chips.py' "$RUNNER_TEMP/rehearsal-trace.log" | tail -12 | tr '\n' ' ' || true)"
+            echo "::error::Synthetic full pool exited $rc. Last sampled planner stack $stack"
+            exit "$rc"
+          fi
+          python ops/evidence_packet.py pack "$RUNNER_TEMP/gw14-stage" "$RUNNER_TEMP/evidence-packet.zip"
+      - uses: actions/upload-artifact@v4
+        id: anchor
+        with:
+          name: fpl-public-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence-packet.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify provider timestamps and artifact digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.anchor.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
+          gh api --include "$api" > "$RUNNER_TEMP/anchor.http"
+          gh api "$api/zip" > "$RUNNER_TEMP/delivery.zip"
+          python ops/evidence_packet.py attest "$RUNNER_TEMP/evidence-packet.zip" "$RUNNER_TEMP/delivery.zip" "$RUNNER_TEMP/anchor.http" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/gw14-stage"
+          python ops/evidence_packet.py verify-recovery "$RUNNER_TEMP/gw14-stage" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_REPOSITORY_ID"
+          python - <<'PY'
+          from datetime import datetime
+          import json, os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"gw14-stage"
+          run=os.environ["GITHUB_RUN_ID"]
+          attempt=os.environ["GITHUB_RUN_ATTEMPT"]
+          receipt=json.loads((root/"attestations"/f"{run}-{attempt}.json").read_bytes())
+          metrics=json.loads((root/"rehearsals"/f"{run}-GW14-SYNTHETIC"/"SYNTHETIC_REHEARSAL.json").read_bytes())
+          if not datetime.fromisoformat(metrics["real_completed_at"]).replace(microsecond=0) <= datetime.fromisoformat(receipt["created_at"]) <= datetime.fromisoformat(receipt["observed_at"]):
+              raise ValueError("Provider receipt postconditions failed")
+          PY
+      - name: Append synthetic rehearsal and verify ledger
+        run: |
+          set -euo pipefail
+          git -C evidence-ledger config user.name github-actions
+          git -C evidence-ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git -C evidence-ledger fetch origin main
+            git -C evidence-ledger reset --hard FETCH_HEAD
+            python ops/evidence_packet.py append "$RUNNER_TEMP/gw14-stage" evidence-ledger
+            git -C evidence-ledger add --all
+            if git -C evidence-ledger diff --cached --quiet; then break; fi
+            git -C evidence-ledger diff --cached --quiet --diff-filter=CDMRTUXB
+            git -C evidence-ledger commit -m "Append GW14 SYNTHETIC rehearsal $GITHUB_RUN_ID"
+            if git -C evidence-ledger push origin HEAD:refs/heads/main; then break; fi
+            [[ "$attempt" != 3 ]]
+          done
+          git clone -q --depth 1 -b main https://github.com/goravarz-personal/fpl-engine-evidence.git "$RUNNER_TEMP/recovered"
+          python ops/evidence_packet.py verify-recovery "$RUNNER_TEMP/recovered" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_REPOSITORY_ID"

@@ -1,0 +1,84 @@
+{
+  "classification": "Exploratory completed-match joins; team on-target totals are not goalkeeper shot links",
+  "seasons": {
+    "2022-23": {
+      "conditional_save_evaluation_rows": 377,
+      "first_publication_verified": false,
+      "keeper_field_coverage": {
+        "conceded_matches_team_score": 479,
+        "expected_goals_conceded": 479
+      },
+      "keeper_full_match_rows": 479,
+      "matched_fixtures": 378,
+      "metrics": {
+        "opponent_adjusted_saves": {
+          "save_points_mae": 0.5725712568171051,
+          "saves_mae": 1.5627297686373887
+        },
+        "recent_keeper_saves": {
+          "save_points_mae": 0.5774807845267103,
+          "saves_mae": 1.5640583554376657
+        }
+      },
+      "receipt_available_at": "2026-12-08T04:53:43.077327+00:00",
+      "rejected": {
+        "fixture_time_or_score_mismatch": 2,
+        "saves_exceed_team_shots_on_target": 1
+      },
+      "source_team_matches": 380
+    },
+    "2023-24": {
+      "conditional_save_evaluation_rows": 628,
+      "first_publication_verified": false,
+      "keeper_field_coverage": {
+        "conceded_matches_team_score": 738,
+        "expected_goals_conceded": 739
+      },
+      "keeper_full_match_rows": 739,
+      "matched_fixtures": 379,
+      "metrics": {
+        "opponent_adjusted_saves": {
+          "save_points_mae": 0.591083378542443,
+          "saves_mae": 1.583324864772848
+        },
+        "recent_keeper_saves": {
+          "save_points_mae": 0.6072176966851919,
+          "saves_mae": 1.6443736730360934
+        }
+      },
+      "receipt_available_at": "2026-12-08T04:53:42.721553+00:00",
+      "rejected": {
+        "fixture_time_or_score_mismatch": 1,
+        "saves_exceed_team_shots_on_target": 4
+      },
+      "source_team_matches": 380
+    },
+    "2024-25": {
+      "conditional_save_evaluation_rows": 620,
+      "first_publication_verified": false,
+      "keeper_field_coverage": {
+        "conceded_matches_team_score": 735,
+        "expected_goals_conceded": 735
+      },
+      "keeper_full_match_rows": 735,
+      "matched_fixtures": 379,
+      "metrics": {
+        "opponent_adjusted_saves": {
+          "save_points_mae": 0.5887590362779338,
+          "saves_mae": 1.5728423052158005
+        },
+        "recent_keeper_saves": {
+          "save_points_mae": 0.6008293888921269,
+          "saves_mae": 1.6106835637480799
+        }
+      },
+      "receipt_available_at": "2026-12-08T04:53:42.983487+00:00",
+      "rejected": {
+        "fixture_time_or_score_mismatch": 1,
+        "saves_exceed_team_shots_on_target": 14
+      },
+      "source_team_matches": 380
+    }
+  },
+  "source_receipts": "research/sources/shot-source-expansion-receipts.json"
+}

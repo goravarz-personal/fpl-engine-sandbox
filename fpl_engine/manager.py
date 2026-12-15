@@ -38,3 +38,41 @@ def manual_state(settings: dict, rules: SeasonRules, week: int) -> tuple[SquadSt
             raise ValueError("Played chip conflicts with the season allowance or gap")
         ledger = ChipState(ledger.played + ((played_week, chip),))
     return SquadState(prices, bank, free), ledger
+
+
+def parse_transcription(text: str) -> dict:
+    """Parse a confirmed plain-text squad without inferring prices or chip use."""
+    settings = {}
+    players, quotes, chips = [], [], []
+    for number, line in enumerate(text.splitlines(), 1):
+        words = line.split("#", 1)[0].split()
+        if not words:
+            continue
+        field, *values = words
+        try:
+            if field in {"current_gameweek", "bank_tenths", "free_transfers"} and len(values) == 1:
+                if field in settings:
+                    raise ValueError("duplicate resource")
+                settings[field] = int(values[0])
+            elif field == "player" and len(values) in (2, 3):
+                player, paid, *selling = map(int, values)
+                players.append((player, paid))
+                if selling:
+                    quotes.append((player, selling[0]))
+            elif field == "played_chips" and values == ["none"] and "played_chips" not in settings and not chips:
+                settings["played_chips"] = []
+            elif field == "chip" and len(values) == 2 and "played_chips" not in settings:
+                chips.append((int(values[0]), values[1]))
+            else:
+                raise ValueError("unrecognized or incomplete entry")
+        except ValueError as error:
+            raise ValueError(f"Invalid squad transcription at line {number}: {error}") from error
+    if chips:
+        settings["played_chips"] = chips
+    if players:
+        settings["purchase_prices"] = players
+    if quotes:
+        settings["selling_prices"] = quotes
+    if "current_gameweek" not in settings:
+        raise ValueError("Squad transcription requires current_gameweek")
+    return settings

@@ -1,0 +1,117 @@
+{
+  "classification": "Officially settled, genuinely frozen hypothetical plans",
+  "receipt": "experiments/settlements/2026-27-gw13-receipts.zip",
+  "results": {
+    "lag_reference": {
+      "event_sha256": "8603f7b14123f9260b73a916fac5968a4251ec1c9a6e31855b44360f4e45a5c3",
+      "report": {
+        "bench_boost_points": 0,
+        "captain_bonus": 6,
+        "gross_points": 50,
+        "hit_points": 0,
+        "net_points": 50,
+        "net_points_mae": 40.80000000000001,
+        "scored_weeks": 1,
+        "substitution_points_delta": 2,
+        "weeks": [
+          {
+            "bench_boost_points": 0,
+            "captain_bonus": 6,
+            "captain_points_player": 295,
+            "digest": "dbd13ba772c4897437d18f463483a515383b2188f88ac0c48a7e2446d5903159",
+            "expected_net_points": 90.80000000000001,
+            "gross_points": 50,
+            "hit_points": 0,
+            "model_revision": "09379d259835b902cbc6d4930afa6c906b9fbac7",
+            "net_points": 50,
+            "season": "2026-27",
+            "substitution_points_delta": 2,
+            "substitutions": [
+              [
+                31,
+                161
+              ]
+            ],
+            "week": 13
+          }
+        ],
+        "weeks_with_estimates": 1
+      },
+      "status": "settled"
+    },
+    "original": {
+      "event_sha256": "8603f7b14123f9260b73a916fac5968a4251ec1c9a6e31855b44360f4e45a5c3",
+      "report": {
+        "bench_boost_points": 0,
+        "captain_bonus": 6,
+        "gross_points": 50,
+        "hit_points": 0,
+        "net_points": 50,
+        "net_points_mae": 40.80000000000001,
+        "scored_weeks": 1,
+        "substitution_points_delta": 2,
+        "weeks": [
+          {
+            "bench_boost_points": 0,
+            "captain_bonus": 6,
+            "captain_points_player": 295,
+            "digest": "2ed8b85078b731b1e37bb24fa7261c041de5cc01fd998885f2e370d90ca33835",
+            "expected_net_points": 90.80000000000001,
+            "gross_points": 50,
+            "hit_points": 0,
+            "model_revision": "4ec6968ce6f7a88eae0655f43fb0ee615f5e03b6",
+            "net_points": 50,
+            "season": "2026-27",
+            "substitution_points_delta": 2,
+            "substitutions": [
+              [
+                31,
+                161
+              ]
+            ],
+            "week": 13
+          }
+        ],
+        "weeks_with_estimates": 1
+      },
+      "status": "settled"
+    },
+    "prior_three": {
+      "event_sha256": "8603f7b14123f9260b73a916fac5968a4251ec1c9a6e31855b44360f4e45a5c3",
+      "report": {
+        "bench_boost_points": 0,
+        "captain_bonus": 6,
+        "gross_points": 50,
+        "hit_points": 0,
+        "net_points": 50,
+        "net_points_mae": 12.881676286330496,
+        "scored_weeks": 1,
+        "substitution_points_delta": 2,
+        "weeks": [
+          {
+            "bench_boost_points": 0,
+            "captain_bonus": 6,
+            "captain_points_player": 295,
+            "digest": "cbafa62827a5e173c5924f1556a3e47bab44573efa2747e7e355e150d0c078eb",
+            "expected_net_points": 62.881676286330496,
+            "gross_points": 50,
+            "hit_points": 0,
+            "model_revision": "09379d259835b902cbc6d4930afa6c906b9fbac7",
+            "net_points": 50,
+            "season": "2026-27",
+            "substitution_points_delta": 2,
+            "substitutions": [
+              [
+                31,
+                161
+              ]
+            ],
+            "week": 13
+          }
+        ],
+        "weeks_with_estimates": 1
+      },
+      "status": "settled"
+    }
+  }
+}

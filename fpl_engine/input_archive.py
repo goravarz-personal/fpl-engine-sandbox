@@ -29,6 +29,23 @@ def capture_inputs(path: Path, *, season, week, deadline, history_weeks=5):
     if path.exists():
         raise FileExistsError(path)
     captures = OfficialFeed(history_weeks, require_next=True).capture(season, week, deadline)
+    return _write_inputs(path, season, week, deadline, captures)
+
+
+def capture_research_history(path: Path, *, season, week, deadline):
+    """Explicit source-only research entry point with a dedicated six-hour gate."""
+    from datetime import timedelta
+
+    if path.exists():
+        raise FileExistsError(path)
+    now = datetime.now(timezone.utc)
+    if not before_deadline(now, deadline) or now < deadline - timedelta(hours=6):
+        raise ValueError("Outside research history capture window")
+    receipts = OfficialFeed(12, require_next=True, research_history=True).capture(season, week, deadline)
+    return _write_inputs(path, season, week, deadline, receipts)
+
+
+def _write_inputs(path, season, week, deadline, captures):
     load_deadline(season=season, week=week, deadline=deadline,
                   **{name: captures[name] for name in ("players", "fixtures", "history")})
     manifest = {"season": season, "week": week, "deadline": deadline.isoformat(), "receipts": {}}

@@ -1,0 +1,5973 @@
+{
+  "classification": "Exploratory fixed-squad selection, no verified market or continuous ownership",
+  "seasons": {
+    "2023-24": {
+      "accuracy_by_outcome_slice": {
+        "ewma_half_life_four": {
+          "all": {
+            "bias": -0.02066314820165973,
+            "mae": 0.9869102306245185,
+            "n": 20160,
+            "rmse": 2.0564929024286154
+          },
+          "minutes_60_plus": {
+            "bias": -0.921873127714555,
+            "mae": 2.5063336123704723,
+            "n": 5218,
+            "rmse": 3.6284860076230374
+          },
+          "points_7_plus": {
+            "bias": -6.749461755731114,
+            "mae": 6.773078869755988,
+            "n": 909,
+            "rmse": 7.494092361715802
+          },
+          "started": {
+            "bias": -0.7840038883100016,
+            "mae": 2.4497825288795885,
+            "n": 5536,
+            "rmse": 3.5507968781762322
+          },
+          "zero_minutes": {
+            "bias": 0.3215428343314202,
+            "mae": 0.3222308938411981,
+            "n": 12667,
+            "rmse": 0.8472418812955993
+          }
+        },
+        "recent_five": {
+          "all": {
+            "bias": -0.017522321428571512,
+            "mae": 1.0099942129629822,
+            "n": 20160,
+            "rmse": 2.1277796395149253
+          },
+          "minutes_60_plus": {
+            "bias": -0.8425386482688174,
+            "mae": 2.6178676376645043,
+            "n": 5218,
+            "rmse": 3.72657391972388
+          },
+          "points_7_plus": {
+            "bias": -6.6625412541254105,
+            "mae": 6.714466446644662,
+            "n": 909,
+            "rmse": 7.4938693315106395
+          },
+          "started": {
+            "bias": -0.7003191233140684,
+            "mae": 2.5647820327553097,
+            "n": 5536,
+            "rmse": 3.6556297368965054
+          },
+          "zero_minutes": {
+            "bias": 0.2932146522459917,
+            "mae": 0.2945409331333366,
+            "n": 12667,
+            "rmse": 0.8916581111449132
+          }
+        }
+      },
+      "captain_disagreements": 7,
+      "cumulative_delta": -12,
+      "excluded": {
+        "missing_owned_outcomes_or_squad": 4
+      },
+      "goalkeeper_rotation": {
+        "fixed_minutes_fallbacks": 1,
+        "fixed_minutes_points": 72,
+        "recent_five_fallbacks": 1,
+        "recent_five_points": 84,
+        "starter_disagreements": 13
+      },
+      "mean_delta_block_interval": [
+        -2.1818181818181817,
+        0.9545454545454546
+      ],
+      "origins": 22,
+      "paired_delta_by_origin": [
+        0,
+        2,
+        2,
+        -11,
+        10,
+        0,
+        0,
+        -1,
+        4,
+        3,
+        0,
+        2,
+        1,
+        -1,
+        -6,
+        0,
+        -10,
+        0,
+        0,
+        0,
+        -7,
+        0
+      ],
+      "per_origin": [
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 4,
+              "autosubs": [
+                [
+                  113,
+                  49
+                ]
+              ],
+              "bench": [
+                49,
+                110,
+                89,
+                27
+              ],
+              "bonus_points": 2,
+              "captain": 108,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 44,
+              "starting_xi_points": 38,
+              "vice": 85,
+              "vice_used": false,
+              "xi": [
+                113,
+                20,
+                48,
+                42,
+                108,
+                202,
+                221,
+                134,
+                85,
+                590,
+                328
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 4,
+              "autosubs": [
+                [
+                  113,
+                  49
+                ]
+              ],
+              "bench": [
+                49,
+                110,
+                89,
+                27
+              ],
+              "bonus_points": 2,
+              "captain": 108,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 44,
+              "starting_xi_points": 38,
+              "vice": 202,
+              "vice_used": false,
+              "xi": [
+                113,
+                20,
+                48,
+                42,
+                108,
+                202,
+                221,
+                134,
+                85,
+                590,
+                328
+              ]
+            }
+          },
+          "week": 13
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                145,
+                110,
+                89,
+                27
+              ],
+              "bonus_points": 5,
+              "captain": 308,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 35,
+              "starting_xi_points": 30,
+              "vice": 108,
+              "vice_used": false,
+              "xi": [
+                49,
+                20,
+                42,
+                48,
+                308,
+                108,
+                134,
+                250,
+                85,
+                590,
+                328
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                145,
+                250,
+                89,
+                27
+              ],
+              "bonus_points": 5,
+              "captain": 308,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 33,
+              "starting_xi_points": 28,
+              "vice": 108,
+              "vice_used": false,
+              "xi": [
+                49,
+                20,
+                48,
+                42,
+                308,
+                108,
+                134,
+                110,
+                85,
+                590,
+                328
+              ]
+            }
+          },
+          "week": 14
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 5,
+              "autosubs": [
+                [
+                  250,
+                  89
+                ]
+              ],
+              "bench": [
+                49,
+                110,
+                89,
+                27
+              ],
+              "bonus_points": 3,
+              "captain": 308,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 36,
+              "starting_xi_points": 28,
+              "vice": 60,
+              "vice_used": false,
+              "xi": [
+                145,
+                20,
+                112,
+                178,
+                308,
+                373,
+                65,
+                250,
+                60,
+                85,
+                590
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 5,
+              "autosubs": [
+                [
+                  250,
+                  89
+                ]
+              ],
+              "bench": [
+                145,
+                89,
+                110,
+                27
+              ],
+              "bonus_points": 3,
+              "captain": 308,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 34,
+              "starting_xi_points": 26,
+              "vice": 60,
+              "vice_used": false,
+              "xi": [
+                49,
+                20,
+                112,
+                178,
+                308,
+                373,
+                65,
+                250,
+                60,
+                85,
+                590
+              ]
+            }
+          },
+          "week": 15
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                49,
+                65,
+                89,
+                150
+              ],
+              "bonus_points": 2,
+              "captain": 60,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 36,
+              "starting_xi_points": 34,
+              "vice": 412,
+              "vice_used": false,
+              "xi": [
+                145,
+                20,
+                112,
+                5,
+                412,
+                392,
+                378,
+                373,
+                60,
+                590,
+                85
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                145,
+                65,
+                150,
+                112
+              ],
+              "bonus_points": 2,
+              "captain": 412,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 47,
+              "starting_xi_points": 45,
+              "vice": 60,
+              "vice_used": false,
+              "xi": [
+                49,
+                20,
+                5,
+                89,
+                412,
+                392,
+                373,
+                378,
+                60,
+                85,
+                590
+              ]
+            }
+          },
+          "week": 16
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                77,
+                65,
+                112,
+                150
+              ],
+              "bonus_points": 6,
+              "captain": 83,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 53,
+              "starting_xi_points": 47,
+              "vice": 60,
+              "vice_used": false,
+              "xi": [
+                49,
+                83,
+                5,
+                20,
+                259,
+                14,
+                344,
+                161,
+                60,
+                590,
+                343
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                77,
+                344,
+                112,
+                150
+              ],
+              "bonus_points": 6,
+              "captain": 83,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 43,
+              "starting_xi_points": 37,
+              "vice": 259,
+              "vice_used": false,
+              "xi": [
+                49,
+                83,
+                5,
+                20,
+                259,
+                14,
+                65,
+                161,
+                60,
+                590,
+                343
+              ]
+            }
+          },
+          "week": 19
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                49,
+                65,
+                112,
+                150
+              ],
+              "bonus_points": 0,
+              "captain": 83,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 32,
+              "starting_xi_points": 32,
+              "vice": 259,
+              "vice_used": false,
+              "xi": [
+                77,
+                83,
+                5,
+                20,
+                259,
+                134,
+                14,
+                161,
+                590,
+                60,
+                33
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                49,
+                161,
+                150,
+                112
+              ],
+              "bonus_points": 0,
+              "captain": 83,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 32,
+              "starting_xi_points": 32,
+              "vice": 259,
+              "vice_used": false,
+              "xi": [
+                77,
+                83,
+                5,
+                20,
+                259,
+                134,
+                14,
+                65,
+                590,
+                33,
+                60
+              ]
+            }
+          },
+          "week": 20
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 3,
+              "autosubs": [
+                [
+                  83,
+                  250
+                ]
+              ],
+              "bench": [
+                28,
+                250,
+                202,
+                27
+              ],
+              "bonus_points": 2,
+              "captain": 85,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 49,
+              "starting_xi_points": 44,
+              "vice": 590,
+              "vice_used": false,
+              "xi": [
+                49,
+                83,
+                5,
+                89,
+                20,
+                134,
+                14,
+                161,
+                85,
+                590,
+                60
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 3,
+              "autosubs": [
+                [
+                  83,
+                  250
+                ]
+              ],
+              "bench": [
+                28,
+                250,
+                27,
+                202
+              ],
+              "bonus_points": 2,
+              "captain": 83,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 49,
+              "starting_xi_points": 44,
+              "vice": 85,
+              "vice_used": true,
+              "xi": [
+                49,
+                83,
+                5,
+                89,
+                20,
+                134,
+                14,
+                161,
+                85,
+                590,
+                60
+              ]
+            }
+          },
+          "week": 21
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                28,
+                133,
+                202,
+                112
+              ],
+              "bonus_points": 13,
+              "captain": 343,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 48,
+              "starting_xi_points": 35,
+              "vice": 134,
+              "vice_used": false,
+              "xi": [
+                49,
+                150,
+                20,
+                48,
+                89,
+                134,
+                14,
+                161,
+                343,
+                60,
+                232
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                28,
+                48,
+                202,
+                112
+              ],
+              "bonus_points": 13,
+              "captain": 343,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 49,
+              "starting_xi_points": 36,
+              "vice": 60,
+              "vice_used": false,
+              "xi": [
+                49,
+                150,
+                20,
+                89,
+                14,
+                134,
+                133,
+                161,
+                343,
+                60,
+                232
+              ]
+            }
+          },
+          "week": 22
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                28,
+                161,
+                48,
+                112
+              ],
+              "bonus_points": 2,
+              "captain": 343,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 51,
+              "starting_xi_points": 49,
+              "vice": 85,
+              "vice_used": false,
+              "xi": [
+                49,
+                20,
+                150,
+                89,
+                19,
+                134,
+                43,
+                14,
+                343,
+                85,
+                232
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                28,
+                48,
+                232,
+                112
+              ],
+              "bonus_points": 2,
+              "captain": 85,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 47,
+              "starting_xi_points": 45,
+              "vice": 343,
+              "vice_used": false,
+              "xi": [
+                49,
+                150,
+                20,
+                89,
+                43,
+                19,
+                14,
+                134,
+                161,
+                85,
+                343
+              ]
+            }
+          },
+          "week": 23
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                77,
+                250,
+                173,
+                112
+              ],
+              "bonus_points": 2,
+              "captain": 60,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 52,
+              "starting_xi_points": 50,
+              "vice": 343,
+              "vice_used": false,
+              "xi": [
+                49,
+                150,
+                20,
+                89,
+                134,
+                14,
+                373,
+                161,
+                60,
+                343,
+                85
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                77,
+                161,
+                173,
+                112
+              ],
+              "bonus_points": 2,
+              "captain": 60,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 49,
+              "starting_xi_points": 47,
+              "vice": 343,
+              "vice_used": false,
+              "xi": [
+                49,
+                150,
+                89,
+                20,
+                134,
+                373,
+                14,
+                250,
+                60,
+                343,
+                85
+              ]
+            }
+          },
+          "week": 24
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                77,
+                89,
+                112,
+                250
+              ],
+              "bonus_points": 13,
+              "captain": 60,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 83,
+              "starting_xi_points": 70,
+              "vice": 134,
+              "vice_used": false,
+              "xi": [
+                49,
+                20,
+                173,
+                150,
+                134,
+                14,
+                161,
+                231,
+                60,
+                85,
+                232
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                77,
+                112,
+                250,
+                89
+              ],
+              "bonus_points": 13,
+              "captain": 60,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 83,
+              "starting_xi_points": 70,
+              "vice": 134,
+              "vice_used": false,
+              "xi": [
+                49,
+                20,
+                150,
+                173,
+                134,
+                14,
+                231,
+                161,
+                60,
+                85,
+                232
+              ]
+            }
+          },
+          "week": 25
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 1,
+              "autosubs": [
+                [
+                  330,
+                  316
+                ]
+              ],
+              "bench": [
+                101,
+                109,
+                316,
+                66
+              ],
+              "bonus_points": 15,
+              "captain": 353,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 81,
+              "starting_xi_points": 65,
+              "vice": 60,
+              "vice_used": false,
+              "xi": [
+                352,
+                5,
+                313,
+                330,
+                353,
+                303,
+                365,
+                304,
+                60,
+                328,
+                117
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 1,
+              "autosubs": [
+                [
+                  330,
+                  316
+                ]
+              ],
+              "bench": [
+                101,
+                316,
+                109,
+                66
+              ],
+              "bonus_points": 13,
+              "captain": 60,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 79,
+              "starting_xi_points": 65,
+              "vice": 353,
+              "vice_used": false,
+              "xi": [
+                352,
+                5,
+                313,
+                330,
+                353,
+                303,
+                365,
+                304,
+                60,
+                328,
+                117
+              ]
+            }
+          },
+          "week": 27
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                101,
+                350,
+                110,
+                89
+              ],
+              "bonus_points": 2,
+              "captain": 353,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 43,
+              "starting_xi_points": 41,
+              "vice": 326,
+              "vice_used": false,
+              "xi": [
+                352,
+                5,
+                313,
+                20,
+                353,
+                303,
+                304,
+                630,
+                326,
+                328,
+                117
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 1,
+              "autosubs": [
+                [
+                  350,
+                  110
+                ]
+              ],
+              "bench": [
+                101,
+                110,
+                117,
+                89
+              ],
+              "bonus_points": 2,
+              "captain": 353,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 42,
+              "starting_xi_points": 39,
+              "vice": 303,
+              "vice_used": false,
+              "xi": [
+                352,
+                20,
+                5,
+                350,
+                313,
+                353,
+                303,
+                304,
+                630,
+                326,
+                328
+              ]
+            }
+          },
+          "week": 28
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                614,
+                89,
+                117,
+                90
+              ],
+              "bonus_points": 3,
+              "captain": 353,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 39,
+              "starting_xi_points": 36,
+              "vice": 304,
+              "vice_used": false,
+              "xi": [
+                77,
+                5,
+                20,
+                313,
+                353,
+                304,
+                365,
+                630,
+                66,
+                326,
+                355
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                614,
+                89,
+                117,
+                90
+              ],
+              "bonus_points": 4,
+              "captain": 304,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 40,
+              "starting_xi_points": 36,
+              "vice": 353,
+              "vice_used": false,
+              "xi": [
+                77,
+                20,
+                5,
+                313,
+                304,
+                353,
+                365,
+                66,
+                630,
+                355,
+                326
+              ]
+            }
+          },
+          "week": 30
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 6,
+              "autosubs": [
+                [
+                  355,
+                  90
+                ]
+              ],
+              "bench": [
+                614,
+                90,
+                66,
+                89
+              ],
+              "bonus_points": 6,
+              "captain": 303,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 68,
+              "starting_xi_points": 56,
+              "vice": 304,
+              "vice_used": false,
+              "xi": [
+                77,
+                5,
+                20,
+                313,
+                303,
+                304,
+                365,
+                630,
+                326,
+                355,
+                117
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 7,
+              "autosubs": [
+                [
+                  355,
+                  89
+                ]
+              ],
+              "bench": [
+                614,
+                89,
+                90,
+                117
+              ],
+              "bonus_points": 10,
+              "captain": 304,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 74,
+              "starting_xi_points": 57,
+              "vice": 303,
+              "vice_used": false,
+              "xi": [
+                77,
+                20,
+                5,
+                313,
+                304,
+                303,
+                365,
+                66,
+                630,
+                326,
+                355
+              ]
+            }
+          },
+          "week": 31
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                301,
+                259,
+                231,
+                602
+              ],
+              "bonus_points": 7,
+              "captain": 303,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 46,
+              "starting_xi_points": 39,
+              "vice": 20,
+              "vice_used": false,
+              "xi": [
+                77,
+                20,
+                5,
+                89,
+                313,
+                303,
+                630,
+                66,
+                326,
+                117,
+                211
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                301,
+                259,
+                231,
+                602
+              ],
+              "bonus_points": 7,
+              "captain": 303,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 46,
+              "starting_xi_points": 39,
+              "vice": 89,
+              "vice_used": false,
+              "xi": [
+                77,
+                89,
+                20,
+                5,
+                313,
+                303,
+                66,
+                630,
+                211,
+                326,
+                117
+              ]
+            }
+          },
+          "week": 32
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  90,
+                  259
+                ]
+              ],
+              "bench": [
+                614,
+                259,
+                231,
+                602
+              ],
+              "bonus_points": 2,
+              "captain": 304,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 38,
+              "starting_xi_points": 34,
+              "vice": 415,
+              "vice_used": false,
+              "xi": [
+                77,
+                5,
+                20,
+                90,
+                89,
+                304,
+                165,
+                66,
+                415,
+                326,
+                211
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  90,
+                  259
+                ]
+              ],
+              "bench": [
+                614,
+                259,
+                231,
+                602
+              ],
+              "bonus_points": 12,
+              "captain": 415,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 48,
+              "starting_xi_points": 34,
+              "vice": 304,
+              "vice_used": false,
+              "xi": [
+                77,
+                20,
+                5,
+                89,
+                90,
+                304,
+                66,
+                165,
+                415,
+                211,
+                326
+              ]
+            }
+          },
+          "week": 33
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                77,
+                66,
+                259,
+                231
+              ],
+              "bonus_points": 2,
+              "captain": 415,
+              "formation": [
+                1,
+                5,
+                2,
+                3
+              ],
+              "points": 54,
+              "starting_xi_points": 52,
+              "vice": 211,
+              "vice_used": false,
+              "xi": [
+                101,
+                20,
+                5,
+                48,
+                96,
+                89,
+                134,
+                165,
+                415,
+                211,
+                326
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                77,
+                259,
+                66,
+                231
+              ],
+              "bonus_points": 2,
+              "captain": 415,
+              "formation": [
+                1,
+                5,
+                2,
+                3
+              ],
+              "points": 54,
+              "starting_xi_points": 52,
+              "vice": 211,
+              "vice_used": false,
+              "xi": [
+                101,
+                48,
+                20,
+                5,
+                89,
+                96,
+                165,
+                134,
+                415,
+                211,
+                326
+              ]
+            }
+          },
+          "week": 34
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 5,
+              "autosubs": [
+                [
+                  89,
+                  265
+                ]
+              ],
+              "bench": [
+                263,
+                265,
+                66,
+                823
+              ],
+              "bonus_points": 2,
+              "captain": 232,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 32,
+              "starting_xi_points": 25,
+              "vice": 20,
+              "vice_used": false,
+              "xi": [
+                113,
+                20,
+                5,
+                220,
+                89,
+                259,
+                663,
+                775,
+                232,
+                85,
+                326
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 7,
+              "autosubs": [
+                [
+                  89,
+                  326
+                ]
+              ],
+              "bench": [
+                263,
+                326,
+                66,
+                823
+              ],
+              "bonus_points": 2,
+              "captain": 232,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 32,
+              "starting_xi_points": 23,
+              "vice": 20,
+              "vice_used": false,
+              "xi": [
+                113,
+                20,
+                5,
+                220,
+                89,
+                265,
+                775,
+                259,
+                663,
+                232,
+                85
+              ]
+            }
+          },
+          "week": 35
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                113,
+                66,
+                313,
+                823
+              ],
+              "bonus_points": 6,
+              "captain": 232,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 53,
+              "starting_xi_points": 47,
+              "vice": 263,
+              "vice_used": false,
+              "xi": [
+                263,
+                20,
+                5,
+                220,
+                265,
+                259,
+                807,
+                775,
+                232,
+                85,
+                326
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                113,
+                66,
+                823,
+                313
+              ],
+              "bonus_points": 6,
+              "captain": 232,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 53,
+              "starting_xi_points": 47,
+              "vice": 263,
+              "vice_used": false,
+              "xi": [
+                263,
+                20,
+                5,
+                265,
+                220,
+                259,
+                807,
+                775,
+                232,
+                85,
+                326
+              ]
+            }
+          },
+          "week": 36
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                113,
+                265,
+                126,
+                489
+              ],
+              "bonus_points": 9,
+              "captain": 232,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 69,
+              "starting_xi_points": 60,
+              "vice": 202,
+              "vice_used": false,
+              "xi": [
+                263,
+                20,
+                5,
+                220,
+                198,
+                202,
+                775,
+                259,
+                232,
+                60,
+                85
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                113,
+                775,
+                126,
+                489
+              ],
+              "bonus_points": 9,
+              "captain": 232,
+              "formation": [
+                1,
+                5,
+                2,
+                3
+              ],
+              "points": 76,
+              "starting_xi_points": 67,
+              "vice": 263,
+              "vice_used": false,
+              "xi": [
+                263,
+                20,
+                5,
+                220,
+                265,
+                198,
+                202,
+                259,
+                232,
+                60,
+                85
+              ]
+            }
+          },
+          "week": 37
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                520,
+                66,
+                511,
+                376
+              ],
+              "bonus_points": 14,
+              "captain": 415,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 72,
+              "starting_xi_points": 58,
+              "vice": 20,
+              "vice_used": false,
+              "xi": [
+                687,
+                20,
+                5,
+                198,
+                639,
+                406,
+                126,
+                134,
+                415,
+                60,
+                85
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                520,
+                134,
+                376,
+                511
+              ],
+              "bonus_points": 14,
+              "captain": 415,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 72,
+              "starting_xi_points": 58,
+              "vice": 20,
+              "vice_used": false,
+              "xi": [
+                687,
+                20,
+                5,
+                198,
+                639,
+                406,
+                126,
+                66,
+                415,
+                60,
+                85
+              ]
+            }
+          },
+          "week": 38
+        }
+      ],
+      "results": {
+        "ewma_half_life_four": {
+          "autosub_points": 26,
+          "average_top20_10_plus": 3,
+          "average_top20_7_plus": 5,
+          "average_top20_outcomes": 20,
+          "bonus_points": 118,
+          "points": 1114,
+          "starting_xi_points": 970,
+          "vice_used": 0
+        },
+        "recent_five": {
+          "autosub_points": 30,
+          "average_top20_10_plus": 2.727272727272727,
+          "average_top20_7_plus": 4.7727272727272725,
+          "average_top20_outcomes": 20,
+          "bonus_points": 131,
+          "points": 1126,
+          "starting_xi_points": 965,
+          "vice_used": 1
+        }
+      },
+      "wins_losses_ties": [
+        7,
+        6,
+        9
+      ],
+      "xi_disagreements": 13
+    },
+    "2024-25": {
+      "accuracy_by_outcome_slice": {
+        "ewma_half_life_four": {
+          "all": {
+            "bias": -0.003103809135075661,
+            "mae": 1.0224306113110124,
+            "n": 18905,
+            "rmse": 2.0333387458026126
+          },
+          "minutes_60_plus": {
+            "bias": -0.8360618864780658,
+            "mae": 2.392279125806159,
+            "n": 5255,
+            "rmse": 3.442991914958254
+          },
+          "points_7_plus": {
+            "bias": -6.342003125923037,
+            "mae": 6.379929290153719,
+            "n": 895,
+            "rmse": 7.055651117426993
+          },
+          "started": {
+            "bias": -0.7012493274431102,
+            "mae": 2.3424436110239824,
+            "n": 5622,
+            "rmse": 3.3784346355506365
+          },
+          "zero_minutes": {
+            "bias": 0.3363180879147739,
+            "mae": 0.3369487736797874,
+            "n": 11146,
+            "rmse": 0.8283314083706669
+          }
+        },
+        "recent_five": {
+          "all": {
+            "bias": -0.001046460372035641,
+            "mae": 1.0440650621528835,
+            "n": 18905,
+            "rmse": 2.1101865736171126
+          },
+          "minutes_60_plus": {
+            "bias": -0.7646558832857596,
+            "mae": 2.502657786235334,
+            "n": 5255,
+            "rmse": 3.5635113691918128
+          },
+          "points_7_plus": {
+            "bias": -6.338528864059593,
+            "mae": 6.400651769087526,
+            "n": 895,
+            "rmse": 7.127973608197199
+          },
+          "started": {
+            "bias": -0.6282224593857454,
+            "mae": 2.453409225661096,
+            "n": 5622,
+            "rmse": 3.502534219438597
+          },
+          "zero_minutes": {
+            "bias": 0.302000717746276,
+            "mae": 0.3037562055146828,
+            "n": 11146,
+            "rmse": 0.8482766881821603
+          }
+        }
+      },
+      "captain_disagreements": 10,
+      "cumulative_delta": 18,
+      "excluded": {
+        "missing_owned_outcomes_or_squad": 2
+      },
+      "goalkeeper_rotation": {
+        "fixed_minutes_fallbacks": 2,
+        "fixed_minutes_points": 107,
+        "recent_five_fallbacks": 1,
+        "recent_five_points": 82,
+        "starter_disagreements": 7
+      },
+      "mean_delta_block_interval": [
+        -1,
+        2.75
+      ],
+      "origins": 24,
+      "paired_delta_by_origin": [
+        14,
+        0,
+        11,
+        -2,
+        -8,
+        10,
+        -8,
+        -4,
+        -2,
+        0,
+        4,
+        1,
+        -1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        -6,
+        -2,
+        5,
+        0
+      ],
+      "per_origin": [
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 4,
+              "autosubs": [
+                [
+                  78,
+                  222
+                ],
+                [
+                  64,
+                  52
+                ],
+                [
+                  82,
+                  128
+                ]
+              ],
+              "bench": [
+                47,
+                222,
+                52,
+                128
+              ],
+              "bonus_points": 14,
+              "captain": 182,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 46,
+              "starting_xi_points": 28,
+              "vice": 351,
+              "vice_used": false,
+              "xi": [
+                15,
+                104,
+                88,
+                85,
+                182,
+                78,
+                64,
+                323,
+                351,
+                82,
+                401
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 4,
+              "autosubs": [
+                [
+                  78,
+                  222
+                ],
+                [
+                  64,
+                  128
+                ],
+                [
+                  82,
+                  52
+                ]
+              ],
+              "bench": [
+                15,
+                222,
+                128,
+                52
+              ],
+              "bonus_points": 1,
+              "captain": 401,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 32,
+              "starting_xi_points": 27,
+              "vice": 82,
+              "vice_used": false,
+              "xi": [
+                47,
+                104,
+                85,
+                88,
+                182,
+                78,
+                323,
+                64,
+                401,
+                82,
+                351
+              ]
+            }
+          },
+          "week": 13
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                449,
+                85,
+                52
+              ],
+              "bonus_points": 2,
+              "captain": 541,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 28,
+              "starting_xi_points": 26,
+              "vice": 351,
+              "vice_used": false,
+              "xi": [
+                91,
+                88,
+                104,
+                122,
+                514,
+                553,
+                623,
+                323,
+                541,
+                351,
+                207
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                323,
+                52,
+                85
+              ],
+              "bonus_points": 2,
+              "captain": 541,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 28,
+              "starting_xi_points": 26,
+              "vice": 553,
+              "vice_used": false,
+              "xi": [
+                91,
+                88,
+                104,
+                122,
+                553,
+                514,
+                449,
+                623,
+                541,
+                207,
+                351
+              ]
+            }
+          },
+          "week": 14
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                91,
+                278,
+                85,
+                122
+              ],
+              "bonus_points": 2,
+              "captain": 247,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 49,
+              "starting_xi_points": 47,
+              "vice": 541,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                88,
+                104,
+                247,
+                136,
+                514,
+                585,
+                541,
+                351,
+                207
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                91,
+                514,
+                122,
+                85
+              ],
+              "bonus_points": 1,
+              "captain": 541,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 38,
+              "starting_xi_points": 37,
+              "vice": 247,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                88,
+                104,
+                247,
+                136,
+                585,
+                278,
+                541,
+                207,
+                351
+              ]
+            }
+          },
+          "week": 15
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                557,
+                278,
+                122
+              ],
+              "bonus_points": 9,
+              "captain": 99,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 45,
+              "starting_xi_points": 36,
+              "vice": 541,
+              "vice_used": false,
+              "xi": [
+                91,
+                18,
+                88,
+                200,
+                85,
+                99,
+                514,
+                136,
+                541,
+                351,
+                207
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                91,
+                200,
+                85,
+                278
+              ],
+              "bonus_points": 6,
+              "captain": 18,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 47,
+              "starting_xi_points": 41,
+              "vice": 541,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                88,
+                122,
+                514,
+                99,
+                136,
+                557,
+                541,
+                351,
+                207
+              ]
+            }
+          },
+          "week": 16
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                91,
+                85,
+                278,
+                122
+              ],
+              "bonus_points": 2,
+              "captain": 99,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 32,
+              "starting_xi_points": 30,
+              "vice": 541,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                88,
+                200,
+                99,
+                168,
+                514,
+                342,
+                541,
+                351,
+                232
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                91,
+                200,
+                232,
+                278
+              ],
+              "bonus_points": 3,
+              "captain": 168,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 40,
+              "starting_xi_points": 37,
+              "vice": 18,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                88,
+                85,
+                122,
+                168,
+                99,
+                514,
+                342,
+                541,
+                351
+              ]
+            }
+          },
+          "week": 17
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                91,
+                232,
+                44,
+                278
+              ],
+              "bonus_points": 12,
+              "captain": 541,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 71,
+              "starting_xi_points": 59,
+              "vice": 99,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                70,
+                85,
+                88,
+                99,
+                168,
+                157,
+                342,
+                541,
+                351
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                91,
+                88,
+                232,
+                278
+              ],
+              "bonus_points": 7,
+              "captain": 18,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 61,
+              "starting_xi_points": 54,
+              "vice": 168,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                70,
+                85,
+                44,
+                168,
+                99,
+                342,
+                157,
+                541,
+                351
+              ]
+            }
+          },
+          "week": 18
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                157,
+                351,
+                44
+              ],
+              "bonus_points": 1,
+              "captain": 541,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 24,
+              "starting_xi_points": 23,
+              "vice": 18,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                70,
+                85,
+                88,
+                99,
+                168,
+                247,
+                342,
+                541,
+                82
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                88,
+                44,
+                157
+              ],
+              "bonus_points": 2,
+              "captain": 18,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 32,
+              "starting_xi_points": 30,
+              "vice": 541,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                70,
+                85,
+                99,
+                342,
+                168,
+                247,
+                541,
+                82,
+                351
+              ]
+            }
+          },
+          "week": 19
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                88,
+                157,
+                44
+              ],
+              "bonus_points": 10,
+              "captain": 182,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 90,
+              "starting_xi_points": 80,
+              "vice": 99,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                70,
+                85,
+                182,
+                99,
+                168,
+                247,
+                82,
+                351,
+                232
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                44,
+                157,
+                247
+              ],
+              "bonus_points": 10,
+              "captain": 182,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 94,
+              "starting_xi_points": 84,
+              "vice": 99,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                85,
+                70,
+                88,
+                182,
+                99,
+                168,
+                82,
+                351,
+                232
+              ]
+            }
+          },
+          "week": 20
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                63,
+                157,
+                44
+              ],
+              "bonus_points": 2,
+              "captain": 99,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 26,
+              "starting_xi_points": 24,
+              "vice": 182,
+              "vice_used": false,
+              "xi": [
+                15,
+                70,
+                18,
+                85,
+                3,
+                99,
+                182,
+                168,
+                351,
+                129,
+                82
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                168,
+                157,
+                44
+              ],
+              "bonus_points": 2,
+              "captain": 99,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 28,
+              "starting_xi_points": 26,
+              "vice": 182,
+              "vice_used": false,
+              "xi": [
+                15,
+                70,
+                3,
+                85,
+                18,
+                99,
+                182,
+                63,
+                82,
+                351,
+                129
+              ]
+            }
+          },
+          "week": 21
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 9,
+              "autosubs": [
+                [
+                  18,
+                  63
+                ],
+                [
+                  168,
+                  44
+                ],
+                [
+                  82,
+                  232
+                ]
+              ],
+              "bench": [
+                14,
+                63,
+                44,
+                232
+              ],
+              "bonus_points": 2,
+              "captain": 182,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 34,
+              "starting_xi_points": 23,
+              "vice": 99,
+              "vice_used": false,
+              "xi": [
+                15,
+                70,
+                18,
+                85,
+                3,
+                182,
+                99,
+                98,
+                168,
+                351,
+                82
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 1,
+              "autosubs": [
+                [
+                  82,
+                  44
+                ]
+              ],
+              "bench": [
+                15,
+                18,
+                44,
+                168
+              ],
+              "bonus_points": 2,
+              "captain": 182,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 34,
+              "starting_xi_points": 31,
+              "vice": 99,
+              "vice_used": false,
+              "xi": [
+                14,
+                70,
+                85,
+                3,
+                182,
+                99,
+                98,
+                63,
+                351,
+                82,
+                232
+              ]
+            }
+          },
+          "week": 22
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                14,
+                63,
+                64,
+                285
+              ],
+              "bonus_points": 13,
+              "captain": 401,
+              "formation": [
+                1,
+                5,
+                2,
+                3
+              ],
+              "points": 76,
+              "starting_xi_points": 63,
+              "vice": 99,
+              "vice_used": false,
+              "xi": [
+                15,
+                70,
+                144,
+                3,
+                88,
+                44,
+                99,
+                98,
+                401,
+                129,
+                232
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                14,
+                3,
+                64,
+                285
+              ],
+              "bonus_points": 13,
+              "captain": 401,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 72,
+              "starting_xi_points": 59,
+              "vice": 99,
+              "vice_used": false,
+              "xi": [
+                15,
+                70,
+                144,
+                88,
+                44,
+                99,
+                98,
+                63,
+                401,
+                129,
+                232
+              ]
+            }
+          },
+          "week": 23
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                63,
+                44,
+                64
+              ],
+              "bonus_points": 2,
+              "captain": 99,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 35,
+              "starting_xi_points": 33,
+              "vice": 207,
+              "vice_used": false,
+              "xi": [
+                15,
+                70,
+                3,
+                88,
+                144,
+                99,
+                98,
+                20,
+                207,
+                306,
+                129
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                3,
+                63,
+                64
+              ],
+              "bonus_points": 2,
+              "captain": 99,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 34,
+              "starting_xi_points": 32,
+              "vice": 207,
+              "vice_used": false,
+              "xi": [
+                15,
+                70,
+                88,
+                44,
+                144,
+                99,
+                98,
+                20,
+                207,
+                129,
+                306
+              ]
+            }
+          },
+          "week": 24
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                310,
+                44,
+                42,
+                64
+              ],
+              "bonus_points": 20,
+              "captain": 328,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 88,
+              "starting_xi_points": 68,
+              "vice": 447,
+              "vice_used": false,
+              "xi": [
+                235,
+                236,
+                219,
+                339,
+                3,
+                328,
+                20,
+                57,
+                447,
+                207,
+                110
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 6,
+              "autosubs": [
+                [
+                  44,
+                  3
+                ]
+              ],
+              "bench": [
+                235,
+                3,
+                42,
+                64
+              ],
+              "bonus_points": 20,
+              "captain": 328,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 89,
+              "starting_xi_points": 63,
+              "vice": 447,
+              "vice_used": false,
+              "xi": [
+                310,
+                236,
+                219,
+                339,
+                44,
+                328,
+                20,
+                57,
+                447,
+                207,
+                110
+              ]
+            }
+          },
+          "week": 25
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                110,
+                60,
+                64
+              ],
+              "bonus_points": 14,
+              "captain": 328,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 61,
+              "starting_xi_points": 47,
+              "vice": 447,
+              "vice_used": false,
+              "xi": [
+                310,
+                236,
+                219,
+                231,
+                3,
+                339,
+                328,
+                57,
+                54,
+                447,
+                207
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                110,
+                54,
+                64
+              ],
+              "bonus_points": 14,
+              "captain": 328,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 60,
+              "starting_xi_points": 46,
+              "vice": 447,
+              "vice_used": false,
+              "xi": [
+                310,
+                236,
+                219,
+                231,
+                339,
+                3,
+                328,
+                57,
+                60,
+                447,
+                207
+              ]
+            }
+          },
+          "week": 26
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                231,
+                54,
+                64
+              ],
+              "bonus_points": 6,
+              "captain": 328,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 58,
+              "starting_xi_points": 52,
+              "vice": 207,
+              "vice_used": false,
+              "xi": [
+                310,
+                236,
+                339,
+                219,
+                3,
+                328,
+                78,
+                57,
+                207,
+                541,
+                110
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                47,
+                110,
+                54,
+                64
+              ],
+              "bonus_points": 6,
+              "captain": 328,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 55,
+              "starting_xi_points": 49,
+              "vice": 207,
+              "vice_used": false,
+              "xi": [
+                310,
+                236,
+                219,
+                339,
+                3,
+                231,
+                328,
+                57,
+                78,
+                207,
+                541
+              ]
+            }
+          },
+          "week": 27
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 4,
+              "autosubs": [
+                [
+                  207,
+                  219
+                ],
+                [
+                  541,
+                  64
+                ]
+              ],
+              "bench": [
+                235,
+                219,
+                64,
+                48
+              ],
+              "bonus_points": 15,
+              "captain": 328,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 55,
+              "starting_xi_points": 36,
+              "vice": 207,
+              "vice_used": false,
+              "xi": [
+                310,
+                339,
+                3,
+                236,
+                70,
+                328,
+                54,
+                57,
+                207,
+                541,
+                110
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 6,
+              "autosubs": [
+                [
+                  207,
+                  70
+                ],
+                [
+                  541,
+                  48
+                ]
+              ],
+              "bench": [
+                235,
+                70,
+                48,
+                64
+              ],
+              "bonus_points": 15,
+              "captain": 328,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 55,
+              "starting_xi_points": 34,
+              "vice": 207,
+              "vice_used": false,
+              "xi": [
+                310,
+                236,
+                3,
+                219,
+                339,
+                328,
+                57,
+                54,
+                207,
+                541,
+                110
+              ]
+            }
+          },
+          "week": 28
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  310,
+                  14
+                ]
+              ],
+              "bench": [
+                14,
+                306,
+                64,
+                48
+              ],
+              "bonus_points": 3,
+              "captain": 328,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 39,
+              "starting_xi_points": 34,
+              "vice": 110,
+              "vice_used": false,
+              "xi": [
+                310,
+                339,
+                3,
+                144,
+                70,
+                88,
+                328,
+                54,
+                57,
+                110,
+                218
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  310,
+                  14
+                ]
+              ],
+              "bench": [
+                14,
+                48,
+                306,
+                64
+              ],
+              "bonus_points": 3,
+              "captain": 328,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 39,
+              "starting_xi_points": 34,
+              "vice": 310,
+              "vice_used": false,
+              "xi": [
+                310,
+                144,
+                339,
+                3,
+                88,
+                70,
+                328,
+                57,
+                54,
+                110,
+                218
+              ]
+            }
+          },
+          "week": 30
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 5,
+              "autosubs": [
+                [
+                  162,
+                  323
+                ]
+              ],
+              "bench": [
+                14,
+                323,
+                88,
+                48
+              ],
+              "bonus_points": 2,
+              "captain": 328,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 31,
+              "starting_xi_points": 24,
+              "vice": 110,
+              "vice_used": false,
+              "xi": [
+                15,
+                339,
+                162,
+                144,
+                70,
+                328,
+                54,
+                57,
+                110,
+                129,
+                218
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  162,
+                  218
+                ]
+              ],
+              "bench": [
+                14,
+                218,
+                48,
+                88
+              ],
+              "bonus_points": 2,
+              "captain": 328,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 31,
+              "starting_xi_points": 27,
+              "vice": 110,
+              "vice_used": false,
+              "xi": [
+                15,
+                162,
+                339,
+                144,
+                70,
+                328,
+                54,
+                57,
+                323,
+                110,
+                129
+              ]
+            }
+          },
+          "week": 31
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  144,
+                  306
+                ]
+              ],
+              "bench": [
+                14,
+                306,
+                191,
+                300
+              ],
+              "bonus_points": 2,
+              "captain": 99,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 33,
+              "starting_xi_points": 29,
+              "vice": 268,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                88,
+                70,
+                144,
+                99,
+                16,
+                64,
+                98,
+                268,
+                218
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  144,
+                  191
+                ]
+              ],
+              "bench": [
+                14,
+                191,
+                300,
+                306
+              ],
+              "bonus_points": 2,
+              "captain": 99,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 33,
+              "starting_xi_points": 29,
+              "vice": 18,
+              "vice_used": false,
+              "xi": [
+                15,
+                18,
+                70,
+                88,
+                144,
+                99,
+                16,
+                64,
+                98,
+                268,
+                218
+              ]
+            }
+          },
+          "week": 32
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                201,
+                64,
+                98,
+                82
+              ],
+              "bonus_points": 5,
+              "captain": 415,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 63,
+              "starting_xi_points": 58,
+              "vice": 585,
+              "vice_used": false,
+              "xi": [
+                413,
+                415,
+                211,
+                18,
+                395,
+                70,
+                585,
+                99,
+                101,
+                566,
+                617
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                201,
+                64,
+                82,
+                98
+              ],
+              "bonus_points": 3,
+              "captain": 585,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 61,
+              "starting_xi_points": 58,
+              "vice": 566,
+              "vice_used": false,
+              "xi": [
+                413,
+                415,
+                395,
+                211,
+                18,
+                70,
+                585,
+                99,
+                101,
+                566,
+                617
+              ]
+            }
+          },
+          "week": 33
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                16,
+                361,
+                650
+              ],
+              "bonus_points": 2,
+              "captain": 392,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 51,
+              "starting_xi_points": 49,
+              "vice": 110,
+              "vice_used": false,
+              "xi": [
+                201,
+                211,
+                350,
+                18,
+                392,
+                54,
+                57,
+                417,
+                110,
+                755,
+                401
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                211,
+                16,
+                650
+              ],
+              "bonus_points": 2,
+              "captain": 392,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 57,
+              "starting_xi_points": 55,
+              "vice": 54,
+              "vice_used": false,
+              "xi": [
+                201,
+                350,
+                18,
+                361,
+                392,
+                54,
+                417,
+                57,
+                110,
+                755,
+                401
+              ]
+            }
+          },
+          "week": 35
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 12,
+              "autosubs": [
+                [
+                  57,
+                  417
+                ],
+                [
+                  16,
+                  18
+                ]
+              ],
+              "bench": [
+                15,
+                417,
+                18,
+                650
+              ],
+              "bonus_points": 1,
+              "captain": 110,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 58,
+              "starting_xi_points": 45,
+              "vice": 57,
+              "vice_used": false,
+              "xi": [
+                201,
+                350,
+                361,
+                211,
+                57,
+                392,
+                16,
+                54,
+                110,
+                401,
+                755
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  57,
+                  755
+                ],
+                [
+                  16,
+                  18
+                ]
+              ],
+              "bench": [
+                15,
+                755,
+                18,
+                650
+              ],
+              "bonus_points": 3,
+              "captain": 392,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 60,
+              "starting_xi_points": 55,
+              "vice": 110,
+              "vice_used": false,
+              "xi": [
+                201,
+                350,
+                361,
+                211,
+                392,
+                54,
+                57,
+                16,
+                417,
+                110,
+                401
+              ]
+            }
+          },
+          "week": 36
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                148,
+                18,
+                8
+              ],
+              "bonus_points": 10,
+              "captain": 110,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 48,
+              "starting_xi_points": 38,
+              "vice": 392,
+              "vice_used": false,
+              "xi": [
+                201,
+                350,
+                211,
+                650,
+                392,
+                417,
+                54,
+                345,
+                394,
+                110,
+                755
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                650,
+                755,
+                18
+              ],
+              "bonus_points": 2,
+              "captain": 392,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 43,
+              "starting_xi_points": 41,
+              "vice": 110,
+              "vice_used": false,
+              "xi": [
+                201,
+                350,
+                211,
+                8,
+                392,
+                345,
+                417,
+                54,
+                394,
+                110,
+                148
+              ]
+            }
+          },
+          "week": 37
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                101,
+                8,
+                650
+              ],
+              "bonus_points": 1,
+              "captain": 110,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 31,
+              "starting_xi_points": 30,
+              "vice": 44,
+              "vice_used": false,
+              "xi": [
+                201,
+                44,
+                350,
+                211,
+                99,
+                54,
+                345,
+                9,
+                110,
+                755,
+                252
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                15,
+                101,
+                211,
+                650
+              ],
+              "bonus_points": 1,
+              "captain": 44,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 31,
+              "starting_xi_points": 30,
+              "vice": 99,
+              "vice_used": false,
+              "xi": [
+                201,
+                44,
+                8,
+                350,
+                99,
+                345,
+                54,
+                9,
+                110,
+                252,
+                755
+              ]
+            }
+          },
+          "week": 38
+        }
+      ],
+      "results": {
+        "ewma_half_life_four": {
+          "autosub_points": 38,
+          "average_top20_10_plus": 1.875,
+          "average_top20_7_plus": 4.458333333333333,
+          "average_top20_outcomes": 19.875,
+          "bonus_points": 152,
+          "points": 1172,
+          "starting_xi_points": 982,
+          "vice_used": 0
+        },
+        "recent_five": {
+          "autosub_points": 25,
+          "average_top20_10_plus": 1.7083333333333333,
+          "average_top20_7_plus": 4.125,
+          "average_top20_outcomes": 19.916666666666668,
+          "bonus_points": 124,
+          "points": 1154,
+          "starting_xi_points": 1005,
+          "vice_used": 0
+        }
+      },
+      "wins_losses_ties": [
+        9,
+        8,
+        7
+      ],
+      "xi_disagreements": 21
+    },
+    "2025-26": {
+      "accuracy_by_outcome_slice": {
+        "ewma_half_life_four": {
+          "all": {
+            "bias": 0.0027611671044775197,
+            "mae": 1.0234093767858354,
+            "n": 20434,
+            "rmse": 2.0367309301206076
+          },
+          "minutes_60_plus": {
+            "bias": -1.0047688246549813,
+            "mae": 2.564939723992849,
+            "n": 5268,
+            "rmse": 3.5612721763759776
+          },
+          "points_7_plus": {
+            "bias": -6.438122521992308,
+            "mae": 6.438779821058276,
+            "n": 959,
+            "rmse": 7.053233346883425
+          },
+          "started": {
+            "bias": -0.8348135380178836,
+            "mae": 2.5205315580449836,
+            "n": 5629,
+            "rmse": 3.4992785806590567
+          },
+          "zero_minutes": {
+            "bias": 0.3433976682370868,
+            "mae": 0.343642263474759,
+            "n": 12761,
+            "rmse": 0.8912738714129862
+          }
+        },
+        "recent_five": {
+          "all": {
+            "bias": 0.005003915043554836,
+            "mae": 1.0445279109980226,
+            "n": 20434,
+            "rmse": 2.1112175783650384
+          },
+          "minutes_60_plus": {
+            "bias": -0.9149962034927878,
+            "mae": 2.6809605163249697,
+            "n": 5268,
+            "rmse": 3.669109078166892
+          },
+          "points_7_plus": {
+            "bias": -6.3486096628432325,
+            "mae": 6.361956899548135,
+            "n": 959,
+            "rmse": 7.049638807120277
+          },
+          "started": {
+            "bias": -0.7470302599632864,
+            "mae": 2.635696097589855,
+            "n": 5629,
+            "rmse": 3.6106876624089037
+          },
+          "zero_minutes": {
+            "bias": 0.3125016325784269,
+            "mae": 0.3135673797769223,
+            "n": 12761,
+            "rmse": 0.9323234336847341
+          }
+        }
+      },
+      "captain_disagreements": 12,
+      "cumulative_delta": 17,
+      "excluded": {
+        "missing_owned_outcomes_or_squad": 2
+      },
+      "goalkeeper_rotation": {
+        "fixed_minutes_fallbacks": 1,
+        "fixed_minutes_points": 92,
+        "recent_five_fallbacks": 2,
+        "recent_five_points": 80,
+        "starter_disagreements": 8
+      },
+      "mean_delta_block_interval": [
+        -0.4583333333333333,
+        1.875
+      ],
+      "origins": 24,
+      "paired_delta_by_origin": [
+        -5,
+        0,
+        -2,
+        12,
+        1,
+        0,
+        -3,
+        15,
+        -7,
+        -2,
+        1,
+        7,
+        -1,
+        -7,
+        -5,
+        10,
+        -4,
+        -1,
+        2,
+        1,
+        0,
+        5,
+        0,
+        0
+      ],
+      "per_origin": [
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                267,
+                38,
+                106
+              ],
+              "bonus_points": 2,
+              "captain": 430,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 44,
+              "starting_xi_points": 42,
+              "vice": 136,
+              "vice_used": false,
+              "xi": [
+                32,
+                8,
+                36,
+                72,
+                119,
+                328,
+                84,
+                303,
+                430,
+                136,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                72,
+                106,
+                267
+              ],
+              "bonus_points": 1,
+              "captain": 119,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 49,
+              "starting_xi_points": 48,
+              "vice": 430,
+              "vice_used": false,
+              "xi": [
+                32,
+                36,
+                8,
+                38,
+                119,
+                84,
+                328,
+                303,
+                430,
+                136,
+                624
+              ]
+            }
+          },
+          "week": 13
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 9,
+              "autosubs": [
+                [
+                  32,
+                  1
+                ],
+                [
+                  72,
+                  303
+                ]
+              ],
+              "bench": [
+                1,
+                303,
+                106,
+                330
+              ],
+              "bonus_points": 1,
+              "captain": 136,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 41,
+              "starting_xi_points": 31,
+              "vice": 430,
+              "vice_used": false,
+              "xi": [
+                32,
+                8,
+                36,
+                38,
+                72,
+                328,
+                119,
+                84,
+                136,
+                430,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 9,
+              "autosubs": [
+                [
+                  32,
+                  1
+                ],
+                [
+                  72,
+                  303
+                ]
+              ],
+              "bench": [
+                1,
+                303,
+                330,
+                106
+              ],
+              "bonus_points": 1,
+              "captain": 136,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 41,
+              "starting_xi_points": 31,
+              "vice": 32,
+              "vice_used": false,
+              "xi": [
+                32,
+                36,
+                38,
+                8,
+                72,
+                328,
+                119,
+                84,
+                136,
+                430,
+                624
+              ]
+            }
+          },
+          "week": 14
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [
+                [
+                  328,
+                  187
+                ]
+              ],
+              "bench": [
+                67,
+                187,
+                654,
+                330
+              ],
+              "bonus_points": 2,
+              "captain": 430,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 45,
+              "starting_xi_points": 43,
+              "vice": 151,
+              "vice_used": false,
+              "xi": [
+                1,
+                151,
+                36,
+                38,
+                113,
+                173,
+                328,
+                119,
+                303,
+                430,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 1,
+              "autosubs": [
+                [
+                  328,
+                  113
+                ]
+              ],
+              "bench": [
+                67,
+                113,
+                654,
+                187
+              ],
+              "bonus_points": 2,
+              "captain": 430,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 47,
+              "starting_xi_points": 44,
+              "vice": 151,
+              "vice_used": false,
+              "xi": [
+                1,
+                151,
+                36,
+                38,
+                173,
+                328,
+                303,
+                119,
+                330,
+                430,
+                624
+              ]
+            }
+          },
+          "week": 15
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                113,
+                654,
+                187
+              ],
+              "bonus_points": 13,
+              "captain": 430,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 55,
+              "starting_xi_points": 42,
+              "vice": 151,
+              "vice_used": false,
+              "xi": [
+                1,
+                151,
+                38,
+                191,
+                119,
+                173,
+                390,
+                387,
+                303,
+                430,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                113,
+                654,
+                187
+              ],
+              "bonus_points": 1,
+              "captain": 151,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 43,
+              "starting_xi_points": 42,
+              "vice": 430,
+              "vice_used": false,
+              "xi": [
+                1,
+                151,
+                38,
+                191,
+                173,
+                119,
+                303,
+                387,
+                390,
+                430,
+                624
+              ]
+            }
+          },
+          "week": 16
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 9,
+              "autosubs": [
+                [
+                  151,
+                  526
+                ],
+                [
+                  119,
+                  113
+                ]
+              ],
+              "bench": [
+                67,
+                526,
+                191,
+                113
+              ],
+              "bonus_points": 16,
+              "captain": 430,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 75,
+              "starting_xi_points": 50,
+              "vice": 47,
+              "vice_used": false,
+              "xi": [
+                1,
+                151,
+                38,
+                74,
+                47,
+                390,
+                119,
+                173,
+                237,
+                430,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 12,
+              "autosubs": [
+                [
+                  151,
+                  74
+                ],
+                [
+                  191,
+                  113
+                ]
+              ],
+              "bench": [
+                67,
+                119,
+                74,
+                113
+              ],
+              "bonus_points": 15,
+              "captain": 47,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 74,
+              "starting_xi_points": 47,
+              "vice": 430,
+              "vice_used": false,
+              "xi": [
+                1,
+                151,
+                38,
+                191,
+                47,
+                237,
+                173,
+                390,
+                430,
+                624,
+                526
+              ]
+            }
+          },
+          "week": 17
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 1,
+              "autosubs": [
+                [
+                  113,
+                  74
+                ]
+              ],
+              "bench": [
+                67,
+                74,
+                38,
+                643
+              ],
+              "bonus_points": 2,
+              "captain": 430,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 44,
+              "starting_xi_points": 41,
+              "vice": 47,
+              "vice_used": false,
+              "xi": [
+                1,
+                226,
+                224,
+                113,
+                47,
+                82,
+                517,
+                390,
+                430,
+                624,
+                337
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  113,
+                  224
+                ]
+              ],
+              "bench": [
+                67,
+                224,
+                38,
+                643
+              ],
+              "bonus_points": 2,
+              "captain": 430,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 44,
+              "starting_xi_points": 40,
+              "vice": 47,
+              "vice_used": false,
+              "xi": [
+                1,
+                226,
+                74,
+                113,
+                47,
+                82,
+                390,
+                517,
+                430,
+                624,
+                337
+              ]
+            }
+          },
+          "week": 18
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                190,
+                258,
+                643
+              ],
+              "bonus_points": 2,
+              "captain": 430,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 32,
+              "starting_xi_points": 30,
+              "vice": 691,
+              "vice_used": false,
+              "xi": [
+                1,
+                226,
+                257,
+                38,
+                47,
+                82,
+                390,
+                517,
+                430,
+                691,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                643,
+                258,
+                38
+              ],
+              "bonus_points": 2,
+              "captain": 430,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 35,
+              "starting_xi_points": 33,
+              "vice": 691,
+              "vice_used": false,
+              "xi": [
+                1,
+                226,
+                190,
+                257,
+                47,
+                82,
+                390,
+                517,
+                430,
+                691,
+                624
+              ]
+            }
+          },
+          "week": 19
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                273,
+                190,
+                38
+              ],
+              "bonus_points": 1,
+              "captain": 82,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 59,
+              "starting_xi_points": 58,
+              "vice": 390,
+              "vice_used": false,
+              "xi": [
+                1,
+                106,
+                226,
+                257,
+                82,
+                390,
+                450,
+                84,
+                624,
+                337,
+                136
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                136,
+                38,
+                257
+              ],
+              "bonus_points": 1,
+              "captain": 82,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 44,
+              "starting_xi_points": 43,
+              "vice": 106,
+              "vice_used": false,
+              "xi": [
+                1,
+                106,
+                226,
+                190,
+                82,
+                390,
+                450,
+                84,
+                273,
+                624,
+                337
+              ]
+            }
+          },
+          "week": 20
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                82,
+                38,
+                6
+              ],
+              "bonus_points": 11,
+              "captain": 488,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 80,
+              "starting_xi_points": 69,
+              "vice": 136,
+              "vice_used": false,
+              "xi": [
+                1,
+                106,
+                110,
+                72,
+                488,
+                414,
+                450,
+                390,
+                136,
+                430,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                414,
+                72,
+                38
+              ],
+              "bonus_points": 13,
+              "captain": 106,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 87,
+              "starting_xi_points": 74,
+              "vice": 430,
+              "vice_used": false,
+              "xi": [
+                1,
+                106,
+                110,
+                6,
+                82,
+                450,
+                390,
+                488,
+                430,
+                136,
+                624
+              ]
+            }
+          },
+          "week": 21
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                209,
+                38,
+                6
+              ],
+              "bonus_points": 2,
+              "captain": 136,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 31,
+              "starting_xi_points": 29,
+              "vice": 106,
+              "vice_used": false,
+              "xi": [
+                1,
+                106,
+                148,
+                72,
+                303,
+                125,
+                82,
+                26,
+                136,
+                430,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                72,
+                624,
+                38
+              ],
+              "bonus_points": 1,
+              "captain": 106,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 33,
+              "starting_xi_points": 32,
+              "vice": 136,
+              "vice_used": false,
+              "xi": [
+                1,
+                106,
+                148,
+                6,
+                125,
+                303,
+                82,
+                209,
+                26,
+                136,
+                430
+              ]
+            }
+          },
+          "week": 22
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 1,
+              "autosubs": [
+                [
+                  488,
+                  108
+                ]
+              ],
+              "bench": [
+                67,
+                108,
+                38,
+                283
+              ],
+              "bonus_points": 1,
+              "captain": 488,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 40,
+              "starting_xi_points": 38,
+              "vice": 106,
+              "vice_used": true,
+              "xi": [
+                1,
+                106,
+                6,
+                72,
+                488,
+                303,
+                125,
+                515,
+                82,
+                749,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  488,
+                  283
+                ]
+              ],
+              "bench": [
+                67,
+                283,
+                38,
+                72
+              ],
+              "bonus_points": 1,
+              "captain": 106,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 39,
+              "starting_xi_points": 36,
+              "vice": 488,
+              "vice_used": false,
+              "xi": [
+                1,
+                106,
+                108,
+                6,
+                488,
+                303,
+                125,
+                515,
+                82,
+                749,
+                624
+              ]
+            }
+          },
+          "week": 23
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  64,
+                  749
+                ]
+              ],
+              "bench": [
+                67,
+                749,
+                72,
+                74
+              ],
+              "bonus_points": 8,
+              "captain": 64,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 61,
+              "starting_xi_points": 51,
+              "vice": 624,
+              "vice_used": true,
+              "xi": [
+                1,
+                106,
+                38,
+                6,
+                82,
+                303,
+                515,
+                125,
+                387,
+                64,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 5,
+              "autosubs": [
+                [
+                  64,
+                  387
+                ]
+              ],
+              "bench": [
+                67,
+                387,
+                72,
+                74
+              ],
+              "bonus_points": 1,
+              "captain": 106,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 54,
+              "starting_xi_points": 48,
+              "vice": 303,
+              "vice_used": false,
+              "xi": [
+                1,
+                106,
+                6,
+                38,
+                303,
+                515,
+                125,
+                82,
+                624,
+                749,
+                64
+              ]
+            }
+          },
+          "week": 24
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                749,
+                38,
+                74
+              ],
+              "bonus_points": 2,
+              "captain": 82,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 67,
+              "starting_xi_points": 65,
+              "vice": 5,
+              "vice_used": false,
+              "xi": [
+                1,
+                5,
+                72,
+                6,
+                82,
+                303,
+                47,
+                125,
+                387,
+                136,
+                337
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                303,
+                38,
+                74
+              ],
+              "bonus_points": 5,
+              "captain": 136,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 68,
+              "starting_xi_points": 63,
+              "vice": 5,
+              "vice_used": false,
+              "xi": [
+                1,
+                5,
+                6,
+                72,
+                125,
+                82,
+                387,
+                47,
+                136,
+                749,
+                337
+              ]
+            }
+          },
+          "week": 25
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                36,
+                88,
+                38
+              ],
+              "bonus_points": 2,
+              "captain": 47,
+              "formation": [
+                1,
+                3,
+                4,
+                3
+              ],
+              "points": 45,
+              "starting_xi_points": 43,
+              "vice": 5,
+              "vice_used": false,
+              "xi": [
+                1,
+                5,
+                6,
+                72,
+                47,
+                125,
+                82,
+                303,
+                624,
+                136,
+                749
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                36,
+                88,
+                749
+              ],
+              "bonus_points": 7,
+              "captain": 5,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 52,
+              "starting_xi_points": 45,
+              "vice": 6,
+              "vice_used": false,
+              "xi": [
+                1,
+                5,
+                6,
+                72,
+                38,
+                47,
+                82,
+                125,
+                303,
+                624,
+                136
+              ]
+            }
+          },
+          "week": 26
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                749,
+                72,
+                634
+              ],
+              "bonus_points": 4,
+              "captain": 82,
+              "formation": [
+                1,
+                3,
+                5,
+                2
+              ],
+              "points": 38,
+              "starting_xi_points": 34,
+              "vice": 5,
+              "vice_used": false,
+              "xi": [
+                628,
+                5,
+                8,
+                38,
+                82,
+                47,
+                90,
+                125,
+                303,
+                624,
+                136
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                303,
+                136,
+                749
+              ],
+              "bonus_points": 4,
+              "captain": 82,
+              "formation": [
+                1,
+                5,
+                4,
+                1
+              ],
+              "points": 43,
+              "starting_xi_points": 39,
+              "vice": 5,
+              "vice_used": false,
+              "xi": [
+                628,
+                5,
+                8,
+                38,
+                72,
+                634,
+                82,
+                90,
+                47,
+                125,
+                624
+              ]
+            }
+          },
+          "week": 27
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                72,
+                749,
+                299
+              ],
+              "bonus_points": 5,
+              "captain": 21,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 60,
+              "starting_xi_points": 55,
+              "vice": 5,
+              "vice_used": false,
+              "xi": [
+                628,
+                5,
+                38,
+                74,
+                634,
+                21,
+                90,
+                47,
+                237,
+                624,
+                136
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                628,
+                634,
+                136,
+                749
+              ],
+              "bonus_points": 7,
+              "captain": 624,
+              "formation": [
+                1,
+                4,
+                5,
+                1
+              ],
+              "points": 50,
+              "starting_xi_points": 43,
+              "vice": 90,
+              "vice_used": false,
+              "xi": [
+                1,
+                5,
+                74,
+                38,
+                72,
+                90,
+                21,
+                47,
+                237,
+                299,
+                624
+              ]
+            }
+          },
+          "week": 28
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                749,
+                241,
+                299
+              ],
+              "bonus_points": 11,
+              "captain": 5,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 58,
+              "starting_xi_points": 47,
+              "vice": 624,
+              "vice_used": false,
+              "xi": [
+                628,
+                5,
+                634,
+                74,
+                72,
+                38,
+                26,
+                90,
+                47,
+                624,
+                136
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                136,
+                241,
+                749
+              ],
+              "bonus_points": 11,
+              "captain": 5,
+              "formation": [
+                1,
+                5,
+                4,
+                1
+              ],
+              "points": 62,
+              "starting_xi_points": 51,
+              "vice": 26,
+              "vice_used": false,
+              "xi": [
+                628,
+                5,
+                74,
+                634,
+                72,
+                38,
+                26,
+                90,
+                299,
+                47,
+                624
+              ]
+            }
+          },
+          "week": 29
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                47,
+                749,
+                241
+              ],
+              "bonus_points": 9,
+              "captain": 5,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 63,
+              "starting_xi_points": 54,
+              "vice": 624,
+              "vice_used": false,
+              "xi": [
+                628,
+                5,
+                72,
+                74,
+                636,
+                38,
+                26,
+                90,
+                299,
+                624,
+                136
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                38,
+                241,
+                749
+              ],
+              "bonus_points": 9,
+              "captain": 5,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 64,
+              "starting_xi_points": 55,
+              "vice": 628,
+              "vice_used": false,
+              "xi": [
+                628,
+                5,
+                74,
+                72,
+                636,
+                26,
+                299,
+                47,
+                90,
+                624,
+                136
+              ]
+            }
+          },
+          "week": 30
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 2,
+              "autosubs": [
+                [
+                  38,
+                  126
+                ]
+              ],
+              "bench": [
+                628,
+                126,
+                636,
+                691
+              ],
+              "bonus_points": 4,
+              "captain": 5,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 62,
+              "starting_xi_points": 56,
+              "vice": 72,
+              "vice_used": false,
+              "xi": [
+                1,
+                5,
+                72,
+                634,
+                38,
+                303,
+                21,
+                267,
+                90,
+                624,
+                136
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                1,
+                38,
+                126,
+                691
+              ],
+              "bonus_points": 4,
+              "captain": 5,
+              "formation": [
+                1,
+                4,
+                4,
+                2
+              ],
+              "points": 60,
+              "starting_xi_points": 56,
+              "vice": 72,
+              "vice_used": false,
+              "xi": [
+                628,
+                5,
+                72,
+                634,
+                636,
+                21,
+                303,
+                267,
+                90,
+                624,
+                136
+              ]
+            }
+          },
+          "week": 32
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                596,
+                59,
+                691
+              ],
+              "bonus_points": 0,
+              "captain": 5,
+              "formation": [
+                1,
+                5,
+                4,
+                1
+              ],
+              "points": 58,
+              "starting_xi_points": 58,
+              "vice": 624,
+              "vice_used": false,
+              "xi": [
+                1,
+                5,
+                74,
+                72,
+                110,
+                113,
+                303,
+                354,
+                200,
+                126,
+                624
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                126,
+                59,
+                691
+              ],
+              "bonus_points": 0,
+              "captain": 5,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 57,
+              "starting_xi_points": 57,
+              "vice": 624,
+              "vice_used": false,
+              "xi": [
+                1,
+                5,
+                74,
+                72,
+                110,
+                113,
+                303,
+                200,
+                354,
+                624,
+                596
+              ]
+            }
+          },
+          "week": 33
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                200,
+                691,
+                241
+              ],
+              "bonus_points": 7,
+              "captain": 74,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 50,
+              "starting_xi_points": 43,
+              "vice": 624,
+              "vice_used": false,
+              "xi": [
+                139,
+                74,
+                260,
+                148,
+                151,
+                72,
+                354,
+                82,
+                416,
+                624,
+                136
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                200,
+                691,
+                241
+              ],
+              "bonus_points": 7,
+              "captain": 74,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 50,
+              "starting_xi_points": 43,
+              "vice": 624,
+              "vice_used": false,
+              "xi": [
+                139,
+                74,
+                148,
+                72,
+                151,
+                260,
+                354,
+                82,
+                416,
+                624,
+                136
+              ]
+            }
+          },
+          "week": 35
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                614,
+                241,
+                224
+              ],
+              "bonus_points": 8,
+              "captain": 72,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 90,
+              "starting_xi_points": 82,
+              "vice": 74,
+              "vice_used": false,
+              "xi": [
+                139,
+                72,
+                74,
+                151,
+                148,
+                354,
+                416,
+                200,
+                430,
+                215,
+                691
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                200,
+                241,
+                224
+              ],
+              "bonus_points": 9,
+              "captain": 74,
+              "formation": [
+                1,
+                4,
+                3,
+                3
+              ],
+              "points": 85,
+              "starting_xi_points": 76,
+              "vice": 72,
+              "vice_used": false,
+              "xi": [
+                139,
+                74,
+                72,
+                148,
+                151,
+                354,
+                416,
+                614,
+                430,
+                215,
+                691
+              ]
+            }
+          },
+          "week": 36
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                136,
+                160,
+                241
+              ],
+              "bonus_points": 2,
+              "captain": 260,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 33,
+              "starting_xi_points": 31,
+              "vice": 74,
+              "vice_used": false,
+              "xi": [
+                736,
+                260,
+                74,
+                72,
+                148,
+                407,
+                783,
+                354,
+                200,
+                691,
+                215
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 0,
+              "autosubs": [],
+              "bench": [
+                67,
+                200,
+                160,
+                241
+              ],
+              "bonus_points": 2,
+              "captain": 260,
+              "formation": [
+                1,
+                5,
+                2,
+                3
+              ],
+              "points": 33,
+              "starting_xi_points": 31,
+              "vice": 74,
+              "vice_used": false,
+              "xi": [
+                736,
+                260,
+                74,
+                72,
+                148,
+                407,
+                783,
+                354,
+                215,
+                691,
+                136
+              ]
+            }
+          },
+          "week": 37
+        },
+        {
+          "decisions": {
+            "ewma_half_life_four": {
+              "autosub_points": 13,
+              "autosubs": [
+                [
+                  736,
+                  67
+                ],
+                [
+                  260,
+                  160
+                ],
+                [
+                  407,
+                  215
+                ]
+              ],
+              "bench": [
+                67,
+                160,
+                215,
+                241
+              ],
+              "bonus_points": 6,
+              "captain": 74,
+              "formation": [
+                1,
+                5,
+                3,
+                2
+              ],
+              "points": 39,
+              "starting_xi_points": 20,
+              "vice": 72,
+              "vice_used": false,
+              "xi": [
+                736,
+                74,
+                72,
+                260,
+                148,
+                407,
+                354,
+                783,
+                200,
+                691,
+                136
+              ]
+            },
+            "recent_five": {
+              "autosub_points": 14,
+              "autosubs": [
+                [
+                  736,
+                  67
+                ],
+                [
+                  260,
+                  215
+                ],
+                [
+                  407,
+                  136
+                ]
+              ],
+              "bench": [
+                67,
+                215,
+                136,
+                241
+              ],
+              "bonus_points": 6,
+              "captain": 260,
+              "formation": [
+                1,
+                5,
+                4,
+                1
+              ],
+              "points": 39,
+              "starting_xi_points": 19,
+              "vice": 74,
+              "vice_used": true,
+              "xi": [
+                736,
+                260,
+                74,
+                72,
+                148,
+                407,
+                783,
+                354,
+                160,
+                200,
+                691
+              ]
+            }
+          },
+          "week": 38
+        }
+      ],
+      "results": {
+        "ewma_half_life_four": {
+          "autosub_points": 37,
+          "average_top20_10_plus": 2.0416666666666665,
+          "average_top20_7_plus": 4.083333333333333,
+          "average_top20_outcomes": 20,
+          "bonus_points": 121,
+          "points": 1270,
+          "starting_xi_points": 1112,
+          "vice_used": 2
+        },
+        "recent_five": {
+          "autosub_points": 45,
+          "average_top20_10_plus": 1.5833333333333333,
+          "average_top20_7_plus": 3.6666666666666665,
+          "average_top20_outcomes": 20,
+          "bonus_points": 112,
+          "points": 1253,
+          "starting_xi_points": 1096,
+          "vice_used": 1
+        }
+      },
+      "wins_losses_ties": [
+        9,
+        10,
+        5
+      ],
+      "xi_disagreements": 21
+    }
+  }
+}

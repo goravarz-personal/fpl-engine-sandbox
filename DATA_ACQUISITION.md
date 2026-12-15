@@ -237,3 +237,223 @@ returned upstream timeouts. These responses reveal no GW7 rule.
 The 2022/23 replay retains its strict GW7 stop. No new individually
 mapped contemporary matchup or dated manager/injury coverage was
 admitted.
+
+### Competitive workload probe
+
+The Champions League fixtures/results route at www.uefa.com, Carabao
+Cup fixtures/results at www.efl.com, FA Cup fixtures at www.thefa.com and
+Arsenal fixture calendar at www.arsenal.com each returned proxy
+CONNECT 403. Those failures establish environment access limits for
+these requests. No upstream provider response was observed. The
+retained FPL and PL sources cover league only. The pinned international
+sample has no season-linked workload identity join. See
+[workload coverage](research/WORKLOAD_USAGE.md) for admission and fallback.
+
+### Checked underlying event fields
+
+At retained GW13 and GW14 origins, 1,549 and 1,246 positive-minute
+single-fixture rows carry explicit official xG, xA, goals, assists,
+saves, clean sheets, minutes and defensive contributions. These overlap.
+The goal-component diagnostic further requires independently matched
+player/club lineups, leaving 98 and 387 players with full recent
+support. Public output contains aggregate counts and no ownership.
+Still missing are fixture-resolved shot quality against, live opposition
+lineups and all-competition workload. An event total cannot be assigned
+to one fixture when its source only identifies a double Gameweek.
+
+### Pinned completed-match mirror across three seasons
+
+Downloaded vaastav/Fantasy-Premier-League revision
+`7ca01d3821a68ced454cd1f2195be40ed697629b`, `data/{season}/gws/merged_gw.csv`
+and `players_raw.csv` for 2023/24 through 2025/26. Requests returned
+HTTP 200. Match file download completion times on 3 December 2026
+were 17:12:39 UTC. Digests are pinned in the replay for the three
+files it consumes. Files remain outside Git. The repository has an
+MIT license; upstream football data rights are separate.
+
+After standard position filtering and removal of ten byte-equivalent
+duplicate records, the replay admits 86,755 season-scoped FPL
+player/fixture rows. All admitted rows have xG, xA, xGC, starts and
+saves. Defensive contributions are present only in the 2025/26
+mirror sample. Event shots, shots faced, big chances, substitution
+timestamps, manager/lineup chronology, all-competition workload and
+injury publication are absent. The FPL element and fixture key is
+season-local and checked for duplicates, without asserted cross-season
+identity or independent publication timestamps. This is exploratory
+completed-match data only. See [ability and fixture results](research/ABILITY_FORM_FIXTURES.md)
+for evaluation and exact reproduction.
+
+### Team shooting and goalkeeper event evidence
+
+Football-Data 2025/26 `https://www.football-data.co.uk/mmz4281/2526/E0.csv`
+returned HTTP 200 at 17:50 UTC on 3 December 2026, a new working path.
+The digest is pinned in `research/tools/keeper_shot_evidence.py`; raw
+files are not redistributed. Read the provider's source attribution
+and usage terms before reuse. Join to the same pinned Vaastav
+2025/26 `fixtures.csv`, `teams.csv` and player CSV, matching club,
+London kickoff and score. This establishes completed-match agreement
+only. No historical release assurance, opponent lineup forecast or
+live ingestion is implied. xGC, starts and minutes are separate
+player archive fields. Substitution timing and defensive regime
+changes remain unverified.
+
+StatsBomb Open Data revision `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`
+provided `matches/2/27.json`, `events/3754217.json` and
+`lineups/3754217.json` at 17:44–17:50 UTC. Attribute the data to
+StatsBomb and apply its Open Data terms. The pinned match, event and
+lineup digests and direct links are retained in the derived report.
+This is a single 2015/16 fixture with provider-specific identities.
+
+### Official GW14 source change evidence
+
+The checked GW13 settlement retained another bootstrap before the
+same GW14 deadline. Reproduce the same-club/position comparison with
+`python -m research.tools.gw14_source_delta`. Across 675 same-club
+players, 31 status fields, 32 next-round chances and 32 prices changed.
+Fifteen provider news timestamps fall between receipts, and 23 latest
+reports include parseable future return text. None of the paired
+set-piece order fields changed in these receipts. News timestamps
+do not prove injury onset or playing availability. Role ranks are
+listed provider roles without verified execution. Both receipt
+digests and timing are retained in the report. No evidence fills
+gaps in manager, cross-competition workload or historical ownership.
+
+### Official player history endpoint, 7 December 2026
+
+`fantasy.premierleague.com/api/element-summary/{id}/` returned HTTP
+200 for Haaland. The sample digest was
+`fcdcf9fd4e844e8928573d87307159c4336837b84c95b3ac9a92ee03d8255807`.
+The 14 current-season rows include fixture IDs, opponent, venue,
+kickoff, starts, minutes and nominal `value`. The `modified` field
+was boolean on every row. No independent price publication timestamp
+or historical registration field was present. Previous seasons
+provide aggregate start/end cost and minutes rather than fixture
+snapshots. Use this endpoint for fixture-level completed history
+subject to the checked-event and timestamp gates. Verify historical
+round prices against a separate predeadline snapshot before use in
+ownership or reacquisition experiments. The GW14 row was present
+while the official bootstrap still marked GW14 unchecked.
+
+### Structured event schema and direct matchups
+
+Inspected all 40 retained Premier League structured event receipts
+in `experiments/context/gw9-gw11/captures.zip` and
+`experiments/context/gw12-batch/captures.zip`. The first group has
+144 cards, 277 substitutions and 81 goals. The second has 57 cards,
+90 substitutions and 33 goals. Goals name scorers and credited
+assist actors. Substitutions name the players on and off, and cards
+name their recipient. No row supplies an opposing actor for a foul,
+tackle, save or duel. This source supports lineup and substitution
+history, and cannot establish direct player-versus-player events.
+Verified live duel features still require a source with explicitly
+linked opposing actors, fixture identities and dated availability.
+
+### GW8 identity and lineup archive, received 8 December 2026
+
+Recovered ten structured Premier League match sheets with official FPL
+fixture IDs 71–80, preserving raw match, lineup and event receipts.
+The matched FPL GW8 event rows came from the digest-pinned GW13
+archive. New provider receipts date to 8 December 10:24 IST and
+are evidence only for later prediction origins. The binding capture
+SHA-256 is
+`9eeb25dd2e4b9a5192e54487cd5eedb24bf6309c57eaf10a2f080a9b98c12bcd`.
+Passing the bundle to the strict GW14 xG audit leaves 1,600 eligible
+fixture rows and zero changes because the new receipts postdate
+GW14. They do not establish club membership for unlisted players.
+
+### Official team shot metrics, received 8 December 2026
+
+Recovered the public Premier League structured
+`/api/v3/matches/{provider_code}/stats` endpoint. All 40 mapped
+prior fixtures returned HTTP 200. Match IDs and full-time scores
+reconcile to the retained structured match receipts. Across 80 team
+rows, all have shots, shots on target and xG, 79 have saves and
+xG on target, and 71/67/56 have corner, set-play and direct free-kick
+attempts respectively. The raw receipts and manifest reproduce the
+audit offline via `python -m research.tools.official_team_shots`.
+The actual 8 December receipt times exclude all 40 rows from GW14.
+Team shot aggregates provide no individual duel or keeper shot link.
+
+Legacy completed-match research using pinned public sources joined
+378/379/379 of 380 fixtures in 2022/23, 2023/24 and 2024/25.
+The feature timing remains exploratory. 2022/23 has 267 contradictory
+90-minute goalkeeper rows with starts=0, which were excluded.
+
+The same official shot collector verified ten additional GW8 matches.
+All 20 club rows have shots, on-target shots and xG. Run
+`python -m research.tools.official_team_shots --batch gw8`.
+New checked GW13 and GW14 match sheets now contribute another
+20 match identities for later origins, including the official GW14
+same-round kickoff revision. Their actual 8 December receipt times
+remain binding.
+
+The twelve-round readiness archive joins all 120 official GW3–14
+fixture identities to provider match sheets and team-shot receipts.
+Additional raw GW3–7 FPL and provider records were collected on
+8 December and preserved separately. Their timestamps support
+later origins only. The readiness tool checks market-calendar
+identity and feature availability without generating a forecast.
+
+### Cross-competition identity readiness, 9 December 2026
+
+The verified StatsBomb Euro final receipt resolves 22 starters and
+seven substitutes with positive participation. The retained kickoff has
+no UTC offset, no independent player-to-FPL bridge was established for
+the relevant origin, and the receipt date cannot establish earlier
+publication. Zero records passed the strict FPL workload gate. The
+pinned download and reuse conditions are in
+[workload coverage](research/WORKLOAD_USAGE.md).
+
+### Team tactical proxy coverage, 9 December 2026
+
+From the 120 digest-bound modern match-stat receipts, all 240 club
+sides have possession, final-third entries and opponent-box touches.
+The provider also supplies 235 attacking-third recovery rows, 216
+big-chance rows, 186 fast-break shot rows and 180 set-play rows.
+Penalty exposure is sparse (104 rows). Absence is unknown, not zero.
+These are team proxies; they do not identify individual presses,
+defensive channels or opposing player events. Reproduce with
+`python -m research.tools.team_style_evidence`.
+
+### Historical player events
+
+The Figshare article API at `api.figshare.com/v2/articles/7734545`
+returned a CONNECT 403 on 9 December. A pinned public Wyscout
+derivative on raw.githubusercontent.com returned HTTP 200 for the
+index and inspected event file. The mirror declares CC BY 4.0 and
+attributes the data to Pappalardo et al., Scientific Data (2019),
+DOI 10.1038/s41597-019-0247-7. The English index contains 380 matches
+from 2017/18. The checked sample reconciles 1,479 of 1,593 entries to
+provider roster IDs, with 114 unattributed entries. It includes 15
+shot events, 10 corners, one penalty and 335 duel-coded entries.
+The sample does not establish opponent pairs for those duels,
+modern coverage, FPL identity or historical predeadline publication.
+Source URLs and SHA-256 digests are in the generated audit. It is
+suitable for exploratory event extraction and identity testing.
+
+### Modern player-level match commentary
+
+The official Premier League structured `/api/v2/matches/{code}/commentary`
+endpoint returned 19 successful English-language pages across all ten
+checked GW14 fixtures. Digests and actual receipts from 9 December
+2026 at approximately 21:40 IST are retained. The parser reconciles
+the pagination chain, fixture and named squad IDs, full-time scores,
+player club and timestamp. It recorded 291 described attempts and
+98 on target versus 284 and 96 in official team statistics. Thirteen
+of 20 team sides reconciled both totals. The report retains 206
+described chances with a same-team assister, 71 positive named
+shooter–opposition goalkeeper links, 25 creators described after set
+pieces, three penalty scorers and one direct free-kick shooter.
+Commentary is incomplete for broader event counts, taker estimates
+and player xG. The archived rollout cannot use these 9 December
+receipts at the earlier GW14 deadline. Raw prose is retained only
+in the local Cloud cache. Public artifacts contain derived coverage,
+source URLs and digests. Confirm reuse terms before broader republication.
+
+The GW13 batch used the same endpoints and matching rules with a
+separate contemporaneous receipt manifest. The combined 20 fixtures
+have seven with both team sides fully reconciled, 97 positively
+observed mapped shooters in that subset and 126 positive mapped
+shooter–keeper links overall. Only eight players had positive shot
+events in at least two fully reconciled fixtures. No assumption about
+unobserved shots, starts, player xG or prior publication was applied.

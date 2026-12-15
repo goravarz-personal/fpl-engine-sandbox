@@ -24,6 +24,7 @@ def plan_sequence(
     max_transfers: int = 15,
     free_only: bool = False,
     include_captain: bool = False,
+    include_future_captains: bool = False,
 ) -> Sequence:
     """Search weekly alternatives at market prices known at the origin.
 
@@ -56,6 +57,7 @@ def plan_sequence(
                         projected, current, window, max_transfers=limit,
                         free_transfer_cap=free_transfer_cap, hit_cost=hit_cost,
                         include_captain=include_captain,
+                        include_future_captains=include_future_captains,
                     )
                 except NoLegalPlan:
                     continue
@@ -107,6 +109,7 @@ def plan_chips(
     max_transfers: int = 15,
     free_only: bool = False,
     joint_lineup: bool = True,
+    captain_aware: bool = False,
 ) -> ChipPlan:
     """Use one origin's forecasts to allocate chips along a no-chip trajectory.
 
@@ -120,6 +123,7 @@ def plan_chips(
         raise ValueError("Chip allocation window must fit the forecast")
     settings = {"free_transfer_cap": free_transfer_cap, "hit_cost": hit_cost,
                 "max_transfers": max_transfers}
+    settings.update(include_captain=captain_aware, include_future_captains=captain_aware)
     opportunities, current_options = {}, {}
     first = None
     for offset in range(allocation_weeks or weeks):
@@ -149,14 +153,16 @@ def plan_chips(
 def season_rollout(
     forecasts: tuple[Forecast, ...], initial: SquadState, start_week: int, horizon: int,
     rules: SeasonRules, inventory: ChipState, *, max_transfers: int = 15, beam_width: int = 4,
+    captain_aware: bool = False,
 ) -> dict:
     """Carry actual hypothetical squad and chip state across a fixed-origin season path."""
     settings = {"free_transfer_cap": rules.free_transfer_cap, "hit_cost": rules.hit_cost,
                 "max_transfers": max_transfers}
     allocation = plan_chips(
         forecasts, initial, start_week, horizon, rules=rules.chips, inventory=inventory,
-        beam_width=beam_width, **settings,
+        beam_width=beam_width, captain_aware=captain_aware, **settings,
     )
+    settings.update(include_captain=captain_aware, include_future_captains=captain_aware)
     schedule = dict(allocation.schedule)
     state = initial
     rows = []

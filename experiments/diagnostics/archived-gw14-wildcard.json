@@ -1,0 +1,290 @@
+{
+  "classification": "Hypothetical archived GW14 projections",
+  "horizons": [
+    {
+      "club_games": 3,
+      "horizon_gameweeks": 3,
+      "net_delta": 10.712256507513018,
+      "objective": "Fixed ownership, XI points each week and captain points in the first week",
+      "ordinary": {
+        "bank_tenths": 165,
+        "bench": [
+          497,
+          161,
+          184,
+          422
+        ],
+        "captain": 295,
+        "carried_bank_tenths": 165,
+        "chip": "hold",
+        "expected_gross": 87.0,
+        "expected_net": 87.0,
+        "formation": {
+          "DEF": 4,
+          "FWD": 3,
+          "GK": 1,
+          "MID": 3
+        },
+        "hits": 0,
+        "incoming": [
+          {
+            "cost": 45,
+            "id": 87
+          }
+        ],
+        "next_free_transfers": 1,
+        "outgoing": [
+          {
+            "id": 4,
+            "sale": 81
+          }
+        ],
+        "status": "feasible",
+        "vice": 31,
+        "xi": [
+          31,
+          166,
+          60,
+          68,
+          79,
+          87,
+          95,
+          295,
+          385,
+          366,
+          112
+        ]
+      },
+      "ordinary_projected_net": 210.63252446789602,
+      "status": "feasible",
+      "wildcard": {
+        "bank_tenths": 177,
+        "bench": [
+          497,
+          31,
+          184,
+          422
+        ],
+        "captain": 295,
+        "carried_bank_tenths": 177,
+        "chip": "wildcard",
+        "expected_gross": 91.25,
+        "expected_net": 91.25,
+        "formation": {
+          "DEF": 3,
+          "FWD": 3,
+          "GK": 1,
+          "MID": 4
+        },
+        "hits": 0,
+        "incoming": [
+          {
+            "cost": 49,
+            "id": 52
+          },
+          {
+            "cost": 50,
+            "id": 82
+          },
+          {
+            "cost": 45,
+            "id": 87
+          },
+          {
+            "cost": 57,
+            "id": 249
+          },
+          {
+            "cost": 68,
+            "id": 368
+          }
+        ],
+        "next_free_transfers": 1,
+        "outgoing": [
+          {
+            "id": 4,
+            "sale": 81
+          },
+          {
+            "id": 166,
+            "sale": 73
+          },
+          {
+            "id": 95,
+            "sale": 62
+          },
+          {
+            "id": 161,
+            "sale": 50
+          },
+          {
+            "id": 385,
+            "sale": 51
+          }
+        ],
+        "status": "feasible",
+        "vice": 52,
+        "xi": [
+          52,
+          60,
+          68,
+          79,
+          82,
+          87,
+          249,
+          295,
+          366,
+          368,
+          112
+        ]
+      },
+      "wildcard_projected_net": 221.34478097540904
+    },
+    {
+      "club_games": 5,
+      "horizon_gameweeks": 5,
+      "net_delta": 15.19248061813289,
+      "objective": "Fixed ownership, XI points each week and captain points in the first week",
+      "ordinary": {
+        "bank_tenths": 165,
+        "bench": [
+          497,
+          161,
+          184,
+          422
+        ],
+        "captain": 295,
+        "carried_bank_tenths": 165,
+        "chip": "hold",
+        "expected_gross": 87.0,
+        "expected_net": 87.0,
+        "formation": {
+          "DEF": 4,
+          "FWD": 3,
+          "GK": 1,
+          "MID": 3
+        },
+        "hits": 0,
+        "incoming": [
+          {
+            "cost": 45,
+            "id": 87
+          }
+        ],
+        "next_free_transfers": 1,
+        "outgoing": [
+          {
+            "id": 4,
+            "sale": 81
+          }
+        ],
+        "status": "feasible",
+        "vice": 31,
+        "xi": [
+          31,
+          166,
+          60,
+          68,
+          79,
+          87,
+          95,
+          295,
+          385,
+          366,
+          112
+        ]
+      },
+      "ordinary_projected_net": 304.24147789237827,
+      "status": "feasible",
+      "wildcard": {
+        "bank_tenths": 185,
+        "bench": [
+          497,
+          31,
+          184,
+          422
+        ],
+        "captain": 295,
+        "carried_bank_tenths": 185,
+        "chip": "wildcard",
+        "expected_gross": 91.25,
+        "expected_net": 91.25,
+        "formation": {
+          "DEF": 3,
+          "FWD": 3,
+          "GK": 1,
+          "MID": 4
+        },
+        "hits": 0,
+        "incoming": [
+          {
+            "cost": 49,
+            "id": 52
+          },
+          {
+            "cost": 45,
+            "id": 87
+          },
+          {
+            "cost": 57,
+            "id": 249
+          },
+          {
+            "cost": 68,
+            "id": 368
+          },
+          {
+            "cost": 48,
+            "id": 529
+          }
+        ],
+        "next_free_transfers": 1,
+        "outgoing": [
+          {
+            "id": 4,
+            "sale": 81
+          },
+          {
+            "id": 166,
+            "sale": 73
+          },
+          {
+            "id": 68,
+            "sale": 68
+          },
+          {
+            "id": 161,
+            "sale": 50
+          },
+          {
+            "id": 385,
+            "sale": 51
+          }
+        ],
+        "status": "feasible",
+        "vice": 52,
+        "xi": [
+          52,
+          60,
+          79,
+          87,
+          95,
+          249,
+          295,
+          366,
+          368,
+          112,
+          529
+        ]
+      },
+      "wildcard_projected_net": 319.43395851051116
+    }
+  ],
+  "immediate": {
+    "expected_net": 91.25,
+    "hits": 0,
+    "next_free_transfers": 1
+  },
+  "immediate_ordinary_net": 87.0,
+  "universe": 675
+}
