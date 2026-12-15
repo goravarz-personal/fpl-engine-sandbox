@@ -1,0 +1,127 @@
+name: Authorized GW16 role-window
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/gw16-role-window.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '0,17,41 5 19 12 *'
+    - cron: '13 6,7,8,9 19 12 *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: authorized-gw16-role-window
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.repository == 'goravarz-personal/fpl-engine-sandbox' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: fpl-evidence-publication
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify available runner and append-capable evidence credential
+        env:
+          GH_TOKEN: ${{ secrets.FPL_EVIDENCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          git cat-file -e b59466e87a5ee049f53476b7008bdf137719129b^{commit}
+          test -n "$GH_TOKEN" || { echo '::error::FPL_EVIDENCE_TOKEN missing from fpl-evidence-publication'; exit 1; }
+          endpoint=repos/goravarz-personal/fpl-engine-evidence
+          test "$(gh api "$endpoint" --jq '.permissions.push and .default_branch == "main"')" = true
+          test "$(gh api "$endpoint/rules/branches/main" --jq 'map(.type) | (index("deletion") != null and index("non_fast_forward") != null)')" = true
+          echo 'Runner and evidence permission checks passed'
+      - name: Gate prospective work by event and exact UTC
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == push ]]; then
+            echo 'status=readiness_only' >> "$GITHUB_OUTPUT"
+          else
+            status="$(python -m ops.gw16_role_window gate)"
+            echo "$status"
+            echo "status=$status" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.status == 'open'
+        with:
+          repository: goravarz-personal/fpl-engine-evidence
+          ref: main
+          token: ${{ secrets.FPL_EVIDENCE_TOKEN }}
+          path: evidence-ledger
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.status == 'open'
+        with:
+          python-version: '3.12.14'
+      - name: Confirm official deadline and seal role-window pair
+        id: prepare
+        if: steps.gate.outputs.status == 'open'
+        run: |
+          set -euo pipefail
+          git show b59466e87a5ee049f53476b7008bdf137719129b:requirements.txt > "$RUNNER_TEMP/gw16-requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/gw16-requirements.txt"
+          result="$(python -m ops.gw16_role_window prepare evidence-ledger "$RUNNER_TEMP/gw16-stage")"
+          echo "$result"
+          echo "status=$result" >> "$GITHUB_OUTPUT"
+          if [[ "$result" == ready_to_anchor ]]; then
+            python -m ops.evidence_packet pack "$RUNNER_TEMP/gw16-stage" "$RUNNER_TEMP/evidence-packet.zip"
+          fi
+      - uses: actions/upload-artifact@v4
+        id: provider
+        if: steps.prepare.outputs.status == 'ready_to_anchor'
+        with:
+          name: fpl-public-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence-packet.zip
+          retention-days: 30
+          if-no-files-found: error
+      - name: Verify independent predeadline receipt
+        id: attest
+        if: steps.prepare.outputs.status == 'ready_to_anchor'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.provider.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
+          gh api --include "$api" > "$RUNNER_TEMP/anchor.http"
+          gh api "$api/zip" > "$RUNNER_TEMP/delivery.zip"
+          python -m ops.evidence_packet attest "$RUNNER_TEMP/evidence-packet.zip" "$RUNNER_TEMP/delivery.zip" "$RUNNER_TEMP/anchor.http" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/gw16-stage"
+          python -m ops.evidence_packet verify-recovery "$RUNNER_TEMP/gw16-stage" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_REPOSITORY_ID"
+      - uses: actions/upload-artifact@v4
+        if: steps.attest.outcome == 'success'
+        with:
+          name: gw16-verified-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gw16-stage/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Append and verify independently published pair
+        if: ${{ !cancelled() && steps.attest.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          git -C evidence-ledger config user.name github-actions
+          git -C evidence-ledger config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for retry in 1 2 3; do
+            git -C evidence-ledger fetch origin main
+            git -C evidence-ledger reset --hard FETCH_HEAD
+            python -m ops.evidence_packet append "$RUNNER_TEMP/gw16-stage" evidence-ledger
+            git -C evidence-ledger add --all
+            if ! git -C evidence-ledger diff --cached --quiet; then
+              git -C evidence-ledger diff --cached --quiet --diff-filter=CDMRTUXB
+              git -C evidence-ledger commit -m "Append GW16 role-window evidence $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+              if ! git -C evidence-ledger push origin HEAD:refs/heads/main; then continue; fi
+            fi
+            git -C evidence-ledger fetch origin main
+            git -C evidence-ledger reset --hard FETCH_HEAD
+            python -m ops.gw16_role_window verify-published evidence-ledger
+            exit 0
+          done
+          exit 1
