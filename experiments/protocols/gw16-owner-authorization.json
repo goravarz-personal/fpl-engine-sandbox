@@ -1,0 +1,13 @@
+{
+  "authorized": true,
+  "trial": "post-GW15 role-window vs Recent Five",
+  "season": "2026-27",
+  "week": 16,
+  "opening": "2026-12-19T05:00:00+00:00",
+  "deadline": "2026-12-19T11:00:00+00:00",
+  "model_revision": "b59466e87a5ee049f53476b7008bdf137719129b",
+  "runner_repository": "goravarz-personal/fpl-engine-sandbox",
+  "evidence_repository": "goravarz-personal/fpl-engine-evidence",
+  "conditions": ["verified runner", "independent timestamp storage"],
+  "scope": "read-only public hypothetical pair; no real transfers or chips"
+}
